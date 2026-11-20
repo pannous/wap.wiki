@@ -51,14 +51,14 @@ An int is never a case on its own. Calling `f(c: Coin)` with `f(1)` is a type er
 ## Cases with spellings
 
 A case can carry a text, its raw value as in Swift or TypeScript. It converts to that text and back, and
-equals it:
+equals it. A case is spelled by its name already; a spelling is for a text that differs.
 
 ```wap
-enum Level { Error = "error", Warning = "warning", Hint }
-Level.Warning as text      // "warning"
-"error" as Level           // Error
-Level.Error == "error"     // yes
-Level.Hint as text         // "Hint": a case without a spelling is spelled by its name
+enum Level { Error, Warning = "warn", Hint }
+Level.Warning as text      // "warn"
+"warn" as Level            // Warning
+Level.Warning == "warn"    // yes
+Level.Error as text        // "Error": a case without a spelling is spelled by its name
 ```
 
 A case can carry a number instead, as in Swift: `as int` gives it and `as Coin` takes it back; a case without one
