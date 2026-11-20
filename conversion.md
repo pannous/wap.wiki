@@ -132,7 +132,7 @@ match x:
 `if x`, `while x`, `and`, `or` and `not` test [[truthiness]]: no, 0, ø and everything empty are taken as no.
 A test is not a `bool(x)` conversion but answered by an internal function checking truthiness.
 <!-- DONE Give the correct function name and the link to the file But only in the comment we don't put implementation details here
-     The function is `truthy(x): bool`, one definition per type, in wap/preload/prelude.wap (lines 113-117: int, float,
+     The function is `truthy(x): bool`, one definition per type, in wap/types/prelude.wap (lines 113-117: int, float,
      text, list, T?). The typing stage writes `if x` as `if truthy(x)` for every x that is no bool:
      wap/core/analyze/conditions.wap (TRUTHY, line 72). -->
 
