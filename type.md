@@ -317,6 +317,9 @@ person{
 In object space types are just references to [[Node]] 
 
 A variable constructed with `let` or `const` has a fixed type, others give a warning when changed.
+Such a variable holds the type both values meet in from its first value on: `x = 1; x = "a"` makes x an any, with
+the warning. A map whose value type would hold itself holds any: `out = {}; section = out; section = {};
+out["a"] = section` makes out a `map<text, any>`.
 an int widening to a float is always fine and a list without a declared type stays a list of any.
 `type(ø)` is `class empty` or `empty`
 

@@ -4,6 +4,8 @@ Wap shamelessly has many situations with significant white-space:
 * `1 + 1 ≠ 1 +1 == [1 1]` (addition vs sign)
 * `1 - 1 ≠ 1 -1 == [1 -1]` (addition vs sign)
 * `a{x} ≠ a {x} == [a x]`  // sure?
+  A word a blank parts from the map after it is two items: `style {a: 1}` is the list `[style, {a: 1}]`, said with
+  a warning naming the glued call `style{a: 1}`.
 * `f() == f ()`: both call f (a space before an empty `()` changes nothing)
 * friends=[bob tom]; 1.friends is bob, given the program's one-line overload `infix operator .(i: int, a: any) := a#i`; number+dot+digit is the number 1.0
 * "abc"#3 = 'c' # yet with whitespace, '#' indicates comments
