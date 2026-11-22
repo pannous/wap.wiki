@@ -453,9 +453,8 @@ place, so all three examples leave `x`/`a` unchanged. Not yet: no uniqueness ana
 
 ### String + number
 **JavaScript**: `"5" + 3` → *"53"*, `"5" * 3` → *15*  
-Wap: forbidden text ends with number→ `Error('type error: codepoint + int: no implicit conversion, convert explicitly, e.g. int("5") + 3')`
-([DESIGN.md → Dangerous implicitness](DESIGN.md#dangerous-implicitness)); `int("5") + 3 → 8`. 
-ALLOWED otherwise, e.g. "a" + 3 == "a3"
+Wap: a text and a number join in either order, `"a" + 3 → "a3"`, `1 + "x" → "1x"`; a text that spells a number joins
+as a text too, `"5" + 3 → "53"`, with a warning that "5" spells a number; `int("5") + 3 → 8`.
 
 ### Lists and arithmetic
 **Python**: `[1,2,3]*2` → *[1,2,3,1,2,3]*; **NumPy**: *[2,4,6]*; **JS**: `[1,2]+[3]` → *"1,23"*  

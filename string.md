@@ -107,7 +107,7 @@ the next character.
 
 ## Joining, repeating and showing texts
 
-`text + anything` joins the other value's text form: `"a" + 3` is "a3". `"3" + 3` is "33" with a warning that "3"
+`text + anything` and `number + text` join the other value's text form: `"a" + 3` is "a3", `1 + "x"` is "1x". `"3" + 3` is "33" with a warning that "3"
 spells a number (an error under `use strict`); a function is no text and joining one is an error. A text times a
 number repeats it, `"ab" * 2` is "abab"; text times text is a type error, and `3 times "ab"` is the explicit repeat.
 
