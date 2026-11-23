@@ -1,5 +1,10 @@
 # key
 
+In `{a: 1, b: "Hello"}` each `key: value` is an entry of the [[map]]. A value may be any expression:
+`{d: fibonacci(10), e: x + 1}`, and entries nest into [[tree]]s: `person = {name: "James", age: 45}`.
+
+<!-- dropped (user 2026-11-23), the older notes: top-level `a:1` keys, bare-word values like `James`, `person{…}`
+versus `person:{…}`, complex keys `(a b c):(d e f)` and their internal representation:
 In Wasp, a key is a node with another node as its [[value]].
 ```
 a:1
@@ -36,3 +41,4 @@ Such keys can still have a [[type]].
 Unlike other languages, a key in Wasp contains it's value itself.
 
 In Wasp, a key is a node of internal kind Type::key.
+-->
