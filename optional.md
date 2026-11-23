@@ -1,8 +1,9 @@
 optional [[types]] and [[schemes]]
 
 To avoid null errors Wap offers the swift way
+<!-- date? is planned: card optional-date-type -->
 ```text
-# one field per line, written different ways (date? is planned: card optional-date-type)
+# one field per line, written different ways
 class car{
  name:string // required: a missing field is an error
  name:string! // required, said explicitly
@@ -16,8 +17,8 @@ class car{
 Semantically optional types (should) always belong to variables or parameters: It makes sense that someone is maybe a person, but less so to say that someone is a "maybe-person".
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
+<!-- not yet: of … with definitions (card of-with-definitions) -->
 ```text
-# not yet: of … with definitions (card of-with-definitions)
 age of car with year = car.year
 age of car{year} = car.year
 ```
@@ -65,7 +66,7 @@ The result can be handled positively:
 ` if result failed { print "we have an error %s" % result.error }`  
 ` on error { print "we have an error %e" % error }`  
 
-Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. A [[block]] is not run by `!` but by a call, `x()` (decision blocks-run-by-call, [[charged]]).
+Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. A [[block]] is not run by `!` but by a call, `x()` <!-- decision blocks-run-by-call --> ([[charged]]).
 
 Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result failed`
 

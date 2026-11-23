@@ -1,4 +1,4 @@
-*Planned:* the `result` keyword is not built yet; the examples below show the design.
+<!-- planned: the `result` keyword is not built yet; the examples below show the design. -->
 
 The `result` keyword yields a special variable which is set to the last declaration or the return value of the last function call. 
 ⚠️ Since everything in Wap is an expression, the special result variable is also set in code such as
@@ -7,7 +7,7 @@ if 1>0 : print "hi" else : print "ho"
 print result  # => "hi" !
 ```
 
-Internal note: To avoid code bloat and optimize speed, the `result` mechanism is only used immediately before the keyword result occurs. Todo: really? It's just an internal variable which is exposed to the ABI without any overhead. [[todo]] : but wasm can't tee the previous stack!?
+<!-- Internal note: To avoid code bloat and optimize speed, the `result` mechanism is only used immediately before the keyword result occurs. Todo: really? It's just an internal variable which is exposed to the ABI without any overhead. [[todo]] : but wasm can't tee the previous stack!? -->
 ```wap planned
 def foo: hi=2*2
 foo

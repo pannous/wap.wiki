@@ -38,7 +38,7 @@ p["@source"]                     // read by name
 ```
 
 A meta key is never a field: `#p` does not count it, `==` ignores it, and the strict construction of a declared
-[[class]] does not validate it. *Planned:* meta keys on data tagged with an undeclared name (card meta-tagged-data). It survives compilation, so `p.@source` works at runtime.
+[[class]] does not validate it. <!-- planned: meta keys on data tagged with an undeclared name (card meta-tagged-data) --> It survives compilation, so `p.@source` works at runtime.
 
 In data, `@` inside a word is just text: `mail: info@pannous.com` stays the word `info@pannous.com`.
 
@@ -58,7 +58,7 @@ x.meta          // {comment: "the answer"}
 ```
 
 It is read at compile time; the value itself carries nothing at run time. Without `use comments`, reading it is an
-error naming the pragma. *Not yet:* comments on fields and on function definitions.
+error naming the pragma. <!-- not yet: comments on fields and on function definitions -->
 
 # todo
 

@@ -46,7 +46,7 @@ One needs to distinguish between changing the reference and changing the value o
 
 In Wap this might be achieved with special keywords `reference` or `value` or `inout`:
 
-*Planned:* (card reference-value-of)
+<!-- planned: card reference-value-of -->
 ```text
 peter=person#2
 peter=person#3 // changing reference

@@ -8,8 +8,8 @@ If the implementation differs, write small todo, or give it to the interviewer
 
 Footguns in other programming languages and how they are avoided in Wap 
 
-Check the current implementation of wap too, 
-Either this file is outdated or the wap implementation is not yet correct. Bring it to the interviewer if you encounter discrepancies.
+<!-- Check the current implementation of wap too, 
+Either this file is outdated or the wap implementation is not yet correct. Bring it to the interviewer if you encounter discrepancies. -->
 
 ## Beware of constructed footguns
 
@@ -29,12 +29,12 @@ You may not be aware, but in other languages, you might stumble upon these quest
 .1 + .2 == .3 ?  Wap : see below
 
 How to read the entries: **offending language**: `one-liner` → *its wrong answer*; then what Wap does.
-Every Wap answer below was produced by running the real compiler (`target/debug/wap eval …`, WASM GC round trip):
+<!-- Every Wap answer below was produced by running the real compiler (`target/debug/wap eval …`, WASM GC round trip):
 * `probes/footguns/footguns.sh` evaluates all cases in `probes/footguns/cases.wap`, output in `probes/footguns/results.txt`
 * `tests/probe_footguns.rs` pins the Solved entries as `is!` tests; its `#[ignore = "next"]` tests are the NOT YET entries with a clear intended answer
 
 Only entries whose Wap answer was verified are listed here; everything else is under ## Events, signals and channels
-Verified 2026-10-06 with `wap eval` ([[signal]], notes/signals.md).
+Verified 2026-10-06 with `wap eval` ([[signal]], notes/signals.md). -->
 
 ### Event emitted before its listener exists
 **Node**: `emit` in a constructor before the caller's `.on(…)`; **DOM**: `img.onload` set after `img.src` → *the event is missed*  
@@ -78,7 +78,7 @@ runs at every write. `once e {…}` runs at the first emit only.
 ### Events or errors?
 **Node**: `emit("error")` without a listener throws; **Common Lisp** `signal` vs `error`; one word for both makes adding
 a handler somewhere change what every raise means  
-Wap (P163): `emit alarm{…}` (or `send alarm{…}` without `to`) sends an event: the `on alarm` handlers run and the
+Wap <!-- P163 -->: `emit alarm{…}` (or `send alarm{…}` without `to`) sends an event: the `on alarm` handlers run and the
 program goes on; an emit nobody handles does nothing. `raise` and `throw` are errors only: `on alarm {…}` never
 catches `raise alarm`, and says so ("`raise alarm` is an error, `emit alarm` sends the event"). `fire`, `trigger`
 and `signal` work as `emit` with a note. A task failing that nobody awaited ends the run with its error:
@@ -102,12 +102,12 @@ outside and stay quiet.
 ### What a signal handler may do
 **C/POSIX**: a signal handler may only call async-signal-safe functions (`printf`, `malloc` → *deadlock*)  
 Wap: `on interrupt {…}` is ordinary code, run at the program's next check point (a loop start, a sleep cut short),
-never in the middle of a statement (`tests/control/test_system_signals.rs`).
+never in the middle of a statement <!-- tests/control/test_system_signals.rs -->.
 
 ### Level or edge: when does a condition watcher run?
 **Watchers that fire at every write while the condition holds** spam their handler, also for writes that changed
 nothing  
-Wap: `whenever cond {…}` runs each time the condition becomes true (P156, decided 2026-10-06):
+Wap: `whenever cond {…}` runs each time the condition becomes true <!-- P156, decided 2026-10-06 -->:
 `x = 0; n = 0; whenever x > 5 { n += 1 }; x = 6; x = 7; x = 3; x = 8; n → 2`; also inside functions, as a named
 listener and on `shared` values (`test_event_footguns.rs`). The other behaviours have their own forms:
 What to write for the other behaviours (each checked with `wap eval`):
@@ -150,7 +150,7 @@ pass: each emit tick runs all of them; subscribe before the loop unless that is 
 ### Channels: deadlocks, closing, ranging
 **Go**: "all goroutines are asleep - deadlock!", send on a closed channel panics, closing twice panics, `range ch`
 over a channel nobody closes hangs  
-Wap (P155, native build): `ch = channel(); go { ch.send(42) }; ch.receive() → 42`; `for v in ch {…}` receives
+Wap <!-- P155, native build -->: `ch = channel(); go { ch.send(42) }; ch.receive() → 42`; `for v in ch {…}` receives
 until the sender's `ch.close()`. A receive or send while no task is left to answer is an error naming it
 ("ch.receive() waits forever: no task is left to answer it"), a send on a closed channel and a second close are
 errors, tasks still waiting when the program ends stop. `chat = channel "chat"` is the machine-wide channel with the
@@ -179,7 +179,7 @@ The table of names is lib/entities.tsv.
 Harmless, but newcomers notice them: `.0` is an exact number, not a float (`.0 is float → no`, `type(.0)` → nat),
 and a character is a text too (`'A' is codepoint → yes`, `'A' is text → yes`).
 
-# NOT YET.
+<!-- NOT YET. -->
 
 ### Integer division
 **C, Java, Go, Python 2**: `7/2` → *3*  
@@ -192,7 +192,7 @@ Wap: `1/4+1/4 → 0.5`: type inference knows `/` never yields an Int (`analyzer:
 
 ### Decimal fractions
 **Python, JS, Java, C, …**: `0.1 + 0.2 == 0.3` → *false* (`0.30000000000000004`), `1/3*3 == 1` → *false* in some cases  
-Wap: decimals and divisions are exact (decision exact-decimals, 2026-10-10): `0.1+0.2 → 0.3`, `0.1+0.2 == 0.3 → yes`,
+Wap: decimals and divisions are exact <!-- decision exact-decimals, 2026-10-10 -->: `0.1+0.2 → 0.3`, `0.1+0.2 == 0.3 → yes`,
 `1/3 + 1/3 → 2/3`, `1/3*3==1 → yes`, `2^-2 → 0.25`.
 Floats come only from float sources: `sin` and other transcendental functions, `sqrt` of a non-square, fractional powers,
 host values (`mouse_x`, time, audio samples), `as float`, the suffix `f` (`1.0f`) and e-notation (`1.5e-7`). A float spreads
@@ -201,12 +201,12 @@ when a float is involved, fix: use `≈`.
 Footgun kept small: exact math is slower than f64 in a hot loop, so a host value or `as float` puts a pixel or sample loop on
 floats (a finger-paint stroke 3.3 → 0.3 ms).
 An Int handle may point at a `$Ratio` next to the `$BigInt`s, so integers keep the i64 fast path and only the slow paths
-see ratios (`src/wasm_emitter/exact.rs`). `x /= y` keeps an integer `x` an integer (truncating), `as int` truncates a ratio.
+see ratios <!-- src/wasm_emitter/exact.rs -->. `x /= y` keeps an integer `x` an integer (truncating), `as int` truncates a ratio.
 
 ### NaN and infinity
 **IEEE 754 everywhere**: `NaN == NaN` → *false*, `1/0` → *Infinity*, `sqrt(-1)` → *NaN*, and NaN poisons all later math quietly.  
 Wap: exact numbers (ints and ratios) raise `divide by zero`, an error `try` catches: `1/0`, `-1/0` and `0/0` are
-`Error("divide by zero")`, `try 1/0 else 0 → 0` (decision footgun-divzero, P66). A computed IEEE float keeps IEEE:
+`Error("divide by zero")`, `try 1/0 else 0 → 0` <!-- decision footgun-divzero, P66 -->. A computed IEEE float keeps IEEE:
 `x = 1.0 as float; x/0 → inf`, `x = 0.0 as float; x/0 → NaN`, and NaN never equals itself (`y == y → no`).
 `sqrt(-1) → ⅈ`, the exact imaginary unit, not NaN.
 
@@ -245,7 +245,7 @@ Wap: `x=1;f(x):=x*2;f(5)+x → 11`, the parameter shadows, the outer `x` is unto
 A local variable or parameter named like a library word hides it only in its own function:
 `f() := { words = ["a" "b"]; words#1 }` gives "a", while `words("a b")` elsewhere still splits the text.
 A local named like a type word hides the type too: after `symbol = "+"`, `x is symbol` compares with the text "+" instead of
-testing the type. Binding a local to a type word will warn, with the hint "name it e.g. op" (card binding-local).
+testing the type. Binding a local to a type word will warn, with the hint "name it e.g. op" <!-- card binding-local -->.
 
 ### "0" is falsy
 **PHP, Perl**: `if ("0")` → *false*  
@@ -271,13 +271,13 @@ Wap: `&` and `|` are the logical `and`/`or` of truth values and combine the bits
 an error, neither C's nor Python's reading is picked silently: `3 & 4 == 4 → `ambiguous: `&` mixed with a comparison …; fix: 3 & (4 == 4)
 or (3 & 4) == 4``, also `1==1 | 2==3`. Grouped `(1==1) | (2==3)` and the word forms `1==1 and 2==2`, `1==2 or 2==2 → true`.
 (`test_logic_binds_weaker_than_comparison`, `test_symbolic_logic_next_to_comparison_needs_grouping`)  
-Decision: diagnostic for the ungrouped mix (since operator-shall, 2026-10-13, `&` of whole numbers is bitwise; alternatives then: `&` logical and weaker than `==`, answer `true` silently
-as in C; `&` bitwise and tighter than `==`, answer `false` as in Python, breaks wiki/&.md and `square & print` composition).
+<!-- Decision: diagnostic for the ungrouped mix (since operator-shall, 2026-10-13, `&` of whole numbers is bitwise; alternatives then: `&` logical and weaker than `==`, answer `true` silently
+as in C; `&` bitwise and tighter than `==`, answer `false` as in Python, breaks wiki/&.md and `square & print` composition). -->
 
 ### Chained comparison
 **C, JS**: `3 > 2 > 1` → *false* (`true > 1`)  
 Wap: `3>2>1 → true`, `1<3<2 → false`: mathematical chaining as in Python, `a<b<c` means `a<b and b<c` (also with `<=` `>=`); `==` and `!=`
-never chain with them (user, 2026-10-03): `1<2==2` is `(1<2)==2 → false`, `1<2 == 2<3` compares the two results and
+never chain with them <!-- user, 2026-10-03 -->: `1<2==2` is `(1<2)==2 → false`, `1<2 == 2<3` compares the two results and
 `1==1==1` is refused as ambiguous. Explicit grouping does not chain: `(3>2)>1 → false`.
 (`test_chained_comparison`, `test_equality_never_chains`)
 
@@ -299,30 +299,30 @@ Wap: `f := it*10; 1 + f 3 → 31`: a braceless call is a valid operand of `+ - *
 **JavaScript**: `-(3).toString()` → *-(3).toString()*, the member access first  
 Wap: an operator glued to the brackets after it, with nothing glued before it, is called like any `f(x)`: `#(xs).y`
 is `(#(xs)).y`, `-(3).squared` is 9, `not(x).y` likewise. Write the other reading so: `#xs.y` or `#((xs).y)`. The same
-rule reads a definition of an operator, `+(a, b) := …` (user 2026-11-19).
+rule reads a definition of an operator, `+(a, b) := …` <!-- user 2026-11-19 -->.
 
 ### Braceless argument extent
 **Ruby**: `square 3 + square 3` → *square(3 + square(3))*; **Haskell**: `f 3-1` → *(f 3)-1*  
 Wap: a braceless argument takes arithmetic and ranges and stops at comparisons and logic, as operand the same as at statement level:
-`f := it*10; 1 + f 3-1 → 21` (was `30`, `(1 + f 3) - 1`), `2 * f 3-1 → 40`, `f 3-1 > 15 → true`, `y = sum 1..4 → 6`. A second braceless call inside
+`f := it*10; 1 + f 3-1 → 21` <!-- was `30`, `(1 + f 3) - 1` -->, `2 * f 3-1 → 40`, `f 3-1 > 15 → true`, `y = sum 1..4 → 6`. A second braceless call inside
 the argument is an error with both readings as fix-it ([wiki/precedence.md](wiki/precedence.md) "Ambiguous mixing of function and operator"):
 `square 3 + square 3 → ambiguous braceless call …; fix: square(3) + square(3) or square(3 + square(3))`. The recursive case of
-[wiki/Bad.md](wiki/Bad.md) `fib := it<2 ? it : fib it-1 + fib it-2` (was `Undefined variable: it`) → `fix: fib(it - 1) + fib(it - 2) or
+[wiki/Bad.md](wiki/Bad.md) `fib := it<2 ? it : fib it-1 + fib it-2` <!-- was `Undefined variable: it` --> → `fix: fib(it - 1) + fib(it - 2) or
 fib(it - 1 + fib(it - 2))`; a function defined with `:=` takes an identifier argument in any position: `fac := it<2 ? 1 : it * fac it-1; fac 5 → 120`.
 (`test_braceless_argument_extent_is_consistent`, `test_braceless_call_in_argument_is_ambiguous`, `test_braceless_recursive_call_takes_identifier_argument`)  
-Decision: the argument extends over arithmetic and a nested braceless call in it is a diagnostic; this is the reading of the
+<!-- Decision: the argument extends over arithmetic and a nested braceless call in it is a diagnostic; this is the reading of the
 wasp test suite (`3 + id 3+3` → 9, `1+2 + square 3+4` → 52) and the only one that keeps `f 3-1` the same in every position
 (alternatives: argument is one atom (Haskell, the old operand behavior, contradicts statement level); diagnostic for any operator
 after a braceless argument (rejects the solved `f 3-1`); whitespace-sensitive extent `f it - 1` vs `f it-1` (wiki/Bad.md warns
 against significant whitespace)). Not yet: multi-parameter functions at statement level keep the list form, `add 3 4 > 5` passes
-the comparison as last argument.
+the comparison as last argument. -->
 
 ### Hidden side effects / "pure" functions that are not
 **Every mainstream language**: a helper deep in the call tree prints, logs or phones home and nothing says so.  
 Wap: `log(x) := puts x⏎square(x) := log(x) ! Pure⏎square(3)` →
 `Error('effect violation at 2:1: square is declared ! Pure but performs IO via square → log → puts')`.
 Effects are inferred along the call chain and a module without IO calls has no WASI import at all, so it *cannot* do IO
-([DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities)). (`test_hidden_side_effect_is_rejected`, `tests/test_effects.rs`)
+<!-- DESIGN.md → Effects as enforced capabilities -->. (`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
 
 ### Integer overflow
 **C, Java, Go, Rust --release**: `INT64_MAX + 1` → *INT64_MIN*; `x*x` for `x = 3037000500` → *-9223372036709301616*; **Java**: `Math.abs(Long.MIN_VALUE)` → *negative*  
@@ -333,7 +333,7 @@ i64 [[fast]] path wraps or overflows, in fast mode we don't care!
 (🐞 `as i64` inside a function body still panics, `test_explicit_wrap_inside_function`).
 `law square(x) >= 0` now holds at runtime; `law` still turns a false property into a loud failure:
 `dec(x) := x-1⏎law dec(x) >= 0⏎dec(0) → Error('law (dec x)>=0 violated: counterexample x=0')`
-([DESIGN.md → Progressive verification](DESIGN.md#progressive-verification-law)).
+<!-- DESIGN.md → Progressive verification -->.
 
 ### Big literals
 **JS**: `100000000000000000000` → *1e+20* (a double); 
@@ -341,8 +341,8 @@ Wap: `100000000000000000000 → 100000000000000000000`, round-trips exactly.
 
 ### Scientific notation and digit separators
 **Python/JS/Rust**: `1e3 → 1000.0`, `1_000_000 → 1000000`  
-Wap before 9682281d: `1e3` → the list `1 e3`,
-`1_000_000` → the list `1 _000_000`, `.1` → parse error: silently parsed as something else.
+<!-- Wap before 9682281d: `1e3` → the list `1 e3`,
+`1_000_000` → the list `1 _000_000`, `.1` → parse error: silently parsed as something else. -->
 Wap: `1e3 → 1000`, an exact integer like the literal it abbreviates (`1e20 == 100000000000000000000 → true`);
 `1.5e3 → 1500`, `2E-3 → 0.002` (floats); `1_000_000 → 1000000` (`_` only between digits); `.5+1 → 1.5`, `-.5+1 → 0.5`,
 while `[.1 .2]` stays a two-element list. `2em`, `1e`, `1_` are not numbers.
@@ -368,26 +368,26 @@ changes a same-named variable of another: `g() := op.call; op = {call: 16}; f(n)
 A loop variable and a `let` are the function's own, never a global of that name:
 `global view = 7; cleared() := { for view in [1, 2] { }; 0 }; cleared(); view → 7`. A function changes a global another
 file declares only where it declares it `global` too; `view = 3` alone is refused, naming both readings (`let view = 3`
-for its own, `global view` to change the other file's). Decision: loop-locals.
+for its own, `global view` to change the other file's). <!-- Decision: loop-locals. -->
 Loop variables need no declaration: a function created inside a loop captures that iteration's value, so the classic
 footgun does not apply:
 `fs = []; for i in 0..3 { fs.add(x => x + i) }; fs#1(0), fs#2(0), fs#3(0) → 0, 1, 2` (Python: 2, 2, 2);
 `x=0;r=0;i=0;while i<3 { i+=1; x=i; f(y):=x+y; x=100; r+=f(0) }; r → 6` (shared late binding without per-iteration: 300).
 (`test_closures_capture_values`, `test_closures_in_loop_capture_each_iteration`, `tests/functions/test_late_binding.rs`)
-Decision: late binding with an explicit `global`/`nonlocal` for any free variable that changes after the definition
+<!-- Decision: late binding with an explicit `global`/`nonlocal` for any free variable that changes after the definition
 ([[charged]] §3, revising the earlier capture-by-value D7/#33); loop variables are captured per iteration so this
 footgun stays closed. Default arguments stay evaluated per call (see Mutable default arguments below).
 (alternatives: silent late binding like Python — the loop footgun returns; snapshotting free variables with no
-`global` path — hides dependency on later state; no capture at all.)
+`global` path — hides dependency on later state; no capture at all.) -->
 
 ### Mutable default arguments
 **Python**: `def f(a=[]): a.append(1); return a` → second call returns *[1, 1]*  
 Wap: a default is an expression evaluated at every call that omits the argument, so each call gets a fresh value:
 `def f(a=(0 0)){ a#1 = a#1 + 1; a#1 }; f()+f() → 2` (shared default: 3). A parameter takes the kind of its default
 (list, text, float), untyped parameters stay Int. (`test_default_argument_is_fresh_per_call`)  
-Decision: defaults are evaluated per call, at the call site (alternatives: evaluate once at definition, Python's choice,
-safe only once value semantics / copy-on-write lands).  
-Still open: `a.add(1)` on a list is a no-op today (`a=();a.add(1);a` panics, `pixel.add(5)` does not grow `pixel`), see the lists tests.
+<!-- Decision: defaults are evaluated per call, at the call site (alternatives: evaluate once at definition, Python's choice,
+safe only once value semantics / copy-on-write lands). -->
+<!-- Still open: `a.add(1)` on a list is a no-op today (`a=();a.add(1);a` panics, `pixel.add(5)` does not grow `pixel`), see the lists tests. -->
 
 ### A shared object written with :=
 `:=` is charged, evaluated at every use ([[assignment]]), so `generator := Random(seed: 42)` builds a new Random at
@@ -402,20 +402,20 @@ Wap: `SEPT2` → symbol `SEPT2`; no date or unit guessing when reading data.
 **YAML 1.1**: `country: NO` → *country: false*  
 Wap: `wap data` / `parse_data("country: NO") → country:NO`; `answer: yes → answer:yes`; `[de gb no]` stays three symbols.
 In data only JSON's words `true`, `false`, `null` (and glyphs like `✔`, `⊥`, `ø`) are literals. (`test_norway_problem_in_data`)  
-Decision: code and data differ, as in wiki Todo.md "norway-problem" solution 1 (symbol vs expression context): in code
+<!-- Decision: code and data differ, as in wiki Todo.md "norway-problem" solution 1 (symbol vs expression context): in code
 `yes`/`no` stay the documented boolean aliases (`wap 'country: NO' → country:0`, quote `'NO'` there); in data (the
 parse-only path) every English word except `true`/`false`/`null` is a symbol, so aliases `yes`, `no`, `on`, `none`, `pi`
 never change foreign data. (alternatives: drop `yes`/`no` everywhere (breaks the documented alias, `peq!("no",Empty)`);
-case-sensitive aliases only (still turns lowercase `no` into false); a `%w[de gb no]`-style symbol list syntax.)
+case-sensitive aliases only (still turns lowercase `no` into false); a `%w[de gb no]`-style symbol list syntax.) -->
 
 ### Numbers that are not numbers
 **YAML, Excel, CSV importers**: `version: 1.10` → *1.1*, `zip: 01234` → *1234*  
 Wap: `parse_data("version: 1.10").serialize() → version:1.10`, `zip: 01234 → zip:01234`, `0xFF` and `1_000` too:
 a number whose value prints differently keeps its source text in `Meta` (`Node::source_literal`), and serialization prints it.
 The value is still the number 1234. (`test_data_keeps_number_literals`)  
-Decision: the literal stays a number with its spelling kept in `Meta` (DESIGN.md: metadata rides along, the value stays
+<!-- Decision: the literal stays a number with its spelling kept in `Meta` (DESIGN.md: metadata rides along, the value stays
 exact); code keeps evaluating `010` → 10 (Octal literals above). (alternatives: leading-zero / trailing-zero literals
-become text unless a numeric type is expected (breaks `010` → 10 and makes the type depend on spelling); require quoting.)
+become text unless a numeric type is expected (breaks `010` → 10 and makes the type depend on spelling); require quoting.) -->
 
 ### Data that executes
 **Early JS `eval(json)`, YAML `!!python/object`, pickle**: loading data runs code  
@@ -432,28 +432,28 @@ arithmetic; the WASM sandbox traps any access outside linear memory, and indexin
 
 ### Index out of range / negative index
 **C**: `a[3]` on 3 elements → *undefined behaviour*; **JS**: *undefined*; **Python**: `a[-1]` wraps silently  
-Wap before: `x=[1 2 3]; x[3]` → the unevaluated program text `x=[1 2 3]; x#4`; `x#0 → 1`, `x[-1] → 1`, `"ab"#5 → ''`.  
+<!-- Wap before: `x=[1 2 3]; x[3]` → the unevaluated program text `x=[1 2 3]; x#4`; `x#0 → 1`, `x[-1] → 1`, `"ab"#5 → ''`. -->
 Wap: `x=[1 2 3]; x[3]`, `x#0`, `x[-1]`, `"ab"#3` and `x#4=0 → Error('index out of range')`. Every list and text
-index is checked at runtime; the trap becomes an error value instead of the program text. Not yet: the error carries no
-source span, and `#-1` (last element, only if spelled so) is not implemented, so it is an error too.
+index is checked at runtime; the trap becomes an error value instead of the program text. <!-- Not yet: the error carries no
+source span, and `#-1` (last element, only if spelled so) is not implemented, so it is an error too. -->
 (`test_index_out_of_bounds_is_an_error`, `test_negative_index_is_an_error`)
 
 ### Parsing numbers from text
 **C `atoi`, PHP**: `atoi("12a")` → *12*, `(int)"abc"` → *0*  
-Wap before: `int("12a") → 0`, `float("1.5x") → 0.0`, `int("123456789012345678901234567890")` → a truncated double.  
+<!-- Wap before: `int("12a") → 0`, `float("1.5x") → 0.0`, `int("123456789012345678901234567890")` → a truncated double. -->
 Wap: `int("12a")`, `float("1.5x")`, `int("") → Error('invalid number')`; only a text that is one whole number literal
-converts (`int(" -12 ") → -12`, `int("2.7") → 2`, big literals stay exact). Not yet: the error aborts the program
-instead of being a recoverable `Result` ([DESIGN.md → Effects](DESIGN.md#effects)), and runtime (non-literal) text is not converted at all.
+converts (`int(" -12 ") → -12`, `int("2.7") → 2`, big literals stay exact). <!-- Not yet: the error aborts the program
+instead of being a recoverable `Result` (DESIGN.md → Effects), and runtime (non-literal) text is not converted at all. -->
 (`test_invalid_number_text_is_an_error`)
 
 ### Aliasing
 **Python, JS, Java**: `a=[1]; b=a; b[0]=9; a` → *[9]*  
-Wap before: `a=(1 2);b=a;b#1=9;a#1 → 9`, and even strings: `x="ab";y=x;y#1="z";x → 'zb'`; worse, equal literals
-share one string-table entry, so `x="ab";y="ab";y#1="z";x → 'zb'` without any alias.  
-Wap: value semantics ([DESIGN.md → Ownership](DESIGN.md#ownership-and-resource-inference)): `y#i=v` stores an updated copy
+<!-- Wap before: `a=(1 2);b=a;b#1=9;a#1 → 9`, and even strings: `x="ab";y=x;y#1="z";x → 'zb'`; worse, equal literals
+share one string-table entry, so `x="ab";y="ab";y#1="z";x → 'zb'` without any alias. -->
+Wap: value semantics <!-- DESIGN.md → Ownership -->: `y#i=v` stores an updated copy
 in `y` (`node_with_at`: a list copies the cells up to `i` and shares the tail, a text gets fresh bytes), nothing is mutated in
-place, so all three examples leave `x`/`a` unchanged. Not yet: no uniqueness analysis, so every index assignment copies
-(O(i) for lists, O(length) for texts, runtime texts are bump-allocated and never freed).
+place, so all three examples leave `x`/`a` unchanged. <!-- Not yet: no uniqueness analysis, so every index assignment copies
+(O(i) for lists, O(length) for texts, runtime texts are bump-allocated and never freed). -->
 (`test_mutation_through_alias_is_not_visible`, `test_equal_literals_are_not_shared`)
 
 ### String + number
@@ -463,30 +463,29 @@ as a text too, `"5" + 3 → "53"`, with a warning that "5" spells a number; `int
 
 ### Lists and arithmetic
 **Python**: `[1,2,3]*2` → *[1,2,3,1,2,3]*; **NumPy**: *[2,4,6]*; **JS**: `[1,2]+[3]` → *"1,23"*  
-Wap before: `[1 2]+[3] → 5`, `[1 2 3]*2 → 6` (the list was evaluated as a statement sequence: its last item).  
+<!-- Wap before: `[1 2]+[3] → 5`, `[1 2 3]*2 → 6` (the list was evaluated as a statement sequence: its last item). -->
 Wap: `[1 2]+[3] → [1 2 3]` (`list_concat` copies the left cells and shares the right list, `a+b` leaves `a` unchanged);
 `[1 2 3]*2 → Error('type error: list * int: lists only concatenate with lists (+), element-wise arithmetic needs an explicit map')`,
 element-wise lifting only through a law-governed rule ([wiki/broadcasting.md](wiki/broadcasting.md)).
 `[1 2 3]+4` appends: `[1 2 3 4]`, and `xs += 4` appends in place . The
 reason it was refused, NumPy's broadcasting (add 4 to each element), has its own spelling: `[1 2 3] .+ 4` (also `.-`
 `.*` `./`). A list on the right concatenates, `[1 2 3] + [4 5]`; a one-item list, `xs += [4]`, hints that the brackets
-are not needed. Not yet implemented (card xs-item): today `[1 2 3]+4` is still the type error naming both forms.
-`./` glued to what follows, not to an operand before it, is a file path (card play-mozart): `play ./mozart.mp3`,
+are not needed. <!-- Not yet implemented (card xs-item): today `[1 2 3]+4` is still the type error naming both forms. -->
+`./` glued to what follows, not to an operand before it, is a file path <!-- card play-mozart -->: `play ./mozart.mp3`,
 `xs ./2` is the list `[xs "./2"]`; divide each with a space, `xs ./ 2`, or glued to the operand, `xs./2`. In practice
 a mild footgun: values divided element-wise (number lists, vectors) rarely meet code that handles paths, so a wrong
-reading shows up at once as a type error. Paths are written as these literals, not quoted texts (decision
-path-literals-preferred, [[significant-whitespace]]). A list variable plus a number
+reading shows up at once as a type error. Paths are written as these literals, not quoted texts <!-- decision path-literals-preferred --> ([[significant-whitespace]]). A list variable plus a number
 (`pixel + 4`, the ignored `test_array_operations`) stays a type error.
 `1 -1` (a space before the sign, none after) asks list or arithmetic; unanswered it is the list `[1 -1]` with a warning,
 the subtraction is written `1 - 1`. Only after a number literal: `x -1` subtracts.
 (`test_list_plus_concatenates`, `test_list_plus_number`, `test_signed_operand_list`)
 
 ### Compound assignment to an element
-Wap before: `a=(1 2);a#1 += 1;a#1` → compiler panic `Expected symbol in compound assignment`.  
+<!-- Wap before: `a=(1 2);a#1 += 1;a#1` → compiler panic `Expected symbol in compound assignment`. -->
 Wap: `2`; `x#i op= v` is `x#i = x#i op v` with the same value semantics as `x#i = v`. (`test_compound_index_assignment`)
 
 ### `const` ignored
-Wap before: `const x=5;x=6;x → 6`.
+<!-- Wap before: `const x=5;x=6;x → 6`. -->
 Wap: `Error('x is const, cannot assign it again: x=6 at 1:11; fix: use a new name instead of x, or declare it without const')`,
 also for `x+=1`, `x++` and element assignment `a#1=3`; the check runs before emission (`check_constants`), then `const x=v`
 lowers to `x=v`. A const is not scoped (a function
@@ -494,8 +493,8 @@ parameter of the same name is not reassigned, so no false positives, but no shad
 (`test_const_is_single_assignment`)
 
 ### Methods that should update a list
-Wap before: `pixel=(1 2);pixel.add(5);pixel → (1 2)` (the call was evaluated and dropped), `a=();a.add(1);a` → compiler panic
-`Cannot extract numeric value from ø`, `[4]#1` → trap (a one-element `[…]` was emitted as its element).
+<!-- Wap before: `pixel=(1 2);pixel.add(5);pixel → (1 2)` (the call was evaluated and dropped), `a=();a.add(1);a` → compiler panic
+`Cannot extract numeric value from ø`, `[4]#1` → trap (a one-element `[…]` was emitted as its element). -->
 Wap: `x.add(v)` (also `append`, `push`) on a variable is sugar for `x = x + [v]`, so `pixel → (1 2 5)` and an alias keeps
 its value; `[4]` stays a list, and `a=();a.add(1)` gives `[1]`.
 (`test_append_method_rebinds_the_list`)
@@ -503,15 +502,15 @@ its value; `[4]` stays a list, and `a=();a.add(1)` gives `[1]`.
 ### Data races
 **C, C++, Go, Java**: two threads incrementing a shared counter → *lost updates*  
 Wap: tasks (`go f(x)`, `go { … }`) run on real threads, but each in its own instance with copies of its inputs
-([[thread]], P33): two tasks never write the same variable. What tasks share must be declared `shared` (a value,
-`shared n = 0`, P106, or an array, `shared xs = int[8]`, P44), and every write to it is atomic in the host, so
+([[thread]]<!-- P33 -->): two tasks never write the same variable. What tasks share must be declared `shared` (a value,
+`shared n = 0`<!-- P106 -->, or an array, `shared xs = int[8]`<!-- P44 -->), and every write to it is atomic in the host, so
 `n += 1` from two tasks never loses an update (`test_shared_values`). Parallelism beyond that is only inferred for code
-proved pure ([DESIGN.md → Cautions](DESIGN.md#cautions)).
+proved pure <!-- DESIGN.md → Cautions -->.
 
 ### String comparison
 **Java**: `new String("abc") == "abc"` → *false*; **Python**: `a is b` works for `256` but not `257`; **JS**: `[1,2]==[1,2]` → *false*  
-Wap before: `"abc"=="abc"` → compiler panic `Cannot extract numeric value from 'abc'`; `"abc" is "abc"` unevaluated;
-`0==""` and `null==false` panicked.  
+<!-- Wap before: `"abc"=="abc"` → compiler panic `Cannot extract numeric value from 'abc'`; `"abc" is "abc"` unevaluated;
+`0==""` and `null==false` panicked. -->
 Wap: `"abc"=="abc" → 1`, `x="abc";x=="abc" → 1`, `"abc" is "abc" → 1`, `x=257;x is 257 → 1`, `[1 2]==[1 2] → 1`,
 `0=="" → 0`, `null==false → 0`, `3==3.0 → 1`. `==`, `!=` and `is` compare by value ([wiki/equality.md](wiki/equality.md)):
 kinds must be compatible (Int and Float are), texts byte by byte, lists and keys recursively; there is no identity operator.
@@ -519,70 +518,70 @@ kinds must be compatible (Int and Float are), texts byte by byte, lists and keys
 
 ### Unicode normalization
 **Almost every language**: `"é" == "é"` (NFC U+00E9 vs NFD e+U+0301) → *false*  
-Wap before: NFC vs NFD → compiler panic.  
+<!-- Wap before: NFC vs NFD → compiler panic. -->
 Wap: `'\u{e9}'=='e\u{301}' → 1`. Source text is normalized to NFC when parsed, so equal-looking texts and
 identifiers are equal. (`test_unicode_normalization`)
 
 ### Duplicate keys
 **JSON (RFC 8259 leaves it open), JS, Python `json`**: `{"a":1,"a":2}` → *silently {"a":2}*  
-Wap before: `{a:1 a:2}` accepted without complaint.  
+<!-- Wap before: `{a:1 a:2}` accepted without complaint. -->
 Wap: `{a:1 a:2} → Error('duplicate key 'a'')` at parse time. Code blocks without braces may still redefine
-(`global x=5; global x=10; x → 10`). Not yet: the error has no source span. (`test_duplicate_keys_are_reported`)
+(`global x=5; global x=10; x → 10`). <!-- Not yet: the error has no source span. --> (`test_duplicate_keys_are_reported`)
 
 ### Character indexing
 **C, Go**: `"héllo"[1]` → *a byte, half of `é`*  
-Wap before: `'héllo'#2 → 'Ã'`.  
+<!-- Wap before: `'héllo'#2 → 'Ã'`. -->
 Wap: `'héllo'#2 → 'é'`, `'a👍c'#3 → 'c'`, `'héllo'#6 → Error('index out of range')`. `#` on text decodes UTF-8 and
 counts user-perceived characters (see Bytes vs graphemes below). (`test_character_indexing_is_unicode_safe`)
 
 ### Bytes vs graphemes
 **Python 2, C, Go, JS**: `len("👍🏽")` → *8* bytes (Go), *4* UTF-16 units (JS), *2* codepoints (Python 3); users mean *1*  
-Wap before: `size "👍🏽" → 8` (by accident: one node × 8), `#x` of a text → `1` whatever the text, `'héllo'.length` not
-evaluated, `'👍🏽'#1` → the thumb without its skin tone modifier.  
+<!-- Wap before: `size "👍🏽" → 8` (by accident: one node × 8), `#x` of a text → `1` whatever the text, `'héllo'.length` not
+evaluated, `'👍🏽'#1` → the thumb without its skin tone modifier. -->
 Wap: `'👍🏽'#1 → "👍🏽"`, `x='a👍🏽b';x#3 → 'b'`, `#x`, `count x`, `x.length` of `"👍🏽" → 1`, `count "🇩🇪🇫🇷" → 2`,
 `"q\u{301}".length → 1`, `size "👍🏽" → 1`. Explicit units: `x.bytes → 8`, `x.codepoints → 2`, `x.graphemes → 1`; `x.chars` is the list of characters, with or without `()` (`x.chars.count → 2`).
 A grapheme of one code point is a `Codepoint` (`'héllo'#2 → 'é'`), a longer cluster is `Text` sharing the bytes.
 Segmentation is UAX #29 abridged (combining marks of common scripts, variation selectors, skin tone modifiers, tags, ZWJ
 emoji sequences, flag pairs, CR LF): one table, `strings::GRAPHEME_EXTEND`, drives both `grapheme_clusters` in Rust and the
 emitted `grapheme_end` runtime, no new crate. (`test_text_is_indexed_by_grapheme`, `test_text_units_are_explicit`)  
-Decision: `#`, `count`, `length` and `size` count graphemes; bytes only under their name, `x.bytes` /
-`byte_size(x)` (`byte count of x` was dropped, decision rust-cleanup-drops) (user, P40: "size = count"; alternatives: (a) everything by code point, like
+<!-- Decision --> `#`, `count`, `length` and `size` count graphemes; bytes only under their name, `x.bytes` /
+`byte_size(x)` <!-- (`byte count of x` was dropped, decision rust-cleanup-drops) (user, P40: "size = count"; alternatives: (a) everything by code point, like
 Python 3 and Wap before, wrong for `👍🏽` and flags; (b) `size` counts bytes, as wiki/string.md first said; (c) no default unit, `#` on text a type error until the unit is named, like Swift's views). Reasons:
 [wiki/string.md](https://github.com/pannous/wasp/wiki/string) specifies "size defaults to byte length, length defaults to
 codepoint (todo: graphemes)", wiki/char.md asks for `count graphemes` and wiki/ABI.md calls "UTF-8 + iterator of grapheme
-clusters" ideal; Footguns' intent "`#` by grapheme" keeps `x#(#x)` the last visible character. Memory is `byte_size`
-(lists: 8 bytes per element, `byte_size(pixels) → 24`, `size(pixels) → 3`). Not yet: `[]` is still `#` shifted by one, not the byte access
+clusters" ideal; Footguns' intent "`#` by grapheme" keeps `x#(#x)` the last visible character. --> Memory is `byte_size`
+(lists: 8 bytes per element, `byte_size(pixels) → 24`, `size(pixels) → 3`). <!-- Not yet: `[]` is still `#` shifted by one, not the byte access
 wiki/indexing.md describes; typed iteration (`for byte in text`) and the wiki's `count bytes of x` phrasing; Hangul jamo,
-Indic conjuncts and Prepend marks beyond the table.
+Indic conjuncts and Prepend marks beyond the table. -->
 
 ### Index assignment of a multi-byte character
-Wap before: `x="ab";x#1='é';x` wrote one byte, `0xE9`, an invalid UTF-8 text.  
+<!-- Wap before: `x="ab";x#1='é';x` wrote one byte, `0xE9`, an invalid UTF-8 text. -->
 Wap: `x="ab";x#1='é';x → "éb"`, `x="héllo";x#2='e';x → "hello"`, `x="a👍🏽c";x#2='b';x → "abc"` (the whole grapheme
 is replaced), `x="ab";x#2='€';x.bytes → 4`. `text_with_char_at` encodes the code point as UTF-8 (1–4 bytes) into the copy
-it already allocates; values beyond U+10FFFF are `invalid_number`. Not yet: assigning a multi-code-point grapheme
-(`x#1='👍🏽'`), since the assigned value is lowered to one code point. (`test_index_assignment_of_multi_byte_character`)
+it already allocates; values beyond U+10FFFF are `invalid_number`. <!-- Not yet: assigning a multi-code-point grapheme
+(`x#1='👍🏽'`), since the assigned value is lowered to one code point. --> (`test_index_assignment_of_multi_byte_character`)
 
 ### Type annotations not enforced loudly
 **Python** (hints are not checked), **TypeScript** (`as any`): `x: int = 5; x = "five"` → *accepted*  
-Wap before: `x:int=5;x="five";x` → compiler panic `Cannot extract numeric value from 'five'`; `x:int="five" → 0`; `x:float=5;x → 0`.  
+<!-- Wap before: `x:int=5;x="five";x` → compiler panic `Cannot extract numeric value from 'five'`; `x:int="five" → 0`; `x:float=5;x → 0`. -->
 Wap: `x:int=5;x="five";x → Error('type mismatch: x is declared int, cannot assign text 'five' at 1:9; fix: x=int('five') or declare x:text')`;
 `x:int=5⏎x=2.5` is rejected (no silent lossy conversion), `x:float=5;x → 5.0` (widening), `x:int=42;type(x) → int`.
 Declarations are checked before emission (`analyzer::diagnose`) and lowered to a typed local (`lower_declarations`).
-Not yet: only literal values are checked against the declaration; `const` (see NOT YET). (`test_type_annotation_is_enforced`)
+<!-- Not yet: only literal values are checked against the declaration; `const` (see NOT YET). --> (`test_type_annotation_is_enforced`)
 
 ### Empty values
 **Python/JS disagree**: `[]` is falsy in Python, truthy in JS; `if ("")` / `if ({})` differ too; **C**: `if (0.5)` is true, but a truncating cast makes it false  
-Wap before: `if "" {1} else {2}` and `if [] {1} else {2}` → compiler panic; `if 0.5 {1} else {2} → 2`, `if 2^32 {1} else {2} → 2` (condition truncated to i32).  
+<!-- Wap before: `if "" {1} else {2}` and `if [] {1} else {2}` → compiler panic; `if 0.5 {1} else {2} → 2`, `if 2^32 {1} else {2} → 2` (condition truncated to i32). -->
 Wap: `if "" …`, `if [] …`, `if ø …`, `x="";if x …` → else branch; `if "0" …`, `if 0.5 …`, `if 2^32 …` → then branch. One rule
 ([wiki/truthiness.md](wiki/truthiness.md)): `false`, `0`, `0.0`, `ø` and empty text/lists are falsy, everything else is truthy; it is defined
 once (`Node::is_falsy`, the `is_truthy` runtime) and used by `if`, `while`, `?:`, `and`, `or`.
 (`test_empty_condition_does_not_panic`, `test_empty_values_are_falsy`)  
-Decision: keep "empty is falsy", uniformly (alternatives: (b) only `bool` is a condition, `if ""` a type error with fix-it
+<!-- Decision: keep "empty is falsy", uniformly (alternatives: (b) only `bool` is a condition, `if ""` a type error with fix-it
 `if not empty ""` (Rust, Swift, Go); (c) empty is truthy except `ø`/`false` (Ruby, Lua)). Reasons: the wiki specifies it and
 [wiki/null.md](wiki/null.md) builds optional narrowing on `if x {…}`; the Solved entry `"0" is falsy` pins `if "0"` → then branch,
 which (b) would turn into an error; DESIGN.md's "arbitrary truthiness" objection targets per-type emitter heuristics, which one
 rule defined in one place is not. The ambiguous `a and b or c` idiom is linted instead (next entry). Revisit with (b) if a
-`bool` kind is introduced (it now is, as a shallow type: Booleans count as 1/0).
+`bool` kind is introduced (it now is, as a shallow type: Booleans count as 1/0). -->
 
 ### `and`/`or` as ternary
 **Python, Lua**: `cond and x or y` → *y* when `x` is falsy  
@@ -592,7 +591,7 @@ Wap: `1 and 0 or 2 → 2` (well defined, as in [wiki/truthiness.md](wiki/truthin
 
 ### Null
 **Java, C#, JS**: `obj.field` on null → *NullPointerException* / *TypeError at runtime*  
-Wap before: `x=ø; x+1` → compiler panic.  
+<!-- Wap before: `x=ø; x+1` → compiler panic. -->
 Wap: `x=ø; x+1 → Error('x may be ø (null) in x+1 at 1:6; fix: if x { x+1 }')`, likewise `x=ø; x.size`. A variable assigned `ø`
 may not be used in arithmetic or member access until checked: `if x {x+1} else {2}` is accepted (flow-sensitive narrowing,
 [wiki/null.md](wiki/null.md)), as is reassignment `x=ø; x=3; x+1`; such programs run (next entry).
@@ -600,7 +599,7 @@ may not be used in arithmetic or member access until checked: `if x {x+1} else {
 
 ### Null: optional types
 **Java, C, Go**: every reference may be null, the type does not say so; **Swift, Kotlin**: `Int?` (solved there)  
-Wap before: `x:int?=ø → Unexpected character '='`; `x=ø; if x {x+1} else {2}` → compiler panic `Cannot extract numeric value from ø`.  
+<!-- Wap before: `x:int?=ø → Unexpected character '='`; `x=ø; if x {x+1} else {2}` → compiler panic `Cannot extract numeric value from ø`. -->
 Wap: `x=ø; if x {x+1} else {2} → 2`, `x=ø; x=3; x+1 → 4`, `x:int?=ø; if x {x+1} else {2} → 2`, `x:int?=ø; x=4; x+1 → 5`,
 `x:int?=ø; x+1 → Error('x may be ø …')`, `x:int=ø → Error('type mismatch: x is declared int, cannot assign ø at 1:1; fix: declare x:int? to allow ø')`.
 A variable declared `T?` or first bound to `ø` is held as a Node (ø until assigned) and read as a number only where the null
@@ -617,18 +616,18 @@ prefix, `maybe int` keyword; wiki/optional.md lists both as sketches); a plain `
  -->
 ### Swallowed errors
 **Go**: `v, _ := f()`; **Java**: `catch (Exception e) {}`; **JS**: unhandled promise rejection → *silent*  
-Wap before: a value that has no number (`1+(a:2)`, `2*class P{a:int}`) → compiler panic `Cannot extract numeric value …`;
-a link or instantiation failure returned the unevaluated parsed program as if it were the result.  
+<!-- Wap before: a value that has no number (`1+(a:2)`, `2*class P{a:int}`) → compiler panic `Cannot extract numeric value …`;
+a link or instantiation failure returned the unevaluated parsed program as if it were the result. -->
 Wap: law, effect, declared-type and null violations, invalid number text and index errors come back as `Error` values;
 `1+(a:2) → Error('cannot extract a numeric value from a:2 at 1:4')`, with the source position; a failed link or
 instantiation → `Error('could not run the program: …')`, never the parsed program. `x=0.5;x=0 → 0` (was a WASM validation
 error). (`test_compiler_failures_are_error_values`)  
-Not yet: runtime traps carry no
+<!-- Not yet: runtime traps carry no
 source span (wasm code offsets are not mapped back to source yet), `Result<T, E>` as data
-([DESIGN.md → The compiler is a query interface](DESIGN.md#the-compiler-is-a-query-interface)).
+(DESIGN.md → The compiler is a query interface). -->
 ### SQL and shell injection
 **Every language with string building**: `"SELECT * FROM t WHERE name='" + name + "'"` with `name = "x' OR '1'='1"` → *all rows*  
-Wap before: no SQL or shell API; building a query was plain text concatenation.  
+<!-- Wap before: no SQL or shell API; building a query was plain text concatenation. -->
 Wap: `name="x' OR '1'='1";q=sql "SELECT * FROM t WHERE name = $name" → q#1` is `SELECT * FROM t WHERE name = ?` and
 `q#2` is the value `x' OR '1'='1`: the literal is the query, every `$name` / `${expr}` hole is a parameter, so no value can
 change the query's shape.
@@ -652,7 +651,7 @@ the lowering pass (`src/text/injection.rs`) per variable, not by the type system
  -->
 ### Dates and time zones
 **JS**: `new Date(2024, 1, 31)` → *March 2*; **Java**: `new Date().getYear()` → *124*; everyone: local time jumps at DST  
-Wap before: no date/time type; `2024-01-31` parsed as the subtraction `2024-1-31 → 1992`.  
+<!-- Wap before: no date/time type; `2024-01-31` parsed as the subtraction `2024-1-31 → 1992`. -->
 Intended: distinct `instant`, `date`, `local time`, `zoned time`; no implicit current zone; months are 1-based; arithmetic on calendar units is explicit about overflow (`Jan 31 + 1 month`).
 
 <!-- Decision: four distinct types, modelled on JS Temporal / java.time and TOML's literal rule ([Solved elsewhere → Date guessing](Solved-elsewhere.md)):
@@ -690,25 +689,25 @@ rules, no southern-hemisphere DST): unknown zones are errors, the full IANA data
 
 ### Exact results at the Node boundary
 `7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the exact 5.14 (decimals are exact), `3.14f+2` the float 5.14.
-Decision (user, 2026-09-28): exact results stay exact at the API.
+<!-- Decision (user, 2026-09-28) --> Exact results stay exact at the API.
 
 ### Variance
 **Java**: `Object[] a = new String[1]; a[0] = 1;` → *ArrayStoreException at runtime*  
-Wap today: no generic/subtyping rules exist to be unsound. Lists without type are heterogeneous (every element is a `Node`)
-Why: DESIGN.md prefers inference with optional constraints over mandatory annotations and requires unsound or lossy
-operations to be explicit; inferred mutability is the same fact the ownership and effect analyses already compute.
+Wap <!-- today -->: no generic/subtyping rules exist to be unsound. Lists without type are heterogeneous (every element is a `Node`)
+<!-- Why: DESIGN.md prefers inference with optional constraints over mandatory annotations and requires unsound or lossy
+operations to be explicit; inferred mutability is the same fact the ownership and effect analyses already compute. -->
 
 ### Rounding mode
 **Python 3, .NET** `round(2.5)` → *2* surprises users of **JS/Excel** (`3`) and vice versa.  
 Wap: `round` of an exact half may go either way: `round(2.5)` is `2` or `3`, and nothing should rely on which.
 When the half matters, say so: banker's rounding is `round_even`: `round_even(2.5) → 2`, `round_even(3.5) → 4`.  
 Glyphs: `⌊x⌋` floor, `⌈x⌉` ceil, `⌊x⌉` round; `x as int` truncates toward zero.  
-Not yet: rounding goes through f64 (exact rationals could round exactly).
+<!-- Not yet: rounding goes through f64 (exact rationals could round exactly). -->
 (`test_rounding_mode_is_named`)
 
 ### Negative modulo
 **C, JS, Java, Rust**: `-7 % 3` → *-1* (truncated, sign of the dividend), **Python**: *2*, but `7 % -3` → *-2* (floored, sign of the divisor): each camp surprises the other.  
-Wap before: only `%`, the truncating remainder: `-7 % 3 → -1`; then `mod` was added as the floored modulo.  
+<!-- Wap before: only `%`, the truncating remainder: `-7 % 3 → -1`; then `mod` was added as the floored modulo. -->
 Wap: `%` follows mathematics, Euclidean division `a == b*q + r` with `0 ≤ r < |b|`, so the remainder is never negative:
 `-7 % 3 → 2`, `7 % -3 → 1`, `-7 % -3 → 2`, `7 % 3 → 1`, `-123456789012345678901234567890 % 1000 → 110`, `-7/2 % 3 → 5/2` `pi % 3.1 → 0.0415`
 `mod` is the same operator as %  (`-7 mod 3 → 2`); 
@@ -720,21 +719,21 @@ A `%` with a negative literal or negated operand is linted: "`-7 % 3` is 2: % is
 ### Booleans count as 1/0
 **Python, C, JS**: `True + True` → *2*  
 Wap: `true + true → 2`, `false * 3 → 0`, `(1<2) + 1 → 2`: in arithmetic a bool counts as 1 or 0, a literal like a
-variable (P195). `bool` is a shallow type of its own: `type(yes) → bool`, and a bool prints as `yes`/`no`
-(`3 > 2 → yes`); `true`/`false` stay accepted as input. `==` stays loose, `===` compares the type too (P196):
+variable <!-- P195 -->. `bool` is a shallow type of its own: `type(yes) → bool`, and a bool prints as `yes`/`no`
+(`3 > 2 → yes`); `true`/`false` stay accepted as input. `==` stays loose, `===` compares the type too <!-- P196 -->:
 `0 == false → yes`, `0 === false → no`.  
-Decision (user, card bool-type): "Yes is 1, no is 0", with bool as its own type; the earlier analyzer error "arithmetic
+<!-- Decision (user, card bool-type): "Yes is 1, no is 0", with bool as its own type; the earlier analyzer error "arithmetic
 on a boolean" and the Int 1/0 encoding are gone.
-(`test_booleans_count_as_numbers`, `test_bool_is_a_type_of_its_own`, `test_strict_equality_compares_the_type`)
+(`test_booleans_count_as_numbers`, `test_bool_is_a_type_of_its_own`, `test_strict_equality_compares_the_type`) -->
 
-# NOT YET
+<!-- NOT YET
 ...
 Currently all resolved, Except for these that are "impossible" and might be solvable 
 
 Footguns Wap still has (verified with the probes above: the Wap answer shown is today's output), or where the fix
-is designed but not implemented. Each entry names the intended resolution. Entries marked 🐞 are plain bugs, not design questions.
+is designed but not implemented. Each entry names the intended resolution. Entries marked 🐞 are plain bugs, not design questions. -->
 
-## Events, signals and channels (not yet)
+## Events, signals and channels <!-- not yet -->
 
 ### Removing a listener that does not exist
 **Wap (solved):** `remove h from listeners of tick` (or `remove h from tick`) where h is no handler of tick is the compile
@@ -755,30 +754,30 @@ the same unit `t#i` indexes by. Explicit units: `number of bytes in t` / `#(byte
 `t.bytes`; `number of chars in t` = `number of codepoints in t` = `t.codepoints` (`t.chars` is the list); `number of graphemes in t` = `t.graphemes`.
 `number of chars in "héllo"` → 5, `number of bytes in "héllo"` → 6, `number of codepoints in "👍🏽"` → 2,
 `number of graphemes in "👍🏽"` → 1. A `char` is a code point; a user-perceived character is a grapheme.
-Tests: probe_footguns.rs test_number_of_{chars,graphemes,bytes,codepoints}_in_text, test_count_of_text_without_unit.
+<!-- Tests: probe_footguns.rs test_number_of_{chars,graphemes,bytes,codepoints}_in_text, test_count_of_text_without_unit. -->
 Case mapping: `"i".toUpperCase()` in a Turkish locale is "İ" in Java (default locale), breaking identifiers and keyword matching.
 **Wap (decided):** case mapping is locale-independent Unicode default mapping, as JS `toUpperCase` and Rust
 `to_uppercase`: `"i".upper` → "I", `"ı".upper` → "I", `"İ".lower` → "i̇" (i + combining dot), `"straße".upper` → "STRASSE".
-Test: test_case_mapping_is_locale_independent.
-**Open:** locale-aware mapping (Turkish/Azeri, Lithuanian) and collation need a way to name a locale; not designed yet.
+<!-- Test: test_case_mapping_is_locale_independent. -->
+<!-- **Open:** locale-aware mapping (Turkish/Azeri, Lithuanian) and collation need a way to name a locale; not designed yet. -->
 
 ### Exact real numbers
 **Richardson's theorem**: equality of real expressions built from `π`, `exp`, `sin`, … is undecidable, so `√2 * √2 == 2` cannot hold for every real computation.  
 Wap: rationals are exact, algebraic numbers, π, e etc could be kept symbolic! 
 see Hyperreal numbers for pragmatic extensions of Q (Also needed for law proofs )
 beyond that the result is an approximation and its type says so.
-Wap now (2026-09-28): `√2*√2 == 2`, `sqrt(8) == 2*√2`, `∛27 == 3`, `sin(π/6) == 1/2`, `cos(π) == -1`, `ℯ^(ⅈ*π) == -1`,
+Wap <!-- now, 2026-09-28 -->: `√2*√2 == 2`, `sqrt(8) == 2*√2`, `∛27 == 3`, `sin(π/6) == 1/2`, `cos(π) == -1`, `ℯ^(ⅈ*π) == -1`,
 `ln(ℯ) == 1`, `π > 3.14`, `π < 355/113`; `π+ℯ`, `√2+√3`, `π/2`, `2√2` print symbolically; `sin(1)` prints `≈0.8414709848078965`;
 `π as float` is 3.141592653589793. A bare `e` or `i` stays a free name; the constants are `ℯ`/`euler` and `ⅈ`.
 Constant expressions are evaluated exactly at compile time; inside functions and loops exact reals are still f64 (next: WASM GC form).
-Tests: tests/probe_footguns.rs test_square_roots_multiply_exactly … test_euler_identity.  
-Decision: an exact real is a sparse polynomial with rational coefficients over named generators (π, ℯ, ⅈ, √r, ∛r) in a
+<!-- Tests: tests/probe_footguns.rs test_square_roots_multiply_exactly … test_euler_identity. -->
+<!-- Decision --> An exact real is a sparse polynomial with rational coefficients over named generators (π, ℯ, ⅈ, √r, ∛r) in a
 normal form; ε and ω join later as generators ordered by lowest ε power.  
-Decision: π and ℯ are treated as algebraically independent (Schanuel's conjecture, unproven), so equal normal forms ⇔ equal values.  
-Decision: `==` compares normal forms, `<`/`>` use interval arithmetic up to 4096 bits; what cannot be decided is a loud
+<!-- Decision --> π and ℯ are treated as algebraically independent (Schanuel's conjecture, unproven), so equal normal forms ⇔ equal values.  
+<!-- Decision --> `==` compares normal forms, `<`/`>` use interval arithmetic up to 4096 bits; what cannot be decided is a loud
 Error('undecidable …'), never a guess (`sin(1) == sin(1)` is such an error).  
-Decision: a value that is only an approximation prints with `≈`; `as float`/`as fast` converts an exact value to f64 explicitly.
-Decision: a sum of more than 32 unlike terms is the float's, as a root of a radicand past 10¹² is: `s = 0.0; for i in 1..10 { s = s + sqrt(i) }` stays `6 + 3√2 + √3 + √5 + √6 + √7`; the same loop to 100000 gives 21081692.74615191 in a blink instead of a sum growing a term a step (test_exact_sums).
+<!-- Decision --> A value that is only an approximation prints with `≈`; `as float`/`as fast` converts an exact value to f64 explicitly.
+<!-- Decision --> A sum of more than 32 unlike terms is the float's, as a root of a radicand past 10¹² is: `s = 0.0; for i in 1..10 { s = s + sqrt(i) }` stays `6 + 3√2 + √3 + √5 + √6 + √7`; the same loop to 100000 gives 21081692.74615191 in a blink instead of a sum growing a term a step (test_exact_sums).
 
 ### Fast *and* lawful floats
 **IEEE 754**: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3)` → *false*; hardware floats are not associative.  
@@ -786,7 +785,7 @@ Under floats this stays false forever; the choice is exact numbers (slower) or f
 Alleviation: Have simple, memorable names for both: float (f64) and real
 Alleviation: Pick either fast or lawful float `fast x=3.3` or `x=3.3 as float` vs  `real x=3.3`  `x=3.3 as real` `exact x=3.3` `x=3.3:exact`
 `x = 3.3` fast or real, which should be the default??
-Decision (exact-default, 2026-10-10, superseding 2026-09-28's exact decimals): a decimal is a float; fractions of
+<!-- Decision (exact-default, 2026-10-10, superseding 2026-09-28's exact decimals) --> A decimal is a float; fractions of
 integers stay exact. Wap: `(0.1+0.2)+0.3 == 0.1+(0.2+0.3) → no`, with the warning "use ≈"; `(1/10+2/10)+3/10 ==
 1/10+(2/10+3/10) → yes`; `exact x = 0.1` keeps a decimal exact.
 Names: `exact` (alias `real`, strictly ℚ plus π, ℯ and roots, not all of ℝ) and `float` (aliases `fast`, `f64`, `double`).
@@ -797,20 +796,20 @@ on the literal: `1.5:int`, `0.1:float` and the C/Java/C# suffixes `0.1f`/`0.1d` 
 ### Guessing intent
 `if fib 3 = 5` ([wiki/Bad.md](wiki/Bad.md)): no parser can know whether `=` means assignment, definition or comparison.  
 Wap: never guess in the emitter; an ambiguity is resolved once (by the programmer or an agent) and the choice is persisted,
-keyed by content hash ([DESIGN.md → Content-addressed resolutions](DESIGN.md#content-addressed-resolutions)). So: Really? The guess is impossible, the footgun is not.
+keyed by content hash <!-- DESIGN.md → Content-addressed resolutions -->. So: Really? The guess is impossible, the footgun is not.
 Wap: every syntactic ambiguity found so far is a diagnostic listing all readings as fix-its, never a silent choice:
 `3 & 4 == 4 → `ambiguous: `&` mixed with a comparison … fix: 3 & (4 == 4) or (3 & 4) == 4``;
 `1==1==1 → `ambiguous: equality does not chain … fix: 1==1 and 1 == 1 or (1==1) == 1``;
 `2 * 1.5 as int` → warning ``converts the whole `2*1.5` … fix: (2*1.5) as int or 2 * 1.5:int``;
 `x=1;if x=2 {3} else {4} → 4` (`=` compares in conditions); braceless calls take the whole argument consistently: `1 + f 3-1 → 1 + f(3-1)`.
-Left open: persisting a resolution (content-addressed, DESIGN.md) is designed, not implemented.
+<!-- Left open: persisting a resolution (content-addressed, DESIGN.md) is designed, not implemented. -->
 
 ### Nondeterministic NaN bits
 The WebAssembly spec allows NaN payload bits to differ between engines (and relaxed SIMD results to differ between CPUs).  
 Wap: canonicalize NaNs where determinism matters, at a cost; exact numbers avoid NaN altogether.
 Solved in Wap. Every engine the compiler creates canonicalizes NaNs (`cranelift_nan_canonicalization`), so a NaN
 produced by arithmetic is always 0x7ff8000000000000 on x86 and ARM and float results are bit-identical across CPUs.
-Test: test_nan_bits_are_canonical.
+<!-- Test: test_nan_bits_are_canonical. -->
 
 ### Remote calls that look local
 **Fallacies of distributed computing**: the network is not reliable.  
@@ -828,7 +827,7 @@ Footguns no language can remove in general, because the limit is mathematical or
 ### Deciding termination and exact behaviour
 **Halting problem, Rice's theorem**: no compiler can tell for every program whether it terminates, which effects it really performs or what it costs.  
 Wap: effects are over-approximated (the union of everything reachable, `tests/test_effects.rs`), costs are declared in
-signatures and checked by benchmarks, never derived in general ([DESIGN.md → Cautions](DESIGN.md#cautions)).
+signatures and checked by benchmarks, never derived in general <!-- DESIGN.md → Cautions -->.
 Truly impossible to decide in general; Wap handles both sides without a proof assistant.
 Runtime: exact step counts on request: `use fuel` in the program or `wap fuel <steps> app.wap` count fuel
 (default 10^11 steps, `out of fuel after N steps`), which makes calls about four times slower.
@@ -838,8 +837,8 @@ literal bound (`fib(n) := n<2 ? n : fib(n-1)+fib(n-2)`) is total; `while`, ungua
 diverge, `effects of f` reports `Div`. Conservative: when unsure, Div.
 Deep recursion: the wap command gives a program a 512 MB stack, so `f(n) := if n == 0 then 0 else 1 + f(n - 1)` runs
 `f(1000000)` (a million frames) without overflowing.
-Tests: test_infinite_loop_runs_out_of_fuel, test_fuel_budget_can_be_raised, test_shrinking_recursion_is_total,
-test_unproven_recursion_may_diverge, test_while_loop_may_diverge, test_pure_rejects_divergence.
+<!-- Tests: test_infinite_loop_runs_out_of_fuel, test_fuel_budget_can_be_raised, test_shrinking_recursion_is_total,
+test_unproven_recursion_may_diverge, test_while_loop_may_diverge, test_pure_rejects_divergence. -->
 
 ### Function equality
 `f == g` for arbitrary functions is undecidable.  
@@ -850,8 +849,8 @@ Wap: laws state the properties that matter and are tested or proved per function
   De Morgan holds; different arity or parameter types → false. (4) Otherwise an error
   `undecidable: f == g …`, with `they differ: counterexample x=2` when a quick property test finds one
   (`f(x):=x%2; g(x):=x%3`). For more, state a `law` or prove it in Lean.
-- Tests: test_function_equality_up_to_renaming, test_polynomial_function_equality,
-  test_finite_domain_function_equality, test_undecidable_function_equality_is_an_error (tests/probe_footguns.rs).
+<!-- Tests: test_function_equality_up_to_renaming, test_polynomial_function_equality,
+  test_finite_domain_function_equality, test_undecidable_function_equality_is_an_error (tests/probe_footguns.rs). -->
 
 ### Future civil time
 What UTC instant is `2030-03-31 02:30 Europe/Berlin`? Time zone rules change by political decision after the code is written.  
@@ -868,8 +867,8 @@ read back under rules where the offset changed, it is an Error naming both versi
 "keep the instant". `+ 1 day` keeps the wall time, `+ 24 hours` the elapsed time (23 hours apart across the March switch), and
 `1 day == 24 hours` is an Error, not false.  
 Still impossible: knowing tomorrow's politics. Wap only notices when the rules changed.
-Tests: test_repeated_local_time_needs_disambiguation, test_skipped_local_time_can_be_chosen_explicitly,
-test_zoned_time_records_its_rules_version, test_rule_change_is_not_silent, test_calendar_day_is_not_24_hours.
+<!-- Tests: test_repeated_local_time_needs_disambiguation, test_skipped_local_time_can_be_chosen_explicitly,
+test_zoned_time_records_its_rules_version, test_rule_change_is_not_silent, test_calendar_day_is_not_24_hours. -->
 
 ### Proofs about a model
 A proof is only as good as its model of the runtime: a Lean proof over ℤ says nothing about wrapping i64, and nothing can prove the

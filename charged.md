@@ -111,7 +111,7 @@ itself is `h = square` or `alias h => square`.
   footgun, [[Footguns]]).
 * **Call arguments are evaluated before the call** (strict), unless the parameter is declared `block` (section 5).
 * **Getters are the exception:** a `:=` without parameters reads a changed variable without `global`
-  (`y=3; z:=y*y; y=4; z` → 16, P71): reading the current value is what a getter is for, and its definition says so.
+  (`y=3; z:=y*y; y=4; z` → 16<!-- , P71 -->): reading the current value is what a getter is for, and its definition says so.
 * **Effectful getters:** a zero-parameter charged definition whose body has effects (`id := next_id()`, `now`) is
   allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
   one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effects]]).
@@ -158,7 +158,7 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 
 * `key: value` entries are uncharged (a literal or a plain word is simply that value or symbol);
 * `key = value` entries are values, evaluated now, once, where the object is written;
-* `key := value` entries are getters (P71, as in section 2): `o = {a: 1, s := clock()}` reads the clock at every
+* `key := value` entries are getters (as in section 2)<!-- P71 -->: `o = {a: 1, s := clock()}` reads the clock at every
   `o.s`, and the body reads the object's other fields and the variables as they are at that read;
 * statements make a block: `x = {1+2}` is the block `1+2` (`x()` → 3), while the group `(1+2)` is evaluated on the
   spot (blocks are passed around lazily, groups get evaluated on the spot);
@@ -189,7 +189,7 @@ Footgun guards:
 
 ## 5. Running blocks: a call, and `block` parameters
 
-* A block runs by a call, `x()`, as a function of no parameters does (decision blocks-run-by-call): one level is
+* A block runs by a call, `x()`, as a function of no parameters does <!-- decision blocks-run-by-call -->: one level is
   removed. `interpret x` evaluates fully, including nested blocks ([[full-evaluation]]).
 * `x!` runs nothing: it unwraps an [[optional]], its value or the error `unwrapped ø`, and is an overloadable postfix
   operator. `body!` of a block is refused with the fix `body()`.

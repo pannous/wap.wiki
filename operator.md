@@ -27,9 +27,10 @@ All operators and functions can be defined "overloaded" for custom types, but no
 
 Operators follow an alias hierarchy, so a & b will try to invoke `et, and, add` and may even fallback to `plus combine concat`, or let the compiler suggest such fallbacks if the functions are not implemented on the object.
 
-List of operators and their variants (see aliases.wasp). *Planned:* the words that do not work yet: et, subtract, mul,
+List of operators and their variants (see aliases.wasp).
+<!-- planned: the words that do not work yet: et, subtract, mul,
 multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-aliases); increase, decrease, divide … by
-(card mutation-phrases); nr and the ordinals 1st 2nd … (card ordinal-index-words).
+(card mutation-phrases); nr and the ordinals 1st 2nd … (card ordinal-index-words). -->
 
 ```text
 * et &
@@ -166,7 +167,7 @@ The behavior of operators can be documented or changed by declaring either the s
 `to add a tree to an image: paint tree on image`  
 `tree + image := paint tree on image`
 
-A built-in operator is overloaded by its operands' kinds, chosen at compile time (decision rules-to-typed-operators):
+A built-in operator is overloaded by its operands' kinds, chosen at compile time: <!-- decision rules-to-typed-operators -->
 ```wap
 infix operator *(a: text, b: text) := 7              // "a" * "b" is 7; 2 * 3 stays 6
 infix operator |(x: any, g: function) := g(x)        // 3 | inc is inc(3)

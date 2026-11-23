@@ -32,7 +32,7 @@ call person {name:"Dick"} //  compile error: missing argument field phone
 
 default values are allowed on all parameters, quantities too: `f(t = 1s) := t * 2; f()` is 2s.
 
-## Gathering (decision gathering)
+## Gathering <!-- decision gathering -->
 
 The mirror of [[broadcasting]]: when a call passes more arguments than the function has parameters and the last
 parameter is a list type, the extra arguments gather into that list, as a variadic or rest parameter does (JS `...xs`,
@@ -47,7 +47,7 @@ say "warn" "a" "b"   // "warn: a b"
 
 Wap seeks to encourage point-free (“argument-less”) tacit programming, especially by automatic [[broadcasting]] but also by (inverse) function [[composition]] via [[and]] & [[pipe]].
 
-## Named arguments (wap, decision P37)
+## Named arguments <!-- wap, decision P37 -->
 
 A call may name its arguments, in any order; a name may also set a free variable of the function's body:
 

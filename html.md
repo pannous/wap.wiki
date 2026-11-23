@@ -60,7 +60,7 @@ A comparison with a word that names no key is a severe [[warning]].
 ## Forms
 
 `on submit` inside a form gets its named fields as `event.fields`, a number field's value as a number; the page does
-not reload (samples/web/form_submit.wap):
+not reload <!-- samples/web/form_submit.wap -->:
 
 ```wap
 guests = []
@@ -80,7 +80,7 @@ A handler on a line of its own belongs to the element it stands in.
 
 ## Elements by id
 
-An id in the program's markup is a name: `who` is the element, `$who` its value (samples/web/page_elements.wap):
+An id in the program's markup is a name: `who` is the element, `$who` its value <!-- samples/web/page_elements.wap -->:
 
 ```wap
 greeting = "Type a name"
@@ -124,7 +124,7 @@ html{
 ## Animation
 
 Keyframes are CSS's own, in the style sheet; `leave:` plays an animation before an item is removed
-(samples/web/keyframes.wap):
+ <!-- samples/web/keyframes.wap -->:
 
 ```wap
 html{
@@ -138,11 +138,11 @@ html{
 Markup that would render wrong is a [[warning]] with the near name as fix, not an error: an unknown element
 (`divv{…}`, fix `div`), an unknown attribute or event (`hreff`, `on clik`), an attribute value of the wrong kind,
 content HTML does not allow where it stands. The program's own components are fine; custom elements with a dash
-should be too (card dash-element).
+should be too. <!-- card dash-element -->
 
 ## Routes
 
-`get "/path" { … }` answers a request; its body sets the status and headers (samples/servers/route_headers.wap):
+`get "/path" { … }` answers a request; its body sets the status and headers <!-- samples/servers/route_headers.wap -->:
 
 ```wap
 get "/teapot" {

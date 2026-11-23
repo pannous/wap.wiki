@@ -14,8 +14,8 @@ wap app page.wap         # show its page in a window of its own (macOS web view)
 ```
 
 `wap build` makes a standalone executable (no wap needed to run it), with the modules it loads at run time beside it;
-`--wasm` makes the WebAssembly modules instead (app.wasm, app.full.wasm, app.mod.wasm). Later (decision build-kinds-detected): `wap build` detects the kind of program, so a page program builds into an app
-that shows its page, and a program with routes builds a server; no option word.
+`--wasm` makes the WebAssembly modules instead (app.wasm, app.full.wasm, app.mod.wasm). <!-- Later (decision build-kinds-detected): `wap build` detects the kind of program, so a page program builds into an app
+that shows its page, and a program with routes builds a server; no option word. -->
 `--wasm`'s compile gives three modules:
 - `app.full.wasm`: the program with wap's whole runtime copied in front of it, as compiled
 - `app.wasm`: that one trimmed: what the program never reaches of the runtime is dropped and the rest optimized, by
@@ -109,4 +109,4 @@ model: Accepted("int")
 wap: Accepted
 ```
 
-The first run builds the model, which takes minutes (card types-first-run).
+The first run builds the model, which takes minutes <!-- card types-first-run -->.

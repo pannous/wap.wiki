@@ -9,8 +9,8 @@ square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 
 Bare multi-argument application broadcasts: `square 1 2 3` is `square [1 2 3]`.
 
+<!-- not yet: shell / path broadcasting (card shell-backtick-run) -->
 ```text
-# not yet: shell / path broadcasting (card shell-backtick-run)
 delete file = run `rm $file.name`
 delete files in ls /
 ```
@@ -30,7 +30,7 @@ The [[all]] keyword takes a [[block]] on the left or right making it a [[functor
 
 Todo: what if the block retuns an iteratable? [[Ambiguity]]?
 
-Again [[broadcasting]] should make the `all` keyword superfluous in many situations. The print walks `print characters in "hello"` and `print all characters in "hello"` were dropped (decision rust-cleanup-drops); the loop says it:
+Again [[broadcasting]] should make the `all` keyword superfluous in many situations. The print walks `print characters in "hello"` and `print all characters in "hello"` were dropped <!-- decision rust-cleanup-drops -->; the loop says it:
 
 ```wap
 for c in "hello": print c
@@ -46,22 +46,22 @@ for friend in [foe1, friend1, foe2, friend2]: print it
 
 Interesting: [[string]] Iteration Interesting: (structurally) [[matching]] for [[condition]]
 
-Here we see overlap with the `that` keyword (**not yet** in wap — worked in the python [[Wap]] implementation):
+Here we see overlap with the `that` keyword <!-- not yet in wap — worked in the python [[Wap]] implementation -->:
 
 ```text
 nums=[1,2,3,4]
 print nums that are even
 ```
 
-The keywords, functions or functors `each` `any`  and `all` are reserved. On lists, `each` / `all` as `for`-like forms run today; English set filters do **not yet**:
+The keywords, functions or functors `each` `any`  and `all` are reserved. On lists, `each` / `all` as `for`-like forms run<!-- today; English set filters do not yet -->:
 
 ```wasp
 each [1,2,3]: print it
 all [1,2,3]: print it
 ```
 
+<!-- not yet: `all numbers > 2` as a filtered iteration (card all-filter-iteration) -->
 ```text
-# not yet: `all numbers > 2` as a filtered iteration (card all-filter-iteration)
 all numbers > 2: print it
 ```
 

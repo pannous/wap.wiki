@@ -9,8 +9,8 @@ While beauty is in the eye of the beholder, we believe in a thing such as univer
 
 can be beautified in Wap as
 
+<!-- not yet: with … do blocks (card with-do-block) -->
 ```text
-# not yet: with … do blocks (card with-do-block)
 with context do 
   line to offset.x offset.y
   stroke

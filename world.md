@@ -1,7 +1,7 @@
 # World events
 
 Public event sources on the internet as wap values: a **feed** gives its events one at a time, as wap data (maps
-from the JSON). No key, no account (notes/world_events.md lists the sources and how each delivers).
+from the JSON). No key, no account <!-- notes/world_events.md lists the sources and how each delivers -->.
 
 ```wap
 use wikipedia
@@ -22,6 +22,6 @@ for quake in quakes(4.5).take(3) { print quake.title }   // the day's quakes, th
   again each period, each given once) and `Changes` (a value asked again, given when it changes).
 - `fetch(url, headers)` sends headers with a GET, as `post(url, body, headers)` does with a POST.
 
-Not yet: `for edit in changes("enwiki") {…}` without take (card for-over-iterator), `on feed {…}` beside timers
+<!-- not yet: `for edit in changes("enwiki") {…}` without take (card for-over-iterator), `on feed {…}` beside timers
 and windows (the event loop), WebSocket sources (Bluesky Jetstream, Polymarket's live order book) and feeds in the
-browser playground (card open-streams-host).
+browser playground (card open-streams-host). -->

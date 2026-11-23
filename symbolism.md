@@ -63,7 +63,7 @@ If attached to objects, surface roles still differ (attributes / params / body):
 * […] attributes meta modifiers decorators annotations adjectives adverbs
 * (…) groups parameters signatures attributes lists head
 * {…} maps / objects / statement blocks (not “always deferred”: see Evaluation time)
-* «…» quotes its content as data that is not evaluated, a quasi-quote: `«x + 1»` is the expression, not its value; it prints as written and equals its text where a text is expected (*planned*, today a plain text, card quasi-text)
+* «…» quotes its content as data that is not evaluated, a quasi-quote: `«x + 1»` is the expression, not its value; it prints as written and equals its text where a text is expected <!-- planned, today a plain text, card quasi-text -->
 * x[…] index patterns selectors matches 
 
 ### optional order
@@ -170,7 +170,7 @@ square(x){x^2}
 blocks can be applied to objects from left or from right
 {a*a}(a=7) == 49
 
-blocks run by a call (decision blocks-run-by-call; `!` only unwraps an optional)
+blocks run by a call <!-- decision blocks-run-by-call --> (`!` only unwraps an optional)
 a=6;b={a*a};b() #36
 ATTENTION
 (){} has different semantics to {}()

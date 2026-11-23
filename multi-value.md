@@ -27,7 +27,7 @@ The following snippets are only valid under the new rules introduced in the mult
 
 Functions can just leave n elements on the stack for n-tuples returns.
 
-Implemented (decision "Tuple returns"): `return a, b` gives a function one wasm result per value, and
+<!-- Implemented, decision "Tuple returns" --> `return a, b` gives a function one wasm result per value, and
 `x, y = f()` stores them straight into x and y, without allocating a list:
 ```
 divmod(a, b) := return a /! b, a % b

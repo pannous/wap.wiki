@@ -77,7 +77,7 @@ try { raise "boom" } catch e { e.message }   # "boom"
 ```
 Python's `try: … except: …` works too.
 
-*Not yet:* `X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. `otherwise`, `failing`,
+<!-- not yet --> `X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. `otherwise`, `failing`,
 `except` and `rescue` spell it too, and so does `try X except Y`. `X ?? Y` replaces only ø, as in C#, JavaScript and
 Swift: a raise in X stays a raise. `X or Y` replaces every falsy X.
 ```wasp
@@ -97,7 +97,7 @@ r + n   # 12
 ```
 
 ### `on error of f`: a handler from outside
-*Not yet.*
+<!-- not yet -->
 
 A handler attached to a function from outside: every call of the function that fails gives the handler's value, as if
 its body were `try body else handler`.
@@ -126,7 +126,7 @@ semver.Version.parse("x")
 
 ## Failing functions
 
-*Not yet:* `effects of f` shows when f can fail: the effect `Fail` ([[effects]]). `try` removes it:
+<!-- not yet --> `effects of f` shows when f can fail: the effect `Fail` ([[effects]]). `try` removes it:
 ```wap
 f(x) := 10/x
 g(x) := try f(x) else 0
@@ -152,6 +152,7 @@ e = try 10 ÷ 0
 [(try e else 0) 2]   # [0 2]
 ```
 
+<!--
 ## Not yet (card error-gaps)
 
 - Only the bytes at a [[wit]] export would be a WIT `result` for the other side; not done yet: inferring
@@ -175,3 +176,4 @@ cover both. `parse string as int?` would return an int or an Error, `int? i = tr
 `int?`. A function without `?` that calls a failing one would itself be marked as failing (the `Fail` effect above),
 so errors never color functions by hand. `no result` would be true for both missing and failed values
 ([[optional]]).
+-->

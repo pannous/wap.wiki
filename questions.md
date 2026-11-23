@@ -43,12 +43,12 @@ the keyword `it` represents the argument to the setter of the property
 `hash[peter]=123` # [[reference]] peter 
 
 ### repeated symbol execution
-In which situations does a symbol get executed multiple times? Answered by [[charged]] (P71): `square:=x*x` is a
+In which situations does a symbol get executed multiple times? Answered by [[charged]]<!-- P71 -->: `square:=x*x` is a
 getter, run at every use. The lines are alternatives, not one program:
 ```text
 square x:=x*x # only once: x is argument
 square x=x*x  # only once: x is argument
-square:=x*x   # at every use: a getter (P71)
+square:=x*x   # at every use: a getter
 square=x*x    # only once: x is context variable, or twice?
 ```
 Related :
@@ -68,8 +68,8 @@ square &random == random()*random()
 ### gap filling
 [[gap filling ]] is probably a [[bad]] idea
 What is the point of providing arguments, when unbound external symbols are resolved anyways?
+<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
 ```text
-# not yet: parameters fed from same-named locals (card gap-feeding)
 f y:= y*y+v
 f(y=2,v=3) # 7
 y=2,v=3;f() # 7

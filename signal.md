@@ -1,5 +1,5 @@
 Signals can be sent from any branch of any [[thread]] at any time using `emit` (or `send` without `to`); `raise` and
-`throw` are for errors only (P163). `fire`, `trigger` and `signal` work as `emit`, with a note.
+`throw` are for errors only<!-- P163 -->. `fire`, `trigger` and `signal` work as `emit`, with a note.
 They can be received in multiple locations using the `on` keyword.
 [[Error]]s are not signals: a raised error reaches only a `try` higher up in the call stack, never an `on` handler.
 
@@ -38,8 +38,8 @@ while x-->0 : print x
 ```
 
 Other than conditionals, listeners can react on access: set, get and change
+<!-- a while without a body 👍 (card while-without) -->
 ```text
-# a while without a body 👍 (card while-without)
 x=10
 on set x {print "x changed to " value}
 while x-->0
@@ -60,7 +60,7 @@ The rational behind this is that events might be over before the listeners are p
 ## Variable listeners (wap)
 
 `once cond {…}` runs its block the first time the condition holds after a write of a variable it reads;
-`whenever cond {…}` each time the condition becomes true (P156: an edge, like an interrupt line; a write while it
+`whenever cond {…}` each time the condition becomes true (an edge<!-- P156 -->, like an interrupt line; a write while it
 already holds does not run it again). The checks follow each later write, loops included.
 
 What to write for the other behaviours (each checked with `wap eval`):

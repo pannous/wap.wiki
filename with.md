@@ -7,8 +7,8 @@ ctx.line_to(offset_x, offset_y);
             ctx.move_to(offset_x, offset_y);
 ```
 can be beautified in Wap as  
+<!-- not yet: with … do blocks (card with-do-block) -->
 ```text
-# not yet: with … do blocks (card with-do-block)
 with context do 
   stroke
   begin path

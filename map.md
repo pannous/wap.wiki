@@ -95,7 +95,7 @@ https://janet-lang.org/docs/data_structures/structs.html
 
 ## Maps in wap
 
-A single entry in braces `{a:1}` is a pair (*not yet:* `{a:1} == (a:1)` is true) that becomes a one-entry map wherever a map is
+A single entry in braces `{a:1}` is a pair <!-- not yet: `{a:1} == (a:1)` is true --> that becomes a one-entry map wherever a map is
 needed: `m = {a:1}; m.count` is 1.
 
 A key named like no map word is the map's field: `f(m) := m.name; f({name: 9})` is 9, and in

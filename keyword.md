@@ -30,7 +30,7 @@ https://news.ycombinator.com/item?id=25406211
 
 # The keywords of wap
 
-Three kinds of words (P165, `src/lowering/welcoming/soft_keywords.rs`):
+Three kinds of words <!-- P165, `src/lowering/welcoming/soft_keywords.rs` -->:
 
 - **hard** keywords are reserved: no program may name anything with them;
 - **soft** keywords mean something, but a local variable, parameter or field may still use the word (you get a
@@ -86,8 +86,8 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here).
 | listeners | | the handlers of an event | `on alarm {1}; on alarm {2}; count alarm.listeners` → `2` |
 | stored | | a variable kept across runs | `stored visits default 0; visits += 1` → 1, then 2 on the next run |
 | stored … : [Class] | | a database table of a class's instances, named after the variable, or the table given with `in` | `stored people: [Person]`, `stored people: [Person] in "people_v2"` |
-| undo | | the variable's previous value (planned) | `x = 1; x = 2; undo x; x` → `1` |
-| redo | | take back an undo (planned) | `x = 1; x = 2; undo x; redo x; x` → `2` |
+| undo | | the variable's previous value <!-- planned --> | `x = 1; x = 2; undo x; x` → `1` |
+| redo | | take back an undo <!-- planned --> | `x = 1; x = 2; undo x; redo x; x` → `2` |
 
 ## Contextual words
 
@@ -154,8 +154,8 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| public | | an untyped library word its importers may call; a typed one is visible already (decision library-word-visibility) | `public pad(t, n) := …` in lib/text.wap |
-| export | | a wasm export the host calls back (decision host-callback-exports) | `export timer_fired(id: int) := …` |
+| public | | an untyped library word its importers may call; a typed one is visible already <!-- decision library-word-visibility --> | `public pad(t, n) := …` in lib/text.wap |
+| export | | a wasm export the host calls back <!-- decision host-callback-exports --> | `export timer_fired(id: int) := …` |
 | mutable | mut | may change (after a declaration word) | `var x = 1; x = 2; x` → `2` (`let mut x` works as `var x`, with a note: write var) |
 | final | | never reassigned | `final k = 3; k` → `3` |
 | static | | belongs to the class, not its instances | `static k = 3; k` → `3` |

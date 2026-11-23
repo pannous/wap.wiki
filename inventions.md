@@ -6,8 +6,8 @@ Those [adoptions](features) include **it** keyword in closures, multiple dispatc
 ### Match by type name:
 Merge the concept of type and variable (name) in simple functions:
 
+<!-- not yet: English definitions (To …:) (card capital-to-phrase) -->
 ```text
-# not yet: English definitions (To …:) (card capital-to-phrase)
 To assign a photo to a contact:
 contact.image = photo
 ```
@@ -58,15 +58,15 @@ Number {
 
 In contemporary dynamic programming languages there is often uncertainty what exactly a for loop iterates over:  
 `for(x in y)` or `for(x of y)` can mean:  
+<!-- not yet: for over a map (card map-pair-iteration) -->
 ```text
-# not yet: for over a map (card map-pair-iteration)
 for key in map: print it
 for key, value in map: print key 
 for pair in map: print pair.key 
 ```
 Thus in Wap loop iteration takes type hints:
+<!-- works: for each byte/char/codepoint; not yet: the polymorphic each below -->
 ```text
-# works: for each byte/char/codepoint; not yet: the polymorphic each below
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
 for codepoint1 in "你好" : print it
@@ -103,15 +103,15 @@ Instead of throwing a compile error when faced with ambiguities, the compiler si
 
 ### To keyword
 '**to**' keyword to define verb functions
+<!-- not yet: English definitions (To …:) (card capital-to-phrase) -->
 ```text
-# not yet: English definitions (To …:) (card capital-to-phrase)
 To square a number: return it times it
 ```
 
 
 ### Code completion on dispatch methods
+<!-- not yet: English definitions and tab completion (card capital-to-phrase) -->
 ```text
-# not yet: English definitions and tab completion (card capital-to-phrase)
 To square a number: return it times it
 
 3.squ<tab>
@@ -161,16 +161,16 @@ Color#1 is red
 ### Gap filling
 [[Gap filling]] :
 Use local variables as missing arguments to functions
+<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
 ```text
-# not yet: parameters fed from same-named locals (card gap-feeding)
 f(x):=x*x
 x=7;f() # 7
 ```
 
 ### Gap Feeding
 Gap Feeding of missing arguments with locals in [[function]] [[call]]s
+<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
 ```text
-# not yet: parameters fed from same-named locals (card gap-feeding)
 to integrate a function from a to b ...
 from = 1
 to = 2
@@ -192,8 +192,8 @@ peter's friend == friend of peter == peter[friend]
 
 ### universal broadcasting
 All functions are automatically broadcasting on lists and pair values:
+<!-- not yet: run `…` shell commands (card shell-backtick-run) -->
 ```text
-# not yet: run `…` shell commands (card shell-backtick-run)
 square number=number*number
 square [1 2 3] == [1 4 9]
 
@@ -203,8 +203,8 @@ delete file = run `rm $file.name`
 delete files in ls /   # 🧐
 ```
 Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
+<!-- not yet: printf (card print-list-dispatch) -->
 ```text
-# not yet: printf (card print-list-dispatch)
 print numbers = print "one at a time please"
 print number  = printf("%d",d)
 
@@ -246,8 +246,8 @@ The result of pure functions must be used or explicitly assigned to '_' as in ru
 An argument for a parameter typed `T` also finds `T`'s values by name, without importing them.
 Units are values (`ms` is a `Time` of magnitude 1) and `3ms` is implicit multiplication, so:
 
+<!-- not yet: names from the expected type (card expected-type-names), units as values (card unit-literals) -->
 ```text
-# not yet: names from the expected type (card expected-type-names), units as values (card unit-literals)
 sleep(duration: Time) := …   # declared in a library
 sleep(3ms)                   # no `use units` needed: the parameter wants a Time, so Time's ms is found
 paint(Red)                   # the same for any type: Color's Red, without Color.Red
