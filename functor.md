@@ -1,6 +1,6 @@
 A functor is a [higher order function](https://en.wikipedia.org/wiki/Higher-order_function) which takes [[code]] [[block]]s ([[closure]]s) or [[function pointer]]s as argument.
 
-They can be [evaluated](evaluation) with () or !
+They are [evaluated](evaluation) by a call, with ().
 
 E.g. 
 <!-- dropped (interviewer OK 2026-11-23): not yet: map … on … and IF definitions (card functor-definitions)
@@ -16,4 +16,4 @@ end
 ```
 -->
 
-redefining if. calling [[optional]] blocks results in nop_ if empty
+<!-- dropped (user 2026-11-23): redefining if. calling [[optional]] blocks results in nop_ if empty -->

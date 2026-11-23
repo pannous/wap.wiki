@@ -1,10 +1,5 @@
-Group is an internal [[type]] declaring [[list]]s declared with round braces or no braces like
-```
-1 2 3
-a;b;c
-(1,2,3)
-```
+Round brackets with commas or spaces make a plain [[list]], `(1, 2, 3) == [1, 2, 3]`, as values parted by blanks do
+without brackets: `1 2 3`. With [[pair]]s they make a map: `(a:1 b:2 c:3)`.
 
-Groups are [[immutable]] by default and identical to [[tuple]]s of other languages or named tuples if the node_pointer
-are [[pair]]s:
-`(a:1 b:2 c:3)`
+<!-- dropped (user 2026-11-23): groups as an internal type, immutable by default and identical to tuples; `a;b;c` as a
+group (it is three statements, and `{1;2;3}` is a block whose value is 3) -->
