@@ -29,4 +29,4 @@ name,note
 Ada,"says ""hi"", twice"
 ```
 
-Source: [lib/csv.wap](https://github.com/pannous/warp/blob/main/lib/csv.warp). Back to the [[library reference|library-reference]].
+Source: [lib/csv.wap](https://github.com/pannous/wap/blob/main/lib/csv.wap). Back to the [[library reference|library-reference]].
