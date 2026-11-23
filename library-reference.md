@@ -40,9 +40,9 @@ Samples combining them, in [samples/modules](https://github.com/pannous/warp/tre
 `temp_folder()` and `delete_file(path)` are in the file module (`use file`):
 
 ```wap
-temp_folder()
+[exists(temp_folder()), temp_folder().ends_with("/")]
 ```
-→ `/tmp`
+→ `[yes, no]`
 
 ```wap
 p = temp_folder() + "/warp_wiki_example.txt"
