@@ -1,4 +1,4 @@
-`(1 2 3) {1 2 3} [1 2 3]` all denote a list with 3 elements.
+`(1 2 3) {1 2 3} [1 2 3]` all denote a list with 3 elements (*not yet* in braces: `{1 2 3}`).
 `{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements (*not yet* without commas: `{a:1, b:2, c:3}` works).
 
 The fundamental data type of lisp is a list,   
@@ -134,7 +134,7 @@ Todo: maybe add compiler warning for [] lists:
 A tuple is a [[list]] with fixed length and fixed size.
 A named tuple is a map with fixed keys, length and size.
 
-`(1 2)` is a list that keeps its brackets and separator: format prints it back as `(1 2)`. It adds like any list:
+`(1 2)` is a list; format prints it back as `(1 2)` (*open*: whether the value prints `(1 2)` or `[1, 2]`). It adds like any list:
 `(1 2 3) + (4 5 6)` is `(1 2 3 4 5 6)`, element-wise is `.+`.
 
 Unlike in some other languages, tuples in Wap can be both mutable and immutable (constant final).
