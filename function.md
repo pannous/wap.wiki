@@ -131,11 +131,12 @@ This is a convention, not enforced.
   be: `is_long(value: any)` serves where `(text) -> bool` is wanted, `twice(x: float)` where `(int) -> float` is.
   `[1.7, 2.2].map(floor)` passes a builtin; *not yet*: `g: (float) -> int = floor`. A bare `g := floor` is refused:
   nothing says which floor. -->
-- `x | f | g` pipes  `2.0 | square | sqrt` is 2    while `|` and `&` of two whole
+- `x | f | g` pipes  `2.0 | square | sqrt` is 2    while `|` and `&` of two whole numbers combine bits (`5 | 3` is 7). 
 <!-- - , as `x |> f |> g` -->
 <!-- - (`2.0 | square | sqrt` is 2; *not yet* from an int, `2 | square | sqrt`),  -->
-  numbers combine bits (`5 | 3` is 7).
-- Named arguments may come in any order, `f(b: 1, a: 5)` (*not yet* spaced, `f b: 1 a: 5`); a preposition labelling an argument takes a colon,
+- Named arguments may come in any order, `f(b: 1, a: 5)` 
+<!-- - (*not yet* spaced, `f b: 1 a: 5`);  -->
+- a preposition labelling an argument takes a colon,
   `move 1 from: 2 to: 3`.
 - *Not yet:* a declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list;
   write `[1, 2].map(f)`.
