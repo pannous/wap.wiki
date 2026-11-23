@@ -1,6 +1,6 @@
 # XML
 
-A non-validating XML 1.0 reader into element maps, ElementTree-like path queries (xml_find, xml_find_all), xml_text and a writer that round-trips.
+A non-validating XML 1.0 reader into elements (an Element: name, attributes, children, text; a text piece is an element without a name), ElementTree-like path queries (xml_find, xml_find_all), xml_text and a writer that round-trips.
 
 ```wap
 use xml
@@ -16,7 +16,7 @@ xml_text(xml_find(parse_xml("<feed><entry><title>Hello</title></entry><entry><ti
 → `Hello`
 
 ```wap
-xml_find_all(parse_xml("<feed><entry id='1'/><entry id='2'/></feed>"), "entry").map(e => e["attributes"]["id"])
+xml_find_all(parse_xml("<feed><entry id='1'/><entry id='2'/></feed>"), "entry").map(e => e.attributes["id"])
 ```
 → `['1', '2']`
 
@@ -25,4 +25,4 @@ to_xml(parse_xml("<a x=\"1\"><b>t &amp; u</b></a>"))
 ```
 → `<a x="1"><b>t &amp; u</b></a>`
 
-Source: [lib/xml.wap](https://github.com/pannous/warp/blob/main/lib/xml.warp). Back to the [[library reference|library-reference]].
+Source: [lib/xml.wap](https://github.com/pannous/wap/blob/main/lib/xml.wap). Back to the [[library reference|library-reference]].
