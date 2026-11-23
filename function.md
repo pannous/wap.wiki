@@ -30,6 +30,7 @@ describe(x: any) := type(x); [describe(3), describe([1])]   // [class nat, class
 ```
 Not yet: one untyped function called with different types in the same program gets one version per kind
 (card untyped-param-inference); today it is inferred once.
+Not yet: `type(x)`, a value's type as a value (`type(sqrt)` too).
 
 For clashes between libraries both count as untyped: neither says what the function is about, so overloading can't
 keep two modules' versions apart. A library word without a parameter type or a return type is private to its module
@@ -136,6 +137,7 @@ This is a convention, not enforced.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
 - `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `wap fix` writes `as`); a C-style typed
   parameter `f(double x)` is wap, the preferred result form is `f(type x) as type := …`.
+  Not yet: the C-style typed parameter (`f(double x)`, `square(number n)`).
 - A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
   bare name of an overloaded function with a nullary variant calls that variant (`f() := 3; f(x) := x; f + 1` is 4).
 - A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
