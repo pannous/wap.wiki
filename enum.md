@@ -37,9 +37,9 @@ Coin.Dime as position   // 3, counting from 1, as # does
 An index and a position are the two kinds of [[indexing]] counts: `xs[Coin.Dime as index]` and
 `xs#(Coin.Dime as position)` find the same item. For C, a plain `as int` gives the index.
 
-The other way round, an int is an index: <!-- planned: card enum-from-int -->
+The other way round, an int is an index:
 
-```wap planned
+```wap
 2 as Coin   // Dime
 Coin(2)     // Dime
 9 as Coin   // error: 9 is no Coin case
