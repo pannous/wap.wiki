@@ -1,6 +1,6 @@
 # Fractions
 
-Exact fractions as a library class: `fraction(1, 4)` is the Fraction 1/4, kept in lowest terms with the sign on the numerator; `+ - * /`, the comparisons and ints on either side work on it. Parsing "1 1/2" and decimals, exact float values, limit_denominator, mixed numbers and continued fractions. `text(x)` writes a Fraction as `3/2`, mixed_text as `1 1/2`. A bare `1/4` is a float; `fraction(1, 4)` is the exact quarter.
+Exact fractions as a library class: `fraction(1, 4)` is the Fraction 1/4, kept in lowest terms with the sign on the numerator; `+ - * /`, the comparisons and ints on either side work on it. Parsing "1 1/2" and decimals, exact float values, limit_denominator, mixed numbers and continued fractions. `text(x)` writes a Fraction as `3/2`, mixed_text as `1 1/2`. A bare `1/4` is the exact quarter, as `fraction(1, 4)` is ([[number]]: divisions are exact).
 
 ```wap
 use fractions
