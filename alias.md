@@ -43,7 +43,7 @@ int fills a Color place, and Color may add or override words, its own printing:
 <!-- planned: `3 years is Age` (card age-type-duration) -->
 ```wap
 type Color < int
-format Color c as text := "color " + (c as int)
+text(c: Color): text := "color " + (c as int)
 "" + (5 as Color)   // "color 5"
 (5 as Color) + 1    // 6, a plain int
 3 is Color          // yes
