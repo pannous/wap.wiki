@@ -98,7 +98,7 @@ t=(1 2, 3 4; 5 6, 7 8)
 ```
 
 Spaced values are a list: `v=1 2 3` is `[1 2 3]`, and so is a line of its own like `1+1 2+2`.
-A sign glued to a later value still asks: `v = 5 -2` could be the list `[5 -2]` or `5 - 2` (write `[5 -2]` or `5 - 2`).
+A space before a glued sign starts a new item there too: `v = 5 -2` is the list `[5, -2]`; `5 - 2` and `5-2` subtract (*not yet*).
 Unbracketed `v=1,2,3` asks whether it is a list or separate statements; use `v=[1,2,3]`.
 
 Because space, comma, semicolon and Newline have decreasing [[binding]], they can be used to form arrays, matrices,
@@ -124,7 +124,7 @@ a = 5
 [a - 1]  // [4]
 ```
 
-`[a-1]` and `[a - 1]` subtract; outside brackets `x -1` subtracts too (*not yet*).
+`[a-1]` and `[a - 1]` subtract; outside brackets `x -1` is the list `[x, -1]` too (*not yet*).
 
 
 Todo: maybe add compiler warning for [] lists:  

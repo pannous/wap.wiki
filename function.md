@@ -122,7 +122,7 @@ This is a convention, not enforced.
 ## Calling and passing functions
 
 - `def f(x) { x * 2 }` defines with a brace body; without `def` (or fun, fn, function) a brace after a call is a block
-  argument: `g(2) { 1 }` calls g (*not yet*).
+  argument: `g 2 {1}` calls `g(n: int, block)` as `repeats` is called (*not yet*).
 - A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`; *not yet* over a list of functions, `fs[0](3)`.
 - `function add` and `&add` refer to a function without calling it; in a list or text it shows as its name, `f.name`
   is its name, `type(sqrt)` its signature. `[1.7, 2.2].map(floor)` passes a builtin; *not yet*: `g: (float) -> int = floor`. A bare `g := floor` is refused:
