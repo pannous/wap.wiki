@@ -11,7 +11,7 @@ use diff
 ```wap
 diff([1, 2, 3], [1, 3, 4])
 ```
-→ `[["keep", 1], ["delete", 2], ["keep", 3], ["insert", 4]]`
+→ `[Keep(1), Delete(2), Keep(3), Insert(4)]`: each edit a case of `enum Edit { Keep(item), Delete(item), Insert(item) }`
 
 ```wap
 unified_diff("a\nb\nc", "a\nx\nc")
@@ -42,4 +42,4 @@ similarity("kitten", "sitting")
 ```
 → `0.6153846153846154`
 
-Source: [lib/diff.wap](https://github.com/pannous/warp/blob/main/lib/diff.warp). Back to the [[library reference|library-reference]].
+Source: [lib/diff.wap](https://github.com/pannous/wap/blob/main/lib/diff.wap). Back to the [[library reference|library-reference]].
