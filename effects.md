@@ -1,26 +1,25 @@
 # Effects guide
 
-<!-- Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" -->
-Timing/folding: [[charged]] §3 / §5 · Related: [[pure]], [[evaluation]]
+Timing and folding: [[charged]] · Related: [[pure]], [[evaluation]]
 
 ## Model
-- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `EffectSet` is a u16 bitset, `Pure` = empty set.
-- **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, `/`, `%`, `rem`, `/=`, `%=`, `//` and `div`
-  by a divisor that is not a nonzero literal, and library or crate calls that answer with an Error (std adapters,
-  `foreign_call`). `try` removes it; `! Pure` refuses it; folding ignores it. <!-- not tracked yet: indexing, fields and casts (card fail-effect-indexing) -->
-- Trusted signatures: `TRUSTED_EXTERNALS` (fetch/read/warning → Host/IO, print/puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe, execute → Sql/IO, exec → Process/IO).
-  FFI functions declared by `import f from lib` / `use lib` get `FFI` <!-- via `analyzer::extract_ffi_imports` -->, except libm which is Pure (capability Libm).
-  The host word `run_block` (run-time `!` / `interpret`) gets `Eval` (capability Host).
-- Resolution reuses `analyzer::extract_user_functions`; every symbol naming a user function or external
-  counts as a call. Nested definitions and `import`/`use` statements are skipped. Top-level code is the
-  pseudo-function `main`, so defining an IO function is not IO; calling it is.
-- Effects = union over callees, iterated to a fixpoint (recursion safe).
-- Inferred on the body itself (`own`), beyond callees:
-  - **State** — the `global` keyword, or reading a main-level `global` that is not a parameter (State-from-global, [[charged]] §3)
-  - **Div** — a `while` that may run, self-recursion that does not shrink a measure toward a guarded base case, or mutual recursion
-  - **Eval** — only via the `run_block` call (below)
-  - **Allocation** — a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by `effects of f`, but construction is [[pure]], so `! Pure`, folding and memoization ignore it
-  - **Async** — starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
+A function's effects are what it may do beyond computing a value: **State**, **Allocation**, **IO**, **FFI**,
+**Async**, **Unsafe**, **Div** (may not end), **Eval** and **Fail**. `effects of f` names them; a function with none is
+**Pure**, and `f := … ! Pure` refuses a function with effects.
+- **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, and `/`, `/!`, `÷`, `%`,
+  `rem`, `/=`, `%=` by a divisor that is not a nonzero literal, and library calls that answer with an Error. `try`
+  removes it; `! Pure` refuses it; folding ignores it.
+- Host words carry their effects: `print` and file or network access are IO, `exec` runs a process (IO). Functions of
+  a C library brought in with `use` are FFI, except the math library, which is Pure.
+- A function has the effects of everything it calls, recursion included. Top-level code counts as a function of its
+  own, so defining an IO function is not IO; calling it is.
+- Seen in the body itself, beyond the calls:
+  - **State**: the `global` keyword, or reading a main-level `global` that is not a parameter ([[charged]] §3)
+  - **Div**: a `while` that may run, self-recursion that does not shrink toward a guarded base case, or mutual recursion
+  - **Eval**: running code given at run time (`interpret`)
+  - **Allocation**: a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by
+    `effects of f`, but construction is [[pure]], so `! Pure`, folding and memoization ignore it
+  - **Async**: starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
 
 ## Effect handlers: `emit` and `on`
 A function can ask for a value instead of knowing it, with `emit`:
@@ -39,22 +38,12 @@ goes on with it. An emit nobody handles does nothing and warns "no handler for e
 `emit tax_rate` gives no value to compute with; add on tax_rate {…}".
 
 The compiler knows what a function asks for: `effects of price` is `tax_rate`, and `f := … ! Pure` rejects a function
-that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/events/effects.wap`. <!-- design: notes/effect_handlers.md -->
-
-## Effect Eval (run-time `!`)
-A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5) <!-- src/lowering/control/run_time_blocks.rs -->. That call carries effect **Eval**: the function and every caller are not [[pure]].
-
-```wasp
-f(xs) := interpret(xs#1)
-effects of f   // Eval
-```
-
-Compile-time `!` of a constant block is inlined (no Eval). Run-time `!` / `interpret` of an unknown block is never folded or memoized.
+that emits an unhandled event (a declared `! tax_rate` allows it).
 
 ## State-from-global
 Reading a variable declared `global` at the main level (or reading a free variable after `global y` in the body) is **State**: shared state at call time ([[charged]] §3). Such a function is not Pure, so it is neither folded nor memoized.
 
-```wasp
+```wap
 global y = 1
 f() := y * 2
 effects of f   // State
@@ -72,6 +61,48 @@ effects of f   // Pure — y is a constant free variable, not global
 
 A parameter that shadows a global does not count as a State read (`global y=1; f(y) := y*2` → Pure).
 
+## Folding
+[[charged]] §3 is the meaning; effects decide what the compiler may precompute:
+
+* **Pure** parts with known inputs may be folded, hoisted, or memoized. The compiler decides alone: there is **no**
+  user memoization syntax.
+* **Never precomputed:** anything with effects (I/O, `now`, `random`, mutation, task operations, Eval, **State** reads
+  of a reassigned or `global` variable) runs at every call, in order.
+
+## Constraints
+`f(x) := … ! Pure` or `! IO, FFI`.
+A violation is an error naming the chain: "effect violation at L:C: f is declared ! Pure but performs IO via f → log → puts".
+`! Effects` on a non-function (e.g. `answer := 42 ! Pure`) is a loud "misplaced effect constraint" error.
+
+<!-- dropped (user 2026-11-23): the run-time `!` that runs a block (Eval via `!`); Eval stays for `interpret` -->
+<!-- internals:
+<! -- Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" -- >
+- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `EffectSet` is a u16 bitset, `Pure` = empty set.
+- **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, `/`, `%`, `rem`, `/=`, `%=`, `//` and `div`
+  by a divisor that is not a nonzero literal, and library or crate calls that answer with an Error (std adapters,
+  `foreign_call`). `try` removes it; `! Pure` refuses it; folding ignores it. <! -- not tracked yet: indexing, fields and casts (card fail-effect-indexing) -- >
+- Trusted signatures: `TRUSTED_EXTERNALS` (fetch/read/warning → Host/IO, print/puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe, execute → Sql/IO, exec → Process/IO).
+  FFI functions declared by `import f from lib` / `use lib` get `FFI` <! -- via `analyzer::extract_ffi_imports` -- >, except libm which is Pure (capability Libm).
+  The host word `run_block` (run-time `!` / `interpret`) gets `Eval` (capability Host).
+- Resolution reuses `analyzer::extract_user_functions`; every symbol naming a user function or external
+  counts as a call. Nested definitions and `import`/`use` statements are skipped. Top-level code is the
+  pseudo-function `main`, so defining an IO function is not IO; calling it is.
+- Effects = union over callees, iterated to a fixpoint (recursion safe).
+- Inferred on the body itself (`own`), beyond callees:
+  - **State** — the `global` keyword, or reading a main-level `global` that is not a parameter (State-from-global, [[charged]] §3)
+  - **Div** — a `while` that may run, self-recursion that does not shrink a measure toward a guarded base case, or mutual recursion
+  - **Eval** — only via the `run_block` call (below)
+  - **Allocation** — a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by `effects of f`, but construction is [[pure]], so `! Pure`, folding and memoization ignore it
+  - **Async** — starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
+## Effect Eval (run-time `!`)
+A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5) <! -- src/lowering/control/run_time_blocks.rs -- >. That call carries effect **Eval**: the function and every caller are not [[pure]].
+
+```wap
+f(xs) := interpret(xs#1)
+effects of f   // Eval
+```
+
+Compile-time `!` of a constant block is inlined (no Eval). Run-time `!` / `interpret` of an unknown block is never folded or memoized.
 ## Fold rules (as implemented)
 [[charged]] §3 is the meaning; effects decide what the compiler may precompute:
 
@@ -89,7 +120,7 @@ A parameter that shadows a global does not count as a State read (`global y=1; f
 Violation → `Error("effect violation at L:C: f is declared ! Pure but performs IO via f → log → puts")`.
 `! Effects` on a non-function (e.g. `answer := 42 ! Pure`) is a loud "misplaced effect constraint" error.
 `without_constraints` strips them before emission.
-
+-->
 <!-- internals
 ## Imports follow effects
 `WasmGcEmitter::emit_for_node` calls `derive_imports_from_effects`: WASI/host imports only if such a call
