@@ -168,7 +168,7 @@ The behavior of operators can be documented or changed by declaring either the s
 
 A built-in operator is overloaded by its operands' kinds, chosen at compile time (decision rules-to-typed-operators):
 ```wap
-infix operator +(a: text, b: int) := 7               // "a" + 3 is 7; 2 + 3 stays 5
+infix operator *(a: text, b: text) := 7              // "a" * "b" is 7; 2 * 3 stays 6
 infix operator |(x: any, g: function) := g(x)        // 3 | inc is inc(3)
 infix operator |(a: type, b: type) := a | b          // text | int stays the union
 ```
