@@ -23,4 +23,4 @@ prime_factors(360)
 ```
 → `[2, 2, 2, 3, 3, 5]`
 
-Source: [lib/math.wap](https://github.com/pannous/warp/blob/main/lib/math.warp). Back to the [[library reference|library-reference]].
+Source: [lib/math.wap](https://github.com/pannous/wap/blob/main/lib/math.wap). Back to the [[library reference|library-reference]].
