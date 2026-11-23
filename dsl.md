@@ -63,8 +63,8 @@ query {select: [name age], from: people}
 ## Raw block
 
 A parameter typed `raw` takes a braced block in another language, kept verbatim as text: its own operators (`&&`,
-`0u`), its own comments (`//`, `/* */`) and its own lines stay as written. The block ends at its matching closing brace,
-and the common indentation is taken off. Inside it, `$name` is a hole that reads the wap value `name`:
+`0u`), its own comments (`//`, `/* */`) and its own lines stay as written. The block ends at its matching closing brace.
+A raw word gets the block as written; `dedented` takes the common indentation off. Inside it, `$name` is a hole that reads the wap value `name`:
 
 ```wap
 shader(wgsl: raw): Shader := …
