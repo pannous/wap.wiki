@@ -28,11 +28,11 @@ Every page of this wiki uses these words in this sense:
 
 ## 1. Default: programs are code, data files are data
 
-* A program (a `.wasp` file run or compiled, the playground, `eval`) is **code**.
-* A data file (`wap data <file>`, `parse_data`, `ParserOptions::data()`) is **data**: nothing is evaluated, `(cube 3)`
+* A program (a `.wap` file run or compiled, the playground, `eval`) is **code**.
+* A data file (`wap data <file>`)<!-- parse_data, ParserOptions::data() --> is **data**: nothing is evaluated, `(cube 3)`
   `[cube 3]` `{cube 3}` are lists, `print 3` is the symbol `print` and the number 3.
-* Inside a program, data is written explicitly (section 4). A later *script mode* (the shell, [[REPL]]) may keep
-  assignments symbolic as [[evaluation]] describes; it is not defined yet.
+* Inside a program, data is written explicitly (section 4).
+<!-- not yet: a script mode (the shell, [[REPL]]) may keep assignments symbolic as [[evaluation]] describes -->
 
 This is the main difference to lisp: lisp quotes data inside code; wasp needs to mark it only there, and a whole
 file of data needs no marking at all.
@@ -84,7 +84,7 @@ Not getters: `f := {…}` (a block), `f := x => …` and `f := it*2` (functions)
 A function value on the right of `:=` is bound as that function, as with `=`: `double := x => x*2` gives
 `double(3)` 6, and `rootSum := sum | sqrt` (a composition, `|` or `&`) gives `rootSum 1 3 5` 3. A bare name stays a
 getter: `pwd := cwd` calls `cwd` at every use and gives the folder, not the function. An alias of the function
-itself is `h = square` or `alias h => square`.
+itself is `h = square`.
 
 ## 3. Charged bodies behave like Python functions
 
