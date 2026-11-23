@@ -1,6 +1,6 @@
 # Primes
 
-Prime lists, the next prime and prime factors; in math, which every program has (no `use` needed, `use math` is harmless).
+Prime lists, the next prime and prime factors; in math, which every program has (no `use` needed, `use math` is harmless; **not yet**: without the `use`, the words are not found).
 
 ```wap
 use math
