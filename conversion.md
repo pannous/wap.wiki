@@ -11,6 +11,8 @@ A value gets to another type in exactly four ways. Each has one spelling and one
 
 ## 1. Fitting: automatic, and never changes the value
 
+`exact`, `int` and `float` implement the protocol `number` ([[number]]).
+
 A value stands where a type is wanted, without anything written, only when nothing is lost or reinterpreted:
 
 ```wap

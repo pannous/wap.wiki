@@ -10,6 +10,7 @@ person{ age:get{date - 1996} }
 -->
 <https://blog.willbanders.dev/articles/a-case-for-properties.html>
 
+<!-- open: the setter sketches
 property age with implicit getter (value) and setter:  
 `age:set{value=it}` OR
 `age:set{it=value}` ?
@@ -27,6 +28,7 @@ property age with setter:
 
 Typed property age with getter and setter:  
 `year age{value}set{value=it}`
+-->
 
 The name of key-value [[pairs]] in Wap [[data]] [[object]]s is 'field'.
 
@@ -45,5 +47,5 @@ Each of these is also an assignment target, and assigning calls the setter where
 `name of person = "Bo"` is `person.name = "Bo"`.
 The English `set name of person to "Bo"` works too, with a style hint, because wap prefers the plain `=`.
 
-[[Question]] how shall setters be represented? in meta field? of course
-person{ birthday=2000-10-10 age:{date - birthday}set{birthday=it} }
+<!-- open: [[Question]] how shall setters be represented? in meta field? of course
+person{ birthday=2000-10-10 age:{date - birthday}set{birthday=it} } -->
