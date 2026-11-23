@@ -13,16 +13,16 @@ Hello World is just
 
 The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.
 
-Fibonacci in Warp is
+Fibonacci in Wap is
 
 ```
-fibonacci number = if number<2 : 1 else fibonacci(number - 1) + fibonacci it - 2
+to fibonacci number := if number<2 then 1 else fibonacci(number - 1) + fibonacci(number - 2)
 ```
 
-Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
-type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
+Note how [[number]] simultaneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
+type name.
 
-[Auto typed](type-inference) fibonacci in Warp is
+[Auto typed](type-inference) fibonacci in Wap is
 
 ```
 fib := if it<2 : 1 else fib(it-1) + fib it - 2
@@ -31,18 +31,14 @@ fib := if it<2 : 1 else fib(it-1) + fib it - 2
 A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
 
 ```
-class contact {
- name 
- email?
- phone?
- address {
-  street
-  city
-  zip?
- }
+class Contact {
+ name: text
+ email: Email?
+ phone: text?
+ address: Address
 }
 ```
-
-Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email.
+<!-- dropped (user 2026-11-23): untyped fields whose type is inferred from their name (`email?` as an Email), and the
+nested `address { street city zip? }` -->
 
 For further reading scroll up and search or expand the **pages** section on the right
