@@ -29,3 +29,5 @@ print number  = printf("%d",d)
 print [1 2 3] == "one at a time please"
 print [1 2 3] == "1" "2" "3"
 ```
+
+`double all [1, 2]` maps (`[2, 4]`); `all xs are even` and `is any xs even` test every or some element.

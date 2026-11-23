@@ -49,3 +49,5 @@ t in "Europe/Berlin"      # 2024-06-01T14:00+02:00[Europe/Berlin]
 
 A wall-clock time that a clock change skips or repeats is an error unless you choose:
 `zoned(2024-03-31T02:30, "Europe/Berlin", disambiguation: later)` is 03:30+02:00. `z.offset` is the seconds east of UTC.
+
+`time { … }` measures a block; `time 6` stays the conversion to Time.

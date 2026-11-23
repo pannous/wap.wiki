@@ -22,3 +22,4 @@ square random == random()*random()
 
 
 Todo: rename/add? [[changing]] functions vs random
+`random` is a float in [0, 1); `random(a, b)` a number between a and b.

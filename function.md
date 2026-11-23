@@ -2,7 +2,6 @@ Functions can be defined in the following natural ways:
 ```
 function square (n: number){ n*n }
 to square a number: return it * it
-square of a number = it * it
 square(number n)=n*n
 square(n)=n*n
 square:=it*it
@@ -15,26 +14,8 @@ The parser should differentiate between [[variable]]s and functions via these he
 The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
 The function `square:=it*it` is a dangling [[closure]]
 
-Under the hood all are represented equally: as the [[charged]] [[data]]
-```
-square = {it*it}
-```
-Together with an entry in the [[pattern]] dictionary
-[:square, number] => &square denoting that the symbol 'square' together with the type number should be [[resolve]]d to
-the function square.
-
-Functions are unary prefix [[operators]], that is in an expression
-` a f b c ` they get parsed as ` a (f (b c)) `
-
 An argument reaches right while it still fits the parameter: `sqrt 4 + 5` is `sqrt(9)`, but `count xs > 3` is
 `(count xs) > 3`, since a comparison is no list; `neg 1 > 3` of `neg(b: bool)` takes the whole comparison.
-
-Every function generates a suffix operator:
-square 2 == 2 squared
-
-The suffix word is the function name plus `d` or `ed` (`squared`, `sorted`) for any function taking an argument.
-An ungrouped mix with arithmetic, `1+2 squared`, is ambiguous: the compiler asks whether it means `1+(2 squared)` or
-`(1+2) squared` (user, 2026-10-03); unanswered it is an error naming both forms. `2 squared+1` is `(2 squared)+1`.
 
 ## Untyped and `any` parameters
 Two ways to leave a parameter open, with different meanings:
@@ -141,20 +122,15 @@ This is a convention, not enforced.
 
 - `def f(x) { x * 2 }` defines with a brace body; without `def` (or fun, fn, function) a brace after a call is a block
   argument: `g(2) { 1 }` calls g.
-- A list word may follow its value: `[3, 1, 2] sorted` is `sorted([3, 1, 2])`.
-- `double all [1, 2]` maps (`[2, 4]`); `all xs are even` and `is any xs even` test every or some element.
-- A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`, `fs[0](3)`; between numbers it stays a
-  product, `(2)(3)` is 6.
+- A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`, `fs[0](3)`.
 - `function add` and `&add` refer to a function without calling it; in a list or text it shows as its name, `f.name`
   is its name, `type(sqrt)` its signature. `[1.7, 2.2].map(floor)` passes a builtin.
 - `sum := fold +` folds with an operator; `x | f | g` pipes (`2 | square | sqrt` is 2), while `|` and `&` of two whole
   numbers combine bits (`5 | 3` is 7).
-- Named arguments may come in any order, `f(b: 1, a: 5)`; a preposition labelling an argument takes a colon,
+- Named arguments may come in any order, `f(b: 1, a: 5)` or `f b: 1 a: 5`; a preposition labelling an argument takes a colon,
   `move 1 from: 2 to: 3`.
 - A declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list.
-- With a function f, `f - x` is `f(-x)`.
 - `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
-- `random` is a float in [0, 1); `random(a, b)` a number between a and b (see [[random]]).
 - Parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor 2.5` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
@@ -162,7 +138,6 @@ This is a convention, not enforced.
   parameter `f(double x)` is wap, the preferred result form is `f(type x) as type := …`.
 - A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
   bare name of an overloaded function with a nullary variant calls that variant (`f() := 3; f(x) := x; f + 1` is 4).
-- Named arguments are written `f b: 1 a: 5`.
 - A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
   `total(xs: numbers) := sum(xs); total 1 2 3`.
 - Beside `f(g: function)`, a function-type parameter `f(g: (int, int) -> any)` is more specific and wins.
@@ -175,5 +150,3 @@ This is a convention, not enforced.
   Two defaults, or a default whose result a typed variant declares, are refused.
 - Library code keeps its own words: after a program's `round(x) := 0`, the library's `round_to(2.345, 2)` is still
   2.35. A program's own definition, C style included, shadows a library word for the program's calls.
-- `m.ms` reads the member, also when the program defines a nullary `ms()`.
-- `time { … }` measures a block; `time 6` stays the conversion to Time.
