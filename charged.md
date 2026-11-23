@@ -16,7 +16,7 @@ Every page of this wiki uses these words in this sense:
 |---|---|
 | **value** | the result of an evaluation: `x = 1+2` binds the value 3 |
 | **charged** | carries code that fires at every use or call: `f := e`, `def f …`, a function |
-| **uncharged** | inert until a call fires it: `x = {e}`, run by `x()` |
+| **uncharged** | inert until a call fires it: `x := {e}`, run by `x()` |
 | **[[block]]** | unevaluated code meant to run (`{statements}`, `code e`, a `block` parameter); its type is `block` |
 | **[[data]]** | unevaluated content never meant to run: a data file, `data e`, plain words |
 | **[[code]]** | what a program consists of; `code e` is a synonym of `block e` |
@@ -51,10 +51,10 @@ One rule everywhere in code, brackets change nothing:
 
 | form | kind | evaluated | type of the name |
 |---|---|---|---|
-| `x = expr` | **value** (neither charged nor uncharged) | **now**, once | the value's type `T` |
-| `f := expr`, `f x := expr`, `f be expr` | **charged** (expression form) | on **every use** | a function `() → T` / `X → T` |
+| `x = expr`, `x = {expr}` | **value** (neither charged nor uncharged) | **now**, once | the value's type `T` |
+| `f := expr`, `f x := expr` | **charged** (expression form) | on **every use** | a function `() → T` / `X → T` |
 | `def f(x): …`, `def f {…}`, `to f x: …`, `fun f(x){…}` | **charged** definition (*def = deferred*) | on **every call** | a function |
-| `x = {expr}` | **uncharged** | **never**, until `x()` | `block` |
+| `x := {expr}` | **uncharged** | **never**, until `x()` | `block` |
 
 Charged means it carries code that fires later, at every use. Uncharged means an inert [[block]] that fires only when
 a call `x()` charges it. A value has already fired.
@@ -65,10 +65,10 @@ evaluates its expression at every use and reads the variables as they are then; 
 `z += 1`) is an error that names the definition. Inside an object, `key := value` is a getter entry too (section 4).
 
 ```wasp
-y = 3
+global y = 3  // y changes below, and the block w reads it
 x = y*y        // value: 9
 z := y*y       // charged
-w = {y*y}      // uncharged: the block y*y
+w := {y*y}     // uncharged: the block y*y
 x              // 9
 z              // 9, evaluated at this use
 w              // y*y, a block
@@ -82,8 +82,9 @@ Not getters: `f := {…}` (a block), `f := x => …` and `f := it*2` (functions)
 (`sum := fold +; sum [1 2 3]`, a function value).
 
 A function value on the right of `:=` is bound as that function, as with `=`: `double := x => x*2` gives
-`double(3)` 6, and `rootSum := sum | sqrt` (a composition, `|` or `&`) gives `rootSum 1 3 5` 3. A bare name stays a
-getter: `pwd := cwd` calls `cwd` at every use and gives the folder, not the function. An alias of the function
+`double(3)` 6, and `rootSum := sum | sqrt` (a composition, `|` or `&`) gives `rootSum [1 3 5]` 3. The bare name of a
+function without parameters stays a getter: `pwd := cwd` calls `cwd` at every use and gives the folder, not the
+function; the bare name of a function that takes arguments is that function: `g := floor` is floor ([[lambda]]). An alias of the function
 itself is `h = square`.
 
 ## 3. Charged bodies behave like Python functions
@@ -92,8 +93,7 @@ itself is `h = square`.
   definition must be declared: `y=3; def z(): y*y; y=4; z()` is a compile error at `y=4`: "z reads y (line 1):
   declare `global y` in z to read its current value, or pass y as a parameter". With
   `y=3; def z(): global y; y*y; y=4; z()` → 16. Details:
-  * a change counts only where a later call can see it: a call in a later statement, or a loop that both changes
-    the variable and calls the function (`x=1; inc:={x+1}; x=inc(); x` is 2, no error);
+  * a block reads names as a function does: `x=1; inc := {x+1}; x = inc()` needs `global x` too;
   * a free variable that is never reassigned needs no declaration (it is a constant, see below);
   * `global` may stand on either side: in the reading function (`def z(): global y; …`) or on the variable at the
     main level (`global limit = 10; def ok(x){x < limit}`), which makes it shared for every function;
@@ -145,7 +145,7 @@ early as purity allows. The same applies to `:=`.
 
 Two words for two intentions:
 
-* A **[[block]]** is code meant to run later: `x = {expr}`, or the prefix `code expr` / `block expr` (synonyms). Its
+* A **[[block]]** is code meant to run later: `x := {expr}`, or the prefix `code expr` / `block expr` (synonyms). Its
   type is `block`; `x()` runs it.
 * **data** is never meant to run: the prefix `data expr` (`data [cube 3]`), and plain words (section 1). Running data
   (`interpret d`) is allowed but gets a got-it warning ("running data as code").
@@ -160,15 +160,15 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 * `key = value` entries are values, evaluated now, once, where the object is written;
 * `key := value` entries are getters (as in section 2)<!-- P71 -->: `o = {a: 1, s := clock()}` reads the clock at every
   `o.s`, and the body reads the object's other fields and the variables as they are at that read;
-* statements make a block: `x = {1+2}` is the block `1+2` (`x()` → 3), while the group `(1+2)` is evaluated on the
-  spot (blocks are passed around lazily, groups get evaluated on the spot);
+* braces after `=` run at once and give their value, `x = {1+2}` is 3; after `:=` they keep the block, `x := {1+2}`
+  runs by `x()` → 3; the group `(1+2)` is evaluated on the spot;
 * control flow takes blocks as `block` parameters (section 5): `if c {…}`, `while c {…}`, `for x in xs {…}` and
   `def f {…}` run their block when they decide to, so they need no special rule.
 
 ```wasp
 a = 1; b = 2
 o = {
-  s1: a+b     // uncharged: the block a+b; o.s1! is 3
+  s1: a+b     // uncharged: the block a+b; o.s1() is 3
   s2 := a+b   // getter: a+b at every read of o.s2
   s3 = a+b    // value: 3
   age: 3      // a literal is the same under every form: no warning
@@ -197,8 +197,8 @@ Footgun guards:
   hygienic, when the block is a constant (known at compile time, the usual case) every name is resolved at compile
   time at the call site and an unresolved one is an error there; a name that resolves to a *different* binding than
   one visible where the block was written gets a got-it warning.
-* `help = {print: "there is help"}; help()` runs the object as code: each `key: value` becomes the call
-  `key(value)` (`print "there is help"`).
+<!-- dropped (interviewer OK 2026-11-23): `help = {print: "there is help"}; help()` runs the object as code: each `key: value` becomes the call
+  `key(value)` (`print "there is help"`). -->
 * **Lisp macros without macros:** a parameter declared `block` (synonym `code`) receives its argument unevaluated,
   and the body runs it with a call when it wants to: `unless(c, body: block) := if !c: body()`. The laziness is
   visible in the signature, so the call site looks normal and the IDE marks such arguments.
