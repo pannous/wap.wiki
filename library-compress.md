@@ -37,4 +37,4 @@ adler32("Wikipedia")
 
 Public words: `deflate`, `inflate`, `gzip`, `gunzip`, `compress`, `decompress` and `adler32`. Corrupt input raises, saying what is wrong. CRC-32 is `use hash`'s `crc32`.
 
-Source: [lib/compress.wap](https://github.com/pannous/warp/blob/main/lib/compress.warp). Back to the [[library reference|library-reference]].
+Source: [lib/compress.wap](https://github.com/pannous/wap/blob/main/lib/compress.wap). Back to the [[library reference|library-reference]].
