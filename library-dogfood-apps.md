@@ -1,6 +1,6 @@
 # Dogfood apps
 
-Small programs in [samples/apps](https://github.com/pannous/wap/tree/main/samples/apps) that use recent library modules the way an application would. Each runs as a plain program and prints exactly what its file in [test/apps/expected](https://github.com/pannous/wap/tree/main/test/apps/expected) holds; [test/wap/test_apps.sh](https://github.com/pannous/wap/blob/main/test/wap/test_apps.sh) runs them all.
+Small programs in [test/apps](https://github.com/pannous/wap/tree/main/test/apps) that use recent library modules the way an application would. Each runs as a plain program and prints exactly what its file in [test/apps/expected](https://github.com/pannous/wap/tree/main/test/apps/expected) holds; [test/wap/test_apps.sh](https://github.com/pannous/wap/blob/main/test/wap/test_apps.sh) runs them all.
 
 Each snippet below is the core step of an app. Its result was printed by running the lines before the last, then `print(…)` of the last line; texts print without quotes.
 
@@ -16,7 +16,7 @@ mixed_text(parse_fraction("2 1/4") * (6 / 4))
 
 ## meeting_planner: free slots from busy intervals
 
-[samples/apps/meeting_planner.wap](https://github.com/pannous/wap/blob/main/samples/apps/meeting_planner.wap) merges three calendars' busy times (minutes since midnight), cuts them out of the working day 09:00–17:30 and lists the slots long enough for a 45 minute meeting. It uses [[intervals|library-intervals]].
+[test/apps/meeting_planner.wap](https://github.com/pannous/wap/blob/main/test/apps/meeting_planner.wap) merges three calendars' busy times (minutes since midnight), cuts them out of the working day 09:00–17:30 and lists the slots long enough for a 45 minute meeting. It uses [[intervals|library-intervals]].
 
 ```wap
 use intervals
@@ -27,7 +27,7 @@ subtract_intervals(extent(540, 1050), busy).map(e => text(e.lo) + "-" + text(e.h
 
 ## name_matcher: duplicate names typed differently
 
-[samples/apps/name_matcher.wap](https://github.com/pannous/wap/blob/main/samples/apps/name_matcher.wap) groups contacts that are the same person despite composed vs decomposed accents, the ﬁ ligature, full-width letters and ß vs SS. Its match key is `casefold(nfkc(name))`. It uses [[unicode|library-unicode]] and [[tables|library-tables]].
+[test/apps/name_matcher.wap](https://github.com/pannous/wap/blob/main/test/apps/name_matcher.wap) groups contacts that are the same person despite composed vs decomposed accents, the ﬁ ligature, full-width letters and ß vs SS. Its match key is `casefold(nfkc(name))`. It uses [[unicode|library-unicode]] and [[tables|library-tables]].
 
 ```wap
 use unicode
@@ -38,7 +38,7 @@ key(name) := casefold(nfkc(name))
 
 ## comment_board: user text into HTML
 
-[samples/apps/comment_board.wap](https://github.com/pannous/wap/blob/main/samples/apps/comment_board.wap) renders user comments into an HTML list. Markup typed by users is escaped, and entities they typed decode exactly once. It uses `use html` ([lib/html.wap](https://github.com/pannous/wap/blob/main/lib/html.wap), numeric references and the common named ones): html_escape and html_unescape.
+[test/apps/comment_board.wap](https://github.com/pannous/wap/blob/main/test/apps/comment_board.wap) renders user comments into an HTML list. Markup typed by users is escaped, and entities they typed decode exactly once. It uses `use html` ([lib/html.wap](https://github.com/pannous/wap/blob/main/lib/html.wap), numeric references and the common named ones): html_escape and html_unescape.
 
 ```wap
 use html
