@@ -23,4 +23,4 @@ inverse([[4, 7], [2, 6]])
 ```
 → `[[0.6000000000000001, -0.7000000000000001], [-0.2, 0.4]]`
 
-Source: [lib/matrix.wap](https://github.com/pannous/warp/blob/main/lib/matrix.warp). Back to the [[library reference|library-reference]].
+Source: [lib/matrix.wap](https://github.com/pannous/wap/blob/main/lib/matrix.wap). Back to the [[library reference|library-reference]].
