@@ -1,6 +1,10 @@
 # int
 
 
+`int` is a whole number, exact: it grows past 64 bits instead of overflowing ([[bignum]]). `wap fast` builds with
+ints wrapping at 64 bits ([[fast]]). [[number]] is the general type, and an int is a number.
+
+<!-- internals:
 Short for integer, slightly different to natural [[number]]s and ints of other languages:
 While [[**number**]] should be the only number type used by Wap developers, note that int in our context mostly
 means [[int32]] but can also mean [[i64]] “long” or [[int60]] (you won't miss those extra 4 bits).
@@ -22,6 +26,7 @@ may not be different to javascripts bignum).
 
 If you interact with ABIs where int means int32 or i64, our runtime handles the conversion, or the compiler gives a
 warning.
+-->
 
 Real numbers are not fully representable in computers, in principle. So we do our best to stay exact and decidable by extending [[rational]] / fractional / decimal numbers with algebraic numbers and Special numbers like π ℯ ...
 <!-- TODO Extract the knowledge from the WAP compiler  -->
