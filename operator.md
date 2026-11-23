@@ -15,7 +15,15 @@ The first cases can be handled via [[reference]]s
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating 1 + 2 == 1 plus 2 == 1
 add 2
 
-goals 
+# custom operators
+infix operator ⊕ := left + right
+
+# operator overload
+All operators and functions can be defined "overloaded" for custom types, but not changed for existing types 
+
+`+(male:Person, female:Person) := "married!"`
+
+# goals
 
 Operators follow an alias hierarchy, so a & b will try to invoke `et, and, add` and may even fallback to `plus combine concat`, or let the compiler suggest such fallbacks if the functions are not implemented on the object.
 
@@ -216,8 +224,8 @@ This simple pattern to allow adding `-d` or `-ed` holds for all functions:
 verb x == x verbed
 ```
 
-See k programming language
+<!-- See k programming language
 https://estradajke.github.io/k9-simples/k9/index.html
-https://news.ycombinator.com/item?id=28493283
+https://news.ycombinator.com/item?id=28493283 -->
 
 # superscript signs bind higher! `x²⁺³ == x⁵`
