@@ -153,6 +153,12 @@ The standard library module os <!-- notes/stdlib.md section 7 -->: `use os`, thr
 - `args`: the command line arguments after the program file: `wap run prog.wap a b` gives ["a" "b"]
 - `exec(command:any)`: `exec sh "crontab -l"`: the command (a sh template, its argument vector) run without a shell, what it printed; natively only, the browser runs no processes
 
+## process
+
+The standard library module process: `use process`, programs started natively, without a shell
+
+- `run(words, folder: ".", seconds: ø)`: `run(["git", "status"])` waits for the program and gives `{status out err}`: its exit status, what it printed and what it said on stderr, without their trailing line ends. A failing program is no error, its status says so; one killed by a signal has 128 + the signal, as sh gives it. `folder:` is the folder it starts in; `seconds: 5` stops it, and every program it started, after five seconds and raises. A program no folder of the PATH has raises.
+
 ## list
 
 The standard library module list <!-- notes/stdlib.md -->: standard functions of every program, `unique(xs)` or `xs.unique()`, no `use` needed (`use list` only for the qualified `list.zip(a, b)`)
