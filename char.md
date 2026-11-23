@@ -25,7 +25,7 @@ ways of counting and [[iteration]] :
 count bytes of "abc" == 3
 count chars of "aβc" == 3
 count graphemes of "⚠️βć" == 3
-count footprint of "aβc" == 31 # memory footprint of object including meta fields
+<!-- dropped (user 2026-11-23): `count footprint of "aβc"`, the memory footprint, an internal -->
 
 # graphemes
 

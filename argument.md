@@ -2,6 +2,7 @@ arguments are parameters to [[function]]s and [[closure]]s
 
 In Wap they can be symbolic and subject to structural [[matching]]
 
+<!-- parked (user 2026-11-23): structural parameters with optional fields
 They take the same semantics of [[optional]], [[required]], [[constant]] and [[mutable]] as other [[variable]]s:
 
 ```
@@ -29,6 +30,7 @@ person john:{name:"Jonathan" phone:"899-573-5842"}
 call john// ok
 call person {name:"Dick"} //  compile error: missing argument field phone
 ```
+-->
 
 default values are allowed on all parameters, quantities too: `f(t = 1s) := t * 2; f()` is 2s.
 
@@ -49,17 +51,14 @@ Wap seeks to encourage point-free (“argument-less”) tacit programming, espec
 
 ## Named arguments <!-- wap, decision P37 -->
 
-A call may name its arguments, in any order; a name may also set a free variable of the function's body:
+A call may name its arguments, in any order:
 
 ```wasp
 f(a, b) := a - b
 f(b=1, a=10)
 ```
 
-```wasp
-f y := y*y + v
-f(y=2, v=3)
-```
+<!-- dropped (user 2026-11-23): a name setting a free variable of the body, `f y := y*y + v; f(y=2, v=3)` -->
 
 A parameter written after a preposition is passed by that word, as Swift labels its arguments. In a call the label
 always takes a colon: `play(tone, for duration)` is called `play 440Hz for: 0.5s` (also `play(440Hz, for: 0.5s)`),
@@ -67,7 +66,7 @@ always takes a colon: `play(tone, for duration)` is called `play 440Hz for: 0.5s
 is called `save sound as: ./song.wav`.
 
 ```wasp
-to move piece from a to b: piece + a - b
+to move piece from a to b := piece + a - b
 move 1 from: 10 to: 3   // 8
 ```
 
