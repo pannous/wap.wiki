@@ -25,4 +25,4 @@ retry(flaky, 5, 1)
 ```
 → `ok after 3`
 
-Source: [lib/functions.wap](https://github.com/pannous/warp/blob/main/lib/functions.warp). Back to the [[library reference|library-reference]].
+Source: [lib/functions.wap](https://github.com/pannous/wap/blob/main/lib/functions.wap). Back to the [[library reference|library-reference]].
