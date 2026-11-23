@@ -21,7 +21,7 @@ print await last or "no third"
 ```
 
 The `after` keyword creates an (aspect oriented) implicit [[signal]] listener on the variable `done`: a task that
-waits until the condition holds, then gives its value. (Write `after (n == 5) return x` with parentheses for now.)
+waits until the condition holds, then gives its value. <!-- Write `after (n == 5) return x` with parentheses for now. -->
 
 Concurrent or asynchronous [[task]]s can be paused, stopped, etc
 
@@ -46,5 +46,6 @@ top levels. Bend's earlier runtime HVM (interaction nets) is not used: Bend itse
  -->
 
 # Threads on the Web
-Web Workers in the page and wasm threads natively give real parallelism. Go should mean real threads. But WasmGC objects can’t be shared between threads or workers yet (the proposal that would allow it hasn’t shipped). So a real thread works on copies and exchanges values by message, and only shared values could live in shared memory. That's why for now `go {task}` is implemented with fake JavaScript thread concurrency.
+Web Workers in the page and wasm threads natively give real parallelism: a thread works on copies and exchanges values by message, and only shared values live in shared memory.
+<!-- WasmGC objects can’t be shared between threads or workers yet (the proposal hasn’t shipped), so for now `go {task}` is implemented with fake JavaScript thread concurrency. -->
  <!-- In the page, shared memory also needs special server headers that GitHub Pages can’t set (there’s a service-worker workaround).  -->

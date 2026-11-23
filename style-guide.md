@@ -10,11 +10,11 @@ Wap accepts many ways to write the same thing, but each has one preferred form (
 - every binary operator spaced: `x = a + b * 2`
 - one space after a comma, none before, none just inside `(…)` and `[…]`
 - whole words, not abbreviations: `count`, not `cnt`
-- `#` comments: `//` reads like Python's floor division (wap's is `/!`)
+- `#` comments; `//` works too, `wap format` writes `#`
 
 ## Commands
 
-wap's command options are words, never `--flags`:
+wap's subcommands are words; flags only for switches (`--no-window`, `--strict`):
 
 ```sh
 wap format check app.wap     # not wap format --check app.wap

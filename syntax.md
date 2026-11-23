@@ -29,8 +29,9 @@ the last [[result]] in the root block of the main file is printed.
 Fibonacci in Wap is
 
 ```
-fibonacci number = if number<2 : 1 else fibonacci(number - 1) + fibonacci it - 2
+to fibonacci number: if number < 2 then 1 else fibonacci(number - 1) + fibonacci(number - 2)
 ```
+<!-- dropped: the bare head `fibonacci number = if number<2 : 1 else …` -->
 
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
 type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
@@ -45,13 +46,14 @@ A typical [[class]] [[record]] with [[optional]] fields can be expressed like th
 
 ```
 class contact {
- name 
- email?
- phone?
- address {
-  street
-  city
-  zip?
- }
+ name: text
+ email: text?
+ phone: text?
+ address: address?
+}
+class address {
+ street: text
+ city: text
+ zip: text?
 }
 ```

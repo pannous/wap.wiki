@@ -129,7 +129,7 @@ cdr(list)=rest of list=list…
 
 
 ### Evaluation time
-TODO currently not implemented according to the following [[symbolism]] spec:
+TODO currently not implemented according to the following symbolism spec:
 TODO brackets vs :=
 
 To make sure an object is evaluated, invoke it with `()` (`!` only unwraps an optional)
