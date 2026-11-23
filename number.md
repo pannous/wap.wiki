@@ -26,7 +26,7 @@ Decimals and divisions are exact: `0.1 + 0.2 == 0.3` is true, `1/3 + 1/3` is `2/
 comes only from a float source: `sin` and the other transcendental functions, `sqrt` of a non-square, fractional powers,
 host values (mouse, time, audio), `as float`, the suffix `f` (`1.0f`) and e-notation (`1.5e-7`). An exact number meeting a
 float gives a float (`0.1f + 0.2` is 0.30000000000000004); compare floats with `≈`, `==` on them warns.
-(Decision exact-decimals, 2026-10-10.)
+<!-- Decision exact-decimals, 2026-10-10. -->
 
 A repeating decimal is written with an overline on its period (U+0305 after each repeating digit) and is the exact
 ratio: `0.3̅ * 3` is 1, and `1/3 as decimal` writes `0.3̅`. `0.(3)` is no repeating decimal.
@@ -110,7 +110,7 @@ numbers where nothing of that name is bound: `one plus two` is 3. `x ↑ n` is t
 
 # Uncertain values
 
-`x ± r` is a worst-case interval (lib/uncertain.wap): `(5 ± 1) + (2 ± 1)` is 7.0 ± 2.0. It shows only the digits its
+`x ± r` is a worst-case interval <!-- lib/uncertain.wap -->: `(5 ± 1) + (2 ± 1)` is 7.0 ± 2.0. It shows only the digits its
 spread justifies, two significant digits of the ± part: `(6.0m ± 0.3m) * (2.0m ± 0.2m)` is 12.0 ± 1.9m², never
 13.860000000000001. A comparison of two ± values answers only when it is certain.
 

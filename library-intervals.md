@@ -1,6 +1,6 @@
 # Intervals
 
-Extents [lo, hi) or closed [lo, hi] over numbers (time Instants: **not yet**, wap has none): overlap, intersection, union, merging, free slots (subtract) and an IntervalSet with stabbing queries.
+Extents [lo, hi) or closed [lo, hi] over numbers <!-- time Instants: not yet, wap has none -->: overlap, intersection, union, merging, free slots (subtract) and an IntervalSet with stabbing queries.
 
 ```wap
 use intervals

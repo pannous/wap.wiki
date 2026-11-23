@@ -23,7 +23,7 @@ block only when declared one: running an untyped parameter is refused with the f
 
 ### A block runs by a call: `body()`
 
-A block is a function of no parameters, or of `it`, so it runs like one (decision blocks-run-by-call):
+A block is a function of no parameters, or of `it`, so it runs like one <!-- decision blocks-run-by-call -->:
 ```wap
 twice(body: block) := { body(); body() }
 c = 0; twice { c += 1 }; c                # 2

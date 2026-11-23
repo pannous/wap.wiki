@@ -1,15 +1,15 @@
 # Effects guide
 
-Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" · Timing/folding: [[charged]] §3 / §5 · Related: [[pure]], [[evaluation]]
+<!-- Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" -->
+Timing/folding: [[charged]] §3 / §5 · Related: [[pure]], [[evaluation]]
 
 ## Model
 - Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `EffectSet` is a u16 bitset, `Pure` = empty set.
 - **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, `/`, `%`, `rem`, `/=`, `%=`, `//` and `div`
   by a divisor that is not a nonzero literal, and library or crate calls that answer with an Error (std adapters,
-  `foreign_call`). `try` removes it; `! Pure` refuses it; folding ignores it. Not tracked yet: indexing, fields and casts
-  (card fail-effect-indexing).
+  `foreign_call`). `try` removes it; `! Pure` refuses it; folding ignores it. <!-- not tracked yet: indexing, fields and casts (card fail-effect-indexing) -->
 - Trusted signatures: `TRUSTED_EXTERNALS` (fetch/read/warning → Host/IO, print/puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe, execute → Sql/IO, exec → Process/IO).
-  FFI functions declared by `import f from lib` / `use lib` get `FFI` (via `analyzer::extract_ffi_imports`), except libm which is Pure (capability Libm).
+  FFI functions declared by `import f from lib` / `use lib` get `FFI` <!-- via `analyzer::extract_ffi_imports` -->, except libm which is Pure (capability Libm).
   The host word `run_block` (run-time `!` / `interpret`) gets `Eval` (capability Host).
 - Resolution reuses `analyzer::extract_user_functions`; every symbol naming a user function or external
   counts as a call. Nested definitions and `import`/`use` statements are skipped. Top-level code is the
@@ -39,11 +39,10 @@ goes on with it. An emit nobody handles does nothing and warns "no handler for e
 `emit tax_rate` gives no value to compute with; add on tax_rate {…}".
 
 The compiler knows what a function asks for: `effects of price` is `tax_rate`, and `f := … ! Pure` rejects a function
-that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/events/effects.wap`; design:
-`notes/effect_handlers.md`.
+that emits an unhandled event (a declared `! tax_rate` allows it). Example: `samples/events/effects.wap`. <!-- design: notes/effect_handlers.md -->
 
 ## Effect Eval (run-time `!`)
-A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5, `src/lowering/control/run_time_blocks.rs`). That call carries effect **Eval**: the function and every caller are not [[pure]].
+A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5) <!-- src/lowering/control/run_time_blocks.rs -->. That call carries effect **Eval**: the function and every caller are not [[pure]].
 
 ```wasp
 f(xs) := interpret(xs#1)
@@ -91,6 +90,7 @@ Violation → `Error("effect violation at L:C: f is declared ! Pure but performs
 `! Effects` on a non-function (e.g. `answer := 42 ! Pure`) is a loud "misplaced effect constraint" error.
 `without_constraints` strips them before emission.
 
+<!-- internals
 ## Imports follow effects
 `WasmGcEmitter::emit_for_node` calls `derive_imports_from_effects`: WASI/host imports only if such a call
 resolves, FFI imports pruned to called functions (`use m; 3` imports nothing). Explicit `set_*_imports(true)`
@@ -108,3 +108,4 @@ Before, `puts('ok')` (no space) silently skipped printing; now it really prints.
   such tests (e.g. test_list_index_after_puts passes but isn't counted).
 - Once `src/semantic/` exists: store `EffectSet` on `Expr`/`FunctionDecl`, spans from the IR, and let the
   import manager emit per-function imports (fd_write only) instead of per-capability groups.
+-->

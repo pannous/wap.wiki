@@ -36,8 +36,8 @@ upcases = 26 * char
 letters = char[3]
 ```
 
+<!-- not yet: `N * person` needs a defined person type/value that multiplies like char -->
 ```text
-# not yet: `N * person` needs a defined person type/value that multiplies like char
 friends = 3 * person
 ```
 
@@ -184,7 +184,7 @@ all aligning to 64 bits in the form of [[smart pointer]]s:
 Adding children to primitive types is allowed yet usually discouraged.
 Since mostly primitive are held by [[reference]]s (in [[variable]] [[pair]]s), this is a non-issue as
 properties can be added to references freely:
-*Planned:* meta on plain values (card meta-on-values).
+<!-- planned: meta on plain values (card meta-on-values) -->
 ```text
 x=4
 x.even=true // meta information
@@ -304,8 +304,8 @@ Typed arrays have Node kind `Type::arrays` and any Node type.
 Usually the "[[in]]" operator checks the existence in lists.
 Usually the "[[as]]" operator casts to a different type.
 Todo: can they have a double function as such: ?
+<!-- not yet: `in` / `as` as field typing (same as [[field]]) -->
 ```text
-# not yet: `in` / `as` as field typing (same as [[field]])
 person{
     age in years
     name as string

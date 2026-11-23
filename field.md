@@ -55,7 +55,7 @@ person{
 }
 ```
 
-Todo: in and as operators for typing (**not yet** under `wap eval`):
+Todo: in and as operators for typing <!-- not yet under `wap eval` -->:
 ```text
 person{
     age in years

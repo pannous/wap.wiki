@@ -74,7 +74,7 @@ If attatched to objects, [],(),{} have different semantics:
 * x[…] index patterns selectors matches 
 * (…) groups parameters signatures attributes lists head
 * {…} body blocks maps 
-* «…» quotes its content as data that is not evaluated, a quasi-quote: `«x + 1»` is the expression, not its value; it prints as written and equals its text where a text is expected (*planned*, today a plain text, card quasi-text)
+* «…» quotes its content as data that is not evaluated, a quasi-quote: `«x + 1»` is the expression, not its value; it prints as written and equals its text where a text is expected <!-- planned, today a plain text, card quasi-text -->
 
 TODO brackets: content of () is evaluated, {} is deferred (block/lambda)
 
@@ -160,7 +160,7 @@ z={x} print(z) // ({a+1}) (8+1) (9) 9
 ### Blocks
 block is a builtin data type similar to 'object' (inspired by ruby)
 
-Every group […] (…) {…} is a block at first until special semantics are given; «…» is quoted data (card quasi-text).
+Every group […] (…) {…} is a block at first until special semantics are given; «…» is quoted data <!-- card quasi-text -->.
 
 A block is basically a deferred multiline lambda
 
@@ -180,7 +180,7 @@ square(x){x^2}
 blocks can be applied to objects from left or from right
 {a*a}(a=7) == 49
 
-blocks run by a call (decision blocks-run-by-call; `!` only unwraps an optional)
+blocks run by a call (<!-- decision blocks-run-by-call -->`!` only unwraps an optional)
 a=6;b={a*a};b() #36
 ATTENTION
 (){} has different semantics to {}()

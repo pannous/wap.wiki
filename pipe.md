@@ -1,6 +1,6 @@
 The pipe operator chains function calls by passing the last result as argument to the next call, similar to bash:
 
-*Planned:* piping into the library words (card pipe-library-word):
+<!-- planned, card pipe-library-word --> Piping into the library words:
 ```text
 2|square|root = root(square(2))
 square 2|root = root(square(2))

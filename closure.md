@@ -66,7 +66,7 @@ Conclusion:
 The operator -> and => shall be the default way to denote lambdas
 \x \y backslash and [[pipe]] may be additional syntactic sugar.
 `into` and `::` `:>` could easily be added as synonym for -> but might be saved for other user cases. solvable? `::` `:>` too many different variants are discouraged! arrows and into are ok though!
-«x y» x+y  remains hard to type, otherwise nice addition. planned for template [[string]]s though?
+«x y» x+y  remains hard to type, otherwise nice addition. <!-- planned for template [[string]]s though? -->
 
 [[Rust]] and [[ruby]] style:
 ```rust

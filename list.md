@@ -1,5 +1,5 @@
-`(1 2 3) {1 2 3} [1 2 3]` all denote a list with 3 elements (*not yet* in braces: `{1 2 3}`).
-`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements (*not yet* without commas: `{a:1, b:2, c:3}` works).
+`(1 2 3) {1 2 3} [1 2 3]` all denote a list with 3 elements <!-- not yet in braces: `{1 2 3}` -->.
+`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements <!-- not yet without commas: `{a:1, b:2, c:3}` works -->.
 
 The fundamental data type of lisp is a list,   
 The fundamental data type of wasp is a [[node]]:
@@ -38,12 +38,12 @@ f={
 As such, cvs and tsv files are valid [[data]] in [[wasp]].
 Lists with different enclosures and groupings can be nested to form 
 higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
-`m=(1 2; 3 4)` (*not yet*)
+`m=(1 2; 3 4)` <!-- not yet -->
 
 # custom enclosures
 Utf has a variety of enclosures, Wap supports them out of the box. 
+<!-- not yet / partial: many Unicode enclosures still fail under wap eval (e.g. ﴾ ﴿) (card unicode-enclosures) -->
 ```text
-# not yet / partial: many Unicode enclosures still fail under wap eval (e.g. ﴾ ﴿) (card unicode-enclosures)
 () ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
 {} ﹛﹜｛｝    ﹝﹞〔〕〘〙  
 [] 〚〛〖〗【】『』「」｢｣ ⁅⁆
@@ -51,23 +51,23 @@ Utf has a variety of enclosures, Wap supports them out of the box.
 ︷ ︵ ﹁ ﹃ ︹ ︻ ︽
 ︸ ︶ ﹂ ﹄ ︺ ︼ ︾
 ```
-By default these act just like common [[group]]s however custom circumflex operator overloading is planned.
+By default these act just like common [[group]]s<!-- however custom circumflex operator overloading is planned -->.
 
 also see ‖…‖ norm, floor and ceiling operators 
 
 A dot product is `dot(x, y)`.
 
-All functions automatically consume lists via auto [[broadcasting]] (*not yet*: a list given to a function of a number):
+All functions automatically consume lists via auto [[broadcasting]] <!-- not yet: a list given to a function of a number -->:
 ```wasp
 square:=it*it
 square([1 2 3]) == [1 4 9]
 ```
-`square [1 2 3] == [1 4 9]` reads two ways for an untyped parameter (decision refuse-never-guess): the compiler asks for the parentheses.
+`square [1 2 3] == [1 4 9]` reads two ways for an untyped parameter <!-- decision refuse-never-guess -->: the compiler asks for the parentheses.
 
 Bare `square 1 2 3` still errors (arity); broadcasting needs a list argument — see [[broadcasting]].
 
 lists have outer operators, inner operators and element wise operators:
-*Planned:* the inner `\+` and outer `/+` operators (card inner-outer-operators):
+<!-- planned, card inner-outer-operators --> The inner `\+` and outer `/+` operators:
 ```text
 x={1 2}
 x x = (1 2; 1 2) // outer concatenation
@@ -134,7 +134,7 @@ Todo: maybe add compiler warning for [] lists:
 A tuple is a [[list]] with fixed length and fixed size.
 A named tuple is a map with fixed keys, length and size.
 
-`(1 2)` is a list; format prints it back as `(1 2)` (*open*: whether the value prints `(1 2)` or `[1, 2]`). It adds like any list:
+`(1 2)` is a list; format prints it back as `(1 2)` <!-- open: whether the value prints `(1 2)` or `[1, 2]` -->. It adds like any list:
 `(1 2 3) + (4 5 6)` is `(1 2 3 4 5 6)`, element-wise is `.+`.
 
 Unlike in some other languages, tuples in Wap can be both mutable and immutable (constant final).
@@ -177,7 +177,7 @@ xs = [1 2]
 
 `a = []` and `b = {}` start empty, and Python's list and dict words work as aliases: `xs.pop(i)`, `xs.clear()`,
 `xs.extend(ys)`, `reversed(xs)`, `tuple(xs)`, `m.pop(k)`, `m.update(n)`, `m.setdefault(k, d)`
-(*not yet*, waiting for a pair type: `m.items()`, `dict.fromkeys(ks, v)`). `xs.index(x)` counts from 0 as in Python; wap's own `xs.index_of(x)` is the position, from 1.
+<!-- not yet, waiting for a pair type: `m.items()`, `dict.fromkeys(ks, v)` -->. `xs.index(x)` counts from 0 as in Python; wap's own `xs.index_of(x)` is the position, from 1.
 Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1/6)` 0.16̅.
 
 # Typed lists
@@ -190,7 +190,7 @@ person{
 ```
 means class person has an array of type number and and array of type address as [[field]]
 
-equivalent syntax (*planned:* `x = number[]` as an empty list and `list of numbers`, card list-type-forms):
+equivalent syntax <!-- planned: `x = number[]` as an empty list and `list of numbers`, card list-type-forms -->:
 ```text
 numbers x  // Wap style
 number[] x  // c style
@@ -226,8 +226,8 @@ person{
 }
 ```
 
+<!-- not yet: bare field names next to a fixed-length typed field (card bare-field-names) -->
 ```text
-# not yet: bare field names next to a fixed-length typed field (card bare-field-names)
 person{
     numbers
     addresses
@@ -236,8 +236,8 @@ person{
 ```
 
 Speakable syntax for list initialization:
+<!-- not yet: speakable fixed-length list init (card list-type-forms) -->
 ```text
-# not yet: speakable fixed-length list init (card list-type-forms)
     id of 8 numbers
     id is 8 numbers
     id as 8 numbers

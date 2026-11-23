@@ -8,7 +8,7 @@ map [1 2 3] {it*it} // a block using it is a one-parameter closure: [1 4 9]
 twice : it*2        // uncharged block; it is resolved where twice! runs
 twice = it*2        // a value, now: it is self or the last result
 ```
-*Planned:* `it` as the last result at the top level (card it-last-result); in a method it is self already.
+`It` is the last result at the top level <!-- planned, card it-last-result -->; in a method it is self already.
 
 `it` belongs to the innermost block: in a nested block it is that block's own parameter, as in Kotlin.
 

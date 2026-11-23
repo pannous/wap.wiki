@@ -3,8 +3,8 @@ A functor is a [higher order function](https://en.wikipedia.org/wiki/Higher-orde
 They can be [evaluated](evaluation) with () or !
 
 E.g. 
+<!-- not yet: map … on … and IF definitions (card functor-definitions) -->
 ```text
-# not yet: map … on … and IF definitions (card functor-definitions)
 map function on list := for each l in list: function!(l)
 map square on [1 2 3] == [1 4 9]
 

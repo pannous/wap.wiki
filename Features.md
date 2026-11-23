@@ -29,8 +29,8 @@ Exampes:
 Julia made the beginning with allowing \alpha in the console (repl), now this approach shall become universally available in language identifiers and template
 strings:
 
+<!-- not yet: \alpha entity names (written \:alpha now) (card entity-names) -->
 ```text
-# not yet: \alpha entity names (written \:alpha now) (card entity-names)
 \alpha = `4\beta+1`
 α=="4β+1"  #true
 \beta = \{aleph}a
@@ -55,8 +55,8 @@ Like in swift and julia, most unicode symbols can be used as operators or functi
 lets you define **prefix**, **infix** and **suffix** operators with precedence on the spot. Now we can define within the
 language, without bloating the parts o and compile:
 
+<!-- not yet: a declared precedence for the built-in ++ (card operator-precedence-declaration) -->
 ```text
-# not yet: a declared precedence for the built-in ++ (card operator-precedence-declaration)
 prefix operator ++ of a number reference n := increase n by one 
 operator ++ has precedence above operator *
 
@@ -68,8 +68,8 @@ language seem less ad hoc, but instead like lisp complex syntax arises from very
 One experimental feature (which may rose eyebrows and needs further investigation) is the automatic alignment of
 arguments:
 
+<!-- not yet: add as a function word (card add-word-positions) -->
 ```text
-# not yet: add as a function word (card add-word-positions)
 add 1 2
 1 add 2
 1 2 add
@@ -172,7 +172,7 @@ Difficult to implement and mention, but could bring performance boost in version
 
 ### online packages
 `use units` looks up package units in default packages, local packages and online resources like
-http://github.com/Warp/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention. *Planned* (card package-manager).
+http://github.com/Warp/units and other sources. Downloading, compilation, installation and caching will happen in the background and usually should not need user intervention. <!-- planned (card package-manager) -->
 The mapping of package names to versions and sources can of course be configured in [[package files]].
 
 

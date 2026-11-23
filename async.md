@@ -20,9 +20,9 @@ html=await job
 
 Here `await` makes sure the task is started (if it was paused) and waits for its value.
 (`!` after a method mutates in place and `x!` unwraps an optional, so `job!` is not await; a block runs by a call,
-`x()`, decision blocks-run-by-call.)
+`x()`.) <!-- decision blocks-run-by-call -->
 
-Real threads (wap, 2026-10-04, user decision; design in notes/threads.md): `go f(x)` runs f on its own thread, in a
+Real threads <!-- wap, 2026-10-04, user decision; design in notes/threads.md -->: `go f(x)` runs f on its own thread, in a
 fresh instance of the program, so two tasks overlap:
 
 ```wasp
@@ -48,10 +48,10 @@ await go apply(shout, "hey")
 ```
 
 Natively a task runs truly in parallel on its own thread, with no extra keyword. Only the JavaScript page runs tasks
-cooperatively (one at a time, switching where a task sleeps or waits) until it offers real threads (decision
-tasks-parallel, 2026-11-03). `task` and `thread` name the same type.
+cooperatively (one at a time, switching where a task sleeps or waits) until it offers real threads <!-- decision
+tasks-parallel, 2026-11-03 -->. `task` and `thread` name the same type.
 
-### Controlling a task (decided 2026-11-03)
+### Controlling a task <!-- decided 2026-11-03 -->
 
 | word | does | reading the job afterwards |
 |---|---|---|
@@ -96,8 +96,8 @@ x    # 7
 In the browser tasks run on Workers (the playground isolates itself for shared memory).
 
 Sharing a tree between tasks: you don't, you hand it over (pass a copy, return pieces, or let one owner task apply
-changes sent through a channel); only numbers are truly `shared`:
-[notes/sharing_between_tasks.md](https://github.com/pannous/warp/blob/main/notes/sharing_between_tasks.md).
+changes sent through a channel); only numbers are truly `shared`.
+<!-- notes/sharing_between_tasks.md -->
 
 ## Channels
 
@@ -114,10 +114,10 @@ for v in ch { total += v }     // 6: receives until the channel is closed and em
 unbuffered channels do. Sending on a closed channel is an error, and so is waiting when no task is left to send.
 `channel()` lives in one run; `channel "chat"` is the machine-wide channel of that name, with the same words.
 
-How it is built and where it goes next (isolates on real threads, the native port's steps, and green threads in
-WebAssembly: stack switching, JSPI, Asyncify): [notes/threads.md](https://github.com/pannous/warp/blob/main/notes/threads.md).
+<!-- How it is built and where it goes next (isolates on real threads, the native port's steps, and green threads in
+WebAssembly: stack switching, JSPI, Asyncify): notes/threads.md -->
 
-Shared arrays are the one thing tasks share (P44): `shared hits = int[1]` makes Ints every task reaches (`float[n]`
+Shared arrays are the one thing tasks share<!-- P44 -->: `shared hits = int[1]` makes Ints every task reaches (`float[n]`
 makes floats), `go count(hits)` passes the same array, and `hits#1 += 1` adds atomically:
 
 ```wasp
@@ -142,8 +142,7 @@ print("faster")
 ```
 
 prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`, `sleep 300ms`); a bare number counts seconds, with a warning that asks for the unit.
-`job = go { … }` names the task, `jobs.add(go { … })` collects tasks, and `shared n = 0` is a value every task shares
-(P106), as `shared xs = int[n]` shares an array.
+`job = go { … }` names the task, `jobs.add(go { … })` collects tasks, and `shared n = 0` is a value every task shares<!-- P106 -->, as `shared xs = int[n]` shares an array.
 `go for x in xs { … }` is a parallel for: each iteration runs as a task, and the loop ends once all of them did:
 
 ```wasp
@@ -152,13 +151,14 @@ go for x in [1, 2, 3, 4, 5] { total += x }
 total
 ```
 
-gives 15 (test/control/test_parallel_map.pairs.wap).
+gives 15. <!-- test/control/test_parallel_map.pairs.wap -->
 
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc.
-English handlers that name the callee (`once the download finishes`) are **not yet** wired without a prior `go download(...)` bound to a job; use `once job finishes:` / `on job.stop:` on a task value (see examples above):
+English handlers name the callee (`once the download finishes`):
+<!-- not yet wired without a prior `go download(...)` bound to a job; use `once job finishes:` / `on job.stop:` on a task value -->
 
+<!-- not yet: bare verb / English task name without an in-scope job (card once-english-task) -->
 ```text
-# not yet: bare verb / English task name without an in-scope job (card once-english-task)
 once the download finishes:  print "done!"
 once the download pauses:  print "holup!"
 on download.stop : print "cancelled"

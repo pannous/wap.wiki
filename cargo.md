@@ -41,4 +41,4 @@ no Rust at all. Any other crate is built on the first `use`, which needs cargo a
 and takes 10 to 60 seconds. Either way the crate loads at once after that, offline too.
 
 A crate whose API is only traits or generics (sha2) is refused with a message that says so.
-Not yet: picking a version in the `use` line, and the browser playground.
+<!-- not yet: picking a version in the `use` line, and the browser playground. -->

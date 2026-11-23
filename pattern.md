@@ -47,7 +47,7 @@ Only by patterns can we fully embrace our philosophy as code as data!
 Why is Wap the better Lisp? Because we have types and maps built in as first-class citizens!
 
 # holes
-In a pattern's body, the parts it names are holes, written as in [[rule]]s; any other word stands for itself (user 2026-11-17):
+In a pattern's body, the parts it names are holes, written as in [[rule]]s; any other word stands for itself: <!-- user 2026-11-17 -->
 
 ```
 pattern If = (If $condition: Node $then: Node $else: Node)   // the word If itself, then three holes

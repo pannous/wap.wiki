@@ -19,8 +19,8 @@ if yes { sum [1 2] } // 3
 
 ### Gap Feeding of missing arguments with locals
 
+<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
 ```text
-# not yet: parameters fed from same-named locals (card gap-feeding)
 to integrate a function from a to b ...
 from = 1
 to = 2

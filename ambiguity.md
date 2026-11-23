@@ -159,7 +159,7 @@ Because √ and ^ lack graphical [[grouping]] or closure in text, their usage is
 
 ```
 
-The default is that they are strongly [[binding]] (high precedence), but a warning shall be emitted! *Planned:* the warning (card root-power-warning).
+The default is that they are strongly [[binding]] (high precedence), but a warning shall be emitted! <!-- planned: the warning (card root-power-warning) -->
 
 ### [[similar]] operators
 

@@ -30,7 +30,7 @@ Notes are frequencies: `A4` is 440, `transpose(C4, 12) == C5`, `midi(A4)` is 69,
 
 ## Shaping the sound
 
-Settings are plain assignments; they hold for the sounds after them (samples/sound/synth.wap):
+Settings are plain assignments; they hold for the sounds after them <!-- samples/sound/synth.wap -->:
 
 ```wap
 use sound
@@ -45,7 +45,7 @@ melody([A3 C4 E4 A4], 1/2 beat)
 
 Filters (`lowpass`, `highpass`, `bandpass` with `resonance`), `vibrato`, `tremolo` and detuned unison voices are
 settings too. Effects run between the voices and the speaker: `distortion`, `delay_time` / `delay_feedback` /
-`delay_mix`, `reverb_mix`, all off by default (samples/sound/signal_graph.wap).
+`delay_mix`, `reverb_mix`, all off by default <!-- samples/sound/signal_graph.wap -->.
 
 ## Buses
 
@@ -63,7 +63,7 @@ Send a signal with `room(signal)` or `signal |> room` too: a bus is a callable i
 ## Timing and voices
 
 `at 2 beats play C4` places a sound on the program's timeline. `go { … }` is a voice of its own that starts where
-it stands and sounds along (samples/sound/voices.wap):
+it stands and sounds along <!-- samples/sound/voices.wap -->:
 
 ```wap
 use sound
@@ -84,7 +84,7 @@ same choices). A melody may also be written as text in Tidal's mini-notation, wh
 spreads over one bar: `~` a rest, `[ ]` a group in one step, `*2` twice in its step, `c4,e4,g4` a chord, `c5(3,8)`
 euclid, `<a b>` alternate, `c5?` maybe (`?0.3`), `_` holds the step before (`@3` stretches a step to three).
 `live_loop n { … }` repeats a block as its own voice; a named one (`live_loop bass 4 {…}`) can be awaited
-(samples/sound/sound_patterns.wap):
+ <!-- samples/sound/sound_patterns.wap -->:
 
 ```wap
 use sound
@@ -104,8 +104,8 @@ wait(sound)
 MIDI messages keep time like sounds: `midi_note(C4, 1/2 beat)` (pitch, duration, velocity, channel) sends its note
 when the sounds before it have played, and `at 3 beats midi_note(G4, 1 beat)` places one in the bar. Firefox asks for
 a site-permission add-on before Web MIDI; the playground explains a refusal and tries again once allowed.
-samples/sound/midi.wap. MIDI input, `midi_receive()`, is planned (card midi-receive): today it is an error natively and in
-the playground.
+<!-- samples/sound/midi.wap. MIDI input, `midi_receive()`, is planned (card midi-receive): today it is an error natively and in
+the playground. -->
 
 ## Spectrum
 

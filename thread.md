@@ -10,7 +10,7 @@ print await last or "no third"
 ```
 
 prints first, second, third. A task works on copies ([[task]]): only `shared` values (and shared arrays) are seen by
-every task (decision P106), so `done` is declared shared; `after` on a variable that is not shared is an error.
+every task <!-- decision P106 -->, so `done` is declared shared; `after` on a variable that is not shared is an error.
 `cancel last` stops the waiting task, and `await last or "no third"` then gives the fallback:
 
 ```wasp

@@ -40,6 +40,7 @@ x is Long       // yes
 `type Color < int` declares a subtype: a Color is an int (every int word, operator and int parameter takes it), an
 int fills a Color place, and Color may add or override words, its own printing:
 
+<!-- planned: `3 years is Age` (card age-type-duration) -->
 ```wap
 type Color < int
 format Color c as text := "color " + (c as int)
@@ -47,7 +48,7 @@ format Color c as text := "color " + (c as int)
 (5 as Color) + 1    // 6, a plain int
 3 is Color          // yes
 type Age < duration
-3 years is Age      // yes (planned: card age-type-duration)
+3 years is Age      // yes
 ```
 
 A list type too, a plural type word or a type phrase:
@@ -59,12 +60,12 @@ f([0x00, 0x61, 0x73, 0x6D])       // 4
 ```
 
 An alias is only another name. When the values are something of their own, say wasm code that prints and checks
-itself, declare a subtype: `type Code < list of byte` (planned: card subtype-of-phrase).
+itself, declare a subtype: `type Code < list of byte` <!-- planned: card subtype-of-phrase -->.
 
-The `alias` syntax of other aliases is planned too:
+<!-- planned: alias declarations (card alias-declaration) -->
+The `alias` syntax of other aliases:
 
 ```text
-# not yet: alias declarations (card alias-declaration)
 alias u32  => unsigned int
 alias i32u => u32
 ```
@@ -115,7 +116,7 @@ when to warn developers about the standard form and when not:
 4. convert all  log10 to log₁₀
 5. ignore this
 6. ignore all alias warnings for log₁₀
-Your choice will be stored in alias-preferences.wasp and can be edited any time. (*planned*, card alias-preferences) 
+Your choice will be stored in alias-preferences.wasp and can be edited any time. <!-- planned, card alias-preferences -->
 Your preferences it will still be normed to the Wap default standard alias when using git.
 "
 ```

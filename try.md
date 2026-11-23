@@ -10,7 +10,7 @@ Wap gives you
 try item = inventory[name] else invalidSelection
 ```
 When `inventory[name]` is missing, `item` is `invalidSelection`.
-Not yet (card error-gaps): a field of an Error, like `item.count` on a failed `item`, does not raise the Error.
+<!-- not yet (card error-gaps): a field of an Error, like `item.count` on a failed `item`, does not raise the Error. -->
 
 
 Instead of 
