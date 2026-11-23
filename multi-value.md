@@ -16,9 +16,9 @@ x, y = y, x             // several values on the right: all evaluated first, so 
 on every `return` and ends with one; a destructuring with the wrong number of names is an error
 (`x, y, z = divmod(17, 5)`: divmod returns 2 values, not 3). `a = 1, 2, 3` is a list; names before the `=` take the values apart.
 
-<!-- # multi-value allows riddence of [[smart-pointer]]s
+<!-- # multi-value allows riddence of smart pointers
 
-Multi-value is supported by modern [[wasm]] engines and makes many of the [[smart-pointer]] ideas **obsolete**!
+Multi-value is supported by modern [[wasm]] engines and makes many of the smart pointer ideas **obsolete**!
 
 Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. This might even become a
 compiler only feature, making (type,value) pairs completely straight-forward.
@@ -43,7 +43,7 @@ The following snippets are only valid under the new rules introduced in the mult
 <!-- # multi-value for typed returns and status / error propagation
 
 Functions can and do leave an extra value besides the return value:
-The return type [[smart-pointer]], containing the type of the return value if all goes right, or some indication of overflow, missing value or error if things don't go as planned (or if the return type was [[optional]]).
+The return type smart pointer, containing the type of the return value if all goes right, or some indication of overflow, missing value or error if things don't go as planned (or if the return type was [[optional]]).
 
 # multi-value return [[polymorphism]]
 
@@ -53,7 +53,7 @@ functions. Having the option to combine them is helpful.
 
 While the compiler could keep track of the matching types and erase them on emission, the type return is necessary in functions surfacing other components, especially 'main'. It could also be added as a custom meta section in wasm, or as part of function naming conventions like in c￼++. However since we already have a status channel for optionals and errors we can use the 32 bits of this return status to include the type at all times.
 
-# multi-value for riddence of [[smart-pointer]]s
+# multi-value for riddence of smart pointers
 
 smart pointers can now be split int TypedValue(int32 i64) at all times, making them obsolete!
 In fact the pair (int32 i64) is always easy to read as in the Wap [[ABI]]

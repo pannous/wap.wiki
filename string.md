@@ -11,21 +11,21 @@ print length of text in chars
 print count codepoints in text
 ```
 
-`size`, `length`, `count` and `#` are identical and default to graphemes (`size "👍🏽"` → 1);
+`size`, `length`, `count` and `#` are identical and count code points (`size "👍🏽"` → 2, a thumb and its skin tone);
 bytes are named: `text.bytes`, `byte_size(text)` <!-- decision P40; `byte count of text` was dropped, rust-cleanup-drops -->.
 
-A char is short for character, and a character is a grapheme: a letter with its marks, not a code point.
+A [[char]] is a code point; `t.graphemes` lists the graphemes, the characters as a reader sees them, a letter with its marks:
 ```wap
 s = "שָלוֹם"
-count s            // 4 characters
-count s.codepoints // 6 code points: each letter's vowel point is one more
+count s            // 6 code points: each letter's vowel point is one more
+count s.graphemes  // 4 graphemes
 ```
 
 ### iteration
 
 One can similarly iterate over a strings bytes chars graphemes and codepoint as such:
 
-`for x in text: ...` an untyped x is each character (grapheme), otherwise name the unit:
+`for x in text: ...` an untyped x is each character (code point), otherwise name the unit:
 
 ```wap
 n = 0
@@ -65,10 +65,9 @@ with the following [[dispatch]]
 that's it because `for` loops over any list
 (here returned by [[plural]] aware [[property]] [[selection]] 'in')
 
-# Full unicode support ... not
-Unicode data is ~1 MB. It's needed to implement all the unicode-aware string functions like strings.EqualFold()
-
-We may get away with some smart workarounds that cover 99.99 % of the use cases
+# Full Unicode support
+The text words know all of Unicode: `upper "straße"` is "STRASSE". The Unicode tables (about 1 MB) are linked into a
+program only when it uses a word that needs them.
 
 ## templates interpolation
 template string are those which contain dynamic content which can be evaluated ad hoc or later.
@@ -83,9 +82,8 @@ In `sql "…"` and `sh "…"` templates `$name` and `${expr}` are parameters, ne
 Whether a string is a template is checked at construction together with the length at no additional costs.
 Since unicode offers multiple quotation brackets some of them can be used for special templating behavior.
 
-To avoid accidental interpolation use single quotes '$100' or special quotes “no $interpolation"
-⚠️ $0 is a special keyword to access the first argument in functions (same for $1 … )
-⚠️ TODO also use in interpolation? Conflict with zero dollars!
+To avoid accidental interpolation use single quotes '$100' or special quotes “no $interpolation”
+<!-- dropped: `$0`, `$1` … as names of a function's arguments; `it` and named parameters do that -->
 
 ## Reading a text step by step: Cursor
 

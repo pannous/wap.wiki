@@ -34,7 +34,7 @@ All non-primitive functions which take or return the univeral [[type]] [[node]],
 the following calling convention:
 
 When multi-value is available, everything gets passed as a pair of ( [[Value]], [[Type]] )
-When multi-value is not available, everything gets passed as a [[smart-pointer]].
+When multi-value is not available, everything gets passed as a smart pointer.
 See source code for details.
 
 # Canonical ABI
@@ -53,7 +53,7 @@ i64 is always the value, now matter what.
 
 Since our ValueType is different from the wasm-internal Valtype (int32 = 0x7f …), we can still use a sprinkle of magic
 on them and treat them
-as [[smart-pointer]]s. Another rationale for using i32 as pointers and i64 as numbers/values is that 99.9% percent of
+as smart pointers. Another rationale for using i32 as pointers and i64 as numbers/values is that 99.9% percent of
 functions handle types other than int32.
 
 The value can still be a pointer (if the type indicates so), but it shouldn't be a 64bit smart-pointer as there is simply no need for them.

@@ -30,4 +30,4 @@ How does our automatic [[broadcasting]] correspond to automatic lifting and (un)
 
 Can the [[pipe]] operator be the universal monad operator '>>=' of haskell ? -->
 
-See [[smart-pointer]]s on how to implement [[optional]]s efficiently.
+<!-- implementing optionals efficiently: notes/smart-pointers.md -->
