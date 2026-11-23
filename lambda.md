@@ -3,9 +3,9 @@ lambda see [[closure]]s
 The javascript closures notation x => x*x is beautiful but a bit hard to type  
 `square = x :: x*x`
  
-`square x := x*x` only makes sense for named functions
+`to square x := x*x` only makes sense for named functions
 
-## Runs today (wap)
+## Lambdas
 
 A lambda's parameters may declare their types; a function value picked from a list is called where it is picked:
 
