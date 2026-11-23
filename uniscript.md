@@ -1,4 +1,6 @@
 # Uniscript
+
+The uniscript package (`use uniscript`). wap's own backslash names, such as `\infinity`, are on [[unicode]].
   
 Uniscript is a human readable and editable unicode encoding format which only uses ASCII characters to describe code   points.  
   
