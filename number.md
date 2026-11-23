@@ -2,8 +2,8 @@ Number is an abstract type in Wap.
 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 
-as well as primitive/internal types [[bool]], [[byte]] (unsigned int8), int32, i64 (always signed), [[leb128]]
-and [[smart pointers]] : [[int28]] and [[int60]]
+as well as primitive types [[bool]], [[byte]] (unsigned int8), int32 and i64 (always signed)
+<!-- internal: [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]] -->
 
 The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting,
 up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can
@@ -11,9 +11,9 @@ unknowingly accept an int8 and return a bignum pointer if their calculation grow
 all they need is number as parameter or variable type. Or no type at all if they rely on [[type inference]]
 
 Number is usually the only type users should care about:
-`fibonacci number = if number<2 : 0 else fibonacci(number - 1) + fibonacci it - 2`
+`to fibonacci number: if number < 2 then 0 else fibonacci(number - 1) + fibonacci(number - 2)`
 
-They can even is_declared the number type if they want to let the [[auto-type]] compiler figure the signatures out
+They can even omit the number type if they want to let the [[auto-type]] compiler figure the signatures out
 `fib := if it<2 : 0 else fib(it-1) + fib it - 2`
 
 Only in specific situations, when accessing other APIs or system calls should specific types become relevant.
@@ -26,7 +26,7 @@ Decimals and divisions are exact: `0.1 + 0.2 == 0.3` is true, `1/3 + 1/3` is `2/
 comes only from a float source: `sin` and the other transcendental functions, `sqrt` of a non-square, fractional powers,
 host values (mouse, time, audio), `as float`, the suffix `f` (`1.0f`) and e-notation (`1.5e-7`). An exact number meeting a
 float gives a float (`0.1f + 0.2` is 0.30000000000000004); compare floats with `≈`, `==` on them warns.
-<!-- Decision exact-decimals, 2026-10-10. -->
+
 
 A repeating decimal is written with an overline on its period (U+0305 after each repeating digit) and is the exact
 ratio: `0.3̅ * 3` is 1, and `1/3 as decimal` writes `0.3̅`. `0.(3)` is no repeating decimal.
@@ -48,9 +48,9 @@ work like `round(x)` and `sqrt x`. A field of that name wins: `{"round":7}.round
 
 # Upcasting
 
-Upcasting always works and downcasting may is_declared a warning.
+Upcasting always works and downcasting may give a warning.
 
-int28 supports automatic upgrading to int60 in case of overflows.
+<!-- int28 supports automatic upgrading to int60 in case of overflows.
 
 
 JavaScript Numbers are doubles, that is, 64-bit floating-point values. Such a value can contain any 32-bit integer with
@@ -63,7 +63,7 @@ BigUint64Array In this way javascript BigInts are supported by all common deskto
 
 (unsigned) int16 (previously known as ‘word’) might be added for DOS legacy later.
 
-Internally numbers are always assigned to the smallest type for efficiency: i32*i32=>i64 without overflow check.
+Internally numbers are always assigned to the smallest type for efficiency: i32*i32=>i64 without overflow check. -->
 
 
 ### implicit multiplication
@@ -79,19 +79,18 @@ we have a problem with [[significant whitespace]] though:
 ```
 as defined by commaless [[list]] semantics
 
-so spaced, `3 x` stays the list; only a unit multiplies when spaced (`5 m` is 5m, with a hint to write `5m`), decisions #3.
+so spaced, `3 x` stays the list; only a unit multiplies when spaced (`5 m` is 5m, with a hint to write `5m`).
 
 since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:
 ```
 3km+10m == 3010 meters
 ```
 
-### plate numbers
+<!-- ### plate numbers
 
 Special user types such as `phone number` and `License plate number` should be of no conflict to the built-in abstract type.
 
-this would be hard to achieve and currently the easiest workaround is to drop the number word in those cases or hyphen it
-
+this would be hard to achieve and currently the easiest workaround is to drop the number word in those cases or hyphen it -->
 
 # Whole numbers, rounding and division
 
@@ -115,5 +114,5 @@ spread justifies, two significant digits of the ± part: `(6.0m ± 0.3m) * (2.0m
 13.860000000000001. A comparison of two ± values answers only when it is certain.
 
 A glyph number `3½`, `2¾`, `½`, `-1¼` is one numeral shown as a decimal (3.5, 2.75, 0.5, -1.25). An exact quotient
-whose decimal never ends shows its period overlined, `real x = 2; x / 3` is 0.6̅; terminating quotients stay plain
+whose decimal never ends shows its period overlined, `x: real = 2; x / 3` is 0.6̅; terminating quotients stay plain
 decimals.
