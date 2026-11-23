@@ -32,7 +32,7 @@ data entries `key: value`, or a [[block]] of statements ([[charged]] sections 4 
 
 A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and inside `data` a word on its own is a
 [[symbol]] (`colors = data [red green blue]`). In plain code a word nothing defines is refused: write `"red"` or
-`Color.red`.
+`Color.red`. A parameter typed `data` takes its argument the same way ([[dsl]]).
 <!-- dropped: `!` on data running it as code -->
 
 `parse` turns a text into such data, the same Node that `data (…)` gives, and the [[node]] words read it:
