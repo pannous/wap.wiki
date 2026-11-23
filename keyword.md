@@ -55,8 +55,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 | return | | leave a function with a value | `def f(x) { return x + 1 }; f(1)` → `2` |
 | break | | leave a loop | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |
 | continue | | next round of a loop | `s = 0; for i in 1..4 { if i == 2 { continue }; s += i }; s` → `4` |
-| def | define, function, func | define a function | `def f(x) { x * 2 }; f(4)` → `8` |
-| fun | | define a function | `fun g(x) := x * 3; g(2)` → `6` |
+| def | define, func, fun | define a function | `def f(x) { x * 2 }; f(4)` → `8`; `fun g(x) := x * 3; g(2)` → `6` |
 | class | struct | declare a type | `class Point { x: int; y: int }; Point(1, 2).y` → `2` |
 | var | | a variable | `var x = 1; x = 2; x` → `2` |
 | let | | an immutable variable (var changes) | `let y = 5; y` → `5` |
@@ -302,6 +301,6 @@ None at the moment: every word above parses. A word that a table in wap's source
 belongs here (and on the to-do board), not in the tables above. -->
 
 <!-- dropped: the keywords undo (the variable's previous value: `x = 1; x = 2; undo x; x` → `1`) and redo (take back an undo) -->
-<!-- dropped: the trailing `if`, `while` and `unless` after a statement, `n = 0; n += 5 if 1 > 2; n` → `0`, `x = 0; x += 1 while x < 3; x` → `3`, `x = 3; x unless x > 5` → `3` (an edge case); `fn` as an alias of fun (fn is the type word); | yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |; | lambda | | an anonymous function (Python) | `f = lambda x: x * 2; f(3)` → `6` |; the static example `static k = 3; k` → `3`; | slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |; | even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` | -->
+<!-- dropped: the trailing `if`, `while` and `unless` after a statement, `n = 0; n += 5 if 1 > 2; n` → `0`, `x = 0; x += 1 while x < 3; x` → `3`, `x = 3; x unless x > 5` → `3` (an edge case); `fn` as an alias of fun (fn is the type word); `function` as a definition word (function is the type word); | yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |; | lambda | | an anonymous function (Python) | `f = lambda x: x * 2; f(3)` → `6` |; the static example `static k = 3; k` → `3`; | slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |; | even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` | -->
 
 A parameter typed `phrase` takes its argument unparsed, as text: see [[dsl]].

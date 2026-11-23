@@ -1,6 +1,6 @@
 Functions can be defined in the following natural ways:
 ```
-function square (n: number){ n*n }
+def square(n: number) { n*n }
 to square a number: return it * it
 square(n)=n*n
 square:=it*it
