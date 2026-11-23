@@ -57,7 +57,7 @@ also see ‖…‖ norm, floor and ceiling operators
 
 A dot product is `dot(x, y)`.
 
-All functions automatically consume lists via auto [[broadcasting]] (*not yet*: `it` as the parameter):
+All functions automatically consume lists via auto [[broadcasting]] (*not yet*: a list given to a function of a number):
 ```wasp
 square:=it*it
 square([1 2 3]) == [1 4 9]
@@ -98,7 +98,7 @@ t=(1 2, 3 4; 5 6, 7 8)
 ```
 
 Spaced values are a list: `v=1 2 3` is `[1 2 3]`, and so is a line of its own like `1+1 2+2`.
-A space before a glued sign starts a new item there too: `v = 5 -2` is the list `[5, -2]`; `5 - 2` and `5-2` subtract (*not yet*).
+A space before a glued sign starts a new item there too: `v = 5 -2` is the list `[5, -2]`; `5 - 2` and `5-2` subtract.
 Unbracketed `v=1,2,3` asks whether it is a list or separate statements; use `v=[1,2,3]`.
 
 Because space, comma, semicolon and Newline have decreasing [[binding]], they can be used to form arrays, matrices,
