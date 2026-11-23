@@ -1,12 +1,4 @@
-The [[all]] keyword takes a [[block]] making it a [[functor]] similar to [[map]]:
-`all files{ delete it }`
-
-If no block is given, then
-
-The `all` keyword is a destructor, splicing a list into its items.
-
-It is usually not needed: 
-
+<!-- dropped (user via the interviewer): `all files{ delete it }` as a block functor, and `all` as a destructor splicing a list; broadcasting and `...` cover them -->
 All functions are automatically [[broadcasting]] on lists and pair values:
 <!-- dropped: run `…` shell commands
 ```text
@@ -19,8 +11,6 @@ delete file = run `rm $file.name`
 delete files in ls /   # 🧐
 ```
 -->
-
-In some cases the destructor `all` can differentiate between function signatures:
 
 <!-- dropped: printf, print dispatching on a list
 ```text
