@@ -25,9 +25,10 @@ mustache("{{#items}}- {{.}}\n{{/items}}", {items: ["milk", "eggs"]})
 ```
 
 ```wap
-mustache("{{^items}}nothing to buy{{/items}}", {items: []})
+items: list<text> = []
+mustache("{{^items}}nothing to buy{{/items}}", {items: items})
 ```
-→ `nothing to buy` (**not yet**: the empty list `[]` as a context's value is refused, its item type unknown)
+→ `nothing to buy` (an empty list says its item type: a bare `[]` meeting the context is refused)
 
 ```wap
 mustache("{{x}} vs {{{x}}}", {x: "<b>"})
