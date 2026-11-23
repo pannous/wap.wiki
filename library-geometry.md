@@ -35,4 +35,4 @@ segment_intersection([0, 0], [4, 4], [0, 4], [4, 0])
 ```
 → `[2, 2]`
 
-Source: [lib/geometry.wap](https://github.com/pannous/warp/blob/main/lib/geometry.warp). Back to the [[library reference|library-reference]].
+Source: [lib/geometry.wap](https://github.com/pannous/wap/blob/main/lib/geometry.wap). Back to the [[library reference|library-reference]].
