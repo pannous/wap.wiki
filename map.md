@@ -48,6 +48,8 @@ The following should construct an empty map of the default type:
 a:map = {}
 a = {}
 ```
+Both hold the keys and values their uses give: after `a["key"] = 1` either is a `map<text, int>`; `xs: list = []`
+is a list its uses settle the same way.
 
 ## map functor
 
