@@ -18,7 +18,7 @@ for quake in quakes(4.5).take(3) { print quake.title }   // the day's quakes, th
 
 - `feed.next()` gives the next event, ø once a feed ends; `feed.take(n)` the next n as a list. A feed of the live
   world waits for its events: `take(n)` returns once n came.
-- A source module extends one of three kinds (lib/feeds.wap): `Streamed` (server-sent events), `Polled` (items asked
+- A source module extends one of three kinds: `Streamed` (server-sent events), `Polled` (items asked
   again each period, each given once) and `Changes` (a value asked again, given when it changes).
 - `fetch(url, headers)` sends headers with a GET, as `post(url, body, headers)` does with a POST.
 
