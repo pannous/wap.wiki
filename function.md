@@ -139,7 +139,7 @@ This is a convention, not enforced.
   `move 1 from: 2 to: 3`.
 - A declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list.
 - `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
-- Parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
+- After `to` at the start of a line a definition head needs no parentheses: `to square x := x*x`, `to add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor(2.5)` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
 - Arguments need no commas, `f 1 2`; a list written alone where no definition takes one argument gives its items as
