@@ -140,11 +140,10 @@ The standard library module file <!-- notes/stdlib.md section 7 -->: `use file`,
 
 ## json
 
-The standard library module json <!-- notes/stdlib.md section 7 -->: `use json`. Wap data is a superset of JSON; the adapter std_pure parses and writes it (serde_json natively, JSON.parse / JSON.stringify in the browser); parse reads JSON5 too (comments, single quotes, trailing commas, bare keys), and `json(t)` is json.parse(t) without `use json`
+The standard library module json: `use json`. parse_json(t), also `json.parse t`, reads JSON and JSON5 (comments, single quotes, trailing commas, bare keys, +1 and .5); to_json(x), also `x.json`, writes it compactly.
 
-- `parse_json(text:any)`
-- `to_json(value:any)`
-- `to_json_of_classes(value:any, classes:any)`: to_json in a program with classes (class_methods lower_json_classes): an instance is its fields
+- `parse_json(source: text)`
+- `to_json(value: any)`
 
 ## os
 
