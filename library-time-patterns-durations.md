@@ -39,4 +39,4 @@ relative_time(0, 7200000)
 ```
 → `2 hours ago`
 
-Source: [lib/time.wap](https://github.com/pannous/warp/blob/main/lib/time.warp). Back to the [[library reference|library-reference]].
+Source: [lib/time.wap](https://github.com/pannous/wap/blob/main/lib/time.wap). Back to the [[library reference|library-reference]].
