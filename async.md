@@ -25,7 +25,7 @@ fresh instance of the program, so two tasks overlap:
 f(ms) := { sleep(ms); ms }
 a = go f(200)
 b = go f(200)
-await a + await b
+await(a) + await(b)
 ```
 
 A task can also stand for its value (`a + b`), but then the program waits there without saying so: wap warns
@@ -40,7 +40,7 @@ capture) cross:<!-- an exact number beyond the 63-bit integers (a ratio like `1.
 ```wasp
 shout = s => s + "!"
 apply(g, v) := g(v)
-await go apply(shout, "hey")
+await(go(apply(shout, "hey")))
 ```
 
 A task runs truly in parallel on its own thread, with no extra keyword.<!-- Only the JavaScript page runs tasks
@@ -61,7 +61,7 @@ tasks-parallel, 2026-11-03 --> `task` and `thread` name the same type.
 - `end` has no default because neither reading can be undone: cancel loses the work, finish may never return.
 - Cancelling a task that already finished changes nothing: it keeps its value. Only an unfinished task reads
   `job was cancelled`.
-- A task put into a place typed as a value is awaited in between: `n: int = go f(3)` is `n: int = await go f(3)`,
+- A task put into a place typed as a value is awaited in between: `n: int = go f(3)` is `n: int = await(go(f(3)))`,
   also for a value-typed parameter, a value-typed return, and a program's final value. An untyped place or one typed
   `task`/`thread` keeps the task: `job = go f(3)`, `job: task = go f(3)`.
 
@@ -138,7 +138,7 @@ print("faster")
 ```
 
 prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`, `sleep 300ms`); a bare number counts seconds, with a warning that asks for the unit.
-`job = go { … }` names the task, `jobs.add(go { … })` collects tasks, and `shared n = 0` is a value every task shares<!-- P106 -->, as `shared xs = int[n]` shares an array.
+`job = go { … }` names the task, `jobs.add(go({ … }))` collects tasks, and `shared n = 0` is a value every task shares<!-- P106 -->, as `shared xs = int[n]` shares an array.
 `go for x in xs { … }` is a parallel for: each iteration runs as a task, and the loop ends once all of them did:
 
 ```wasp
