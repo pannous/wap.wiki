@@ -126,7 +126,9 @@ This is a convention, not enforced.
   argument: `g 2 {1}` calls `g(n: int, block)` as `repeats` is called (*not yet*).
 - A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`; *not yet* over a list of functions, `fs[0](3)`.
 - `function add` and `&add` refer to a function without calling it; in a list or text it shows as its name, `f.name`
-  is its name, `type(sqrt)` its signature. `[1.7, 2.2].map(floor)` passes a builtin; *not yet*: `g: (float) -> int = floor`. A bare `g := floor` is refused:
+  is its name, `type(sqrt)` its signature. A function is a value wherever a call of it with the wanted arguments would
+  be: `is_long(value: any)` serves where `(text) -> bool` is wanted, `twice(x: float)` where `(int) -> float` is.
+  `[1.7, 2.2].map(floor)` passes a builtin; *not yet*: `g: (float) -> int = floor`. A bare `g := floor` is refused:
   nothing says which floor.
 - `x | f | g` pipes, as `x |> f |> g` (`2.0 | square | sqrt` is 2; *not yet* from an int, `2 | square | sqrt`), while `|` and `&` of two whole
   numbers combine bits (`5 | 3` is 7).
