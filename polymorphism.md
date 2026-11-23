@@ -46,8 +46,8 @@ wins:
 5. the library word of the value's built-in type: `xs.first`, `x.round`
 6. otherwise the error that the word is undefined
 
-A program's definition shadows only its own number of arguments: `first(x) := x * 2; first([5,6,7], 2)` is still the
-library's `[5, 6]`.
+<!-- dropped: a program's definition shadowing a library word at its own number of arguments, `first(x) := x * 2;
+first([5,6,7], 2)`; a program overloads a library word only for a type it defines ([[function]]) -->
 
 
 ### return type polymorphism
@@ -58,10 +58,10 @@ A function can have variants that differ only in what they return; the type the 
 ```wap
 class pdf{body}
 class docx{body}
-render(text t) as pdf  := pdf("%PDF " + t)
-render(text t) as docx := docx("<w:t>" + t)
+render(t: text) as pdf  := pdf("%PDF " + t)
+render(t: text) as docx := docx("<w:t>" + t)
 x = (render "hello") as pdf
-docx example = render "hello MS"
+example: docx = render "hello MS"
 ```
 `as pdf`, a declared variable type, a parameter's type or a declared result is the expected type. Without one, wap
 takes the variant that declares no result, if there is one; else the call is refused: "render has several results (pdf,

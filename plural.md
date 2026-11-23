@@ -1,9 +1,10 @@
-Wap is plural aware: `for word in text` walks the words of a text, `for line in text` its lines; any other name walks
-its characters.
+`for word in text.words` walks the words of a text, `for line in text.lines` its lines; a text itself walks its
+characters.
 ```
 text="hi you"
-for word in text: print it
+for word in text.words { print word }
 ```
+<!-- dropped: the loop name choosing what a text walks, `for word in text` walking words -->
 
 A singular name (`each friend`) walks the list of its plural (`friends`), and `words of text` calls `words` (module text).
 ```wap

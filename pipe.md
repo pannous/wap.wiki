@@ -28,17 +28,8 @@ If the result is a [[multi-value]] or list, naturally it will be passed as list 
 
 The argument to such composed function can appear on the left or right side:
 ` x|f|g := g(f(x))` 
-` f|g x := g(f(x))` 
-` x (f|g) := g(f(x))` 
 ` (f|g)(x) := g(f(x))` 
-
-Pipe sigils '|' and '&' have very similar semantics:
-` (a|b)(c) := b(a(c))` 
-` (a&b)(c) := b(a(c))`
-
-While natural for English speakers and beginners, the following syntax is likely unfamiliar for long time programmers:
-
-`square & print 2 == print(square(2))`
+<!-- dropped: `f|g x` and `x (f|g)`, a spaced call after a composition, and `&` as a second pipe: `(a&b)(c)`, `square & print 2` -->
 
 Unfortunately the Natural Language representations of such command chaining is a bit tricky and uses often ambiguous operator 'and' 'comma' and 'then￼':
 
@@ -54,6 +45,7 @@ It doesn't help that there is some ambiguity confusion about natural language an
 
 See [[monad]] for abstract handling of optional types and extensions.
 
+<!--
 Todo: Conceptually clarify potential identity, similarities and differences between `dot et pipe . & |` vs
 and/or/then/after/before function composition.
 
@@ -68,3 +60,4 @@ The pipe operator can be understood to mirror the order of arguments to a functi
 # todo right side application
 
 would (x)f ever be valid syntax? would it be equivalent to f(x)? would it be desirable? 
+-->
