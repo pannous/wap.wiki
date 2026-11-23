@@ -14,7 +14,7 @@ function types, `(int) -> int`.
 
 `map [1 2 3] {it*it}` passes a block; `map [1 2 3] it*it` would evaluate `it*it` on the spot ([[charged]]).
 
-<!-- dropped (user 2026-11-23): `->` lambdas `(x y) -> x+y`, Ruby's `|x,y| {x+y}`, the backslash `\x x*x`, and the
+<!-- dropped: `->` lambdas `(x y) -> x+y`, Ruby's `|x,y| {x+y}`, the backslash `\x x*x`, and the
 alternative-notation brainstorm:
 Todo: is a closure bound to a [[variable]] identical to a function?
 

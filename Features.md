@@ -33,7 +33,7 @@ strings:
 \:alpha = `4\:beta+1`
 α=="4β+1"  #true
 ```
-<!-- dropped (user 2026-11-23): \alpha entity names beside \:alpha (card entity-names); \beta = \{aleph}a -->
+<!-- dropped: \alpha entity names beside \:alpha; \beta = \{aleph}a -->
 
 The map of unicode names to code points is extensive (adding custom names available) but can be omitted in compiled
 backends: It is mostly sufficient to handle those in the fronend.
@@ -63,11 +63,11 @@ operator ++ has precedence above operator *
 This is very important and central to the language as making operator precedence a first class citizen makes much of the
 language seem less ad hoc, but instead like lisp complex syntax arises from very simple _first principles_.
 
-<!-- dropped (user 2026-11-23):
+<!-- dropped:
 One experimental feature (which may rose eyebrows and needs further investigation) is the automatic alignment of
 arguments:
 
-one word in three positions (card add-word-positions): add 1 2, 1 add 2, 1 2 add
+one word in three positions: add 1 2, 1 add 2, 1 2 add
 
 Can all be resolved to add(1,2)? The big question is: under which circumstances and with which rules can we allow such
 an agnostic application of operators without creating a mess? One simple case is If there is only one operator involved.

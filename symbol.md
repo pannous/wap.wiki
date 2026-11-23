@@ -43,7 +43,7 @@ All words on the left hand side of [[assignment]]s are treated as [[symbol]]s:
 
 What is the point of providing arguments, when unbound external symbols are resolved
 
-<!-- dropped (interviewer OK 2026-11-23): not yet: parameters fed from same-named locals (card gap-feeding)
+<!-- dropped: parameters fed from same-named locals
 ```text
 x y z := y*y+u
 x(y=2,u=3) # 7

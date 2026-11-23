@@ -38,7 +38,7 @@ class Contact {
  address: Address
 }
 ```
-<!-- dropped (user 2026-11-23): untyped fields whose type is inferred from their name (`email?` as an Email), and the
+<!-- dropped: untyped fields whose type is inferred from their name (`email?` as an Email), and the
 nested `address { street city zip? }` -->
 
 For further reading scroll up and search or expand the **pages** section on the right

@@ -73,7 +73,7 @@ class contact {
 
 Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email
 
-Usually if fields of the same type occur more than once there are natural distinguishing aspects: <!-- dropped (interviewer OK 2026-11-23): planned, card multi-word-fields
+Usually if fields of the same type occur more than once there are natural distinguishing aspects: <!-- dropped:
 ```text
 class full name{
     first name

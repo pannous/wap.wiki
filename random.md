@@ -1,7 +1,7 @@
 
 The opposite of **[[pure]]** [[function]]s are [[input]], [[output]], [[io]] and [[random]] functions.
 
-<!-- dropped (interviewer OK 2026-11-23): planned: these predicates (card purity-predicates)
+<!-- dropped: these predicates
 ```text
 time := now
 time.input? true # reads time from system

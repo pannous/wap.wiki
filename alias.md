@@ -62,7 +62,7 @@ f([0x00, 0x61, 0x73, 0x6D])       // 4
 An alias is only another name. When the values are something of their own, say wasm code that prints and checks
 itself, declare a subtype: `type Code < list of byte` <!-- planned: card subtype-of-phrase -->.
 
-<!-- dropped (user 2026-11-23): alias declarations (card alias-declaration)
+<!-- dropped: alias declarations
 The `alias` syntax of other aliases:
     alias u32  => unsigned int
     alias i32u => u32
@@ -104,7 +104,7 @@ Ugly workaround: `(export "_alias_log₁₀__log10")`
 
 # Todo how to norm?
 
-<!-- dropped (user 2026-11-23): the alias-preferences file
+<!-- dropped: the alias-preferences file
 when to warn developers about the standard form and when not:
 
 ```text
@@ -115,7 +115,7 @@ when to warn developers about the standard form and when not:
 4. convert all  log10 to log₁₀
 5. ignore this
 6. ignore all alias warnings for log₁₀
-Your choice will be stored in alias-preferences.wasp and can be edited any time. (card alias-preferences)
+Your choice will be stored in alias-preferences.wasp and can be edited any time.
 Your preferences it will still be normed to the Wap default standard alias when using git.
 "
 ```

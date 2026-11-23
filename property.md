@@ -2,7 +2,7 @@ A property is a [[field]] with get and set methods.
 
 Because functions in Wap can be invoked without parenthesis, 
 properties, fields and functions are opaque to the developer, allowing for refactoring and ABI changes without breaking compatibility. Getter functions do not need a special keyword:
-<!-- dropped (interviewer OK 2026-11-23): planned: the `get` form (card property-get)
+<!-- dropped: the `get` form
 ```text
 person{ age:{date - 1996} } // is the same as
 person{ age:get{date - 1996} }

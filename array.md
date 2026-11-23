@@ -5,7 +5,7 @@ Vectors are (numerical) lists of fixed type and fixed length.
 ```
 xs = int[10]   // ten zeros
 ```
-<!-- dropped (user 2026-11-23), and the `linear` word: `x:int[10]`, `y:char[20]` declared without a value, `z:person[]` -->
+<!-- dropped, and the `linear` word: `x:int[10]`, `y:char[20]` declared without a value, `z:person[]` -->
 
 Note that in Wap, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
 

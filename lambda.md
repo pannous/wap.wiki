@@ -1,7 +1,7 @@
 lambda see [[closure]]s
 
 The javascript closures notation x => x*x is beautiful but a bit hard to type: `{it*it}` is the short form.
-<!-- dropped (interviewer OK 2026-11-23): the `::` lambda, `square = x :: x*x` -->
+<!-- dropped: the `::` lambda, `square = x :: x*x` -->
  
 `to square x := x*x` only makes sense for named functions
 

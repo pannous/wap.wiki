@@ -68,7 +68,7 @@ Immutable lists are equivalent to **tuples** in other languages and are declared
 ```text
 const b=(1,2,3)
 ```
-<!-- dropped (user 2026-11-23): `immutable a=(1,2,3)` and `tuple c(1,2,3)` beside const (card immutable-tuple) -->
+<!-- dropped: `immutable a=(1,2,3)` and `tuple c(1,2,3)` beside const -->
 
 # self mutation
 

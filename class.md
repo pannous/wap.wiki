@@ -8,7 +8,7 @@ class Contact {
  address: Address
 }
 ```
-<!-- dropped (user 2026-11-23): untyped fields whose type is inferred from their name (`email?` as an Email), and the
+<!-- dropped: untyped fields whose type is inferred from their name (`email?` as an Email), and the
 nested `address { street city zip? }` -->
 
 An instance built by position reads by position too, its fields in the order the class declares them:
@@ -30,7 +30,7 @@ ann.family      // "Lee"
 ```
 
 The spaced words name the class wherever it is used, also as a parameter type (`to greet a full name: …`).
-Fields can be named by several words, `first name` and `last name` <!-- dropped (interviewer OK 2026-11-23): planned, card multi-word-fields -->.
+Fields can be named by several words, `first name` and `last name` <!-- dropped -->.
 
 ## Defaults, receivers and inheritance
 

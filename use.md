@@ -2,7 +2,7 @@
 
 `use` brings in a module: a library (`use math`), a wap file (`use "helpers.wap"`), or a compiled wasm module or
 component (`use "m.wasm"`). `import` and `require` are other spellings of `use`, with a note naming `use`.
-<!-- dropped (user 2026-11-23): `include`, which inserted a file's text in place; one module mechanism remains -->
+<!-- dropped: `include`, which inserted a file's text in place; one module mechanism remains -->
 
 ## Library folders
 
@@ -46,7 +46,7 @@ unless both definitions are identical; `a.twice(3)` picks module a's word. A var
 
 ## folder, package and project scope
 
-Other files are visible only on request (user, 2026-10-03; an automatic folder scope was tried and revised the same day):
+Other files are visible only on request:
 
 ```wasp
 use folder    // every .wasp / .wap file in the folder of this file

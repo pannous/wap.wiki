@@ -46,7 +46,7 @@ One needs to distinguish between changing the reference and changing the value o
 
 In Wap this might be achieved with special keywords `reference` or `value` or `inout`:
 
-<!-- dropped (interviewer OK 2026-11-23): planned: card reference-value-of
+<!-- dropped:
 ```text
 peter=person#2
 peter=person#3 // changing reference

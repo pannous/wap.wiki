@@ -25,7 +25,7 @@ Same with `of` `from`
 
 Ruby's form works too, with a hint naming the braces: `for x in 0..3; print x; end` is `for x in 0..3 { print x }`.
 
-<!-- hidden (user 2026-11-23), speculative loop filters by type, condition or pattern:
+<!-- hidden, speculative loop filters by type, condition or pattern:
 # for [[TYPE]] in …
 
 Interesting: structurally [[type]]-[[matching]] for [[condition]]

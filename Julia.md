@@ -25,7 +25,7 @@ address = {street: "blapath 1"}
 contact = {name: "James", address: address}
 contact.address.street
 ```
-<!-- dropped (user 2026-11-23): the JS shorthand entry `{name:"James", address}` and adding a key of any type, `contact.number=12345` -->
+<!-- dropped: the JS shorthand entry `{name:"James", address}` and adding a key of any type, `contact.number=12345` -->
 Such data definition an manipulation facilities look rather ugly in Julia with either immutable tuples, or horrible contact=Dict( :name => "James ) , where you can't even access the name with contact.name or contact["name"].
 
 ### Broadcasting without the dot call

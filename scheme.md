@@ -4,7 +4,7 @@
 The idea is to push the [[optional]]ity of fields to specific use cases:
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
-<!-- dropped (interviewer OK 2026-11-23): not yet: of … with definitions (card of-with-definitions)
+<!-- dropped: of … with definitions
 ```text
 age of car with year = car.year
 age of car{year} = car.year

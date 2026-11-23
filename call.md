@@ -18,7 +18,7 @@ The same call form works as the one statement of a control-flow block:
 if yes { sum [1 2] } // 3
 ```
 
-<!-- dropped (interviewer OK 2026-11-23): gap feeding of missing arguments with locals 
+<!-- dropped: gap feeding of missing arguments with locals 
 ```text
 to integrate a function from a to b ...
 from = 1

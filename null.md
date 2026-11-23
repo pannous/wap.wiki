@@ -42,7 +42,7 @@ In English we say John is a missing person, not John is a missing.
 
 Instead of the [[swift]]y `if let x_found=maybe_x {}` syntax, Wap uses `if truthy {}` control flow analysis:
 
-<!-- dropped (interviewer OK 2026-11-23): planned: the type in front, `String? x = …` (card prefix-optional-declaration); `possibly_email: String? = …` works.
+<!-- dropped: the type in front, `String? x = …`; `possibly_email: String? = …` works.
 ```text
 String? possibly_email=some_func()
 if possibly_email {

@@ -4,7 +4,7 @@ A [[block]] runs by a call, `x()`: one level is removed, and blocks nested insid
 runs it fully, including every nested block ([[charged]]). `x!` runs nothing: it unwraps an [[optional]].
 `eval(text)` runs the code a text holds, as a program of its own: names go in by `with:`, `x = 5; eval("x*2", with: {x: x})` is 10.
 
-<!-- hidden (user 2026-11-23), a sketch with bare-word entries:
+<!-- hidden, a sketch with bare-word entries:
 <! -- planned: dates and times are evaluated at compile time only today, so `now` inside an object is refused. -- >
 ```wap planned
 friends = {peter james created: now}
