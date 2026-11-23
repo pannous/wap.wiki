@@ -40,4 +40,4 @@ try (money_of(1, "EUR") + money_of(1, "USD")).text() else "refused: two currenci
 ```
 → `refused: two currencies`
 
-Source: [lib/money.wap](https://github.com/pannous/warp/blob/main/lib/money.warp). Back to the [[library reference|library-reference]].
+Source: [lib/money.wap](https://github.com/pannous/wap/blob/main/lib/money.wap). Back to the [[library reference|library-reference]].
