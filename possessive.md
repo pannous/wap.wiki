@@ -2,7 +2,6 @@
 
   *  with dot syntax person.name
    * with index syntax person["name"]
-   * with **possessive** syntax `person's name`
    * with possessive syntax `name of person`
 
-<!-- dropped: the index form person[name:] -->
+<!-- dropped: the index form person[name:] and the English possessive `person's name` -->
