@@ -27,15 +27,15 @@ A `.wasm` module wap compiled carries its declarations (types, defaults, overloa
 
 ## your own function of the same name
 
-A function you define with the arguments of a used module's function replaces it in your program, with a warning:
+A definition with the arguments of a used module's function is refused, naming the module's word: a program overloads a
+library word only for a type it defines ([[function]]):
 
-```wap
+```text
 use sound
-play(x) := print "mine"   // warning: play replaces sound's play(tone) …; rename yours to keep both
+play(x) := print "mine"   // refused: sound has play(tone); rename yours, or take a type of your own
 ```
 
-The module's own code keeps calling its own `play`. A definition with another number of arguments adds to the
-module's word instead (`clamp(x)` beside math's `clamp(x, low, high)`), and modules the program needs without a `use`
+A definition with another number of arguments adds to the module's word (`clamp(x)` beside math's `clamp(x, low, high)`), and modules the program needs without a `use`
 (`beep` brings sound) never warn.
 
 ## which word a name means
@@ -58,7 +58,7 @@ A name comes from the scope only when the file binds it nowhere itself (the file
 that one needs and that file's own `use`s; files are read lazily, by name. Two files defining a used name differently
 is an error naming both; the same definition in both is fine. Hidden folders, `packages/`, `target/` and nested
 repositories are outside every scope. Inline code (`wap "use folder; area(3)"`) starts from the working directory.
-(`test_use_scopes`, `test_folder_scope`, fixtures tests/wasp/folder_*, shapes_package, project_scope)
+<!-- (`test_use_scopes`, `test_folder_scope`, fixtures tests/wasp/folder_*, shapes_package, project_scope) -->
 
 ## packages
 

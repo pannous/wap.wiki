@@ -22,7 +22,7 @@ since the first case is unambivalent it works out of the box and is especially u
 3km+10m == 3010meters
 ```
 
-## Runs today (wap)
+## Quantities
 
 A quantity is a number with a unit glued to it, by the short or the long name (`3km`, `3010meters`); `in` converts:
 
@@ -85,7 +85,7 @@ speed, area, volume and frequency are predefined. wap says quantity (length, spe
 for the number of axes; `dimension` is only another name for quantity. A glued unit beats a number suffix: `2L` is 2
 litres. A pixel is its own quantity: `3cm as px` is a DimensionError; `3cm * display.dpi` makes pixels.
 
-Units are values: lib/units.wap's Quantity, a unit a quantity of magnitude 1, so `5km` is `5 * km` and `90km/h` or
+Units are values: a unit is a quantity of magnitude 1, so `5km` is `5 * km` and `90km/h` or
 `9.81m/s²` need no rule of their own. A parameter typed with a quantity finds the unit by name without `use units`
-(`sleep(3ms)`). `π/2` stays the exact π/2 (lib/reals.wap). One conversion mechanism serves units and classes alike:
+(`sleep(3ms)`). `π/2` stays the exact π/2. One conversion mechanism serves units and classes alike:
 `A as B := body`, a program's own conversions first.

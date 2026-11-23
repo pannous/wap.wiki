@@ -27,16 +27,16 @@ it.b.a==4
 it.b.c==4
 ```
 -->
-ideally future IDEs offer support for different layout of those inherited properties in auto completion:
-integrate parent properties alphabetically or separate by degree of inheritance.
+<!-- ideally future IDEs offer support for different layout of those inherited properties in auto completion:
+integrate parent properties alphabetically or separate by degree of inheritance. -->
 
 ### functions
 variables are different to [[function]]s 
 
-The parser should differentiate between variables and functions via these heuristics:
+<!-- The parser should differentiate between variables and functions via these heuristics:
 1. functions have braces left of the assignment `square(n)=n*n` or
 2. functions have blocks right of the assignment `square = {it*it}` or
-3. functions use `:=` for the assignment `square:=it*it`
+3. functions use `:=` for the assignment `square:=it*it` -->
 
 The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
 The function `square:=it*it` is a dangling [[closure]]
@@ -49,7 +49,7 @@ sometimes it is desirable to access variables which are not directly in the pare
  circle:{radius:5 color:red}
 }
 ```
-color:red is unambivalent if there are no other occurrences of red, however it might be necessary to specify the exact reference via path or making it global via ID. [[todo]] Each subpath acts as a pattern for the current scope: 
+color:red is unambivalent if there are no other occurrences of red, however it might be necessary to specify the exact reference via path or making it global via ID. <!-- [[todo]] Each subpath acts as a pattern for the current scope: -->
 ```wap
 {
  colors:{red:(1 0 0) green:(0 1 0)}
@@ -62,14 +62,11 @@ Here `colors.red` can be understood
 * as a reference path for the parent scopes
 * in an agnostic way
 
-### mutable 
-`let person be...` variables cannot be reassigned
-`the person` reference to previous declaration
-`a person` declaration or reference
+<!-- dropped: `let person be…`, `the person`, `a person` as declarations and references -->
 ## Writing through, forcing and defaults
 
-In a lambda or a block argument, `=` to a name of the enclosing scope writes that name: `seen = 0; f = () => { seen =
-3 }; f(); seen` is 3. `let x = …` makes a new local instead, and a definition's body keeps its own locals. A top-level
+A block given as an argument writes the caller's names: `n = 0; twice { n += 1 }; n` is 2. A lambda or a block kept in
+a name reads names as a function does, so writing a name outside it is refused, as below. `let x = …` makes a new local instead, and a definition's body keeps its own locals. A top-level
 variable declared `global x` is written by a plain `x = …` in any function, no `global` inside the function needed;
 any other main-level variable a function changes asks for `global`.
 
