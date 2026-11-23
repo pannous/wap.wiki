@@ -1,6 +1,6 @@
 # Collections
 
-Classes over a list: Stack, Queue, Deque, Set, Counter, PriorityQueue and LRUCache, with Python's and Java's method names as aliases (append, offer, poll, appendleft, popleft, put).
+Classes over a list: Stack, Queue, Deque, Set, Counter, PriorityQueue, LRUCache and Ring (a push into a full ring drops its oldest item and gives it), with Python's and Java's method names as aliases (append, offer, poll, appendleft, popleft, put).
 
 ```wap
 use collections
@@ -41,5 +41,12 @@ pq = PriorityQueue([5, 1, 3])
 Set([1, 2, 3]).intersection(Set([2, 3, 4])).items
 ```
 → `[2, 3]`
+
+```wap
+r = Ring(3)
+for x in [10, 20, 30] { r.push(x) }
+[r.push(40), r.to_list()]
+```
+→ `[10, [20, 30, 40]]`
 
 Source: [lib/collections.wap](https://github.com/pannous/wap/blob/main/lib/collections.wap). Back to the [[library reference|library-reference]].
