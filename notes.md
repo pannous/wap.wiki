@@ -1,4 +1,4 @@
-# notes
+<!-- # notes
 
 ### the - operator
 
@@ -47,3 +47,4 @@ case "boolean": return obj ? 1231 : 1237;
 
   div class:"form-group" { "Text"   	
 ```
+-->
