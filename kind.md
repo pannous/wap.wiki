@@ -1,3 +1,4 @@
+<!-- internal notes, not part of the language:
 Each [[node]] has one of the following internal types (called **kind** to distinguish it from the external object type) :
 
 ```cpp
@@ -29,3 +30,4 @@ enum Type {
 ```
 
 Todo: can Type itself become a Node, making the distinction between type and kind superfluous?
+-->

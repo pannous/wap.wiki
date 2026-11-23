@@ -1,3 +1,4 @@
+<!-- internal notes, not part of the language:
 # debug
 
 # bugs
@@ -28,3 +29,4 @@ ERROR
 # 3
 
 wasp> % ?
+-->

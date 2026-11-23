@@ -1,3 +1,4 @@
+<!-- internal notes, not part of the language:
 # in theory wasp could be debuggable inside chrome https://developer.chrome.com/blog/wasm-debugging-2020/
 
 # [[wasm]] tool conventions
@@ -24,3 +25,4 @@ the parser is available here:
 https://github.com/bmeurer/wasm-source-map
 
 WASM_LINKFORSHARED_DEBUG="-gseparate-dwarf --emit-symbol-map"
+-->
