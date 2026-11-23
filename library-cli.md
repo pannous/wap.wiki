@@ -135,7 +135,7 @@ options:
 ## Commands: parse_commands(globals, commands, argv)
 
 Git style: `prog [global options] command [its options]`. `commands` maps each name to its spec, or to
-`{help: "one line", options: spec}`. The result holds the global options, the command's options and `command`, its
+`{help: "one line", options: spec}`, or to `{help: "one line"}` for a command without options. The result holds the global options, the command's options and `command`, its
 name. `prog -h` gives help: yes with command ø, `prog add -h` help: yes with command "add".
 
 ```wap
