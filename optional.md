@@ -1,18 +1,16 @@
 optional [[types]] and [[schemes]]
 
 To avoid null errors Wap offers the swift way
-<!-- date? is planned: card optional-date-type -->
+<!-- parked: the date type -->
 ```text
 # one field per line, written different ways
 class car{
- name:string // required: a missing field is an error
- name:string! // required, said explicitly
- year:date? //optional
- year?:date //optional flow syntax
- ?year:date //ternary syntax conflict 
- brand? //optional with type name matching
+ name: text    // required: a missing field is an error
+ name: text!   // required, said explicitly
+ year: date?   // optional
 }
 ```
+<!-- dropped: `year?: date` (flow syntax), `?year: date` (conflicts with the ternary), `brand?` (an untyped optional field) -->
 
 Semantically optional types (should) always belong to variables or parameters: It makes sense that someone is maybe a person, but less so to say that someone is a "maybe-person".
 
@@ -24,6 +22,7 @@ age of car{year} = car.year
 ```
 -->
 
+<!-- sketches of schemes in function heads:
 The [[scheme]] of the type can be adhoc and deep within function declarations:   
 ```arrival time of package{destination{address{zip or street}}} = calculate distance to zip …```
 To avoid redundancy, the type scheme leafs act as local symbols, so in the above example 'zip' is available to the block.
@@ -52,6 +51,7 @@ peter{last-name=fox zip=1234}
 movie-time(peter) // compiler warning/error: movie time requires peter to have a name
 // extra: did you mean lastname?
 ```
+-->
 
 Related: Nullable Types and Typed [[Null]].
 
@@ -61,13 +61,13 @@ The function `parse string as int?` either returns an int or a type "missing int
 All missing / error types/value have an associated (?todo) type format error or number to large etc
 
 The result can be handled positively:  
-` if result { print "we have a number %d" % result }`  
+` if result { print "we have a number ${result}" }`  
 ` if no result { print "parse did not return a number" }`  
-` if result failed { print "we have an error %e" % result }`  or   
-` if result failed { print "we have an error %s" % result.error }`  
-` on error { print "we have an error %e" % error }`  
+` if result failed { print "we have an error ${result}" }`  or   
+` if result failed { print "we have an error ${result.error}" }`  
+` on error { print "we have an error ${error}" }`  
 
-Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. A [[block]] is not run by `!` but by a call, `x()` <!-- decision blocks-run-by-call --> ([[charged]]).
+Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. A [[block]] is not run by `!` but by a call, `x()` ([[charged]]).
 
 Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result failed`
 
@@ -87,11 +87,5 @@ half(-1)   // ø
 A body can answer ø through a bare `return`, a last value that is ø, an `if` without `else`, a loop, a branch of a
 choice that can, or a call of a function that can.
 
-Lists differ: ø reaching a place declared `list` (a result or a parameter) becomes `[]`, while `list?` keeps the ø.
-`[] == ø` stays no.
-
-```wap
-f(xs: list) := xs
-f(ø)        // []
-```
+<!-- dropped: ø reaching a place declared `list` becomes `[]` (`f(xs: list) := xs; f(ø)` gives []), while `list?` keeps the ø -->
 
