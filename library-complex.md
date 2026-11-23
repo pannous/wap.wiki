@@ -1,6 +1,6 @@
 # Complex numbers
 
-A Complex(re, im) class with + - * / and ==, polar form and the principal exp, log, sqrt, pow, sin, cos. No literal syntax; a plain number on the left of - and / needs csub and cdiv.
+A Complex(re, im) class with + - * / and == taking a Complex and a plain number on either side, polar form and the principal exp, log, sqrt, pow, sin, cos. No literal syntax; cadd, csub, cmul and cdiv are other names of + - * /, abs(z) of complex_abs(z).
 
 ```wap
 use complex
@@ -29,8 +29,8 @@ complex_near(complex_exp(Complex(0, pi)), -1, 0.000000001)
 → `yes`
 
 ```wap
-csub(10, Complex(1, 1)).text()
+(10 - Complex(1, 1)).text()
 ```
 → `9-i`
 
-Source: [lib/complex.wap](https://github.com/pannous/warp/blob/main/lib/complex.warp). Back to the [[library reference|library-reference]].
+Source: [lib/complex.wap](https://github.com/pannous/wap/blob/main/lib/complex.wap). Back to the [[library reference|library-reference]].
