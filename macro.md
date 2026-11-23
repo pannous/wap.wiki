@@ -6,8 +6,8 @@ first [[principles]].
 
 Inside the compiler, these 'operators' are implemented as [[pattern]] :
 
-So the if condition could be implemented entirely clean via:  
-`IF(condition:block then:block else:block?) = condition and then or !condition and else`  
+<!-- So the if condition could be implemented entirely clean via:  
+`IF(condition:block then:block else:block?) = condition and then or !condition and else` -->  
 
 <!-- Different syntactic forms can be lowered to the canonical form so that the emitter only needs to know the kernel backbone form  -->
 
