@@ -27,11 +27,11 @@ mustache("{{#items}}- {{.}}\n{{/items}}", {items: ["milk", "eggs"]})
 ```wap
 mustache("{{^items}}nothing to buy{{/items}}", {items: []})
 ```
-→ `nothing to buy`
+→ `nothing to buy` (**not yet**: the empty list `[]` as a context's value is refused, its item type unknown)
 
 ```wap
 mustache("{{x}} vs {{{x}}}", {x: "<b>"})
 ```
 → `&lt;b&gt; vs <b>`
 
-Source: [lib/template.wap](https://github.com/pannous/warp/blob/main/lib/template.warp). Back to the [[library reference|library-reference]].
+Source: [lib/template.wap](https://github.com/pannous/wap/blob/main/lib/template.wap). Back to the [[library reference|library-reference]].
