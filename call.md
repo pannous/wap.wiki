@@ -17,17 +17,14 @@ The same call form works as the one statement of a control-flow block:
 if yes { sum [1 2] } // 3
 ```
 
-### Gap Feeding of missing arguments with locals
-
-<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
+<!-- dropped (interviewer OK 2026-11-23): gap feeding of missing arguments with locals (card gap-feeding)
 ```text
 to integrate a function from a to b ...
 from = 1
 to = 2
 integrate sin  # feeds locals as arguments
 ```
-
-[[Bad]] idea?
+-->
 
 ### dynamic calls
 

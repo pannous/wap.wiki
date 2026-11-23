@@ -43,12 +43,13 @@ All words on the left hand side of [[assignment]]s are treated as [[symbol]]s:
 
 What is the point of providing arguments, when unbound external symbols are resolved
 
-<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
+<!-- dropped (interviewer OK 2026-11-23): not yet: parameters fed from same-named locals (card gap-feeding)
 ```text
 x y z := y*y+u
 x(y=2,u=3) # 7
 y=2,u=3;x() # 7
 ```
+-->
 
 arguments are more robust and allow [[pure]] functions. arguments are more more efficient, since unbound external
 symbols require function calls to query the current [[context]] on [[evaluation]]

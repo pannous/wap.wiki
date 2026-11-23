@@ -68,12 +68,13 @@ square &random == random()*random()
 ### gap filling
 [[gap filling ]] is probably a [[bad]] idea
 What is the point of providing arguments, when unbound external symbols are resolved anyways?
-<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
+<!-- dropped (interviewer OK 2026-11-23): not yet: parameters fed from same-named locals (card gap-feeding)
 ```text
 f y:= y*y+v
 f(y=2,v=3) # 7
 y=2,v=3;f() # 7
 ```
+-->
 
 ### [[be]] vs [[is]] [[assignment]]
 

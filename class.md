@@ -34,7 +34,7 @@ ann.family      // "Lee"
 ```
 
 The spaced words name the class wherever it is used, also as a parameter type (`to greet a full name: …`).
-Fields can be named by several words, `first name` and `last name` <!-- planned, card multi-word-fields -->.
+Fields can be named by several words, `first name` and `last name` <!-- dropped (interviewer OK 2026-11-23): planned, card multi-word-fields -->.
 
 ## Defaults, receivers and inheritance
 

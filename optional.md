@@ -17,11 +17,12 @@ class car{
 Semantically optional types (should) always belong to variables or parameters: It makes sense that someone is maybe a person, but less so to say that someone is a "maybe-person".
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
-<!-- not yet: of … with definitions (card of-with-definitions) -->
+<!-- dropped (interviewer OK 2026-11-23): not yet: of … with definitions (card of-with-definitions)
 ```text
 age of car with year = car.year
 age of car{year} = car.year
 ```
+-->
 
 The [[scheme]] of the type can be adhoc and deep within function declarations:   
 ```arrival time of package{destination{address{zip or street}}} = calculate distance to zip …```

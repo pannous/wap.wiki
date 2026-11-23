@@ -158,10 +158,10 @@ Color#1 is red
 * peter in friends == friends[peter]
 * friends.peter == friends[peter]
 
+<!-- dropped (interviewer OK 2026-11-23): gap filling / gap feeding, parameters fed from same-named locals (card gap-feeding)
 ### Gap filling
 [[Gap filling]] :
 Use local variables as missing arguments to functions
-<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
 ```text
 f(x):=x*x
 x=7;f() # 7
@@ -169,14 +169,14 @@ x=7;f() # 7
 
 ### Gap Feeding
 Gap Feeding of missing arguments with locals in [[function]] [[call]]s
-<!-- not yet: parameters fed from same-named locals (card gap-feeding) -->
 ```text
 to integrate a function from a to b ...
 from = 1
 to = 2
 integrate sin  # feeds locals as arguments
+[[Bad]] idea?
 ```
-[[Bad]] idea? 
+-->
 
 ### universal in-place assignment
 Each operator automatically works with assignment: `x ⊛= b` is always a shorthand for `x = x ⊛ b`.  
@@ -192,7 +192,7 @@ peter's friend == friend of peter == peter[friend]
 
 ### universal broadcasting
 All functions are automatically broadcasting on lists and pair values:
-<!-- not yet: run `…` shell commands (card shell-backtick-run) -->
+<!-- dropped (interviewer OK 2026-11-23): not yet: run `…` shell commands (card shell-backtick-run)
 ```text
 square number=number*number
 square [1 2 3] == [1 4 9]
@@ -202,8 +202,9 @@ square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 delete file = run `rm $file.name`
 delete files in ls /   # 🧐
 ```
+-->
 Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
-<!-- not yet: printf (card print-list-dispatch) -->
+<!-- dropped (interviewer OK 2026-11-23): not yet: printf (card print-list-dispatch)
 ```text
 print numbers = print "one at a time please"
 print number  = printf("%d",d)
@@ -211,6 +212,7 @@ print number  = printf("%d",d)
 print [1 2 3] = "one at a time please"
 print all [1 2 3] = "1" "2" "3"
 ```
+-->
 
 
 ### Context sensitive `is` '='
