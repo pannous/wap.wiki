@@ -22,9 +22,16 @@ A phrase reaches as far as any spaced call's argument, only raw: the whole rest 
 date(2024-03-10) - date(2024-03-01)   # 9 days
 ```
 
-Without the word in front the text is ordinary wap: `2024-03-10` is arithmetic, 2011.
+Without the word in front the text is ordinary wap.
 
-Its sibling is a `block` parameter, which takes code to run later: `on Key.escape { … }` calls
-`on(event, handler: block)`. One argument that mixes a phrase and a block is refused.
+Its sibling is a `block` parameter, which takes wap code, read and checked as wap, to run later: `on Key.escape { … }`
+calls `on(event, handler: block)`.
+
+```wap
+twice(action: block) := [action(), action()]
+twice { "hi" }   # ["hi", "hi"]
+```
+
+One argument that mixes a phrase and a block is refused.
 
 See [[argument]], [[time]], [[signal]], [[data]] and [[keyword]].
