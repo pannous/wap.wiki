@@ -94,8 +94,9 @@ this would be hard to achieve and currently the easiest workaround is to drop th
 
 # Whole numbers, rounding and division
 
-A whole value shows its type as `nat` (`type(3)`), a declared int as `int`. Ints that outgrow 64 bits grow into big
-ints instead of trapping: `xs = [2^62]; xs#1 * 4` is 18446744073709551616. A power of exact numbers stays exact; the
+A whole value shows its type as `nat` (`type(3)`), a declared int as `int`. A number is exact and never overflows: a
+whole number without a type grows into a big number instead of trapping: `xs = [2^62]; xs#1 * 4` is
+18446744073709551616. A number declared `int` is the fast path: it wraps at 64 bits as the machine does, with no checks. A power of exact numbers stays exact; the
 float power runs only for floats. `number` keeps an exact value, only `float` converts. A bool acts as its number in
 any operator (`yes * 3` is 3), and an element-wise operator applies to a plain number too (`3 .* 3` is 9).
 
