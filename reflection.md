@@ -49,7 +49,7 @@ A real field always wins: an object with a field `params` gives its field. Runna
 A function describes itself with a text as the first statement of its body, as in Python. That text is not run:
 
 ```wap
-fun twice(x) {
+def twice(x) {
 	"doubles a number"
 	x*2
 }

@@ -1,16 +1,14 @@
 # range
 ```text
 # a program and its output
-print 1…5 
-1 2 3 4 5
-
-1…5 do print it
-1 2 3 4 5
+print(1…5)
+[1, 2, 3, 4, 5]
 
 for i in 1…5
     print i
 1 2 3 4 5
 ```
+<!-- dropped: a range running a `do` block for each item, `1…5 do print it` -->
 
 see [[iteration]] and [[for]] loops:
 

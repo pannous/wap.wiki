@@ -1,3 +1,4 @@
+<!-- open design questions, kept out of the wiki's pages
 # ❓ open questions?
 
 ## [[todo]]
@@ -43,7 +44,7 @@ the keyword `it` represents the argument to the setter of the property
 `hash[peter]=123` # [[reference]] peter 
 
 ### repeated symbol execution
-In which situations does a symbol get executed multiple times? Answered by [[charged]]<!-- P71 -->: `square:=x*x` is a
+In which situations does a symbol get executed multiple times? Answered by [[charged]]<!-- P71 --): `square:=x*x` is a
 getter, run at every use. The lines are alternatives, not one program:
 ```text
 square x:=x*x # only once: x is argument
@@ -74,7 +75,7 @@ f y:= y*y+v
 f(y=2,v=3) # 7
 y=2,v=3;f() # 7
 ```
--->
+--)
 
 ### [[be]] vs [[is]] [[assignment]]
 
@@ -144,3 +145,4 @@ in which case even the index of _wife_ is returned as a number (3)
 [[Todo]] : do [[function]]s and their corresponding suffix [[operator]]s have the same precedence? I.e. does  
 `square 1+2 == 1+2 squared`  
 `square 1+2 == 1 + (2 squared)` ?
+-->

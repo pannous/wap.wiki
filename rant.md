@@ -12,5 +12,5 @@ gradle (out of scope, but destroyed the beauty of Intellij)
 
 The same principle applies to [[praise]] of [[beauty]] in
 [[swift]]
-[[wasp]]
+[[wap]]
 ...
