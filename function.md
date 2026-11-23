@@ -138,6 +138,8 @@ This is a convention, not enforced.
 - *Not yet:* parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor(2.5)` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
+- Arguments need no commas, `f 1 2`; a list written alone where no definition takes one argument gives its items as
+  the arguments: `no_comma(a, b) := a + b; no_comma (1, 2)` is 3, as `no_comma [1, 2]` is.
 - `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `wap fix` writes `as`); a C-style typed
   parameter `f(double x)` is wap, the preferred result form is `f(type x) as type := …`.
   Not yet: the C-style typed parameter (`f(double x)`, `square(number n)`).
