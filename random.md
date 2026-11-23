@@ -22,4 +22,10 @@ square random == random()*random()
 
 
 Todo: rename/add? [[changing]] functions vs random
-`random` is a float in [0, 1); `random(a, b)` a number between a and b.
+`use random` ([lib/random.wap](https://github.com/pannous/wap/blob/main/lib/random.wap)): `random()` is a float from 0 up
+to 1. `random(a, b)` of fractions is a float from a up to b, and of two whole numbers a whole number from a to b, both
+ends included (a die: `random(1, 6)`; `random(1.0, 6.0)` stays below 6.0). `random_below(n)` is a whole number from 0 up
+to n; `choice(xs)`, `shuffle(xs)` (a new list), `sample(xs, k)`, `weighted_choice(xs, weights)` and `normal(mean, sd)`
+draw from lists and distributions. `seed(42)` makes a run repeat. A generator of its own: `rng = Random(seed: 42);
+rng.next()`. These are splitmix64 pseudo-random numbers, not for secrets: secrets take `random_bytes(n)`, the host's
+WASI random_get mixed with the clock by xor, and `uuid()` built on it (**not yet**).
