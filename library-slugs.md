@@ -9,7 +9,7 @@ use slugs
 ## Examples
 
 ```wap
-slugify("Crème Brûlée: A Recipe!")
+slug("Crème Brûlée: A Recipe!")
 ```
 → `creme-brulee-a-recipe`
 
@@ -19,12 +19,12 @@ ascii_fold_german("Müller Größe")
 → `Mueller Groesse`
 
 ```wap
-to_snake("HTTPServer")
+snake_case("HTTPServer")
 ```
 → `http_server`
 
 ```wap
-to_camel("parse_url2_text")
+camel_case("parse_url2_text")
 ```
 → `parseUrl2Text`
 
