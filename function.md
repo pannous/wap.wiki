@@ -14,8 +14,9 @@ The parser should differentiate between [[variable]]s and functions via these he
 The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
 The function `square:=it*it` is a dangling [[closure]]
 
-An argument reaches right while it still fits the parameter: `sqrt 4 + 5` is `sqrt(9)`, but `count xs > 3` is
-`(count xs) > 3`, since a comparison is no list; `neg 1 > 3` of `neg(b: bool)` takes the whole comparison.
+An argument reaches right while it still fits the parameter: `sqrt 4 + 5` is `sqrt(9)`. `neg 1 > 3` is `neg(1 > 3)`
+and `count xs > 3` is `count(xs > 3)`, the parameter's type never regroups a phrase; the count compared is
+`count(xs) > 3`.
 
 ## Untyped and `any` parameters
 Two ways to leave a parameter open, with different meanings:
@@ -135,7 +136,7 @@ This is a convention, not enforced.
   write `[1, 2].map(f)`.
 - `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
 - *Not yet:* parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
-- Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor 2.5` is -1.
+- Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor(2.5)` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
 - `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `wap fix` writes `as`); a C-style typed
   parameter `f(double x)` is wap, the preferred result form is `f(type x) as type := …`.
