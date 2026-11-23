@@ -1,14 +1,11 @@
-Functions group externally square 1 + 2 == square(1 + 2) VS √4+5=√(4)+5 Operators group tighter than functions
-
 Functions expect their arguments on the right hand side  
 Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
 Infix operators expect their arguments on both side: `x+y` `x*y` ...  
 Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x`  
-Circumfix operators are such as (...) {...} "..." are all built in and not overwritable [[todo]]  
-N-ary operators are currently not supported ( x = 5 % 7  [[todo]]: because they can be rewritten x%7==5 ? )
-
-General N-ary operators are currently not supported ( e.g. mathematical equals-with-respect-to x == y % z  [[todo]]:
-because they can be rewritten x%z==y%z ? )
+Circumfix operators such as (...) {...} "..." are built in  
+<!-- N-ary operators are currently not supported ( x = 5 % 7  todo: because they can be rewritten x%7==5 ? )
+General N-ary operators are currently not supported ( e.g. mathematical equals-with-respect-to x == y % z  todo:
+because they can be rewritten x%z==y%z ? ) -->
 Special hardwired ternary operators: array#position=value, list[index]=value, data[pattern]=value, condition?then:else
 The first cases can be handled via [[reference]]s
 
@@ -23,11 +20,9 @@ All operators and functions can be defined "overloaded" for custom types, but no
 
 `+(male:Person, female:Person) := "married!"`
 
-# goals
+<!-- goals: Operators follow an alias hierarchy, so a & b will try to invoke `et, and, add` and may even fallback to `plus combine concat`, or let the compiler suggest such fallbacks if the functions are not implemented on the object. (see aliases.wasp) -->
 
-Operators follow an alias hierarchy, so a & b will try to invoke `et, and, add` and may even fallback to `plus combine concat`, or let the compiler suggest such fallbacks if the functions are not implemented on the object.
-
-List of operators and their variants (see aliases.wasp).
+List of operators and their variants:
 <!-- planned: the words that do not work yet: et, subtract, mul,
 multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-aliases); increase, decrease, divide … by
 (card mutation-phrases); nr and the ordinals 1st 2nd … (card ordinal-index-words). -->
@@ -125,14 +120,12 @@ Keywords that resolve to operators depending on context:
 is in of to from sub super
 ```
 
-The '=' operator is context sensitive: usually it acts as assignment like :=, in conditions it acts as comparison like
-==
+<!-- dropped: the '=' operator is context sensitive: usually it acts as assignment like :=, in conditions it acts as comparison like == -->
 
 Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
 
-Operators can be self modifying, such as `++`, `+=` and `<<` as in
-
-`cout << "Hello" << " " << "world!" << endl;`
+Operators can be self modifying, such as `++` and `+=`.
+<!-- C++ sample: `cout << "Hello" << " " << "world!" << endl;` -->
 
 ## control flow keywords
 if then else otherwise
@@ -167,17 +160,16 @@ The behavior of operators can be documented or changed by declaring either the s
 `to add a tree to an image: paint tree on image`  
 `tree + image := paint tree on image`
 
-A built-in operator is overloaded by its operands' kinds, chosen at compile time: <!-- decision rules-to-typed-operators -->
+A built-in operator is overloaded by its operands' kinds, chosen at compile time:
 ```wap
 infix operator *(a: text, b: text) := 7              // "a" * "b" is 7; 2 * 3 stays 6
-infix operator |(x: any, g: function) := g(x)        // 3 | inc is inc(3)
 infix operator |(a: type, b: type) := a | b          // text | int stays the union
 ```
 A parameter's type is a kind: `function` (also a library word of one value), `type`, `text`, `list`, `map`, `int`,
 `number`, `symbol`, or `any`. The most specific overload that fits applies (fewer `any` first); one whose body is the
 operator itself keeps the built-in where its kinds fit; where none fits, the built-in stays. The overload is spliced
 in where the operator stands, so it costs nothing at run time. An operand of a class (`+(a: Vec, b: Vec)`) makes it
-the class's method instead. The pipe and composition of lib/sugar/calls.wap are written this way.
+the class's method instead. The pipe (`3 | inc` is `inc(3)`) and composition are written this way.
 
 All Operators automatically receive a self modifying variant:
 `x ⊛= b` is always a shorthand for `x = x ⊛ b` for all custom operators (⊛ here being a wildcard placeholder).
@@ -212,18 +204,7 @@ Note that suffix operators correspond to (prefix) functions:
 x² = square x 
 ```
 
-Note that suffix operators correspond to (suffix) language concious functions:
-```text
-x² = x squared
-```
-
-squared is recognized as grammatical form of the 'square' function.
-
-This simple pattern to allow adding `-d` or `-ed` holds for all functions:
-
-```text
-verb x == x verbed
-```
+<!-- dropped: suffix operators as -ed forms of every function, `x² = x squared`, `verb x == x verbed` -->
 
 <!-- See k programming language
 https://estradajke.github.io/k9-simples/k9/index.html
