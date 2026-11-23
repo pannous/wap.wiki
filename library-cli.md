@@ -43,7 +43,7 @@ spec = [
 ]
 parse_args(spec, ["-vn3", "--out=report.txt", "a.csv", "--tag", "x", "-ty", "--", "-b.csv"])
 ```
-→ `{help: no, verbose: yes, count: 3, tag: ['x', 'y'], mode: "safe", out: "report.txt", files: ["a.csv", "-b.csv"]}`
+→ `{help: no, verbose: yes, count: 3, tag: ["x", "y"], mode: "safe", out: "report.txt", files: ["a.csv", "-b.csv"]}`
 
 ```wap
 spec = [
@@ -56,7 +56,7 @@ spec = [
 ]
 parse_args(spec, ["--out", "o", "--no-verbose", "--count=-2", "--mode", "fast"])
 ```
-→ `{help: no, verbose: no, count: -2, tag: [], mode: "fast", out: 'o', files: []}`
+→ `{help: no, verbose: no, count: -2, tag: [], mode: "fast", out: "o", files: []}`
 
 ```wap
 spec = [
@@ -211,7 +211,7 @@ options:
 ```
 
 
-A whole program, [samples/apps/todo_cli.wap](https://github.com/pannous/warp/blob/main/samples/apps/todo_cli.warp):
+A whole program's last lines:
 
 ```wap
 o = try { parse_commands(globals, commands, args) } catch e { print(e.message); {help: yes, command: ø} }
@@ -222,11 +222,13 @@ else { print(cli_command_text("todo", commands, o["command"])) }
 
 ## Compared with python's argparse
 
-The tests (test/modules/test_cli_args.pairs.wap, test_cli_commands.pairs.wap) expect what argparse gives on the
+The tests (test/test_cli.wap) expect what argparse gives on the
 same argv (with allow_abbrev=False, BooleanOptionalAction for flags, action="append" for `many`, nargs="*", subparsers
-with dest="command"); test/cli/gen_cli_*_tests.py regenerate them. The differences, on purpose:
+with dest="command"). The differences, on purpose:
 - positionals may come between options (`a --out=x b`): argparse's parse_args refuses that, parse_intermixed_args accepts it
 - no prefix abbreviations: `--verb` is not `--verbose`
 - `kind` is a name, not a function; an error raises `cli: …` instead of printing usage and exiting
 - `-h` gives `help: yes` in the result: the program prints `cli_help` itself
 - no mutually exclusive groups
+
+Source: [lib/cli.wap](https://github.com/pannous/wap/blob/main/lib/cli.wap). Back to the [[library reference|library-reference]].
