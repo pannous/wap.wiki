@@ -74,3 +74,5 @@ Without its colon the word keeps its own meaning, `1 to 5` a range, `for x in xs
 "from labels an argument of move with a colon".
 
 A missing argument stays an error: a local variable of the same name is not taken implicitly (see [[gap-filling]]).
+
+A parameter typed `phrase` takes its argument unparsed, as text: see [[dsl]].

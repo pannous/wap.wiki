@@ -51,3 +51,5 @@ A wall-clock time that a clock change skips or repeats is an error unless you ch
 `zoned(date(2024-03-31T02:30), "Europe/Berlin", disambiguation: later)` is 03:30+02:00. `z.offset` is the seconds east of UTC.
 
 `time { … }` measures a block; `time 6` stays the conversion to Time.
+
+A parameter typed `phrase` takes its argument unparsed, as text: see [[dsl]].

@@ -86,9 +86,9 @@ A tag's entries are written `key: value`: `cat{x: 1, "t"}; cat.x` is 1.
 A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.
 
 # DSL
-We can easily create domain-specific languages by having a function accept data as a type, and then when we call the function, everything it receives will be treated as data by the compiler.
+A function whose parameter is a `phrase` takes the rest of the line unparsed, as its own little language ([[dsl]]):
 ```
-def sql(command:data):=database.execute(command)
+sql(command: phrase) := database.execute(command)
 sql select * from demo where syntax == "arbitrary"
 ```
 

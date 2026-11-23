@@ -132,3 +132,5 @@ on exit { print "bye" }                        // once, as the run ends
 A handler never runs in the middle of main: `n = 1; on every day at 9:00 { n = 2 }; n` is 1.
 `exit(code)` ends the run with that code, a bare `exit` is `exit(0)`; the run's value is then ø. `on exit {…}` runs
 once as the run ends, after main and its timers, never after a failure.
+
+A parameter typed `phrase` takes its argument unparsed, as text: see [[dsl]].
