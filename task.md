@@ -6,6 +6,9 @@ job = go download("https://example.com")
 job.stop
 ```
 
+`go f(x)` and `go xs.map(f)`, a task of a call without braces, are **not yet**: write `go { download("https://example.com") }`.
+Until wap runs tasks on threads, a task runs when it is awaited ([lib/tasks.wap](https://github.com/pannous/wap/blob/main/lib/tasks.wap)).
+
 Tasks created with the `go` keywords are automatically started by default.
 `await job` waits for its value; a task can also stop, pause, cancel, resume and finish.
 `go xs.map(f)` maps in a task: `xs = go [1, 2, 3].map(x => x * 2); await xs` is [2 4 6].
