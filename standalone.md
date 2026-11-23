@@ -1,1 +1,1 @@
-wasp programs are compiled to wasm which ￼
+A wap program builds to one .wasm file, or to a native executable with `wap build` ([[cli]]).
