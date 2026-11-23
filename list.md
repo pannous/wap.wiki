@@ -1,5 +1,5 @@
 `(1 2 3) {1 2 3} [1 2 3]` all denote a list with 3 elements.
-`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
+`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements (*not yet* without commas: `{a:1, b:2, c:3}` works).
 
 The fundamental data type of lisp is a list,   
 The fundamental data type of wasp is a [[node]]:
@@ -38,7 +38,7 @@ f={
 As such, cvs and tsv files are valid [[data]] in [[wasp]].
 Lists with different enclosures and groupings can be nested to form 
 higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
-`m=(1 2; 3 4)`
+`m=(1 2; 3 4)` (*not yet*)
 
 # custom enclosures
 Utf has a variety of enclosures, Wap supports them out of the box. 
@@ -57,7 +57,7 @@ also see ‖…‖ norm, floor and ceiling operators
 
 A dot product is `dot(x, y)`.
 
-All functions automatically consume lists via auto [[broadcasting]]:
+All functions automatically consume lists via auto [[broadcasting]] (*not yet*: `it` as the parameter):
 ```wasp
 square:=it*it
 square([1 2 3]) == [1 4 9]
@@ -124,7 +124,7 @@ a = 5
 [a - 1]  // [4]
 ```
 
-`[a-1]` and `[a - 1]` subtract; outside brackets `x -1` subtracts too.
+`[a-1]` and `[a - 1]` subtract; outside brackets `x -1` subtracts too (*not yet*).
 
 
 Todo: maybe add compiler warning for [] lists:  
@@ -252,10 +252,10 @@ Speakable syntax for list initialization:
 - `xs + item` and `xs += 3` append an item that is no list; a list on the right concatenates, `[1, 2] + [4]`.
   `.+` adds element-wise; `3 times [1]` repeats (`[x] * n` is refused).
 - Spaced values are a list: `xs = 1 2 3` has three items.
-- `xs where it > 1` filters; `xs.pop()` gives the last item.
+- `xs where it > 1` filters (*not yet*); `xs.pop()` gives the last item.
 - Lists and maps are shared like instances: after `n = m; n.a = 2`, m.a is 2; `x.copy()` copies.
 - A list of numbers' Euclidean length is `norm(v)`; `length` stays the count.
-- A pair reads as two items: `p = (a: 1)` has `#p` 2, `p#1` a, `p#2` 1. A range holds only its ends; `1 to 4`
+- A range holds only its ends; `1 to 4`
   includes 4, `1..4` does not (see [[range]]).
 - `2 in xs` is yes or no; `count(2 in xs)` is refused with the did-you-mean `xs.count(2)`.
 - `all xs in t`: every item of xs is in t.

@@ -44,16 +44,16 @@ Some errors are not handed back, they are *raised*: `raise "text"` (or `throw`),
 `assert x > 0 else "text"`. A raised error stops the program at once, also inside an assignment:
 ```wasp
 print "a"
-r = 10/0      # stops here: Error("divide by zero at 2:1")
+r = 10 ÷ 0      # stops here: Error("divide by zero at 2:1")
 print "b"     # never runs
 ```
 
 It names where it happened, line and column, and points at the code. The position is the operation that failed, also
 when it runs inside a function called elsewhere:
 ```text
-f(x) := 10 / x; f(0)
+f(x) := 10 ÷ x; f(0)
 » Error("divide by zero at 1:9")
-  1 | f(x) := 10 / x; f(0)
+  1 | f(x) := 10 ÷ x; f(0)
     |         ^^
 ```
 
@@ -61,7 +61,7 @@ f(x) := 10 / x; f(0)
 
 A bare `try` catches a raised error and keeps it as its value, so `failed` tests it as above:
 ```wasp
-r = try 10/0
+r = try 10 ÷ 0
 if r failed then r.message else 2   # "divide by zero"
 ```
 `try` catches the error however deep inside the call it was raised.
@@ -77,7 +77,7 @@ try { raise "boom" } catch e { e.message }   # "boom"
 ```
 Python's `try: … except: …` works too.
 
-`X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. `otherwise`, `failing`,
+*Not yet:* `X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. `otherwise`, `failing`,
 `except` and `rescue` spell it too, and so does `try X except Y`. `X ?? Y` replaces only ø, as in C#, JavaScript and
 Swift: a raise in X stays a raise. `X or Y` replaces every falsy X.
 ```wasp
@@ -97,6 +97,7 @@ r + n   # 12
 ```
 
 ### `on error of f`: a handler from outside
+*Not yet.*
 
 A handler attached to a function from outside: every call of the function that fails gives the handler's value, as if
 its body were `try body else handler`.
@@ -125,7 +126,7 @@ semver.Version.parse("x")
 
 ## Failing functions
 
-`effects of f` shows when f can fail: the effect `Fail` ([[effects]]). `try` removes it:
+*Not yet:* `effects of f` shows when f can fail: the effect `Fail` ([[effects]]). `try` removes it:
 ```wap
 f(x) := 10/x
 g(x) := try f(x) else 0
@@ -146,7 +147,7 @@ int? n = ø
 Results, variables and arguments carry an Error; a list does not. An Error written into a list stops the program
 with its own message:
 ```wap
-e = try 10/0
+e = try 10 ÷ 0
 [e 2]   # divide by zero: a list item holds no error; handle it with try … else, or declare `or error`
 [(try e else 0) 2]   # [0 2]
 ```
