@@ -37,4 +37,4 @@ Interesting:
 * with ... yield
 * a non-captured block is always inlined
 
-https://github.com/pannous/cheats/edit/master/cheats.crystal
+<!-- https://github.com/pannous/cheats/edit/master/cheats.crystal -->

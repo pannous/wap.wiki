@@ -1,4 +1,4 @@
-https://github.com/pannous/cheats/blob/master/cheats.kotlin
+<!-- https://github.com/pannous/cheats/blob/master/cheats.kotlin -->
 
 Good language except some fundamentals:
 Not all of the following [[math]] assertions hold in kotlin:

@@ -9,9 +9,6 @@ https://github.com/JuliaLang/julia/pull/24990#issuecomment-605531476
 
 As noted by the [[zig]] community this is mostly the result of mixing imperative with functional principles. This need not be seen as problematic yet warrants further investigation.
 
-Once they have decided upon which of the four proposals is most suitable it's time to introduce the **it**
-keyword as synonym or implemented as an alternative variant so that one gets the best of both worlds.
-
 ## Things that could be better in Julia  
 
 ### Speeed
@@ -22,20 +19,19 @@ While Julia is _potentially_ much faster than Python, practically it is very lag
 `and` / `or` keywords for the ugly && ||  (standard now in c++, swift)
 
 ### data as first class citizen
-Sadly, Julia does not treat general data as first class citizen, at least not as beautifully as js, where you can just define an object like
+Sadly, Julia does not treat general data as first class citizen, at least not as beautifully as js or wap, where you can just define an object like
 ```
-address={street:"blapath 1"}
-contact={name:"James", address}
-contact.number=12345
+address = {street: "blapath 1"}
+contact = {name: "James", address: address}
+contact.address.street
 ```
+<!-- dropped (user 2026-11-23): the JS shorthand entry `{name:"James", address}` and adding a key of any type, `contact.number=12345` -->
 Such data definition an manipulation facilities look rather ugly in Julia with either immutable tuples, or horrible contact=Dict( :name => "James ) , where you can't even access the name with contact.name or contact["name"].
 
 ### Broadcasting without the dot call
-Julia broadcasts only when asked: `sqrt.(xs)`, `length.(xs)`. wap drops the dot call `f.(…)` <!-- decision
-no-dot-call-broadcast -->: a function of numbers broadcasts by itself, `sqrt [4, 9]` is `[2 3]`, `abs xs` maps over xs,
+Julia broadcasts only when asked: `sqrt.(xs)`, `length.(xs)`. wap drops the dot call `f.(…)`: a function of numbers broadcasts by itself, `sqrt [4, 9]` is `[2 3]`, `abs xs` maps over xs,
 and `each` applies any other function to every item, `length each xs`. Written `abs.(xs)`, wap answers with that
-did-you-mean. The element-wise operators `.*`, `.+` … stay. <!-- The dot may come back as one universal explicit broadcast
-(card universal-broadcast-op), for a function whose list overload means something else, as `abs(xs: list) := norm`. -->
+did-you-mean. The element-wise operators `.*`, `.+` … stay.
 
 ## Proper/sane inheritance
 `Pair{String,String} isa Pair == false`  WTF
@@ -57,4 +53,4 @@ Dates.year(t)
 should be `t.year`
 
 ## Other
-`include("lexer.jl")` => `include lexer.jl` or just `include lexer`
+`include("lexer.jl")` => `use lexer`
