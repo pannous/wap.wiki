@@ -1,11 +1,17 @@
 # goals
 
-## general goal
+[[Wap]] unifies data and code like lisp, adding nested maps (trees) and natural [[syntax]].
 
-[[Wasp]] unifies data and code like lisp, adding nested maps (trees) and natural [[syntax]].
+Wap is made for programming by voice while staying mathematically sound:
+- data and code are one notation;
+- programs compile to small wasm, and the compiler is written in wap and compiles itself to wasm;
+- it is self-contained, with batteries included: modules, wasm components ([[wit]]) and C libraries come in with `use`;
+- programs read like English where that helps, and like mathematics where that helps.
 
-[[Wap]] aims towards programming via voice while staying mathematically sound.
+Non-goals: being a systems language, being 100% safe beyond what wasm guarantees, and producing optimal wasm
+(wap's output can still be optimized by wasm-opt).
 
+<!-- the older status checklist:
 ### achieved goals
 
 ☑ be self-contained and dependency free
@@ -40,3 +46,4 @@ for [debugging](https://web.dev/ps-on-the-web/)
 𐄂 produce optimal wasm (while wasp programs are small, they can still be optimized via wasm-opt and wasm-gc!)
 𐄂 being self-hosted early on (even though the wasp compiler runs in wasm, it's currently written in c(++))
 𐄂 builtin stable c/cpp FFI outside of [[wit]]. stable c abi is … non-existent. Use rust / wit / custom ffi package.
+-->

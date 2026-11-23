@@ -4,65 +4,23 @@ Field, [[property]], aspect and member denote almost the same thing: a part of a
 
 The only difference between a field and a property is that a [[property]] has get and set methods.
 
-Because functions in Wap can be invoked without parenthesis, 
-the use of properties, fields and functions are at times opaque(transparent?) to the developer.
+A field, a getter and a function of one argument read alike: `p.name`.
 
 A person has the aspects name and address, written in Wap as:
 
 ```
-person{
-    name
-    address
+class Person {
+    name: text
+    address: Address
 }
 ```
 
-As always [[type]]s can be omitted if the property name is equal to its type:
+`age as int` types a field as `age: int` does.
 
-Otherwise fields can be typed like variables:
-With prefixed type
-```
-person{
-    Name secret_name
-}
-```
-Or with suffixed type:
-```
-person{
-    secret Name
-}
-```
-
-Or with coloned type:
-```
-person{
-    secret:name
-}
-```
-
-Capitalized types are mere convention when splitting a property name and its type.
-They become semantically meaningful if both Secret and Name in `secret Name` are types.
-
-Todo:
-DoubleType types:
-what if both Secret and Name are types in `secret name`?
-Multiple inheritance? postpone this problem.
-
-Todo:
-DoubleType coloned type:
-```
-person{
-    secret::name // as in which other languages?
-}
-```
-
-Todo: in and as operators for typing <!-- not yet under `wap eval` -->:
-```text
-person{
-    age in years
-    name as string
-}
-```
-
+<!-- dropped (user 2026-11-23): untyped fields whose type is inferred from their name (`person{ name address }`), the
+prefixed `Name secret_name` and suffixed `secret Name` field types, and unit typing `age in years` -->
+<!-- hidden: Todo: DoubleType types: what if both Secret and Name are types in `secret name`? Multiple inheritance?
+postpone this problem. DoubleType coloned type `secret::name` (as in which other languages?) -->
 
 ## Dashes
 
