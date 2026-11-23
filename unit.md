@@ -50,8 +50,8 @@ gives `104°F`, and `0°C == 32°F` is true. Temperatures add only in one unit: 
 
 ## In variables, loops and functions
 
-Quantities compute at run time too; the compiler checks their units, so a mismatch is an error before the program
-runs. A unit is written on its number (`5m`); spaced, `5 m` is the list [5, m].
+Quantities compute at run time too; adding or comparing two of different quantities, `3m + 2s`, is an error naming
+both units. A unit is written on its number (`5m`); spaced, `5 m` is the list [5, m].
 
 ```wap
 speed(d, t) := d/t
