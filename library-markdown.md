@@ -1,6 +1,6 @@
 # Markdown
 
-CommonMark text to HTML in the spec's output form, with GFM tables and strikethrough.
+Markdown to HTML in CommonMark's output form: headings, emphasis, code, links and images, quotes, lists, rules, GFM tables and strikethrough.
 
 ```wap
 use markdown
@@ -51,4 +51,4 @@ markdown_html("| a | b |\n|---|--:|\n| 1 | 2 |")
 </table>
 ```
 
-Source: [lib/markdown.wap](https://github.com/pannous/warp/blob/main/lib/markdown.warp). Back to the [[library reference|library-reference]].
+Source: [lib/markdown.wap](https://github.com/pannous/wap/blob/main/lib/markdown.wap). Back to the [[library reference|library-reference]].
