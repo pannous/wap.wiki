@@ -11,9 +11,9 @@ Often we want our data to be semantically tied to the rest of the programs and t
 so one ordinarily encounters code fragments that look like data, or data fragments that are code :
 
 ```text
-person{name="Joe"}
-person{name:"Joe" number:12345 address:{street="…"}}
+person{name: "Joe", number: 12345, address: {street: "…"}}
 ```
+<!-- dropped (user 2026-11-23): `=` entries in braces, `person{name="Joe"}` -->
 
 Everything is a [[node]] internally. Nodes have internal primitive [[type]]s:  
 * `{}` [[object]]s,
@@ -25,13 +25,15 @@ In data, without [[evaluation]] these groupings are similar:
 `{1 2 3} [1 2 3] (1 2 3)` all denote a [[list]] with 3 elements.  
 `{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
 
-In a program they differ: `()` is a group evaluated on the spot, `[]` a list of evaluated elements, and `{}` is data by
-default, an object whose `:` entries are uncharged, or a [[block]] of statements ([[charged]] sections 4 and 6).
+In a program they differ: `()` is a group evaluated on the spot, `[]` a list of evaluated elements, and `{}` holds
+data entries `key: value`, or a [[block]] of statements ([[charged]] sections 4 and 6).
 
 ## data inside a program
 
-A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and a word on its own is a [[symbol]]
-(`colors = [red green blue]`). `!` on data runs it as code, with a warning.
+A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and inside `data` a word on its own is a
+[[symbol]] (`colors = data [red green blue]`). In plain code a word nothing defines is refused: write `"red"` or
+`Color.red`.
+<!-- dropped (user 2026-11-23): `!` on data running it as code -->
 
 `parse` turns a text into such data, the same Node that `data (…)` gives, and the [[node]] words read it:
 
@@ -71,19 +73,15 @@ settings#1.comment // how many
 
 ## Words in data
 
-Data stays data: a bare word in it is a symbol, even one that names something. Only `!` and `${…}` evaluate:
+Data stays data: a bare word in it is a symbol, even one that names something. Only `${…}` evaluates:
 
 ```wap
-friends{peter created:now}     // friends{peter created:now}
-friends{peter created:now!}    // the time the run reads it
+data friends{peter created:now}     // friends{peter created:now}
 ```
 
-Inside the block of a tag, `name = value` is the entry `name: value`, as HTML writes its attributes:
-
-```wap
-cat{ x = 1 "t" }; cat.x        // 1
-html{ a{ href = "/about" "About" } }   // <html><a href="/about">About</a></html>
-```
+A tag's entries are written `key: value`: `cat{x: 1, "t"}; cat.x` is 1.
+<!-- dropped (user 2026-11-23): `name = value` as an entry inside a tag's block, `cat{ x = 1 "t" }` and
+`html{ a{ href = "/about" "About" } }`; `friends{peter created:now!}` running a data entry with `!` -->
 
 A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.
 
@@ -96,6 +94,7 @@ sql select * from demo where syntax == "arbitrary"
 
 In order to secure these DSLs with our own syntax, there are patterns and [[scheme]] 
 
+<!-- dropped (user 2026-11-23), the significant colon:
 ## Significant colon
 
 There is a subtle difference between  
@@ -107,9 +106,11 @@ constructs the person **via a [[constructor]]**, if available.
 
 So if previously [[type]] person is defined like
 ``` a person has a random id ```
-then Joe will automatically derive that id if constructed as person{name:"Joe"} <!-- dropped (interviewer OK 2026-11-23): planned, card english-type-facts -->.
+then Joe will automatically derive that id if constructed as person{name:"Joe"} <! -- dropped (interviewer OK 2026-11-23): planned, card english-type-facts -- >.
 The pure data built with person:{name="Joe"} only has a [[soft-type]] of person, an elusive unenforced type hint.
+-->
 
+<!-- hidden (user 2026-11-23), design notes on lisp and kdl formats:
 Apart from the above canonical format, Wap can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)
 /polish-notation style data:  
 ```(person (name Joe))```
@@ -170,3 +171,4 @@ parser.
 [[wasp]]
 [kdl](https://github.com/kdl-org/kdl) ~ https://sdlang.org/
 [ekon](https://github.com/ekon-org/ekon)
+-->
