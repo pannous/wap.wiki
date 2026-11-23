@@ -1,10 +1,8 @@
 # use
 
-`use`     keyword includes abstract high level bundles, e.g. use graphics
-`import`  keyword includes other wasp/wasm/(etc?) modules semantically
-`include` keyword includes other wasp/text files in place, as they are
-
-`require` keyword is an alias for import
+`use` brings in a module: a library (`use math`), a wap file (`use "helpers.wap"`), or a compiled wasm module or
+component (`use "m.wasm"`). `import` and `require` are other spellings of `use`, with a note naming `use`.
+<!-- dropped (user 2026-11-23): `include`, which inserted a file's text in place; one module mechanism remains -->
 
 ## Library folders
 

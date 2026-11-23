@@ -10,7 +10,6 @@
 Where it stands comes from `index_of`, a position counted from 1: `[5 2].index_of(2)` is 2 (see [[indexing]]).
 `xs.has(x)` is the same test as `x in xs`.
 
-keyword for [[indexing]], deep [[property]] access and as [[function]] [[argument]]
 ```wap
 name = "James"
 print name in cyrillic   // Джамес: the text's letters in that script (lib/i18n.wap)
