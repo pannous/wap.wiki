@@ -46,6 +46,4 @@ html_escape(html_unescape("<b>Tom &amp; Jerry</b> &copy;"))
 ```
 → `&lt;b&gt;Tom &amp; Jerry&lt;/b&gt; ©`
 
-The older apps of warp's samples/apps, not yet in wap, are invoice_report (csv, money, tables), log_analyzer (regex, list, tables), todo_cli (json, os, file, cli; see [[library-cli]]), config_validator (toml, json, json_tools), dependency_resolver (semver, graphs) and site_generator (markdown, yaml, template, file).
-
 Back to the [[library reference|library-reference]].
