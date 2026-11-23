@@ -1,6 +1,6 @@
 # Collections
 
-Classes over a list: Stack, Queue, Deque, Set, Counter, PriorityQueue and LRUCache, with Java/Python/Rust/C# method spellings as aliases.
+Classes over a list: Stack, Queue, Deque, Set, Counter, PriorityQueue and LRUCache, with Python's and Java's method names as aliases (append, offer, poll, appendleft, popleft, put).
 
 ```wap
 use collections
@@ -40,8 +40,6 @@ pq = PriorityQueue([5, 1, 3])
 ```wap
 Set([1, 2, 3]).intersection(Set([2, 3, 4])).items
 ```
-→ `wasm trap: null reference` (intended: `[2, 3]`)
+→ `[2, 3]`
 
-**Fails today**, a core bug (card set-method): Set's union and intersection trap with a null reference in a program (a class method named remove beside an init breaks them). The bundled collections module also breaks unicode's nfd when both are used (card linked-collections-unicode).
-
-Source: [lib/collections.wap](https://github.com/pannous/warp/blob/main/lib/collections.warp). Back to the [[library reference|library-reference]].
+Source: [lib/collections.wap](https://github.com/pannous/wap/blob/main/lib/collections.wap). Back to the [[library reference|library-reference]].
