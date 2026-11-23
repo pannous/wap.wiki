@@ -1,9 +1,8 @@
 # equality
 
-Two variables or data node_pointer are equal if the types are [[compatible]], and if for every field, the values in both
-records are equal. The equality comparison descends into children with other children, but value focussed: a:{x:
-{y=3.0}}and b:{x:{y=3}} are equal, because the root name is considered the variable name and the fields x=3.0 (float)
-and x=3 ([[int]]) are [[compatible]].
+Two values are equal if their types are [[compatible]] and every field, or item, is equal. Equality descends into
+children and is value focussed: `{x: {y: 3.0}} == {x: {y: 3}}` is yes, since an int equals a float of the same value.
+<!-- dropped (user 2026-11-23): the root name as the variable name in `a:{x:{y=3.0}}` and `b:{x:{y=3}}` -->
 
 ## Types and functions
 
@@ -40,11 +39,7 @@ is combines Different aspects of equality into one question:
 yes
 🌀3 is int
 yes
-• a is of a derivable type 'can be'
-🌀3 is i32
-yes
-🌀3 is i64
-yes
+<!-- dropped (user 2026-11-23): `3 is i32`, `3 is i64` (a derivable type, 'can be') -->
 • a is 'equal':
 🌀3 is 3
 yes

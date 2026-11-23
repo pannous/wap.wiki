@@ -1,5 +1,5 @@
-[[enum]]s aka [[variant]]s are aliases which are only needed for interop, otherwise all node_pointer are prone
-to [[matching]]
+<!-- [[enum]]s aka [[variant]]s are aliases which are only needed for interop, otherwise all node_pointer are prone
+to [[matching]] -->
 
 # enum
 
@@ -84,8 +84,10 @@ Leaving out `Dime` is the compile error "match on Coin misses Dime".
 
 When one case carries values, the enum is a tagged union, see [[variant]]: `enum Shape { Circle(r), Dot }`.
 
+<!-- hidden (user 2026-11-23), an interop note that contradicts numbered cases above:
 On hold: written values, C's `enum Coin { Penny = 1, Dime = 10 }`. WebAssembly's WIT enums carry no values,
 so a case is known by its name and its place only; an FFI that needs C's numbers works around it.
 
 A plain case is its own value: `Coin.Dime as int` is its position (2), `2 as Coin` is Dime. A spelled case
 `enum W { A = "a·b", B }` reads `W.A as text` "a·b"; an unspelled case is spelled by its name (`W.B as text` "B").
+-->
