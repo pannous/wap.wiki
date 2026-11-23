@@ -389,6 +389,11 @@ Decision: defaults are evaluated per call, at the call site (alternatives: evalu
 safe only once value semantics / copy-on-write lands).  
 Still open: `a.add(1)` on a list is a no-op today (`a=();a.add(1);a` panics, `pixel.add(5)` does not grow `pixel`), see the lists tests.
 
+### A shared object written with :=
+`:=` is charged, evaluated at every use ([[assignment]]), so `generator := Random(seed: 42)` builds a new Random at
+each mention and every `generator.next()` gives the same first number. One shared value is a variable:
+`generator: Random = Random(seed: 42)` (lib/random.wap keeps its shared generator so).
+
 ### Date guessing in data
 **Excel**: typing the gene name `SEPT2` → *2-Sep*  
 Wap: `SEPT2` → symbol `SEPT2`; no date or unit guessing when reading data.
