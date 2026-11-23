@@ -1,6 +1,6 @@
 # JSON tools
 
-Tools over JSON values as lib/json reads them: JSON Pointer (RFC 6901), JSON Patch (RFC 6902), JSON Merge Patch (RFC 7396) and a JSON Schema (2020-12) validator; inputs are never changed.
+Tools over JSON values (ø, bools, numbers, texts, and lists and maps with text keys of them): JSON Pointer (RFC 6901), JSON Patch (RFC 6902), JSON Merge Patch (RFC 7396) and a JSON Schema (2020-12) validator; inputs are never changed.
 
 ```wap
 use json_tools
@@ -30,4 +30,4 @@ json_validate({name: "Ada", age: "old"}, {type: "object", required: ["name", "em
 ```
 → `["(root): missing required property email", "/age: expected integer, got string"]`
 
-Source: [lib/json_tools.wap](https://github.com/pannous/warp/blob/main/lib/json_tools.warp). Back to the [[library reference|library-reference]].
+Source: [lib/json_tools.wap](https://github.com/pannous/wap/blob/main/lib/json_tools.wap). Back to the [[library reference|library-reference]].
