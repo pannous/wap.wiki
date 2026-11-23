@@ -3,19 +3,19 @@ A [[guiding principle]] of [[wap]] is to make julia like beautiful math possible
 
 Keywords are just predefined [[functors]] or [[operators]] which cannot be redefined, but whose behavior can be _
 refined_ ⚠:
-Most english particles and [prepositions](https://github.com/pannous/Warp/blob/master/Warp/english_tokens.py) act as
+Most english particles and prepositions <!-- https://github.com/pannous/Warp/blob/master/Warp/english_tokens.py --> act as
 keyword. Noteworthily [[in]] [[on]] [[of]] [[to]] [[with]] [[while]] [[it]] [[that]] [[which]]
 
 Otherwise they go through the exact same parsing and [[precedence]] mechanisms as custom operators and functions.
 
 (Only exception: the 'if' keyword is not implemented as if(condition:block then:block else:block?) functor for
-efficiency reasons and to allow syntactic sugar such as `if 1:exit`.
+efficiency reasons and to allow syntactic sugar such as `if 1: exit`.
 
 [[optional]] values get denoted via [[maybe]] or '?' sigil [[keyword]].  
 [[required]] values get denoted via '!' sigil [[keyword]], or by default.
 
-[[enum]] and [[variant]] are aliases which are only needed for interop, otherwise all node_pointer are prone
-to [[matching]]
+<!-- [[enum]] and [[variant]] are aliases which are only needed for interop, otherwise all node_pointer are prone
+to [[matching]] -->
 
 Special care should be given to the _and_ operator, which could in theory reflect much of the natural behavior:  
 Set union: women and children  
@@ -30,7 +30,7 @@ https://news.ycombinator.com/item?id=25406211
 
 # The keywords of wap
 
-Three kinds of words <!-- P165, `src/lowering/welcoming/soft_keywords.rs` -->:
+Three kinds of words:
 
 - **hard** keywords are reserved: no program may name anything with them;
 - **soft** keywords mean something, but a local variable, parameter or field may still use the word (you get a
@@ -39,16 +39,16 @@ Three kinds of words <!-- P165, `src/lowering/welcoming/soft_keywords.rs` -->:
   `effects`) and is an ordinary name everywhere else.
 
 Aliases are other spellings of the same word: they work, and some of them suggest the canonical word in a hint.
-Each example shows its result after → (wap's probes/keyword_examples.py runs them all; the Sublime plugin's
-scripts/update_words.py fails when a keyword of wap's sources is missing here).
+Each example shows its result after →. <!-- wap's probes/keyword_examples.py runs them all; the Sublime plugin's
+scripts/update_words.py fails when a keyword of wap's sources is missing here -->
 
 ## Hard keywords
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| if | | condition, also after a statement | `if 2 > 1 {'yes'} else {'no'}` → `"yes"`; `n = 0; n += 5 if 1 > 2; n` → `0` |
+| if | | condition | `if 2 > 1 {'yes'} else {'no'}` → `"yes"` |
 | then | | the branch after a condition | `x = 2; if x > 1 then 'big' else 'small'` → `"big"` |
-| else | | the other branch; also the fallback of `try` | `r = try 1/0 else 0; r` → `0` |
+| else | | the other branch; also the fallback of `try` | `r = try 1 /! 0 else 0; r` → `0` |
 | while | | loop while true, also after a statement | `x = 0; while x < 3 { x += 1 }; x` → `3`; `x = 0; x += 1 while x < 3; x` → `3` |
 | for | | loop over items | `s = 0; for i in 1 to 3 { s += i }; s` → `6` |
 | in | | the items of a loop, membership (yes/no) | `2 in [1, 2]` → `yes` |
@@ -56,7 +56,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here).
 | break | | leave a loop | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |
 | continue | | next round of a loop | `s = 0; for i in 1..4 { if i == 2 { continue }; s += i }; s` → `4` |
 | def | define, function, func | define a function | `def f(x) { x * 2 }; f(4)` → `8` |
-| fun | fn | define a function | `fun g(x) = x * 3; g(2)` → `6` |
+| fun | | define a function | `fun g(x) := x * 3; g(2)` → `6` |
 | class | struct | declare a type | `class Point { x: int; y: int }; Point(1, 2).y` → `2` |
 | var | | a variable | `var x = 1; x = 2; x` → `2` |
 | let | | an immutable variable (var changes) | `let y = 5; y` → `5` |
@@ -101,18 +101,17 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here).
 | loop | | loop forever | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |
 | times | | repeat n times | `3 times { print 'hi' }` |
 | switch | match | pick a branch by value | `x = 2; switch x { 1: 'one' 2: 'two' default: 'many' }` → `"two"` |
-| case | | a variant of an enum (Swift) | `enum Shape { case circle(radius: int); case square(side: int) }; s = Shape::square(4); s.side` → `4` |
+| case | | a variant of an enum (Swift) | `enum Shape { case circle(radius: int); case square(side: int) }; s = Shape.square(4); s.side` → `4` |
 | default | `_`, other, else | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |
-| try | | catch an error; a bare `try` keeps it as the value | `try { 1/0 } catch { 'caught' }` → `"caught"`, `r = try 10/0; r failed` → `yes` |
+| try | | catch an error; a bare `try` keeps it as the value | `try { 1 /! 0 } catch { 'caught' }` → `"caught"`, `r = try 10 /! 0; r failed` → `yes` |
 | default | otherwise, failing, except, rescue | `x default y`: y when x raises or is ø (`??` replaces only ø) | `m = {}; m["a"] default 0` → `0` |
 | catch | except | handle the error of `try` | `try { raise 'oops' } catch e { e }` → `Error("oops")` |
 | finally | | runs after try either way | |
 | raise | throw, fail, panic | make an error | `throw 'bad'` → `Error("bad")` |
 | warning | warn | report a problem and continue (an error under `use strict`; levels: [[warning]]) | `warn "careful"; 1` → `warning: careful`, then `1` |
-| assert | check | stop when false | `assert 1 + 1 == 2` → `1` |
+| assert | check | stop when false | `assert 1 + 1 == 2` |
 | test | | a soft check: every run checks it, counts it and goes on; the run ends with the summary | `test 1 + 1 == 2` → `✓ 1 test passed` |
 | expect | | `expect V C` is `test C == V` | `expect 30 10+20` → under `wap test`: `✓ 1 test passed` |
-| yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |
 | once | | run when a condition first becomes true | `x=0; hits=0; once x==5 {hits+=1}; for i in 1..10 { x = i }; hits` → `1` |
 
 #### Tests in a program
@@ -144,7 +143,6 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | operator | | define an operator | `class V{x:int; operator +(o) := V(x + o.x)}; (V(1) + V(2)).x` → `3` |
 | prefix, infix, suffix | | the kind of a new operator | `suffix operator ‼ := it*2; 3‼` → `6` |
 | above, below | | the precedence of a new operator | |
-| lambda | | an anonymous function (Python) | `f = lambda x: x * 2; f(3)` → `6` |
 | law | | a property a function promises | `square(x) := x*x; law square(-x) == square(x); square(3)` → `9` |
 | extension | | methods added to an existing type | |
 
@@ -152,11 +150,11 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| public | | an untyped library word its importers may call; a typed one is visible already <!-- decision library-word-visibility --> | `public pad(t, n) := …` in lib/text.wap |
-| export | | a wasm export the host calls back <!-- decision host-callback-exports --> | `export timer_fired(id: int) := …` |
+| public | | an untyped library word its importers may call; a typed one is visible already | `public pad(t, n) := …` in lib/text.wap |
+| export | | a wasm export the host calls back | `export timer_fired(id: int) := …` |
 | mutable | mut | may change (after a declaration word) | `var x = 1; x = 2; x` → `2` (`let mut x` works as `var x`, with a note: write var) |
 | final | | never reassigned | `final k = 3; k` → `3` |
-| static | | belongs to the class, not its instances | `static k = 3; k` → `3` |
+| static | | belongs to the class, not its instances | |
 | nonlocal | | assign the enclosing function's variable | |
 | shared | | one value every task sees | `shared n = 0; go { n += 1 }; sleep(50 ms); n` → `1` |
 | linear | | an array in linear memory | `linear xs = float[8]` |
@@ -216,11 +214,9 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 |---|---|---|---|
 | where | | filter | `[1, 2, 3, 4] where it > 2` → `[3 4]` |
 | sort … by: | | sort by a key function | `["bbb", "a", "cc"].sort(by: it => it.length)` → `['a' "cc" "bbb"]` |
-| slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |
 | add … to | | append | `xs = [1, 2]; add 3 to xs; xs` → `[1 2 3]` |
-| all | | apply to every item | `add(a, b) := a + b; add(all [1, 2], 10)` → `[11 12]` |
+| all | | apply to every item | `added(a, b) := a + b; added(all [1, 2], 10)` → `[11 12]` |
 | each | for each | loop over items, `each` is the item | `s = 0; for each in [1, 2] { s = s + each }; s` → `3` |
-| even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` |
 | for … if | | comprehension | `[x * 2 for x in 1..4 if x > 1]` → `[4 6]` |
 
 ### Events and signals
@@ -229,7 +225,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 |---|---|---|---|
 | on | | handle an event or a change | `x = 1; on change x { print 'changed' }; x = 2` |
 | set, change | changes | the variable events | |
-| before, after | | run around a function call | `log=0; def save(x): x; before save: log=1; save(5); log` → `1` |
+| before, after | | run around a function call | `log=0; save(x) := x; before save { log = 1 }; save(5); log` → `1` |
 | remove … from listeners | | drop a handler | |
 | at | | a time of day | `on every friday at 17:00 { … }` |
 | weekday, weekend, am, pm | | schedule words | |
@@ -240,7 +236,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| go | | start a task | `f(x):=x*2; job = go f(3); await job` → `6` |
+| go | | start a task | `f(x):=x*2; job = go({ f(3) }); await(job)` → `6` |
 | await | | wait for a task; `await all`, `await any` | see go |
 | within | | a time limit for await | `await job within 100 ms or 0` |
 | finishes | finished, completes, ends, done | the task event | `job = go 3; once job finishes: x = 7; x` → `7` |
@@ -261,7 +257,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | body, definition, doc | | a function's code and its comment | |
 | exports, functions, classes | | what a module holds | |
 | meta | `@name` | meta information on a value | |
-| ref | `$name` | a reference to an enclosing node | `x = a{ b:2 c{ parent=ref a } }; x.c.parent.b` → `2` |
+<!-- | ref | `$name` | a reference to an enclosing node | `x = a{ b:2 c{ parent=ref a } }; x.c.parent.b` → `2` | -->
 
 ### Server and database
 
@@ -300,9 +296,10 @@ Number words after a literal: `3 m + 20 cm` → `320cm`, `2 hours + 30 minutes` 
 Time units: second, minute, hour, day, week, month, year (and plurals); others: m, cm, mm, km, g, kg, mg, ms, s, h,
 bytes, characters, codepoints (lib/units.wap has the full table).
 
-## Listed but unused
+<!-- ## Listed but unused
 
 None at the moment: every word above parses. A word that a table in wap's sources lists but no pass gives a meaning
-belongs here (and on the to-do board), not in the tables above.
+belongs here (and on the to-do board), not in the tables above. -->
 
 <!-- dropped (user 2026-11-23): the keywords undo (the variable's previous value: `x = 1; x = 2; undo x; x` → `1`) and redo (take back an undo) -->
+<!-- dropped (user 2026-11-23): the trailing `if` after a statement, `n = 0; n += 5 if 1 > 2; n` → `0` (an edge case); `fn` as an alias of fun (fn is the type word); | yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |; | lambda | | an anonymous function (Python) | `f = lambda x: x * 2; f(3)` → `6` |; the static example `static k = 3; k` → `3`; | slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |; | even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` | -->
