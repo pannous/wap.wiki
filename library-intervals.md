@@ -1,6 +1,6 @@
 # Intervals
 
-Extents [lo, hi) or closed [lo, hi] over numbers or time Instants: overlap, intersection, union, merging, free slots (subtract) and an IntervalSet with stabbing queries.
+Extents [lo, hi) or closed [lo, hi] over numbers (time Instants: **not yet**, wap has none): overlap, intersection, union, merging, free slots (subtract) and an IntervalSet with stabbing queries.
 
 ```wap
 use intervals
@@ -33,4 +33,4 @@ total_length([extent(1, 3), extent(2, 6)])
 ```
 → `5`
 
-Source: [lib/intervals.wap](https://github.com/pannous/warp/blob/main/lib/intervals.warp). Back to the [[library reference|library-reference]].
+Source: [lib/intervals.wap](https://github.com/pannous/wap/blob/main/lib/intervals.wap). Back to the [[library reference|library-reference]].
