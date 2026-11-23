@@ -1,6 +1,10 @@
 # YAML, TOML and INI
 
-Configuration text read into maps and lists and written back: a practical YAML 1.2 subset (parse_yaml, parse_yaml_all, to_yaml), TOML 1.0 (parse_toml, to_toml), INI (parse_ini, to_ini; values stay texts).
+Configuration text read into maps and lists and written back: the YAML people write for configuration (parse_yaml, parse_yaml_all, to_yaml), TOML (parse_toml, to_toml), INI (parse_ini, to_ini; values stay texts).
+
+- **YAML**: block maps and sequences (also `- key: value` items), one-line `[flow]` and `{flow}` collections, plain, 'single' and "double" quoted scalars, `|` literal and `>` folded blocks, `#` comments, `---` between documents, and the core schema: `null` and `~` read ø, `true` and `false` a bool, numbers an int or float, anything else text. Anchors, aliases, merge keys, flow over several lines and chomping indicators are not read.
+- **TOML**: `[tables]` and `[[arrays of tables]]`, bare, quoted and dotted keys, "basic" and 'literal' strings, integers (`1_000`), floats, booleans, arrays (also over several lines) and inline tables. A date or time stays the text it is written as. Multi-line strings and hex, octal and binary integers are not read.
+- A key written twice is refused with the line it stands on. Writing gives block YAML and TOML tables; a text is quoted only where it would read as something else.
 
 ```wap
 use yaml
@@ -34,7 +38,7 @@ tags:
 use toml
 parse_toml("title = \"demo\"\n[server]\nport = 8080\nhosts = [\"a\", \"b\"]\n")
 ```
-→ `{title: "demo", server: {port: 8080, hosts: ['a', 'b']}}`
+→ `{title: "demo", server: {port: 8080, hosts: ["a", "b"]}}`
 
 ```wap
 use toml
@@ -64,4 +68,4 @@ to_ini({db: {host: "localhost"}})
 host = localhost
 ```
 
-Source: [lib/yaml.wap](https://github.com/pannous/warp/blob/main/lib/yaml.warp), [lib/toml.wap](https://github.com/pannous/warp/blob/main/lib/toml.warp), [lib/ini.wap](https://github.com/pannous/warp/blob/main/lib/ini.warp). Back to the [[library reference|library-reference]].
+Source: [lib/yaml.wap](https://github.com/pannous/wap/blob/main/lib/yaml.wap), [lib/toml.wap](https://github.com/pannous/wap/blob/main/lib/toml.wap), [lib/ini.warp](https://github.com/pannous/wap/blob/main/lib/ini.warp). Back to the [[library reference|library-reference]].
