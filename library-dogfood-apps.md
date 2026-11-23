@@ -6,11 +6,11 @@ Each snippet below is the core step of an app. Its result was printed by running
 
 ## recipe_scaler: exact fractions
 
-recipe_scaler (not yet: it waits for exact fractions) scales a recipe for 4 to 6 servings and to 1, and prints the amounts as mixed numbers in a table. It uses [[fractions|library-fractions]] and [[tables|library-tables]]. The amounts stay exact: 2 1/4 cups for 6 instead of 4 is 3 3/8, never 3.37499.
+recipe_scaler (not yet: the app is still to be written) scales a recipe for 4 to 6 servings and to 1, and prints the amounts as mixed numbers in a table. It uses [[fractions|library-fractions]] and [[tables|library-tables]]. The amounts stay exact: 2 1/4 cups for 6 instead of 4 is 3 3/8, never 3.37499.
 
 ```wap
 use fractions
-mixed_text(parse_fraction("2 1/4") * (6 / 4))
+mixed_text(parse_fraction("2 1/4") * fraction(6, 4))
 ```
 → `3 3/8`
 
