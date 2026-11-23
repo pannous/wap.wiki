@@ -7,18 +7,14 @@ Falsey objects/constants are those that act as `false` in statements such as `if
 The following objects behave as falsy (and would thus result in z above): 
 [[0]] zero
 [[false]] not true
-ø empty
-[[null]] non-existent, typed or untyped ≈ nil, ø  
-() empty list / [[node]] / set / [[block]] `{}` `()` `[]` etc?
-[[unknown]] maybe existent
-[[undefined]] maybe-existent, maybe error
-[[missing]] existent but absent and [[required]]?
-[[error]] internal error
-empty objects like cat{}   (edge case, as soon as they have fields they are truthy!)
+[[null]] non-existent, typed or untyped ≈ nil, ø
+an empty list, map, text or [[block]]: `[]`, `()`, `{}`, `""`
 
+<!-- dropped (user 2026-11-23): `ø empty` as a bullet of its own; the words unknown, undefined, missing and error as
+falsy values; empty objects like cat{} -->
 <!-- Internally they are those with `explicit operator Node::bool()` == false -->
 
-A class overrides its truthiness by defining empty(b: Bag): bool ?
+A class overrides its truthiness by defining `empty(b: Bag): bool`.
 
 `if b, if no b, not b and b is empty`
 
@@ -32,4 +28,4 @@ Default: an instance without its own empty is not empty, so it counts as yes.
 One consequence to accept: 0 is empty and ø is empty are then yes, because the same word answers both questions.
 -->
 
-ø reaching a list place turns into []
+<!-- dropped (user 2026-11-23): ø reaching a list place turns into [] -->

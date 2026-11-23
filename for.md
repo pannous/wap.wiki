@@ -11,10 +11,6 @@ for 1 to 10 : print it // including 10
 for 1 upto 10 : print it // excluding 10
 ```
 
-Following swift, and the possibile confusion of developers, we might is_declared warnings or ask if they know what they
-are
-doing.
-
 # for … in
 
 While the [[in]] operator may return lists compatible with `for`, it may also return other objects. In this case `in`
@@ -29,6 +25,7 @@ Same with `of` `from`
 
 Ruby's form works too, with a hint naming the braces: `for x in 0..3; print x; end` is `for x in 0..3 { print x }`.
 
+<!-- hidden (user 2026-11-23), speculative loop filters by type, condition or pattern:
 # for [[TYPE]] in …
 
 Interesting: structurally [[type]]-[[matching]] for [[condition]]
@@ -52,6 +49,7 @@ for (it>2) in [1,2,3,4] : print it
 ```
 for (even number) in [1,2,3,4] : print it 
 ```
+-->
 
 <!-- Runs today (wap) -->
 
