@@ -7,7 +7,7 @@ This is the easy part. Even [[rust]] lovers will probably readily agree that the
 
 ## Why swift is the better rust
 
-Todo replace all emotional rant with purely objective observations.
+<!-- Todo replace all emotional rant with purely objective observations. -->
 
 
 There might be specific situations in which the guarantees of rust are essential and not easily replicable in swift.
