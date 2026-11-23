@@ -152,14 +152,14 @@ Two words for two intentions:
 
 Both are unevaluated Nodes; the difference is the intention, which decides the warnings. The word `quote` is not used ([[quote]] redirects here).
 
-### `{}` is data by default
+### `{}` in a program
 
-`{ … }` in a program is data unless an entry says otherwise:
+`{ … }` with entries is an object, as a map is:
 
-* `key: value` entries are uncharged (a literal or a plain word is simply that value or symbol);
-* `key = value` entries are values, evaluated now, once, where the object is written;
-* `key := value` entries are getters (as in section 2)<!-- P71 -->: `o = {a: 1, s := clock()}` reads the clock at every
-  `o.s`, and the body reads the object's other fields and the variables as they are at that read;
+* `key: value` entries are data: the value is evaluated where the object is written, as in any map (a literal or a
+  plain word is simply that value or symbol);
+* `key := value` entries keep code (as in section 2): `o = {a: 1, s := clock()}` reads the clock at every `o.s`, and
+  the body reads the object's other fields and the variables as they are at that read; with parameters it is a method;
 * braces after `=` run at once and give their value, `x = {1+2}` is 3; after `:=` they keep the block, `x := {1+2}`
   runs by `x()` → 3; the group `(1+2)` is evaluated on the spot;
 * control flow takes blocks as `block` parameters (section 5): `if c {…}`, `while c {…}`, `for x in xs {…}` and
@@ -168,24 +168,16 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 ```wasp
 a = 1; b = 2
 o = {
-  s1: a+b     // uncharged: the block a+b; o.s1() is 3
+  s1: a+b     // data: 3
   s2 := a+b   // getter: a+b at every read of o.s2
-  s3 = a+b    // value: 3
-  age: 3      // a literal is the same under every form: no warning
+  age: 3
   color: red  // the symbol red
 }
 ```
 
-Footgun guards:
-
-* **At the definition, not at the use:** a *computed* expression after `:` in code (`s1: a+b`, not a literal and
-  not a plain word) gets a got-it warning where it is written: "s1 keeps the block a+b; write s1 = a+b for its
-  value". Literals and words never warn, so JSON-shaped data stays silent.
-* **The type is visible:** using a `block` where a value is needed (`o.s1 + 1`) is a type error with the fix
-  (`o.s1()` or `s1 = …`), never an automatic evaluation.
-* **Not uncharged:** `:` keeps its other meanings, decided by position: a type after a field name declares a field
-  (`person{name:text age:int}`), named call arguments are evaluated (`f(x: a+b)`, call arguments are strict), the
-  colon of a definition or branch (`to square x: x*x`, `if c: x else y`) is syntax, and a data file is all data.
+`:` keeps its other meanings, decided by position: a type after a field name declares a field
+(`person{name:text age:int}`), named call arguments are evaluated (`f(x: a+b)`, call arguments are strict), the
+colon of a definition or branch (`to square x: x*x`, `if c: x else y`) is syntax, and a data file is all data.
 
 ## 5. Running blocks: a call, and `block` parameters
 
@@ -193,10 +185,8 @@ Footgun guards:
   removed. `interpret x` evaluates fully, including nested blocks ([[full-evaluation]]).
 * `x!` runs nothing: it unwraps an [[optional]], its value or the error `unwrapped ø`, and is an overloadable postfix
   operator. `body!` of a block is refused with the fix `body()`.
-* **Names inside a block resolve where the call is written** (lisp's eval, not a closure). Because this is not
-  hygienic, when the block is a constant (known at compile time, the usual case) every name is resolved at compile
-  time at the call site and an unresolved one is an error there; a name that resolves to a *different* binding than
-  one visible where the block was written gets a got-it warning.
+* **Names inside a block resolve where the block is written**, as in a function: a variable the block reads that
+  changes later needs `global` (section 3).
 <!-- dropped (interviewer OK 2026-11-23): `help = {print: "there is help"}; help()` runs the object as code: each `key: value` becomes the call
   `key(value)` (`print "there is help"`). -->
 * **Lisp macros without macros:** a parameter declared `block` (synonym `code`) receives its argument unevaluated,
@@ -222,4 +212,4 @@ hands it to wap's compiler through a host import and runs the result in the same
 |---|---|---|
 | `( … )` | list | group or call, evaluated on the spot |
 | `[ … ]` | list | list of evaluated elements; plain words are symbols (section 1) |
-| `{ … }` | list / map | data by default: an object (section 4) or a block |
+| `{ … }` | list / map | an object (section 4), or a block after `:=` or as a block argument |
