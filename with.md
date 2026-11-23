@@ -7,7 +7,7 @@ ctx.line_to(offset_x, offset_y);
             ctx.move_to(offset_x, offset_y);
 ```
 can be beautified in Wap as  
-<!-- dropped (interviewer OK 2026-11-23): not yet: with … do blocks (card with-do-block)
+<!-- dropped: with … do blocks
 ```text
 with context do 
   stroke

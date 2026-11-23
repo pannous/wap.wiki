@@ -185,7 +185,7 @@ colon of a definition or branch (`to square x: x*x`, `if c: x else y`) is syntax
   operator. `body!` of a block is refused with the fix `body()`.
 * **Names inside a block resolve where the block is written**, as in a function: a variable the block reads that
   changes later needs `global` (section 3).
-<!-- dropped (interviewer OK 2026-11-23): `help = {print: "there is help"}; help()` runs the object as code: each `key: value` becomes the call
+<!-- dropped: `help = {print: "there is help"}; help()` runs the object as code: each `key: value` becomes the call
   `key(value)` (`print "there is help"`). -->
 * **Lisp macros without macros:** a parameter declared `block` (synonym `code`) receives its argument unevaluated,
   and the body runs it with a call when it wants to: `unless(c, body: block) := if !c: body()`. The laziness is

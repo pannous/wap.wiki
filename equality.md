@@ -2,7 +2,7 @@
 
 Two values are equal if their types are [[compatible]] and every field, or item, is equal. Equality descends into
 children and is value focussed: `{x: {y: 3.0}} == {x: {y: 3}}` is yes, since an int equals a float of the same value.
-<!-- dropped (user 2026-11-23): the root name as the variable name in `a:{x:{y=3.0}}` and `b:{x:{y=3}}` -->
+<!-- dropped: the root name as the variable name in `a:{x:{y=3.0}}` and `b:{x:{y=3}}` -->
 
 ## Types and functions
 
@@ -39,7 +39,7 @@ is combines Different aspects of equality into one question:
 yes
 🌀3 is int
 yes
-<!-- dropped (user 2026-11-23): `3 is i32`, `3 is i64` (a derivable type, 'can be') -->
+<!-- dropped: `3 is i32`, `3 is i64` (a derivable type, 'can be') -->
 • a is 'equal':
 🌀3 is 3
 yes

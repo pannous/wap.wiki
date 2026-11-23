@@ -49,7 +49,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 | if | | condition | `if 2 > 1 {'yes'} else {'no'}` → `"yes"` |
 | then | | the branch after a condition | `x = 2; if x > 1 then 'big' else 'small'` → `"big"` |
 | else | | the other branch; also the fallback of `try` | `r = try 1 /! 0 else 0; r` → `0` |
-| while | | loop while true, also after a statement | `x = 0; while x < 3 { x += 1 }; x` → `3`; `x = 0; x += 1 while x < 3; x` → `3` |
+| while | | loop while true | `x = 0; while x < 3 { x += 1 }; x` → `3` |
 | for | | loop over items | `s = 0; for i in 1 to 3 { s += i }; s` → `6` |
 | in | | the items of a loop, membership (yes/no) | `2 in [1, 2]` → `yes` |
 | return | | leave a function with a value | `def f(x) { return x + 1 }; f(1)` → `2` |
@@ -93,7 +93,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| unless | | `if not`, also after a statement | `x = 3; x unless x > 5` → `3` |
+| unless | | `if not` | |
 | until | | `while not` | `x = 0; until x >= 3 { x += 1 }; x` → `3` |
 | elif | elsif, elseif | else if | `x = 5; if x < 3 {'a'} elif x < 6 {'b'} else {'c'}` → `'b'` |
 | do | | run a block on the spot; `do … end` blocks | `x = 0; while x < 2 do x += 1 end; x` → `2` |
@@ -301,5 +301,5 @@ bytes, characters, codepoints (lib/units.wap has the full table).
 None at the moment: every word above parses. A word that a table in wap's sources lists but no pass gives a meaning
 belongs here (and on the to-do board), not in the tables above. -->
 
-<!-- dropped (user 2026-11-23): the keywords undo (the variable's previous value: `x = 1; x = 2; undo x; x` → `1`) and redo (take back an undo) -->
-<!-- dropped (user 2026-11-23): the trailing `if` after a statement, `n = 0; n += 5 if 1 > 2; n` → `0` (an edge case); `fn` as an alias of fun (fn is the type word); | yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |; | lambda | | an anonymous function (Python) | `f = lambda x: x * 2; f(3)` → `6` |; the static example `static k = 3; k` → `3`; | slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |; | even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` | -->
+<!-- dropped: the keywords undo (the variable's previous value: `x = 1; x = 2; undo x; x` → `1`) and redo (take back an undo) -->
+<!-- dropped: the trailing `if`, `while` and `unless` after a statement, `n = 0; n += 5 if 1 > 2; n` → `0`, `x = 0; x += 1 while x < 3; x` → `3`, `x = 3; x unless x > 5` → `3` (an edge case); `fn` as an alias of fun (fn is the type word); | yield | | call the block a function was given (Ruby blocks; generators were dropped) | `def twice; yield 1; yield 2; end; twice { \|x\| print x }` → prints 1 and 2 |; | lambda | | an anonymous function (Python) | `f = lambda x: x * 2; f(3)` → `6` |; the static example `static k = 3; k` → `3`; | slice | | a 0-based, end-exclusive slice | `[1, 2, 3, 4].slice(0, 2)` → `[1 2]` |; | even, odd | | loop filter of a type word, when no function of that name is defined | `s=0; for (even number) in [1,2,3,4] { s += it }; s` → `6` | -->

@@ -51,9 +51,9 @@ area(thumb{width:3})            // error: no field height
 - Likeness chains: `thumb like image; image like photo` lets a thumb stand for a photo.
 - The declaration may come anywhere in the program, before or after its uses.
 
-## Why a keyword
+<!-- ## Why a keyword
 
 The alternatives were `as` (reads as a conversion, which this is not) and `is` (already the type test `x is photo`).
-`like` says what is meant: treat it like one.
+`like` says what is meant: treat it like one. -->
 
 See also: matching by type name (`to keep a photo: …`), traits (`class dot{x:int} is Comparable`).

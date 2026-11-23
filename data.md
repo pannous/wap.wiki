@@ -13,7 +13,7 @@ so one ordinarily encounters code fragments that look like data, or data fragmen
 ```text
 person{name: "Joe", number: 12345, address: {street: "…"}}
 ```
-<!-- dropped (user 2026-11-23): `=` entries in braces, `person{name="Joe"}` -->
+<!-- dropped: `=` entries in braces, `person{name="Joe"}` -->
 
 Everything is a [[node]] internally. Nodes have internal primitive [[type]]s:  
 * `{}` [[object]]s,
@@ -33,7 +33,7 @@ data entries `key: value`, or a [[block]] of statements ([[charged]] sections 4 
 A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and inside `data` a word on its own is a
 [[symbol]] (`colors = data [red green blue]`). In plain code a word nothing defines is refused: write `"red"` or
 `Color.red`.
-<!-- dropped (user 2026-11-23): `!` on data running it as code -->
+<!-- dropped: `!` on data running it as code -->
 
 `parse` turns a text into such data, the same Node that `data (…)` gives, and the [[node]] words read it:
 
@@ -80,7 +80,7 @@ data friends{peter created:now}     // friends{peter created:now}
 ```
 
 A tag's entries are written `key: value`: `cat{x: 1, "t"}; cat.x` is 1.
-<!-- dropped (user 2026-11-23): `name = value` as an entry inside a tag's block, `cat{ x = 1 "t" }` and
+<!-- dropped: `name = value` as an entry inside a tag's block, `cat{ x = 1 "t" }` and
 `html{ a{ href = "/about" "About" } }`; `friends{peter created:now!}` running a data entry with `!` -->
 
 A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.
@@ -94,7 +94,7 @@ sql select * from demo where syntax == "arbitrary"
 
 In order to secure these DSLs with our own syntax, there are patterns and [[scheme]] 
 
-<!-- dropped (user 2026-11-23), the significant colon:
+<!-- dropped, the significant colon:
 ## Significant colon
 
 There is a subtle difference between  
@@ -106,11 +106,11 @@ constructs the person **via a [[constructor]]**, if available.
 
 So if previously [[type]] person is defined like
 ``` a person has a random id ```
-then Joe will automatically derive that id if constructed as person{name:"Joe"} <! -- dropped (interviewer OK 2026-11-23): planned, card english-type-facts -- >.
+then Joe will automatically derive that id if constructed as person{name:"Joe"} <! -- dropped -- >.
 The pure data built with person:{name="Joe"} only has a [[soft-type]] of person, an elusive unenforced type hint.
 -->
 
-<!-- hidden (user 2026-11-23), design notes on lisp and kdl formats:
+<!-- hidden, design notes on lisp and kdl formats:
 Apart from the above canonical format, Wap can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)
 /polish-notation style data:  
 ```(person (name Joe))```

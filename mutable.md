@@ -68,15 +68,14 @@ Immutable lists are equivalent to **tuples** in other languages and are declared
 ```text
 const b=(1,2,3)
 ```
-<!-- dropped (user 2026-11-23): `immutable a=(1,2,3)` and `tuple c(1,2,3)` beside const (card immutable-tuple) -->
+<!-- dropped: `immutable a=(1,2,3)` and `tuple c(1,2,3)` beside const -->
 
 # self mutation
 
 <!-- todo : create own page for this concept -->
 It is very important to distinguish between returning mutated data and self mutation.
 
-All self mutating functions must end with **exclamation** point and do so automatically!
-[[Todo]]: Make the compiler enforce this rule!
+A self mutating function ends with an **exclamation** point, by convention.
 
 ```
 x="hello"
@@ -84,7 +83,7 @@ print uppercase x
 "HELLO"
 print x
 "hello"
-uppercase x!
+uppercase! x
 print x
 "HELLO"
 ```
@@ -96,9 +95,9 @@ The following are identical:
 ```text
 # sketch: alternative mutating calls
 x.uppercase!
-uppercase x!
 uppercase! x
 ```
+<!-- dropped: `uppercase x!`, which reads as uppercase of x unwrapped -->
 
 Discarding a non-mutating “[[pure]]” function results in a warning or error.
 

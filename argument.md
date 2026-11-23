@@ -2,7 +2,7 @@ arguments are parameters to [[function]]s and [[closure]]s
 
 In Wap they can be symbolic and subject to structural [[matching]]
 
-<!-- parked (user 2026-11-23): structural parameters with optional fields
+<!-- parked: structural parameters with optional fields
 They take the same semantics of [[optional]], [[required]], [[constant]] and [[mutable]] as other [[variable]]s:
 
 ```
@@ -58,7 +58,7 @@ f(a, b) := a - b
 f(b=1, a=10)
 ```
 
-<!-- dropped (user 2026-11-23): a name setting a free variable of the body, `f y := y*y + v; f(y=2, v=3)` -->
+<!-- dropped: a name setting a free variable of the body, `f y := y*y + v; f(y=2, v=3)` -->
 
 A parameter written after a preposition is passed by that word, as Swift labels its arguments. In a call the label
 always takes a colon: `play(tone, for duration)` is called `play 440Hz for: 0.5s` (also `play(440Hz, for: 0.5s)`),

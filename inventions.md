@@ -158,7 +158,7 @@ Color#1 is red
 * peter in friends == friends[peter]
 * friends.peter == friends[peter]
 
-<!-- dropped (interviewer OK 2026-11-23): gap filling / gap feeding, parameters fed from same-named locals (card gap-feeding)
+<!-- dropped: gap filling / gap feeding, parameters fed from same-named locals
 ### Gap filling
 [[Gap filling]] :
 Use local variables as missing arguments to functions
@@ -192,7 +192,7 @@ peter's friend == friend of peter == peter[friend]
 
 ### universal broadcasting
 All functions are automatically broadcasting on lists and pair values:
-<!-- dropped (interviewer OK 2026-11-23): not yet: run `…` shell commands (card shell-backtick-run)
+<!-- dropped: run `…` shell commands
 ```text
 square number=number*number
 square [1 2 3] == [1 4 9]
@@ -204,7 +204,7 @@ delete files in ls /   # 🧐
 ```
 -->
 Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
-<!-- dropped (interviewer OK 2026-11-23): not yet: printf (card print-list-dispatch)
+<!-- dropped: printf
 ```text
 print numbers = print "one at a time please"
 print number  = printf("%d",d)

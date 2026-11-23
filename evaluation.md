@@ -9,13 +9,13 @@ the vocabulary, are specified in [[charged]].
   it unwraps an [[optional]].
 * The compiler computes [[pure]] parts as early as it can (constant folding, hoisting, memoization; compiler-only, no user memoization syntax); this never changes
   what a program observes ([[charged]] section 3). Effects such as State and Eval block that path ([[effects]]).
-<!-- hidden (user 2026-11-23): The [[shell]] can keep assignments symbolic and show the evaluation step by step. -->
+<!-- hidden: The [[shell]] can keep assignments symbolic and show the evaluation step by step. -->
 
 Related keywords: [[result]] (the last value), [[it]] (the implicit argument).
 
 ### calling a function value
 A [[closure]] is called by a glued `(`: `(x => x * 2)(7)` is 14.
-<!-- dropped (user 2026-11-23): `((x -> x * 2) 7)` as a call; since a group of one element is the element itself,
+<!-- dropped: `((x -> x * 2) 7)` as a call; since a group of one element is the element itself,
 `(x) == x`, there was an [[ambiguity]] if the parentheses are omitted -->
 
 `eval` runs its text as a separate program; values go in explicitly, `eval("x*2", with: {x: 5})` is 10, while a bare

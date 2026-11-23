@@ -11,4 +11,4 @@ A [[block]] reads names where it is written, as a function does ([[charged]]).
 
 see [[function]]/[[operator]] [[keyword]] [[precedence]]
 
-<!-- dropped (user 2026-11-23): superscript signs binding higher, `x²⁺³ == x⁵` --> 
+<!-- dropped: superscript signs binding higher, `x²⁺³ == x⁵` --> 

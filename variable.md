@@ -17,7 +17,7 @@ these two instances of symbol 'a' exist independently side-by-side.
 they can naturally be accessed by it.a (==4) and it.b.a (==5)
 
 sub scopes have access to parent variables:
-<!-- dropped (interviewer OK 2026-11-23): not yet: it.b.a of the block above (card it-last-result)
+<!-- dropped: it.b.a of the block above
 ```text
 {
  c:4

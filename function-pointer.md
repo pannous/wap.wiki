@@ -11,5 +11,5 @@ as `function square` does.
 Explicit function pointers are only necessary when the name could be mistaken for a call otherwise:
 `map [1 2 3] square == [1 4 9]` works as well, because map takes a function there.
 
-<!-- dropped (user 2026-11-23): `map square on [1 2 3]` and `map function square on [1 2 3]` (`on` without a colon
+<!-- dropped: `map square on [1 2 3]` and `map function square on [1 2 3]` (`on` without a colon
 labels nothing), the printed times `2020-11-11|11:00.12`, and the symbol `:now` -->

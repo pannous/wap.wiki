@@ -19,7 +19,7 @@ The [[pipe]] operator has special semantics. A block in braces runs its items in
 This universal grouping principle might seem like superfluous [[ambivalence]] at first, but becomes very handy to form nested higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)`
 
-<!-- dropped (user 2026-11-23): `items=1;2;3`, `items={1;2;3}` and newline braces as lists; pipe and tab as separators;
+<!-- dropped: `items=1;2;3`, `items={1;2;3}` and newline braces as lists; pipe and tab as separators;
 six dimensional data; `items={1;'a';bob; 1,2,3}` with the bare word bob -->
 
 What is the benefit compared to wrapping every list in their own brace (as in [[lisp]])?

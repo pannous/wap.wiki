@@ -1,6 +1,22 @@
 # [multi-value](https://hacks.mozilla.org/2019/11/multi-value-all-the-wasm/)
 
-# multi-value allows riddence of [[smart-pointer]]s
+## Returning several values
+
+Functions can just leave n elements on the stack for n-tuples returns.
+
+`return a, b` gives a function one wasm result per value, and
+`x, y = f()` stores them straight into x and y, without allocating a list:
+```
+divmod(a, b) := return a /! b, a % b
+q, r = divmod(17, 5)    // q = 3, r = 2
+divmod(17, 5)           // used whole: the list [3 2]
+x, y = y, x             // several values on the right: all evaluated first, so this swaps
+```
+`divmod` compiles to `(func $divmod (param i64 i64) (result i64 i64))`. A function that returns several values does so
+on every `return` and ends with one; a destructuring with the wrong number of names is an error
+(`x, y, z = divmod(17, 5)`: divmod returns 2 values, not 3). `a = 1, 2, 3` is a list; names before the `=` take the values apart.
+
+<!-- # multi-value allows riddence of [[smart-pointer]]s
 
 Multi-value is supported by modern [[wasm]] engines and makes many of the [[smart-pointer]] ideas **obsolete**!
 
@@ -22,25 +38,9 @@ The following snippets are only valid under the new rules introduced in the mult
 
 ;; A block that produces two `i32` stack values. block (result i32 i32)
 ... end
+-->
 
-# multi-value for direct tuple handling
-
-Functions can just leave n elements on the stack for n-tuples returns.
-
-<!-- Implemented, decision "Tuple returns" --> `return a, b` gives a function one wasm result per value, and
-`x, y = f()` stores them straight into x and y, without allocating a list:
-```
-divmod(a, b) := return a /! b, a % b
-q, r = divmod(17, 5)    // q = 3, r = 2
-divmod(17, 5)           // used whole: the list [3 2]
-x, y = y, x             // several values on the right: all evaluated first, so this swaps
-```
-`divmod` compiles to `(func $divmod (param i64 i64) (result i64 i64))`. A function that returns several values does so
-on every `return` and ends with one; a destructuring with the wrong number of names is an error
-(`x, y, z = divmod(17, 5)`: divmod returns 2 values, not 3). A bare `a=1,2,3` still asks list or statements (D12):
-only a `return` or names before the `=` make the comma a tuple.
-
-# multi-value for typed returns and status / error propagation
+<!-- # multi-value for typed returns and status / error propagation
 
 Functions can and do leave an extra value besides the return value:
 The return type [[smart-pointer]], containing the type of the return value if all goes right, or some indication of overflow, missing value or error if things don't go as planned (or if the return type was [[optional]]).
@@ -94,3 +94,4 @@ blocks! A nice little encoding trick and bit of foresight from the WebAssembly s
 
 If you pass -mmultivalue -Xclang -target-abi -Xclang experimental-mv to clang or emscripten, all by-value struct returns
 will become multivalue returns in WebAssembly, no matter how large the returned struct is.
+-->

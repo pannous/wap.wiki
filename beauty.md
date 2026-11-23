@@ -9,7 +9,7 @@ While beauty is in the eye of the beholder, we believe in a thing such as univer
 
 can be beautified in Wap as
 
-<!-- dropped (interviewer OK 2026-11-23): not yet: with … do blocks (card with-do-block)
+<!-- dropped: with … do blocks
 ```text
 with context do 
   line to offset.x offset.y

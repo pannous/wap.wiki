@@ -10,7 +10,7 @@ In variable and function declarations it types the reference:
 `person as text = "Joe"`
 is semantically equivalent to the familiar syntax
 `person: text = "Joe"`
-<!-- parked (user 2026-11-23): the C-style typed variable `string person` -->
+<!-- parked: the C-style typed variable `string person` -->
 
 The return type of a function is defined by the `as` keyword:  
 `fib(i) as int := if i<2 then 1 else fib(i-1) + fib(i-2)`

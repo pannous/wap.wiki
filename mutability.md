@@ -1,17 +1,17 @@
 see [[constant]] and [[final]]
 
-mutating modifying member functions are to be suffixed with an exclamation point (by the linter?)
+A function that changes its argument in place ends in `!`.
 
-```text
+<!-- ```text
 # sketch: a C-like class
 class string{
 	data chars
 	void upper!{
 		chars[0]=chars[0].upper()
 	}
-```	
+``` -->
 
-variables can be force mutated by adding an exclamation point
+A variable is changed in place by calling with `!`:
 ```
 
 x="test"

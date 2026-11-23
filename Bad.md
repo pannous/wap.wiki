@@ -50,7 +50,7 @@ The [[operator]] `=` can act as
 five=5
 if fib 4 = 5 : print "of course"
 ```
-<!-- dropped (user 2026-11-23): the head without parentheses `fib of int = …` -->
+<!-- dropped: the head without parentheses `fib of int = …` -->
 
 Since one may quickly run into [[ambiguities]] and there is a high chance that all versions of the compiler do not catch it it's a strongly encourage to use
 other keywords for the function declaration and equality comparison:

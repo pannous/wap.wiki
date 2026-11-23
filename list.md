@@ -40,7 +40,7 @@ Lists with different enclosures and groupings can be nested to form
 higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)` <!-- not yet -->
 
-<!-- dropped (user 2026-11-23), edge cases: custom Unicode enclosures (card unicode-enclosures), circumfix operator overloading
+<!-- dropped, edge cases: custom Unicode enclosures, circumfix operator overloading
 () ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
 {} ﹛﹜｛｝    ﹝﹞〔〕〘〙  
 [] 〚〛〖〗【】『』「」｢｣ ⁅⁆
@@ -69,7 +69,7 @@ x x = (1 2; 1 2) // outer concatenation
 x + x = (1 2 1 2)  // list concatenation
 x .+ x = (2 4)  // element wise addition
 ```
-<!-- dropped (user 2026-11-23): the inner `x \+ x = (2 4)` and outer `x /+ x = (2 3; 3 4)` operators (card inner-outer-operators) -->
+<!-- dropped: the inner `x \+ x = (2 4)` and outer `x /+ x = (2 3; 3 4)` operators -->
 
 ### Appending
 `+` and `+=` append an item that is no list; a list is concatenated. `t = []` starts a list:
@@ -176,7 +176,7 @@ Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1
 
 # Typed lists
 Lists of objects are denoted by semantic plural 's'.
-<!-- dropped (interviewer OK 2026-11-23): a field named and typed by one plural word, refused with the fix-it `addresses: numbers`:
+<!-- dropped: a field named and typed by one plural word, refused with the fix-it `addresses: numbers`:
 ```
 person{
     numbers
@@ -186,7 +186,7 @@ person{
 means class person has an array of type number and and array of type address as [[field]]
 -->
 
-Equivalent syntax <!-- planned: `list of numbers`, card list-type-forms; dropped (user 2026-11-23): `number[] x`, `x = number[]` -->:
+Equivalent syntax <!-- planned: `list of numbers`; dropped: `number[] x`, `x = number[]` -->:
 ```text
 numbers x  // Wap style
 x : [number]  // Swift style
@@ -216,7 +216,7 @@ enum Type {
 
 
 # List initialization
-<!-- dropped (interviewer OK 2026-11-23): bare plural field names (card bare-field-names):
+<!-- dropped: bare plural field names:
 As Wap is both a high level and low level programming language, it allows abstract arrays and construction of memory bound arrays:
 ```wasp
 person{
@@ -225,7 +225,7 @@ person{
 }
 ```
 
- not yet: bare field names next to a fixed-length typed field (card bare-field-names) 
+ not yet: bare field names next to a fixed-length typed field 
 ```text
 person{
     numbers
@@ -235,7 +235,7 @@ person{
 ```
 -->
 
-<!-- dropped (user 2026-11-23): speakable fixed-length list init, `id of 8 numbers`, `id is 8 numbers`, `id as 8 numbers` (card list-type-forms) -->
+<!-- dropped: speakable fixed-length list init, `id of 8 numbers`, `id is 8 numbers`, `id as 8 numbers` -->
 
 `[]` is empty, not missing: `[] is empty` is yes, `[] == ø` is no.
 

@@ -96,7 +96,7 @@ r = try 10/2 finally n = 7
 r + n   # 12
 ```
 
-<!-- dropped (user 2026-11-23): `on error of f`, a handler from outside, as if the body were `try body else handler`:
+<!-- dropped: `on error of f`, a handler from outside, as if the body were `try body else handler`:
     divide(x) := 10/x
     on error of divide { 0 }
     divide(0) + divide(5)   # 2
