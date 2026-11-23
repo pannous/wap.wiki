@@ -14,8 +14,8 @@ Wap shamelessly has many situations with significant white-space:
 * `xs./2 == xs ./ 2 ≠ xs ./2 == [xs ./2]` element-wise division (spaced evenly, both sides or neither) versus a
   [[path]] literal: a word starting with `./` after a space is a path, as in `write ./data/a.txt "hi"`.
   Path literals are written without quotes and preferred over path strings (`wap fix` turns `"data/a.txt"` given
-  to a file word into `./data/a.txt`): `./x` current folder, `../x` one up, `~/x` home, `/etc/x` absolute,
-  `^/x` beside this source file, `•/x` (`@/x`) project root, `://x` server root.
+  to a file word into `./data/a.txt`): `./x` current folder, `../x` one up, `~/x` home, `/etc/x` absolute.
+  <!-- parked: the path roots `^/x` beside this source file, `•/x` (`@/x`) project root, `://x` server root -->
 
 Many [[border-case]]s might be ill defined:
 

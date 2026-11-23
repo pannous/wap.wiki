@@ -13,7 +13,8 @@ Different [[list]] separators have different bindings: While 1,2,3 binds as one 
 
 
 
-A little return top can be specified either c-style in front of the function name or swift style after the function name with the optional keyword `as` `->` or `:`
+A return type is written after the parameters, with `as`, `->` or `:`
+<!-- dropped: the C-style return type in front of the name, `real calculate(int a, real b)` -->
 <!-- planned: the phrase form (card phrase-typed-params) and `a as int` parameters (card param-as-type); the other forms work. -->
 ```text
 // preferred wasp style:
@@ -21,10 +22,6 @@ to calculate number a, number b as real:
     return a + b * 2.0
 
 // redundant acceptable syntaxes:
-real calculate(int a, real b){ // C-style
-    return a + b * 2.0
-}
-
 fun calculate(a: int, b: real) -> real {
     return a + b * 2.0
 }
