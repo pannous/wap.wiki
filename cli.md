@@ -1,6 +1,6 @@
 # The wap command
 
-`wap app.wap` runs a program; `wap eval '…'` runs a line of code; `wap help` lists every command.
+`wap app.wap` runs a program; `wap "2+2"` runs a line of code (4); `wap help` lists every command.
 `wap '2+3'` runs code too, even when it starts with a command's name as a variable: `wap 'lower = "abc"; lower'`
 gives "abc", not the `lower` command.
 
@@ -83,7 +83,7 @@ shell how it went. Any other result, a float too, exits 0; a failed run exits 1.
 
 ## Other programs
 
-`exec sh "ls -l"` runs a command (without a shell) and gives what it printed; a failing command is an error with its
+`exec("sh", "ls -l")` runs a command (without a shell) and gives what it printed; a failing command is an error with its
 exit status.
 
 ## Sandbox
@@ -94,7 +94,7 @@ starts no process, sound player, MIDI sender or C library. A refused word is the
 the flag:
 
 ```text
-exec sh "echo hi"          // os.exec needs the process capability, which wap --sandbox does not grant
+exec("sh", "echo hi")      // os.exec needs the process capability, which wap --sandbox does not grant
 write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the state folder
 ```
 

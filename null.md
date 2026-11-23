@@ -9,23 +9,15 @@ whereas [[undefined]] is an ill defined null.
 
 All types can be expressed to be [[optional]], that is their values are allowed to be [[missing]] [[empty]] or in old terms: [[null]].
 
-```
-class contact {
- name required
- maybe email
- phone optional
-}
-```
+<!-- dropped: the words `name required`, `maybe email`, `phone optional` in a class body -->
 
-The optionally is really part of the variables (and parameters), but for internal propagation all types have an internal flag `nullable`.
-
-Since this is an ubiquitously used paradigm, it deserves its own [[sigil]]:
+The optionality is part of the variables (and parameters). It is written with its own [[sigil]], `?` after the type:
 
 ```
 class contact {
- name 
- email?
- phone?
+ name: text
+ email: text?
+ phone: text?
 }
 ```
 
@@ -36,7 +28,7 @@ and [dart](https://medium.com/dartlang/why-nullable-types-7dd93c28c87a); avoidin
 
 It is important that (except in unsafe code) null is a keyword, not an object.
 
-So `Person? may_be_missing = null;` is just syntactic sugar for `Person? may_be_missing = Person.null`.
+<!-- So `Person? may_be_missing = null;` is just syntactic sugar for `Person? may_be_missing = Person.null`. -->
 
 In English we say John is a missing person, not John is a missing.
 
@@ -75,14 +67,14 @@ if may_be_missing unknown or may_be_missing undefined {}
 Instead, they are either synonymous or strict sub concepts, in any case one keyword always captures all destitute cases.
 
 The [[empty]] keyword really checks missing or empty.
-Todo: It is redundant to the [[truthiness]] check `if not may_be_missing {}`
+<!-- Todo: It is redundant to the [[truthiness]] check `if not may_be_missing {}` -->
 
-In addition to the swift-like optionality operator '?'
+<!-- In addition to the swift-like optionality operator '?'
 `cat{name:string?}` Wap has a [[required]] operator '!'
 `cat{name:string!}` which is different to the default 
 `cat{name:string}` in the sense that … <<todo>>
 
-null types / typed nulls can be represented via [[smart pointers]].
+null types / typed nulls can be represented via [[smart pointers]]. -->
 
 <!-- 
 TODO: Only specify these edge cases if they are really important somewhere 
@@ -98,5 +90,5 @@ note says "I meant: ø").
  -->
 
 
-ø ≈ empty as singleton class, type(ø) == empty or "class empty"
-[[null]] non-existent, typed or untyped ≈ nil, ø  
+<!-- ø ≈ empty as singleton class, type(ø) == empty or "class empty"
+[[null]] non-existent, typed or untyped ≈ nil, ø -->  
