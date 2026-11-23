@@ -1,19 +1,15 @@
 The class keyword marks definition of a [[type]]:
 
 ```
-class contact {
- name 
- email?
- phone?
- address {
-  street
-  city
-  zip?
- }
+class Contact {
+ name: text
+ email: Email?
+ phone: text?
+ address: Address
 }
 ```
-
-Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email.
+<!-- dropped (user 2026-11-23): untyped fields whose type is inferred from their name (`email?` as an Email), and the
+nested `address { street city zip? }` -->
 
 An instance built by position reads by position too, its fields in the order the class declares them:
 
