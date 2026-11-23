@@ -33,4 +33,4 @@ truncate_words("the quick brown fox jumps", 3)
 ```
 → `the quick brown…`
 
-Source: [lib/slugs.wap](https://github.com/pannous/warp/blob/main/lib/slugs.warp). Back to the [[library reference|library-reference]].
+Source: [lib/slugs.wap](https://github.com/pannous/wap/blob/main/lib/slugs.wap). Back to the [[library reference|library-reference]].
