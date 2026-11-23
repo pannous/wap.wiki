@@ -61,7 +61,7 @@ type.
 https://v8.dev/features/wasm-bigint
 For connecting the two we now have the wasm BigInt [supported](wasm) in mayor browsers:
 JavaScript BigInts can be read or written from WebAssembly memory using the BigInt proposal's BigInt64Array or
-BigUint64Array In this way javascript BigInts are supported by all common desktop [[wasm]] browsers.
+BigUint64Array In this way javascript BigInts are supported by all common desktop wasm browsers.
 
 (unsigned) int16 (previously known as ‘word’) might be added for DOS legacy later.
 

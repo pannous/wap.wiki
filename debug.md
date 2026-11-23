@@ -1,7 +1,7 @@
 <!-- internal notes, not part of the language:
 # in theory wasp could be debuggable inside chrome https://developer.chrome.com/blog/wasm-debugging-2020/
 
-# [[wasm]] tool conventions
+# wasm tool conventions
 
 https://github.com/WebAssembly/tool-conventions
 

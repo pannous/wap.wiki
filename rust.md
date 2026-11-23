@@ -22,7 +22,7 @@ not resonate well.
 
 ```pub fn horror()->Result{Ok(Result(mut &self))}```
 
-Functions return results, which may be ok. This should be an invisible fundamental of the [[ABI]].
+Functions return results, which may be ok. This should be an invisible fundamental of the ABI.
 
 Oddly this ugliness is often mixed with modern beautiful expressiveness;
 ```for i in 0 to 10 {}```

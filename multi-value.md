@@ -18,14 +18,14 @@ on every `return` and ends with one; a destructuring with the wrong number of na
 
 <!-- # multi-value allows riddence of smart pointers
 
-Multi-value is supported by modern [[wasm]] engines and makes many of the smart pointer ideas **obsolete**!
+Multi-value is supported by modern wasm engines and makes many of the smart pointer ideas **obsolete**!
 
 Multi-value shifts the focus of smart-pointers to include a bit (flag) for [[optional]]ity. This might even become a
 compiler only feature, making (type,value) pairs completely straight-forward.
 
 [[Wasm]] multivalue is big for Wasp: we use it for efficiency and simplicity with much benefit.
 
-Fortunately it is pretty much universally deployed as part of [[wasm]] runtimes, even if it's only in phase 3 of standardization.
+Fortunately it is pretty much universally deployed as part of wasm runtimes, even if it's only in phase 3 of standardization.
 
 The following snippets are only valid under the new rules introduced in the multi-value [[Wasm]] proposal:
 
@@ -56,7 +56,7 @@ While the compiler could keep track of the matching types and erase them on emis
 # multi-value for riddence of smart pointers
 
 smart pointers can now be split int TypedValue(int32 i64) at all times, making them obsolete!
-In fact the pair (int32 i64) is always easy to read as in the Wap [[ABI]]
+In fact the pair (int32 i64) is always easy to read as in the Wap ABI
 int32 is always the type and i64 is always the value, now matter what.
 
 # multi-value for returning small structs

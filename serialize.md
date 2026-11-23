@@ -1,1 +1,1 @@
-All [[node]]s, that is: all wasp data and code can be serialized in wasp text format or in Wap [[abi]] binary format.
+All [[node]]s, that is: all wasp data and code can be serialized in wasp text format or in Wap ABI binary format.

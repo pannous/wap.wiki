@@ -15,7 +15,7 @@ catches it with `try_table`, however deep it happened. The smart-pointer scheme 
 Only a thrown error can be caught: a trap of the engine itself (a failed cast, a null, running out of fuel) is no
 exception, so wap's run-time errors are functions that throw.
 
-Exceptions can be represented and handled in the [[ABI]] via [[smart pointer]]s.
+Exceptions can be represented and handled in the ABI via [[smart pointer]]s.
 We do not need extensions to the WASM MVP in order for this to work:
 
 Every function call in the ABI can be made to be followed by a check whether the return value contains an Exception(pointer). If so, pass it on to the caller by returning immediately, unless the function contains a catch block. This is possible because all functions adhere to our universal [[smart pointer]] scheme.

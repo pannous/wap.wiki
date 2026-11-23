@@ -4,7 +4,7 @@ The main purpose of this language is to make programming accessible to many more
 computers via voice.
 
 As of 2020 there is an alpha implementation in ruby and python [•](https://github.com/pannous/Warp),  
-as well as a clean-room implementation compiling Wap to [[wasm]] via [Wasp](https://github.com/pannous/wasp/).
+as well as a clean-room implementation compiling Wap to wasm via [Wasp](https://github.com/pannous/wasp/).
 
 Wap uses [[wasp]] as universal underlying data and code format. The motivation for [[wasp]] is that webassembly offers
 a unique point in time when all the mistakes and clutter of the past can be forgotten and all the best ideas of the last
