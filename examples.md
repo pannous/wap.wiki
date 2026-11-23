@@ -55,7 +55,7 @@ sum := fold +; sum [1 2 3]
 `fold +` takes one list argument (result `6`).
 <!-- dropped: bare `sum 1 2 3` as an auto-collected fold; "Keep the definition and call on one evaluation unit (`:`=`…; …`)" -->
 ## similarity operator
-`1/3 ≈ 0.33333`
+`0.1 + 0.2 ≈ 0.3`
 
 ## modules
 use math
