@@ -22,9 +22,10 @@ obvious in code (see above).
 Fibonacci in Wap is
 
 ```wap
-fibonacci number = if number<2 : number else fibonacci(number - 1) + fibonacci(number - 2)
+to fibonacci number: if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
 fibonacci 10   // 55
 ```
+<!-- dropped: the bare head `fibonacci number = if number<2 : number else …` -->
 
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
 type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
@@ -50,12 +51,14 @@ plus(1.5, 2)   // 3.5
   types it; an unknown noun is just an untyped name (`to measure a parcel: parcel+1`).
 - A name of several words is typed by its last word (`to call a phone number: number+1` takes a number), unless the
   words name a declared class (`class full name {…}`).
-- A lone type word is also `it`: `foo of int = it + it; foo 3` is 6.
+- A lone type word is also `it`: `to foo of int: it + it; foo 3` is 6.
+  <!-- dropped: the bare head `foo of int = it + it` -->
 - An article (`a an the`) followed by a type word is an article: `to square a number: …` names the parameter
-  `number`, not `a`. Standing alone it is a name: `to add a to b: a+b`.
+  `number`, not `a`. Standing alone it is a name: `to join a to b: a+b`.
 - Two definitions that differ only by unknown nouns are an error that asks for the classes: `to kill a person: 1;
   to kill a dog: 2` says "kill is defined twice; declare class person and class dog to dispatch on them".
 
+<!-- dropped: untyped record fields matched by type name:
 A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
 
 ```
@@ -73,14 +76,13 @@ class contact {
 
 Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email
 
-Usually if fields of the same type occur more than once there are natural distinguishing aspects: <!-- dropped:
+Usually if fields of the same type occur more than once there are natural distinguishing aspects:
 ```text
 class full name{
     first name
     last name
 }
 ```
--->
 
 However in some situations one may chose to disconnect the variable name from its [[type]]:
 
@@ -93,6 +95,7 @@ class foo{
 ```
 
 Todo: In case of future multi-word class names without hyphones: How to avoid undesired matching of class names from different contexts.
+-->
 
 ## switch pattern matching
 
@@ -138,6 +141,6 @@ Other pattern matching implementations:
 [rust](https://doc.rust-lang.org/book/ch18-00-patterns.html)
 
 
-# variant matching
+<!-- # variant matching
 [[enum]]s aka [[variant]]s are aliases which are only needed for interop, otherwise all node_pointer are prone
-to [[matching]]
+to [[matching]] -->
