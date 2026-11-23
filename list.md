@@ -179,8 +179,8 @@ xs = [1 2]
 ## Python's words
 
 `a = []` and `b = {}` start empty, and Python's list and dict words work as aliases: `xs.pop(i)`, `xs.clear()`,
-`xs.extend(ys)`, `reversed(xs)`, `tuple(xs)`, `m.pop(k)`, `m.items()`, `m.update(n)`, `m.setdefault(k, d)`,
-`dict.fromkeys(ks, v)`. `xs.index(x)` counts from 0 as in Python; wap's own `xs.index_of(x)` is the position, from 1.
+`xs.extend(ys)`, `reversed(xs)`, `tuple(xs)`, `m.pop(k)`, `m.update(n)`, `m.setdefault(k, d)`
+(*not yet*, waiting for a pair type: `m.items()`, `dict.fromkeys(ks, v)`). `xs.index(x)` counts from 0 as in Python; wap's own `xs.index_of(x)` is the position, from 1.
 Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1/6)` 0.16̅.
 
 # Typed lists
