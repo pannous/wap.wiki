@@ -9,12 +9,7 @@ example:{field}
 example:
  field
 ```
-```
-example
-  field
-end
-```
+<!-- dropped (user via the interviewer): the `example … end` block -->
 
 However in certain situations Wap _is_ **[opinionated](choices)**:
 
-[[wawi]]
