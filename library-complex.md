@@ -1,6 +1,6 @@
 # Complex numbers
 
-A Complex(re, im) class with + - * / and == taking a Complex and a plain number on either side, polar form and the principal exp, log, sqrt, pow, sin, cos. No literal syntax; cadd, csub, cmul and cdiv are other names of + - * /, abs(z) of complex_abs(z).
+A Complex(re, im) class with + - * / and == taking a Complex and a plain number on either side, polar form and the principal exp, log, sqrt, pow, sin, cos. ⅈ is the imaginary unit, so `3 + 4ⅈ` is Complex(3, 4) and `ⅈ ^ 2` is -1; cadd, csub, cmul and cdiv are other names of + - * /, abs(z) of complex_abs(z).
 
 ```wap
 use complex
@@ -12,6 +12,11 @@ use complex
 (Complex(1, 2) * Complex(3, 4)).text()
 ```
 → `-5+10i`
+
+```wap
+(3 + 4ⅈ).text()
+```
+→ `3+4i`
 
 ```wap
 complex_sqrt(-1).text()

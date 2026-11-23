@@ -3,13 +3,12 @@
 `switch` and `match` pick the first case whose key fits the value. The two words are synonyms.
 
 ```wap
-color = red
+color = "red"
 switch color { green: "woods!"; red: "fire!" }   // fire!
 ```
 
 A case is written `key: value` or `key => value`, as in Rust.
-The word `case` may stand before any case, as in C and Swift, and Kotlin's `when x { 1 -> … }` is the same match
-(with a warning, since `when` means more than this in wap):
+The word `case` may stand before any case, as in C and Swift:
 
 ```wap
 x = 1
