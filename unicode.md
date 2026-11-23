@@ -6,9 +6,10 @@ Wasp is unicode first:
 # uniscript
 
 Wasp uses [[uniscript]] when entering code and when parsing code,
-that is \:infinity is equivalent to the symbol ∞.
+that is \infinity is equivalent to the symbol ∞.
+<!-- dropped: `\:infinity` with a colon -->
 
-when typing, the colon can be ommited and as in lean you can use many shortcuts:
+as in Lean you can use many shortcuts:
 `\nat => ℕ`
 
 For entity names also see [[alias]] chains like `< ⭠ less ⭠ smaller ⭠ lower`

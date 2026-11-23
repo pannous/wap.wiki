@@ -13,13 +13,12 @@ As [[struct]] puts it: interfaces are just classes without concrete fields and w
 | Equatable  | `equals(a:T, b:T)`  | every value, an instance field by field                   |
 | Orderable    | `less(a:T, b:T)`       | numbers, texts, characters, ordered records           |
 | Comparable | `compare(a:T, b:T)` | `Equatable + Orderable`  # Sortable    follows   
-| Stringable | `string(a:T)` | every value with a textual representation TODO |
+| Stringable | `string(a:T)` | every value with a textual representation <!-- TODO --> |
 | Formattable   | `format(a:T, f:F)`          | numbers, dates, structured values                 |
 | Printable    | `print(a:T)`           | every value with a textual representation                 |
-| Serializable | `serialize(a:T)`       | values with a defined external representation (as string?) |
+| Serializable | `serialize(a:T)`       | values with a defined external representation <!-- (as string?) --> |
 | Hashable     | `hash(a:T)`            | immutable values with stable equality                     |
 | Cloneable    | `clone(a:T)`           | values that can be duplicated                             |
-| Iterable     | `iterate(a:T)`         | collections, ranges, iterator objects                     |
 | Sized        | `size(a:T)`            | collections and other finite containers                   |
 | Iterable      | `iterate(a:T)`              | sequences, collections, ranges, iterator objects  |
 | Indexable    | `get(a:T, i:I)`        | arrays, lists, texts, maps                                |
@@ -30,7 +29,7 @@ As [[struct]] puts it: interfaces are just classes without concrete fields and w
 
 `sort`, `min`, `max` and `<` need Comparable values, `==` Equatable ones.
 
-trait Comparable {
+<!-- trait Comparable {
     requires compare or equals and less  # Default implementations can/must be overwritten
     compare(a, b) → {-1,0,+1} = equals(a,b) ? 0 : less(a,b) ? -1 : 1
     equals(a, b)  = compare(a,b) == 0
@@ -40,12 +39,11 @@ trait Comparable {
 compare(a,b) → {-1,0,+1}
 equals(a,b) := compare(a,b) == 0
 less(a,b)   := compare(a,b) < 0
-compare(a,b) → a == b ? 0 : a > b ? 1 : -1  # => We just need either of these definitions!
+compare(a,b) → a == b ? 0 : a > b ? 1 : -1  # => We just need either of these definitions! -->
 
 ```wasp
 sort ["b" "a"]          // ["a" "b"]
 3 is Comparable          // yes
-[1 2] is Comparable      // no
 ```
 
 ## Conforming
@@ -54,7 +52,7 @@ A [[class]] conforms by defining the operation for itself, no declaration needed
 retroactively for a type written elsewhere):
 
 ```wasp
-class person{name age:int}
+class person{name:text; age:int}
 compare(a:person, b:person) := a.age - b.age    // negative, 0 or positive ≈ < == >
 people = [person("Ann" 40) person("Bob" 30)]
 youngest = (sort people)#1                      // Bob
@@ -64,7 +62,7 @@ person("Ann" 40) > person("Bob" 30)             // yes
 Equality is field by field unless the type defines `equals`:
 
 ```wasp
-class word{spelling}
+class word{spelling:text}
 equals(a:word, b:word) := a.spelling.lower == b.spelling.lower
 word("Hi") == word("hi")                         // yes
 ```
@@ -88,7 +86,7 @@ class dot{x:int} is Comparable    // error until compare(a:dot, b:dot) is define
 ## Declaring a trait
 
 ```wasp
-trait shape{area perimeter}
+trait shape{area(); perimeter()}
 class square{side:int}
 area(s:square) := s.side*s.side
 perimeter(s:square) := 4*s.side
@@ -113,7 +111,7 @@ smallest([person("Ann", 3) person("Bo", 1)])   // fine: compare(a:person, b:pers
 smallest([dot(3) dot(1)])   // compile error: dot is not Comparable: … needs compare(a:dot, b:dot)
 ```
 
-A trait may give an operation a default body: `trait shape{area; describe(s) := area(s) * 2}`.
+A trait may give an operation a default body: `trait shape{area(); describe(s) := area(s) * 2}`.
 
 ## Protocol and default class
 
@@ -147,7 +145,7 @@ x = person{name:"a"}
 A type defining `iterate` for itself is walked by `for x in b` and searched by `x in b`, through the list it gives:
 
 ```wasp
-class bag{a:int b:int}
+class bag{a:int; b:int}
 iterate(g:bag) := [g.a, g.b]
 s = 0
 for x in bag(3, 4) { s += x }

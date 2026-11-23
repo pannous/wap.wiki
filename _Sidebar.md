@@ -36,6 +36,6 @@
 
 [[examples]]
 
-[[todo]] : [[bad]] [[ideas]] and open [[questions]]
+[[bad]] [[ideas]] and open [[questions]]
 
 ⚠️ specification and progress are out of sync
