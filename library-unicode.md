@@ -30,4 +30,4 @@ nfkc("ﬁ ①")
 ```
 → `fi 1`
 
-Source: [lib/unicode.wap](https://github.com/pannous/warp/blob/main/lib/unicode.warp). Back to the [[library reference|library-reference]].
+Source: [lib/unicode.wap](https://github.com/pannous/wap/blob/main/lib/unicode.wap). Back to the [[library reference|library-reference]].
