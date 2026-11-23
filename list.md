@@ -124,7 +124,7 @@ a = 5
 [a - 1]  // [4]
 ```
 
-`[a-1]` and `[a - 1]` subtract; outside brackets `x -1` is the list `[x, -1]` too (*not yet*).
+`[a-1]` and `[a - 1]` subtract; outside brackets `x -1` is the list `[x, -1]` too.
 
 
 Todo: maybe add compiler warning for [] lists:  
