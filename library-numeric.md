@@ -1,6 +1,6 @@
 # Numerics
 
-Root finding (bisection, Newton), adaptive Simpson integration, linear interpolation and polynomials (coefficients highest power first): evaluation, derivative, roots, least-squares fit.
+Root finding (bisection, Newton), adaptive Simpson integration, linear interpolation and polynomials (coefficients from the constant up: [1, -3, 2] is 1 − 3x + 2x²): evaluation, derivative, roots, least-squares fit.
 
 ```wap
 use numeric
