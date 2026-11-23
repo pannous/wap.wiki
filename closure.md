@@ -3,19 +3,23 @@ them at call time, Python's late binding; a variable that changes after the clos
 `global`/`nonlocal` in it, and a loop variable is captured per iteration ([[charged]] section 3). Unlike a [[block]],
 a closure has parameters:
 ```
-(x,y)=>{x+y}
-
-|x,y| {x+y}
+(x, y) => x + y
 ```
 
-closures are anonymous functions and [[function]]s are just names closures.
+Closures are anonymous functions, and [[function]]s are named closures.
+
+Lambdas are written `x => x*x`, `(x, y) => x + y`, or as a block with the implicit parameter `it`:
+`map [1 2 3] {it*it}`; a named function works too: `map [1 2 3] square`. `=>` is the one lambda arrow; `->` writes
+function types, `(int) -> int`.
+
+`map [1 2 3] {it*it}` passes a block; `map [1 2 3] it*it` would evaluate `it*it` on the spot ([[charged]]).
+
+<!-- dropped (user 2026-11-23): `->` lambdas `(x y) -> x+y`, Ruby's `|x,y| {x+y}`, the backslash `\x x*x`, and the
+alternative-notation brainstorm:
 Todo: is a closure bound to a [[variable]] identical to a function?
 
 The javascript closures notation x => x*x is beautiful but a bit hard to type   
 `square = x :: x*x` better alternative?
-
-`x : x*x` is not a lambda: `:` makes an uncharged [[block]]. Lambdas are written `x => x*x`, `(x y) -> x+y`, or as a
-block with the implicit parameter `it`: `map [1 2 3] {it*it}`; a named function works too: `map [1 2 3] square`.
 
 potential alternative syntax for closures:
 ```text
@@ -38,9 +42,6 @@ map [1 2 3] {x in x*x} # swift but in is reserved
 map [1 2 3] x into x*x # nice! speakable but as argument (put x into y := ...)
 
 ```
-
-`map [1 2 3] {it*it}` passes a block; `map [1 2 3] it*it` would evaluate `it*it` on the spot ([[charged]]).
-
  # [[beauty]]ful [[swift]]
 
 The :: syntax is nice because it matches the 'block' semantic and is easy to type 
@@ -66,8 +67,9 @@ Conclusion:
 The operator -> and => shall be the default way to denote lambdas
 \x \y backslash and [[pipe]] may be additional syntactic sugar.
 `into` and `::` `:>` could easily be added as synonym for -> but might be saved for other user cases. solvable? `::` `:>` too many different variants are discouraged! arrows and into are ok though!
-«x y» x+y  remains hard to type, otherwise nice addition. <!-- planned for template [[string]]s though? -->
-
+«x y» x+y  remains hard to type, otherwise nice addition. <! -- planned for template [[string]]s though? -- >
+-->
+<!-- design notes:
 [[Rust]] and [[ruby]] style:
 ```rust
 let sum = [1, 4, 2, 3].iter().cloned()
@@ -86,3 +88,5 @@ But for inner functions ( function declarations within other functions) these co
 
 https://github.com/WebAssembly/gc/blob/main/proposals/gc/Overview.md
 ```(type $code-f64-f64 (func (param $env (ref $clos-f64-f64)) (param $y f64) (result f64)))``` …
+
+-->
