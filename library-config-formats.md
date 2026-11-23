@@ -4,7 +4,7 @@ Configuration text read into maps and lists and written back: the YAML people wr
 
 - **YAML**: block maps and sequences (also `- key: value` items), one-line `[flow]` and `{flow}` collections, plain, 'single' and "double" quoted scalars, `|` literal and `>` folded blocks, `#` comments, `---` between documents, and the core schema: `null` and `~` read ø, `true` and `false` a bool, numbers an int or float, anything else text. Anchors, aliases, merge keys, flow over several lines and chomping indicators are not read.
 - **TOML**: `[tables]` and `[[arrays of tables]]`, bare, quoted and dotted keys, "basic" and 'literal' strings, integers (`1_000`), floats, booleans, arrays (also over several lines) and inline tables. A date or time stays the text it is written as. Multi-line strings and hex, octal and binary integers are not read.
-- A key written twice is refused with the line it stands on. Writing gives block YAML and TOML tables; a text is quoted only where it would read as something else.
+- A key written twice, or a table header left open (`[server` without its `]`), is refused with the line it stands on. Writing gives block YAML and TOML tables; a text is quoted only where it would read as something else.
 
 ```wap
 use yaml
