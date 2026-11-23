@@ -175,7 +175,8 @@ xs = [1 2]
 Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1/6)` 0.16̅.
 
 # Typed lists
-Lists of objects are denoted by semantic plural 's':
+Lists of objects are denoted by semantic plural 's'.
+<!-- dropped (interviewer OK 2026-11-23): a field named and typed by one plural word, refused with the fix-it `addresses: numbers`:
 ```
 person{
     numbers
@@ -183,11 +184,14 @@ person{
 }
 ```
 means class person has an array of type number and and array of type address as [[field]]
+-->
 
-equivalent syntax <!-- planned: `list of numbers`, card list-type-forms; dropped (user 2026-11-23): `number[] x`, `x = number[]` -->:
+Equivalent syntax <!-- planned: `list of numbers`, card list-type-forms; dropped (user 2026-11-23): `number[] x`, `x = number[]` -->:
 ```text
 numbers x  // Wap style
 x : [number]  // Swift style
+x: numbers
+x: list of number
 x is list of number
 x is list of numbers
 ```
@@ -195,6 +199,7 @@ x is list of numbers
 [[danger]] : 
 `numbers x,y,z` means x,y,z are each of type number (not each a list)!
 
+<!-- internals:
 ### Internal representation
 Typed arrays have Node kind `Type::arrays` and any Node [[type]].
 
@@ -207,9 +212,11 @@ enum Type {
     arrays, // Node[] vs any[]  untyped array of Nodes. Unlike vector the node is NOT a class!
 }
 ```
+-->
 
 
 # List initialization
+<!-- dropped (interviewer OK 2026-11-23): bare plural field names (card bare-field-names):
 As Wap is both a high level and low level programming language, it allows abstract arrays and construction of memory bound arrays:
 ```wasp
 person{
@@ -218,7 +225,7 @@ person{
 }
 ```
 
-<!-- not yet: bare field names next to a fixed-length typed field (card bare-field-names) -->
+ not yet: bare field names next to a fixed-length typed field (card bare-field-names) 
 ```text
 person{
     numbers
@@ -226,6 +233,7 @@ person{
     id:int[8]
 }
 ```
+-->
 
 <!-- dropped (user 2026-11-23): speakable fixed-length list init, `id of 8 numbers`, `id is 8 numbers`, `id as 8 numbers` (card list-type-forms) -->
 

@@ -17,7 +17,7 @@ these two instances of symbol 'a' exist independently side-by-side.
 they can naturally be accessed by it.a (==4) and it.b.a (==5)
 
 sub scopes have access to parent variables:
-<!-- not yet: it.b.a of the block above (card it-last-result) -->
+<!-- dropped (interviewer OK 2026-11-23): not yet: it.b.a of the block above (card it-last-result)
 ```text
 {
  c:4
@@ -26,6 +26,7 @@ sub scopes have access to parent variables:
 it.b.a==4
 it.b.c==4
 ```
+-->
 ideally future IDEs offer support for different layout of those inherited properties in auto completion:
 integrate parent properties alphabetically or separate by degree of inheritance.
 

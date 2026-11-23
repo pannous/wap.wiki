@@ -36,10 +36,11 @@ upcases = 26 * char
 letters = char[3]
 ```
 
-<!-- not yet: `N * person` needs a defined person type/value that multiplies like char -->
+<!-- dropped (interviewer OK 2026-11-23): not yet: `N * person` needs a defined person type/value that multiplies like char
 ```text
 friends = 3 * person
 ```
+-->
 
 # typed arguments
 [[argument]]s have an additional syntax in which the type and the variable name conincides 
@@ -184,11 +185,12 @@ all aligning to 64 bits in the form of [[smart pointer]]s:
 Adding children to primitive types is allowed yet usually discouraged.
 Since mostly primitive are held by [[reference]]s (in [[variable]] [[pair]]s), this is a non-issue as
 properties can be added to references freely:
-<!-- planned: meta on plain values (card meta-on-values) -->
+<!-- dropped (interviewer OK 2026-11-23): planned: meta on plain values (card meta-on-values)
 ```text
 x=4
 x.even=true // meta information
 ```  
+-->
 This will internally be represented as (psydocode:)
 
 ```text

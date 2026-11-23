@@ -6,8 +6,8 @@ Operators are usually [[pure]] meaning that they are side effects free and do no
 
 Purity can be declared or **inferred** (empty [[effects]] set = Pure; State, Eval, IO, … are not pure — see [[effects]], [[charged]] §3)
 
-<!-- planned: the predicates and `purely` (card purity-predicates) -->
 `effects of square` works ([[effects]]).
+<!-- dropped (interviewer OK 2026-11-23): the predicates and `purely` (card purity-predicates)
 ```text
 square x = x*x
 square.pure? true
@@ -24,6 +24,7 @@ purely calculate fibonacci number n := fib_cache[n]=fib(n)  # error: function de
 purely calculate fibonacci number n := return fib_cache[n]  # error: function declared as pure has side effects 
 purely calculate fibonacci number n := fibonacci(n-1) + fibonacci(n-2) # ok, declared purity confirmed by compiler
 ```
+-->
 
 Pure functions have the benefit that they can be [[inline]]d implicitly or explicitly on demand.
 Pure functions allow for a better code analysis, optimization and correctness proving.
