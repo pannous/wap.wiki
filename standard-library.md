@@ -361,6 +361,25 @@ The standard library matrix module <!-- notes/stdlib.md -->: `use matrix`. A mat
 - `dot(u, v)`
 - `matmul(a, b)`
 
+## reals
+
+The standard library module reals: `use reals`, numbers kept exact beyond the fractions (see [[Footguns]] "Exact real numbers"): sums of rationals times roots and powers of π
+
+- `exact_pi`, `exact_tau`: π and τ, exact; `real(n)` an int or an exact number as a real
+- `√x`: a perfect square's root whole, any other root kept: `√real(8)` is 2√2, `√exact_pi` is √π; a root of a sum is refused
+- `+ - *` and whole powers `^` stay exact, `/` by a single term too: `√real(2) * √real(2) == 2`, `(√real(2) + √real(3)) ^ 2` is 5 + 2√6, `3 / exact_pi` is 3/π; dividing by a sum is refused
+- `==` compares exactly, `< >` by value
+- `text(x)`: 2π, 3√2, √π, 3π/4, 2 + π; `float(x)`; `digits(x, count)` its first count significant digits, exact: `digits(exact_pi, 30)` is 3.14159265358979323846264338328
+- `sin(x)`, `cos(x)` of a whole number of π/2, exact: `cos(exact_pi)` is -1; of any other real refused
+
+## hyperreal
+
+The standard library module hyperreal: `use hyperreal`, the [[hyperreals]] as sums of powers of ε with exact real parts
+
+- `ε` (`epsilon`), `ω` (`omega`): ε * ω is 1; `hyper(x)` a real or an int as a hyperreal
+- `+ - *`, whole powers and `/` by a single term are exact: `(1 + ε) ^ 2` is 1 + 2ε + ε²; dividing by a sum is refused
+- comparing reads the largest term: `ω - 1000 < ω`, `1 + ε > 1`, `ε > 0`
+
 ## clustering
 
 The library module clustering <!-- notes/emeans.md -->: `use clustering`, k-means over points, each a list of numbers
