@@ -8,6 +8,7 @@ if r failed then 1 else 2   # 1
 Only a raised error (`raise`, `1/0`, an index out of range) propagates; a bare [[try]] keeps it as a value
 (`r = try 10/0; if r failed then 1 else 2` is 1), `try … else` or `catch` handles it.
 
+<!-- internals:
 ### In the ABI
 Today a raised error is a WebAssembly exception: runtime errors throw the tag `warp_error` while a `try` runs, which
 catches it with `try_table`, however deep it happened. The smart-pointer scheme below was the earlier plan.
@@ -36,3 +37,4 @@ else
 end
 ```
 These extra 20ish bytes per function call are forgivable, especially if the compiler is smart about whether the callee throws or not and whether there is a catch block.
+-->
