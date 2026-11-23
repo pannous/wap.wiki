@@ -22,7 +22,7 @@ Every page of this wiki uses these words in this sense:
 | **[[code]]** | what a program consists of; `code e` is a synonym of `block e` |
 | **[[closure]]** | a function value (lambda) together with the variables it reads |
 | **group** | `( … )`: evaluated on the spot |
-| **[[symbol]]** | an unknown word on its own: `red` |
+| **[[symbol]]** | a named value of an enum: `Color.red` |
 | **`x()` / `interpret x`** | run a block (once / fully, [[full-evaluation]]); `x!` only unwraps an [[optional]] |
 | **[[literal]]** | text taken literally: strings, templates, literal arguments (`import graphics`) |
 
@@ -41,9 +41,8 @@ file of data needs no marking at all.
 
 One rule everywhere in code, brackets change nothing:
 
-* **A word on its own is a symbol:** `red`, `[red green]`, `{color: red}` with `red` undefined are the symbol `red`
-  (enum-like data). A got-it warning appears only when it is one edit away from a defined name (`{age: agee}` → "did
-  you mean age?").
+* **A word on its own is the value it names;** a word nothing defines is refused, so write `"red"` or `Color.red`
+  (`{age: agee}` → "did you mean age?").
 * **A word applied to an argument, or called with empty parentheses, is an error:** `cube 3`, `cube(3)`, `cube()`, `[cube 3]` with `cube` undefined are the error
   `undefined function: cube`. Write `data [cube 3]` for the data.
 
@@ -156,8 +155,8 @@ Both are unevaluated Nodes; the difference is the intention, which decides the w
 
 `{ … }` with entries is an object, as a map is:
 
-* `key: value` entries are data: the value is evaluated where the object is written, as in any map (a literal or a
-  plain word is simply that value or symbol);
+* `key: value` entries are data: the value is evaluated where the object is written, as in any map (a literal is that
+  value; a word is the value it names);
 * `key := value` entries keep code (as in section 2): `o = {a: 1, s := clock()}` reads the clock at every `o.s`, and
   the body reads the object's other fields and the variables as they are at that read; with parameters it is a method;
 * braces after `=` run at once and give their value, `x = {1+2}` is 3; after `:=` they keep the block, `x := {1+2}`
@@ -171,7 +170,6 @@ o = {
   s1: a+b     // data: 3
   s2 := a+b   // getter: a+b at every read of o.s2
   age: 3
-  color: red  // the symbol red
 }
 ```
 
@@ -211,5 +209,5 @@ hands it to wap's compiler through a host import and runs the result in the same
 | | data file | program |
 |---|---|---|
 | `( … )` | list | group or call, evaluated on the spot |
-| `[ … ]` | list | list of evaluated elements; plain words are symbols (section 1) |
+| `[ … ]` | list | list of evaluated elements; a word is the value it names (section 1) |
 | `{ … }` | list / map | an object (section 4), or a block after `:=` or as a block argument |
