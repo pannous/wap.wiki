@@ -98,7 +98,8 @@ this would be hard to achieve and currently the easiest workaround is to drop th
 
 A whole value shows its type as `nat` (`type(3)`), a declared int as `int`. A number is exact and never overflows: a
 whole number without a type grows into a big number instead of trapping: `xs = [2^62]; xs#1 * 4` is
-18446744073709551616. A number declared `int` is the fast path: it wraps at 64 bits as the machine does, with no checks. A power of exact numbers stays exact; the
+18446744073709551616. A number is exact unless its type is written: `x: int` and `x: float` are the fast machine numbers, which wrap and round as
+the machine does. A literal that does not fit its declared type is refused while compiling: `x: int = 2^70`. A power of exact numbers stays exact; the
 float power runs only for floats. `number` keeps an exact value, only `float` converts. A bool acts as its number in
 any operator (`yes * 3` is 3), and an element-wise operator applies to a plain number too (`3 .* 3` is 9).
 
