@@ -26,7 +26,7 @@ block only when declared one: running an untyped parameter is refused with the f
 A block is a function of no parameters, or of `it`, so it runs like one <!-- decision blocks-run-by-call -->:
 ```wap
 twice(body: block) := { body(); body() }
-global c = 0; twice { c += 1 }; c         # 2
+c = 0; twice { c += 1 }; c                # 2
 square := { it * it }; square(4)          # 16: the call passes it
 ```
 `!` is not a way to run a block (`body!` is refused with the fix `body()`); it keeps its other meanings: in place

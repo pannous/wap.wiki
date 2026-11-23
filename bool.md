@@ -1,8 +1,7 @@
 `bool` is its own type with two values, `yes` and `no` (`true` and `false` are the same values). A bool prints as yes
-or no and acts like the numbers 1 and 0:
+or no and compares like the numbers 1 and 0:
 
 ```wap
-yes + 1       // 2
 no == 0       // yes
 yes == 1      // yes
 bool(0)       // no
