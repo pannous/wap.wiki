@@ -43,4 +43,4 @@ glob_match("src/**/*.wap", "src/lib/math.wap")
 ```
 → `yes`
 
-Source: [lib/path.wap](https://github.com/pannous/warp/blob/main/lib/path.warp). Back to the [[library reference|library-reference]].
+Source: [lib/path.wap](https://github.com/pannous/wap/blob/main/lib/path.wap). Back to the [[library reference|library-reference]].
