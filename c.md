@@ -20,7 +20,7 @@ sqlite3_finalize(stmt); sqlite3_close(db)
 
 - `char *` is a text.
 - A `T **` out-pointer is left out of the call and becomes its result; NULL there is an error naming the C status.
-- A number that is no handle of this run is an error: `sqlite3_step(42)`.
+- A number is no handle: `sqlite3_step(42)` is refused.
 
 A wap function passed to C: `c_callback(f, types)` gives a C function pointer that calls f. `types` names each
 argument, `"i32"`, `"i64"` or `"handle"`; floats are refused. f's number or yes/no result goes back to C:
