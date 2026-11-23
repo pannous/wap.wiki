@@ -86,8 +86,6 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here).
 | listeners | | the handlers of an event | `on alarm {1}; on alarm {2}; count alarm.listeners` → `2` |
 | stored | | a variable kept across runs | `stored visits default 0; visits += 1` → 1, then 2 on the next run |
 | stored … : [Class] | | a database table of a class's instances, named after the variable, or the table given with `in` | `stored people: [Person]`, `stored people: [Person] in "people_v2"` |
-| undo | | the variable's previous value <!-- planned --> | `x = 1; x = 2; undo x; x` → `1` |
-| redo | | take back an undo <!-- planned --> | `x = 1; x = 2; undo x; redo x; x` → `2` |
 
 ## Contextual words
 
@@ -306,3 +304,5 @@ bytes, characters, codepoints (lib/units.wap has the full table).
 
 None at the moment: every word above parses. A word that a table in wap's sources lists but no pass gives a meaning
 belongs here (and on the to-do board), not in the tables above.
+
+<!-- dropped (user 2026-11-23): the keywords undo (the variable's previous value: `x = 1; x = 2; undo x; x` → `1`) and redo (take back an undo) -->

@@ -4,15 +4,13 @@ vocabulary (value, charged, uncharged, [[block]], [[closure]]) is specified in [
 `code e` is a synonym of `block e`: it keeps `e` as a block that a call, `x()`, runs later.
 
 A definition can be written in many notations; after parsing they are identical:
-<!-- lispy notation: planned (card lisp-definition) -->
 ```text
 square := it * it
-square a number := number times number
 to square a number {
     return number times number
 }
 def square(number x): x * x
-(def square (number x) (times x x)) // lispy notation
 ```
+<!-- dropped (user 2026-11-23): lispy `(def square (number x) (times x x))` (card lisp-definition); a head without `to`, `square a number := number times number` -->
 
 [[Expression]]s can be grouped as normal [[list]]s, however curly braces `{}` are the preferred enclosure.

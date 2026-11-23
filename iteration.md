@@ -1,19 +1,13 @@
 Iteration is often implicit since all functions are automatically [[broadcast]]ed on [[list]]s and pair values:
 
 ```wasp
-square number=number*number
+to square number := number * number
 square [1 2 3] == [1 4 9]
 
 square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 ```
 
-Bare multi-argument application broadcasts: `square 1 2 3` is `square [1 2 3]`.
-
-<!-- not yet: shell / path broadcasting (card shell-backtick-run) -->
-```text
-delete file = run `rm $file.name`
-delete files in ls /
-```
+<!-- dropped (interviewer OK 2026-11-23): shell / path broadcasting (card shell-backtick-run): delete file = run `rm $file.name`; delete files in ls / -->
 
 The [[all]] keyword takes a [[block]] on the left or right making it a [[functor]] similar to [[map]]:
 `delete all files`

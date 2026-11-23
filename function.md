@@ -2,10 +2,10 @@ Functions can be defined in the following natural ways:
 ```
 function square (n: number){ n*n }
 to square a number: return it * it
-square(number n)=n*n
 square(n)=n*n
 square:=it*it
 ```
+<!-- parked (user 2026-11-23): the C-style typed parameter, `square(number n)=n*n` -->
 The parser should differentiate between [[variable]]s and functions via these heuristics:
 1. functions have braces left of the assignment `square(n)=n*n` or
 2. functions have blocks right of the assignment `square = {it*it}` or
@@ -144,8 +144,8 @@ This is a convention, not enforced.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
 - Arguments need no commas, `f 1 2`; a list written alone where no definition takes one argument gives its items as
   the arguments: `no_comma(a, b) := a + b; no_comma (1, 2)` is 3, as `no_comma [1, 2]` is.
-- `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `wap fix` writes `as`); a C-style typed
-  parameter `f(double x)` is wap, the preferred result form is `f(type x) as type := …`.
+- `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `wap fix` writes `as`).
+  <!-- parked (user 2026-11-23): a C-style typed parameter `f(double x)`, with the result form `f(type x) as type := …` -->
 - A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
   bare name of an overloaded function with a nullary variant calls that variant (`f() := 3; f(x) := x; f + 1` is 4).
 - A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
