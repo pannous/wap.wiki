@@ -23,6 +23,7 @@ Guides to library modules, each with its `use` line and example calls; every res
 - [[Fractions|library-fractions]]: `use fractions`
 - [[Collections|library-collections]]: `use collections`
 - [[Semantic versions|library-semver]]: `use semver`
+- [[URLs and addresses|library-url]]: `use url`
 - [[Compress|library-compress]]: `use compress` (deflate/inflate, gzip/gunzip, compress/decompress for zlib)
 - [[Functions over functions|library-functions]]: `use functions`
 - [[YAML, TOML and INI|library-config-formats]]: `use yaml`, `use toml`, `use ini`
