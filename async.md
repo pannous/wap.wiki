@@ -1,9 +1,5 @@
-[[rant]]
-
-The async await pattern is cancer:
-https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/
-
-Starting an async process belongs on the caller site, note on the callee site!
+async/await colours functions (https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/): wap starts
+a task at the call site, with `go`.
 
 Correct way of handling [[thread]]s: See [[zig]] and [[go]], hell, even [[Java]]
 
@@ -39,7 +35,7 @@ Values are copied, never shared: the arguments are copied into the task and the 
 by using the task as its value). The task sees the program's initial variables, not later changes of the caller, and
 an error inside the task is the error of `await` (`task f: index out of range`), which `try` catches. A task nobody
 awaits still finishes before the program ends. Numbers, texts, characters, lists and functions (with what they
-capture) cross; an exact number beyond the 63-bit integers (a ratio like `1.5`, a big integer) is a clear error for now:
+capture) cross:<!-- an exact number beyond the 63-bit integers (a ratio like `1.5`, a big integer) is a clear error for now -->
 
 ```wasp
 shout = s => s + "!"
@@ -47,9 +43,9 @@ apply(g, v) := g(v)
 await go apply(shout, "hey")
 ```
 
-Natively a task runs truly in parallel on its own thread, with no extra keyword. Only the JavaScript page runs tasks
-cooperatively (one at a time, switching where a task sleeps or waits) until it offers real threads <!-- decision
-tasks-parallel, 2026-11-03 -->. `task` and `thread` name the same type.
+A task runs truly in parallel on its own thread, with no extra keyword.<!-- Only the JavaScript page runs tasks
+cooperatively (one at a time, switching where a task sleeps or waits) until it offers real threads; decision
+tasks-parallel, 2026-11-03 --> `task` and `thread` name the same type.
 
 ### Controlling a task <!-- decided 2026-11-03 -->
 
@@ -93,7 +89,7 @@ await job
 x    # 7
 ```
 
-In the browser tasks run on Workers (the playground isolates itself for shared memory).
+<!-- In the browser tasks run on Workers (the playground isolates itself for shared memory). -->
 
 Sharing a tree between tasks: you don't, you hand it over (pass a copy, return pieces, or let one owner task apply
 changes sent through a channel); only numbers are truly `shared`.
@@ -155,9 +151,6 @@ gives 15. <!-- test/control/test_parallel_map.pairs.wap -->
 
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc.
 English handlers name the callee (`once the download finishes`):
-<!-- not yet wired without a prior `go download(...)` bound to a job; use `once job finishes:` / `on job.stop:` on a task value -->
-
-<!-- not yet: bare verb / English task name without an in-scope job (card once-english-task) -->
 ```text
 once the download finishes:  print "done!"
 once the download pauses:  print "holup!"
