@@ -52,7 +52,7 @@ Number {
 }
 ```
 
-[[Todo]] it ambiguity in nested scopes
+<!-- Todo: it ambiguity in nested scopes -->
 
 ### Typed iteration
 
