@@ -157,7 +157,7 @@ The standard library module os <!-- notes/stdlib.md section 7 -->: `use os`, thr
 
 The standard library module process: `use process`, programs started natively, without a shell
 
-- `run(words, folder: ".", seconds: ø)`: `run(["git", "status"])` waits for the program and gives `{status out err}`: its exit status, what it printed and what it said on stderr, without their trailing line ends. A failing program is no error, its status says so; one killed by a signal has 128 + the signal, as sh gives it. `folder:` is the folder it starts in; `seconds: 5` stops it, and every program it started, after five seconds and raises. `merged: yes` puts what it says on stderr into its out, in the order it said them, as sh's 2>&1. A program no folder of the PATH has raises.
+- `run(words, folder: ".", seconds: ø)`: `run(["git", "status"])` waits for the program and gives `{status out err}`: its exit status, what it printed and what it said on stderr, without their trailing line ends. A failing program is no error, its status says so; one killed by a signal has 128 + the signal, as sh gives it. `folder:` is the folder it starts in; `seconds: 5` stops it, and every program it started, after five seconds and raises. `merged: yes` puts what it says on stderr into its out, in the order it said them, as sh's 2>&1. `input: "text"` is what it reads on its standard input; without it, it reads the program's. A program no folder of the PATH has raises.
 
 ## list
 
