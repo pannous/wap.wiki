@@ -1,19 +1,19 @@
 The `as` keyword connects a [[value]] to a [type](type).
 
 In ordinary expressions it acts as cast operator ([[conversion]]):
-`pi as int == 3`
+`π as int == 3`
 
 After a call written without parentheses it casts the argument, as `f 2 + 1` adds inside it:
 `f 2.2 as int` is `f(2.2 as int)`; to cast the result write `(f 2.2) as int`.
 
 In variable and function declarations it types the reference:
-`person as string`
-is semantically equivalent to other familiar syntaxes:
-`person:string` and
-`string person`
+`person as text = "Joe"`
+is semantically equivalent to the familiar syntax
+`person: text = "Joe"`
+<!-- parked (user 2026-11-23): the C-style typed variable `string person` -->
 
 The return type of a function is defined by the `as` keyword:  
-`fib i as int:= if i<2 : 1 else fib(i-1) + fib i-2`
+`fib(i) as int := if i<2 then 1 else fib(i-1) + fib(i-2)`
 
 this combines all meanings:
 ```
