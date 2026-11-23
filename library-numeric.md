@@ -33,4 +33,4 @@ polyfit([0, 1, 2], [1, 3, 5], 1)
 ```
 → `[1, 2]`
 
-Source: [lib/numeric.wap](https://github.com/pannous/warp/blob/main/lib/numeric.warp). Back to the [[library reference|library-reference]].
+Source: [lib/numeric.wap](https://github.com/pannous/wap/blob/main/lib/numeric.wap). Back to the [[library reference|library-reference]].
