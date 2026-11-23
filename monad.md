@@ -24,10 +24,10 @@ https://adit.io/posts/2013-04-17-functors,_applicatives,_and_monads_in_pictures.
 
 With these insights in mind, the [algebraic properties](https://en.wikipedia.org/wiki/Monad_(functional_programming)) might suddenly become intuitive. Similar to Groups and Rings it is a beautiful lens through which to observe the universe, normal programmers might not find or define their own Monads. However for higher level researchers or developers they can be a powerful tool, which is why we aim to enable this abstraction as a first class citizen, at the very least through general [[operator overloading]] and [[block]] parameters. 
 
-### Questions
+<!-- ### Questions
 
 How does our automatic [[broadcasting]] correspond to automatic lifting and (un)boxing?
 
-Can the [[pipe]] operator be the universal monad operator '>>=' of haskell ?
+Can the [[pipe]] operator be the universal monad operator '>>=' of haskell ? -->
 
 See [[smart-pointer]]s on how to implement [[optional]]s efficiently.

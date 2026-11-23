@@ -1,4 +1,4 @@
-The unified wasp [[code]] / [[data]] model can represent a wide variety of data layouts.
+The unified wap [[code]] / [[data]] model can represent a wide variety of data layouts.
 Different [[kind]]s of [[node]]s are reflected via different [[type]]s.
 
 However since attributes, methods and fields are unified, and [[comment]]s are not part of the analysis step, extra
@@ -7,17 +7,17 @@ very specific data layout considerations are required, e.g. if an xml file is to
 but verbatim.
 
 The meta field should give the [[node]] graph the power to naturally represent almost all kind of data, including cyclic
-labled graphs via wasp [[reference]]s.
+labeled graphs via [[reference]]s.
 
 Since the meta field is a [[node]] itself, it can store arbitrary data including [[map]]s.
 
-Tools using the meta field should assume/enforce it to be a map and add itself (and a potentially existing meta node)
+<!-- Tools using the meta field should assume/enforce it to be a map and add itself (and a potentially existing meta node)
 as [[key]]:
 
 ```cpp
 if(not node.meta) node.meta=*new Node();
 (*node.meta)["my_annotation"]=my_annotation;
-```
+``` -->
 
 An example would be a node of kind [[list]], where all children represent elements in the list, but extra information
 other than the [[type]] may be stored, such as whether the list is already ordered or whether all elements adhere to a
@@ -27,7 +27,7 @@ specific [[class]] and if this generic template type is enforced and validated.
 
 Any object can carry meta information next to its fields. A meta key starts with `@`:
 
-```wasp
+```wap
 class point{x:int y:int}
 p = @source("gps") point{x:1 y:2}    // annotation in front
 p = point{x:1 y:2 @source:"gps"}     // the same, written inside the literal
@@ -49,7 +49,7 @@ wins and the compiler hints `p.@source`; when neither exists it is the error `no
 
 A comment belongs to the statement after it. Under `use comments` a commented binding carries its comment:
 
-```wasp
+```wap
 use comments
 // the answer
 x = 42
@@ -60,6 +60,6 @@ x.meta          // {comment: "the answer"}
 It is read at compile time; the value itself carries nothing at run time. Without `use comments`, reading it is an
 error naming the pragma. <!-- not yet: comments on fields and on function definitions -->
 
-# todo
+<!-- # todo
 
-How to handle tools trying to use the same meta/annotation key?
+How to handle tools trying to use the same meta/annotation key? -->
