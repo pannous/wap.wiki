@@ -18,6 +18,30 @@ law twice_doubles:
 twice(4)   // 8
 ```
 
+## Checking a law
+
+`wap verify file.wap` tests each law, then proves it with Lean. It prints a verdict per law and exits 1 when a law
+fails:
+
+- `Proved`: Lean proved the law for every whole number.
+- `FAILED … counterexample x=1`: a tested value breaks the law.
+- `Tested`: every tested value holds, but the law is outside what Lean proves.
+
+Lean proves laws over whole numbers with `+ - * %`, powers, `if then else` and comparisons; a recursive function is
+proved by induction over its own recursion. Floats and `/` stay at Tested.
+
+A law proved before is a lemma of the laws after it. `fact(n) > 0` stays Tested alone; with a helper law first, both
+are Proved:
+
+```wap
+fact(n) := if n <= 0 then 1 else n * fact(n - 1)
+law x > 0 and y > 0 implies x * y > 0
+law fact(n) > 0
+```
+
+`implies` is also written `⇒`.
+
+<!-- internals of the warp implementation:
 samples/laws/project_laws.wap is the project's own contract, owned by people: agents check it, never edit it.
 
 | Level | What happens | Where |
@@ -41,7 +65,7 @@ CLI: `wap verify file.wasp` (or inline code) prints the reports and exits 1 if a
   parameters' sizes as termination measure, and the recursive call is the induction hypothesis.
 - A law proved before is a lemma of the laws after it. `fact(n) > 0` stays Tested alone; with a helper law first, both
   are Proved:
-  ```wap
+  ```text
   fact(n) := if n <= 0 then 1 else n * fact(n - 1)
   law x > 0 and y > 0 => x * y > 0
   law fact(n) > 0
@@ -60,17 +84,21 @@ Counterexamples come from property tests evaluated in wasm. Lean either proves t
 
 - Laws caught a real bug: in `:=` functions, `x:float` parameters are compiled as Int, so `half(x:float) := x/2; half(1.0)` returns 0. See the ignored test `test_law_float_parameters_are_tested`. The cause is that `UserFunctionDef.params` keeps only defaults, not types, and `infer_function_return_kind` assumes Int.
 
-## Prior art: Bend/HVM
+-->
+
+<!-- ## Prior art: Bend/HVM
 
 [Bend](https://github.com/bendlang/bend) 2 (HigherOrderCO, Victor Taelin) states laws the same way: `law name: for x: T {lhs == rhs}`,
 proved by a def of the same name (reflexivity, rewrites, a recursive call as the induction hypothesis), checked by its
 Lean-verified kernel BendTT. Its project convention, a `LAWS` file the human writes and a `PROOF` file the AI writes,
 with `ALL PROOFS CHECK` as the gate, is the model for wap's next steps: the `for x: T` quantifier and proofs as defs
 for recursive functions, which the Lean export skips today. Ideas taken, no code copied.
+-->
 
-## Next
+<!-- ## Next
 
 - Attach laws to `FunctionDecl` in `src/semantic/` once that IR exists. Persist the verdict in the Wasp-serialized artifact instead of `target/lean`.
 - Use an SMT backend (z3 is installed) as a faster prover for linear and bitvector laws.
 - Asserted mode checks concrete call sites at compile time. It doesn't yet check values computed at runtime inside the WASM module.
 - Lawful lifting: broadcasting is allowed only where functor laws are Proved.
+-->
