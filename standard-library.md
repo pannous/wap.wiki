@@ -110,10 +110,11 @@ The standard library module collections <!-- notes/stdlib.md -->: `use collectio
 
 ## hash
 
-The standard library module hash <!-- notes/stdlib.md section 7 -->: `use hash`, through the adapter std_pure, of a text's UTF-8 bytes: sha256 as lowercase hex, crc32 as a number
+The standard library module hash <!-- notes/stdlib.md section 7 -->: `use hash`, of a text's UTF-8 bytes or a list of bytes: md5, sha1, sha256 and sha512 as lowercase hex, crc32 as a number (`crc32("hello")` is 907060870), and hmac(key, message, algorithm), its algorithm a case of HashAlgorithm, sha256 by default (`hmac("key", "message", algorithm: sha1)` is "2088df74d5f2146b48146caf4965377e9d0be3a4")
 
-- `sha256(subject:any)`
-- `crc32(subject:any)`
+- `md5(subject)`, `sha1(subject)`, `sha256(subject)`, `sha512(subject)`
+- `crc32(subject)`
+- `hmac(key, message, algorithm: HashAlgorithm = sha256)`
 
 ## regex
 
