@@ -1,10 +1,9 @@
-∢ [Wap](https://github.com/pannous/Warp) is new a programming language.
+∢ wap, the angle, is a programming language and data format that compiles to WebAssembly.
 
 The main purpose of this language is to make programming accessible to many more people and to facilitate programming
 computers via voice.
-
-As of 2020 there is an alpha implementation in ruby and python [•](https://github.com/pannous/Warp),  
-as well as a clean-room implementation compiling Wap to wasm via [Wasp](https://github.com/pannous/wasp/).
+<!-- history (user via the interviewer): as of 2020 an alpha implementation in ruby and python (github.com/pannous/Warp),
+and a clean-room implementation compiling to wasm via Wasp (github.com/pannous/wasp) -->
 
 Wap uses [[wasp]] as universal underlying data and code format. The motivation for [[wasp]] is that webassembly offers
 a unique point in time when all the mistakes and clutter of the past can be forgotten and all the best ideas of the last
@@ -19,10 +18,7 @@ Wiki [[Home]]
 
 ** sigils are those ugly often unspeakable special chars (!@#$%^&*[}...) of other languages
 
-## WWarp
-
-The Wasm/Wasp implementation of Wap may be referred to as wWarp (“trick, achieve”) similar to how the c
-implementation of python is technically referred to as cpython.
+<!-- history: the Wasm/Wasp implementation was once called wWarp (“trick, achieve”), as cpython is python's c implementation -->
 
 # Predecessors
 
