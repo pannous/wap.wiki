@@ -1,6 +1,6 @@
 # Map helpers
 
-Nested maps: deep merge, paths into nested maps, filtering entries and renaming keys; each gives a new map.
+Nested maps: deep merge, paths into nested maps, filtering entries and renaming keys; each gives a new map. A path is a list of map keys and 0-based list positions; get_path gives ø where the path leaves the data.
 
 ```wap
 use map
@@ -33,4 +33,4 @@ filter_entries({a: 1, b: 2, c: 3}, (k, v) => v > 1)
 ```
 → `{b: 2, c: 3}`
 
-Source: [lib/map.wap](https://github.com/pannous/warp/blob/main/lib/map.warp). Back to the [[library reference|library-reference]].
+Source: [lib/map.wap](https://github.com/pannous/wap/blob/main/lib/map.wap). Back to the [[library reference|library-reference]].
