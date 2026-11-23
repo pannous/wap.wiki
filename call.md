@@ -1,13 +1,14 @@
-Function calls in Wap are really a matter of pattern matching. [[Bad]] idea? 
-Function calls in Wap are [[Julia]] style: they belong to all arguments. => should the 'self'/'this' keyword apply to the first argument?
+Function calls in Wap are [[Julia]] style: they belong to all arguments ([[function]] Methods).
+<!-- open questions: Function calls in Wap are really a matter of pattern matching. [[Bad]] idea? Should the
+'self'/'this' keyword apply to the first argument? -->
 
 ### Calls without parentheses
 
 A word takes the values after it, nested words the result of the next; a minus before a call negates it:
 
-```wasp
+```wap
 sin cos 0      // sin(cos(0))
-max 3 4        // 4, as max(3, 4) and max 3, 4
+max 3 4        // 4, as max(3, 4)
 -sin 0         // -(sin 0)
 ```
 
@@ -17,7 +18,7 @@ The same call form works as the one statement of a control-flow block:
 if yes { sum [1 2] } // 3
 ```
 
-<!-- dropped (interviewer OK 2026-11-23): gap feeding of missing arguments with locals (card gap-feeding)
+<!-- dropped (interviewer OK 2026-11-23): gap feeding of missing arguments with locals 
 ```text
 to integrate a function from a to b ...
 from = 1
@@ -26,6 +27,7 @@ integrate sin  # feeds locals as arguments
 ```
 -->
 
+<!-- internals:
 ### dynamic calls
 
 [[Todo]]
@@ -37,3 +39,4 @@ eval mechanism.
 getstatic java/lang/System/out Ljava/io/PrintStream;
 invokevirtual java/io/PrintStream/println(F)V
 ```
+-->
