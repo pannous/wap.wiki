@@ -55,16 +55,7 @@ By default these act just like common [[group]]s however custom circumflex opera
 
 also see ‖…‖ norm, floor and ceiling operators 
 
-# mathematical vectors
-
-within curly braces `{}` all groupings act as column forming!
-otherwise ' ' and ',' act as row forming, whilst ';' and '\n' act as column forming!
-
-```wap
-x=(1 2)
-y={3 4}
-x*y   // 11, 1*3+2*4
-```
+A dot product is `dot(x, y)`.
 
 All functions automatically consume lists via auto [[broadcasting]]:
 ```wasp
@@ -106,7 +97,7 @@ m=(1 2 3, 4 5 6)
 t=(1 2, 3 4; 5 6, 7 8)
 ```
 
-Spaced values are a list: `v=1 2 3` is `[1 2 3]`, and so is a line of its own like `2⁻¹ 2⁰ 2¹` or `1+1 2+2`.
+Spaced values are a list: `v=1 2 3` is `[1 2 3]`, and so is a line of its own like `1+1 2+2`.
 A sign glued to a later value still asks: `v = 5 -2` could be the list `[5 -2]` or `5 - 2` (write `[5 -2]` or `5 - 2`).
 Unbracketed `v=1,2,3` asks whether it is a list or separate statements; use `v=[1,2,3]`.
 
@@ -123,7 +114,7 @@ which contains a list of other node_pointer, a [[value]] and or a 'next' node wh
 
 When space, comma, semicolon or newline are used purely unmixed inside list brackets or in data, their usage is equivalent, all forming the same list:`[1 2 3] == [1,2,3] == [1;2;3]`.
 `;` and newline bind loosest. A block literal is a value: `{1;2;3}`, `(1;2;3)` and `[1;2;3]` all keep every item and evaluate to the list `1 2 3`, `{a:1⏎b:2}` stays an object with both keys. Running a block (the program root, a function body, an `if`/`while` branch) evaluates its items in order and yields the last one: the program `1;2;3` evaluates to `3`, `'hello';(1 2 3 4);10` evaluates to `10`, `f:={1;2;3};f()` evaluates to `3`. Space and comma bind tighter and always form value lists; `(1 2, 3 4; 5 6, 7 8)` is a tensor.
-In context however their semantics vary (as seen above in case of the tensor, or ubiquitously in programming code blocks). Comma and space bind more closely than assignment so that a=1,2,3 can be written without braces.
+In context however their semantics vary (as seen above in case of the tensor, or ubiquitously in programming code blocks).
 
 Inside a list without commas, a space before a glued sign starts a new item, whatever stands before it:
 
@@ -135,8 +126,6 @@ a = 5
 
 `[a-1]` and `[a - 1]` subtract; outside brackets `x -1` subtracts too.
 
-All functions can be fed with lists because of auto broadcasting: If a method does not have a signature which takes explicit lists, each parameter will get applied individually:
-square(1,2,3)==1 4 9
 
 Todo: maybe add compiler warning for [] lists:  
 "patterns [] have special semantics in wasp and should be avoided as lists. Use () for lists instead"
@@ -159,8 +148,7 @@ Todo: can the ++ operator be overloaded for tuple concatenation ? Conflicts with
 
 # Arrays and Vectors
 In wap a list holds any elements, numbers unboxed, so there is no separate vector type: a list of ints is `ints`
-or `list of int`. Ported `Vec<int>`, `vector<int>`, `Array<int>` and `ArrayList<int>` read as that list, with the note
-"wap says list".
+or `list of int`.
 
 The list words are there without `use`, as a method or a function alike: `[3 1 1 2].unique()` and
 `unique([3 1 1 2])` are both `[3 1 2]`.
@@ -258,7 +246,7 @@ Speakable syntax for list initialization:
     id as 8 numbers
 ```
 
-`[]` stays a list: `print []` shows `[]`, `type([])` is list, and it still equals ø.
+`[]` is empty, not missing: `[] is empty` is yes, `[] == ø` is no.
 
 ## Growing, filtering, sharing
 
@@ -268,12 +256,10 @@ Speakable syntax for list initialization:
   `.+` adds element-wise; `3 times [1]` repeats (`[x] * n` is refused).
 - Spaced values are a list: `xs = 1 2 3` has three items.
 - `xs where it > 1` filters; `xs.pop()` gives the last item.
-- `xs.each.count` reads a field of every item: `sum(counters.each.count)`.
 - Lists and maps are shared like instances: after `n = m; n.a = 2`, m.a is 2; `x.copy()` copies.
-- `.x .y .z .w` and their combinations read a list of 2–4 numbers (`v.zyx`); its Euclidean length is `norm(v)`,
-  `length` stays the count.
+- A list of numbers' Euclidean length is `norm(v)`; `length` stays the count.
 - A pair reads as two items: `p = (a: 1)` has `#p` 2, `p#1` a, `p#2` 1. A range holds only its ends; `1 to 4`
   includes 4, `1..4` does not (see [[range]]).
 - `2 in xs` is yes or no; `count(2 in xs)` is refused with the did-you-mean `xs.count(2)`.
-- `all xs in t`, `xs are in t` and `are xs in t`: every item of xs is in t; `any xs in t`: some item is.
+- `all xs in t`: every item of xs is in t.
 - `xs.add(2)` appends; round brackets are a plain list too: `a = (1, 2, 3); a#1 = 9` gives [9, 2, 3].
