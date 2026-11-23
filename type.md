@@ -42,7 +42,7 @@ friends = 3 * person
 A typed [[argument]] names its type after a colon:
 
 ```
-fib(n: int) := if n < 2 then n else fib(n - 1) + fib(n - 2)
+fib(n: int) as int := if n < 2 then n else fib(n - 1) + fib(n - 2)
 ```
 <!-- dropped (user via the interviewer): the bare head `fibonacci number = …` and `fib of int = …` -->
 
