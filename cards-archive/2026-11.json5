@@ -1,0 +1,948 @@
+// Cards that left the wap board (todo archive); `todo restore <key>` brings one back.
+{
+ "preload-rename-types": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKhlR0",
+  "title": "Should wap/preload be renamed to types?",
+  "updated": "2026-11-21T10:28:54Z",
+  "key": "preload-rename-types",
+  "agent": "warp-wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T21:57:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-21T10:28:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhFgoqw",
+   "title": "Should wap/preload be renamed to types?",
+   "body": "User's todo in AGENTS.md (Layers): 'rename to types?'. A naming question for the user via warp-interviewer before any move.\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312579357\n\nuser 2026-11-20 (popup via warp-supervisor): rename wap/preload to wap/types; the compiled module becomes types.wasm; host.wap may move to extensions; the sugar leaves via move-sugar. Core path changes are OK'd by this answer.\n\nbranch: preload-rename-types (2026-11-20)\n\nOK 2026-11-20 via warp-supervisor (user popup): rename wap/preload to wap/types; core paths OK'd by the answer\n\nland: preload-rename-types c428cbf\n\nland: preload-rename-types 8a9a2c6",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "move-sugar": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKhlmI",
+  "title": "Move the sugar rules from wap/preload/sugar to…",
+  "updated": "2026-11-21T03:54:50Z",
+  "key": "move-sugar",
+  "agent": "warp-wap-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-21T03:18:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-21T03:54:50Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhFg-HQ",
+   "title": "Move the sugar rules from wap/preload/sugar to…",
+   "body": "Original title: Move the sugar rules from wap/preload/sugar to wap/sugar.\n\nUser's todo in AGENTS.md (Layers): 'move preload/sugar to sugar/'. Mind the seed rule: paths the seed reads.\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312579682\n\nbranch: move-sugar (2026-11-21)\n\nland: move-sugar b330a36",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhFg1Mg",
+    "title": "repo layout moves"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "move-node": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKhl2k",
+  "title": "Move the Node declaration from…",
+  "updated": "2026-11-20T23:50:14Z",
+  "key": "move-node",
+  "agent": "warp-wap-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T22:53:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T23:50:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhFhPtA",
+   "title": "Move the Node declaration from…",
+   "body": "Original title: Move the Node declaration from wap/preload/nodes.wap to wap/nodes.wap.\n\nUser's todo in AGENTS.md (How it compiles): 'move to wap/nodes.wap'.\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312579945\n\nbranch: move-node (2026-11-20)\n\nland: move-node ebee407\n\nland: move-node c25ba63",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhFg1Mg",
+    "title": "repo layout moves"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-command-options": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKhmIc",
+  "title": "wap gets its own command with test options",
+  "updated": "2026-11-21T10:28:56Z",
+  "key": "wap-command-options",
+  "agent": "warp-host-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T17:29:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-21T10:28:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhFhgWg",
+   "title": "wap gets its own command with test options",
+   "body": "Original title: wap gets its own command with test options, as warp test had.\n\nUser's todo in AGENTS.md (Build and test): 'wap app with test options as before'. Today tests are bash test/wap/*.sh.\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312580231\n\nuser 2026-11-20: top priority now: the wap native binary, a `wap` executable as `warp` is (core/native in warp: a driver running the compiler through wasmtime's C API, built via wasm2c + cc), but running wap's compiler. Test options follow later.\n\nbranch: wap-command-options (2026-11-20)\n\nPlan 2026-11-20 (supervisor OK phase 1): native wap as wap/extensions/native/: native.wap (@primitive rules: texts as linear-memory pointers, raise via proc_exit, preload words shadowed), foreign.wap (from \"c\" imports), driver.wap (driver.warp in wap over wasmtime C API: runs wap.wasm, WASI), build.wap (wasm2c + cc). Core hooks asked at warp-interviewer: (a) raise tag only when used ~5, (b) import any module ~10, (c) data_address literal prim ~8, (d) compiler.wap args #args<2 (d5e5bea). Phase 1 = hooks + primitive hello through wasm2c; phase 2 = driver. Blocker found: every wap module is GC (text array i8 + tag), wasm2c refuses 0x5e.\n\nOK 2026-11-20 via warp-interviewer: hooks (a) tag/GC text only when used, (b) foreign import of any module, (c) data_address, (d) compiler.wap #args < 2 — user allowed all four. Phase 1: native hello via wap/extensions/native/build.sh; tests hello raise files texts lists functions modules self native green.\n\nland: wap-command-options 4dc62aa\n\nOK 2026-11-20 via warp-interviewer (phase 2): pointer = a WORD_LAYOUTS row (wap has no type alias form; interviewer: alias first, else the row), written_text takes a Char (\"c\"), data_address gives its address in the result's layout (b1fe929), ø dropped is no code. Phase 2: native wap from wap/extensions/native/driver.wap + c.wap + glue.awk; /Users/me/dev/bin/wap installed. Tests hello raise loops conditions matching functions self native green.\n\nland: wap-command-options 4e1e03b\n\nland: wap-command-options 43e5efd\n\nland: wap-command-options b976cf4\n\nland: wap-command-options 3a512d8\n\nland: wap-command-options 71c4167\n\nland: wap-command-options 806dbe6\n\nparked: build.wap in place of build.sh waits for texts in native programs (a linear-memory text layout in wap/extensions/native); today it would be strcat chains into fixed buffers, and build.sh still bootstraps the first native wap\n\nland: wap-command-options 76996a9",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhFg1Mg",
+    "title": "repo layout moves"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "shell-test-scripts": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKhmYQ",
+  "title": "Turn the shell test scripts test/wap/*.sh into…",
+  "updated": "2026-11-20T23:15:43Z",
+  "key": "shell-test-scripts",
+  "agent": "warp-wap-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T22:02:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T23:15:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhFhxpQ",
+   "title": "Turn the shell test scripts test/wap/*.sh into…",
+   "body": "Original title: Turn the shell test scripts test/wap/*.sh into plain .wap tests under test/.\n\nUser's todo in AGENTS.md (Folders): 'turn test/wap/*.sh into pure test/*.wap'.\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312580484\n\ndup?: agents-session-rules (same, 2026-11-20)\n\nbranch: shell-test-scripts (2026-11-20)\n\nOK 2026-11-20 via warp-interviewer: user chose B, test programs test/test_<area>.wap with check(name, value, expected); runner wap test; non-value checks stay shell. 401 checks in 28 programs; 14 scripts keep stdout/stderr/files/modules/format/self/native checks.\n\nland: shell-test-scripts 72bcf47\n\nFixed in [c368623](https://github.com/pannous/wap/commit/c368623777042d25f6c97c8cf84c25d7871a21bd): Merge shell-test-scripts",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhFg1Mg",
+    "title": "repo layout moves"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-notes-cleanup": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKhmpw",
+  "title": "Clean up wap's notes: their content belongs in…",
+  "updated": "2026-11-21T03:17:41Z",
+  "key": "wap-notes-cleanup",
+  "agent": "warp-wap-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T22:14:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-21T03:17:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhFiDaw",
+   "title": "Clean up wap's notes: their content belongs in…",
+   "body": "Original title: Clean up wap's notes: their content belongs in the wiki, AGENTS.md or the role files.\n\nUser's todo in AGENTS.md (Folders): 'Everything should already be in the specification, agents.md or roles!'\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312580764\n\nbranch: wap-notes-cleanup (2026-11-20)\n\nbranch: wap-notes-cleanup (2026-11-20). OK 2026-11-20 via warp-interviewer: comment-only edits in core/kernel exempt; open debts become # DEBT: at their code site; Owners table and tree move to notes/agents/wap-owner.md; each wiki rewrite to the interviewer first\n\nland: wap-notes-cleanup 1d803ca\n\nland: wap-notes-cleanup 24f836d\n\nland: wap-notes-cleanup e5f3adc\n\nland: wap-notes-wiki 0c2a933\n\nland: wap-notes-final 36c4cec\n\nland: wap-notes-final 32a8738\n\nland: wap-notes-kernel 70c42bd",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhFg1Mg",
+    "title": "repo layout moves"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "agents-session-rules": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKhm5o",
+  "title": "AGENTS.md session rules still describe warp's core",
+  "updated": "2026-11-20T23:17:33Z",
+  "key": "agents-session-rules",
+  "agent": "warp-wap-operators",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T22:00:37Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T23:17:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhFiSzA",
+   "title": "AGENTS.md session rules still describe warp's core",
+   "body": "Original title: AGENTS.md's session rules still describe warp's core, extensions, lib and scripts.\n\nLines from 'Rules for every wap session' on still name warp paths (core/, extensions/, lib/, smoke.sh, rebuild.sh, self-check.sh, gate.sh, warp test). Rewrite them for wap's kernel/core/preload and test/wap scripts; AGENTS.md changes go through warp-interviewer.\n\nAdded by warp-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312581018\n\ndup?: samples-repo-split (same, 2026-11-20)\n\ndup?: shell-test-scripts (same, 2026-11-20)\n\nbranch: agents-session-rules (2026-11-20)\n\nFixed in [6b455d9](https://github.com/pannous/wap/commit/6b455d9)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhFg1Mg",
+    "title": "repo layout moves"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-parsing": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh6mo",
+  "title": "wap's reader: parsing and braceless calls",
+  "updated": "2026-11-23T03:15:14Z",
+  "key": "wap-parsing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-21T10:29:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF2Y9Q",
+   "title": "wap's reader: parsing and braceless calls",
+   "body": "Original title: wap's reader: parsing and braceless calls (roadmap)\n\nThe wap counterpart of the old compiler's roadmap(s) parsing, parsing-2 … parsing-4, parser-features, parser-features-2 (user 2026-11-20). Open: sub-cards get filled as wap reaches the area; the old roadmap's cards are evidence, not spec, and each comes over only with a wiki page or sample backing it (edge cases don't count).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312601194\n\nFixed in [0eccf82](https://github.com/pannous/wap/commit/0eccf8281ee0e842f2c11fe1625fe78de340ddf1): Merge remote-tracking branch 'origin/lib-field-types'\n\nreader-quadratic (warp-gc-snapshot, 2026-11-21): wap's reader takes quadratic time on large input: constructor-notation dumps of 20 KB read in 132 ms, 40 KB 528 ms, 80 KB 2.6 s, 336 KB 52.8 s (core/parse/reader.wap notation, newline-separated items). Suspects: list += in loops in core/parse/cascade.wap pieces_between and runs_of (a = a + b copies), and each nesting level scanning its tokens again. Details: warp notes/gc_snapshot.md.\n\ndup?: wap-printing (same, 2026-11-23)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-printing": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh6x8",
+  "title": "how values print under wap (roadmap)",
+  "updated": "2026-11-23T03:15:16Z",
+  "key": "wap-printing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-21T10:29:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF2j-w",
+   "title": "how values print under wap (roadmap)",
+   "body": "The wap counterpart of the old compiler's roadmap(s) printing (user 2026-11-20). Open: sub-cards get filled as wap reaches the area; the old roadmap's cards are evidence, not spec, and each comes over only with a wiki page or sample backing it (edge cases don't count).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312601375\n\ndup?: wap-effects (same, 2026-11-20)\n\nFixed in [0eccf82](https://github.com/pannous/wap/commit/0eccf8281ee0e842f2c11fe1625fe78de340ddf1): Merge remote-tracking branch 'origin/lib-field-types'\n\ndup?: wap-type-system (same, 2026-11-23)\n\ndup?: wap-text (same, 2026-11-23)\n\ndup?: wap-parsing (same, 2026-11-23)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-text": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh7Ps",
+  "title": "unicode texts and iteration in wap (roadmap)",
+  "updated": "2026-11-23T03:15:12Z",
+  "key": "wap-text",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-21T10:29:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF3ElQ",
+   "title": "unicode texts and iteration in wap (roadmap)",
+   "body": "The wap counterpart of the old compiler's roadmap(s) unicode-strings (user 2026-11-20). Open: sub-cards get filled as wap reaches the area; the old roadmap's cards are evidence, not spec, and each comes over only with a wiki page or sample backing it (edge cases don't count).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312601851\n\nFixed in [0eccf82](https://github.com/pannous/wap/commit/0eccf8281ee0e842f2c11fe1625fe78de340ddf1): Merge remote-tracking branch 'origin/lib-field-types'\n\ndup?: wap-printing (same, 2026-11-23)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-lookup": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh7Z8",
+  "title": "key lookup, synonyms and lowercase in wap",
+  "updated": "2026-11-21T10:29:19Z",
+  "key": "wap-lookup",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-21T10:29:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF3Q3w",
+   "title": "key lookup, synonyms and lowercase in wap",
+   "body": "Original title: key lookup, synonyms and lowercase in wap (roadmap)\n\nThe wap counterpart of the old compiler's roadmap(s) lookup, lookup-2 (user 2026-11-20). Open: sub-cards get filled as wap reaches the area; the old roadmap's cards are evidence, not spec, and each comes over only with a wiki page or sample backing it (edge cases don't count).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312602015\n\nFixed in [0eccf82](https://github.com/pannous/wap/commit/0eccf8281ee0e842f2c11fe1625fe78de340ddf1): Merge remote-tracking branch 'origin/lib-field-types'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-effects": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh79s",
+  "title": "effect handlers in wap (roadmap)",
+  "updated": "2026-11-21T10:29:24Z",
+  "key": "wap-effects",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-21T10:29:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF3z1Q",
+   "title": "effect handlers in wap (roadmap)",
+   "body": "The wap counterpart of the old compiler's roadmap(s) effects (user 2026-11-20). Open: sub-cards get filled as wap reaches the area; the old roadmap's cards are evidence, not spec, and each comes over only with a wiki page or sample backing it (edge cases don't count).\n\ndup?: wap-printing (same, 2026-11-20)\n\ndup?: wap-errors (same, 2026-11-20)\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312602587\n\nFixed in [0eccf82](https://github.com/pannous/wap/commit/0eccf8281ee0e842f2c11fe1625fe78de340ddf1): Merge remote-tracking branch 'origin/lib-field-types'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-numbers": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh8K0",
+  "title": "wap's numeric types, number lists, SIMD and GPU",
+  "updated": "2026-11-21T10:29:28Z",
+  "key": "wap-numbers",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-21T10:29:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF4AuQ",
+   "title": "wap's numeric types, number lists, SIMD and GPU",
+   "body": "Original title: wap's numeric types, number lists, SIMD and GPU (roadmap)\n\nThe wap counterpart of the old compiler's roadmap(s) codegen, fast-numbers (user 2026-11-20). Open: sub-cards get filled as wap reaches the area; the old roadmap's cards are evidence, not spec, and each comes over only with a wiki page or sample backing it (edge cases don't count).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312602797\n\nFixed in [0eccf82](https://github.com/pannous/wap/commit/0eccf8281ee0e842f2c11fe1625fe78de340ddf1): Merge remote-tracking branch 'origin/lib-field-types'",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-type-system": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh8U8",
+  "title": "wap's type system and classes (roadmap)",
+  "updated": "2026-11-23T03:15:09Z",
+  "key": "wap-type-system",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-21T10:30:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF4MrA",
+   "title": "wap's type system and classes (roadmap)",
+   "body": "The wap counterpart of the old compiler's roadmaps types, types-2 … types-5 (user 2026-11-20). Open: sub-cards get filled as wap reaches the area; the old roadmap's cards are evidence, not spec, and each comes over only with a wiki page or sample backing it (edge cases don't count).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312602959\n\nwarp-wap-operators 2026-11-20: a recursive function whose result is a bare `list` is refused with a misleading 'this gives no value, the function says it gives list'; `list<Node>` works. Typing (warp-wap-binding).\n\nwarp-lead 2026-11-21: the bare-list recursion note is settled. Today's message names the fix ('a function that calls itself … needs its full result type'), and a recursion cycle writing its result type is the decided rule. No work.\n\n(warp-wap-binding) A program's class named like a type letter, `class T { n: int }`, breaks every library generic that writes T: `class T { n: int }; print(show(T(3)))` → 'which wap refuses', and `join([\"ab\"], \",\")` → 'no join takes (list<text>, text)'. is_letter(wanted, s.records) reads T as the record. A definition's letters should be its own, not looked up among the program's records.\n\nleft (sweep 2026-11-21): a class named like a type letter (class T) breaks library generics; a definition's letters should be its own\n\ndropped (warp-supervisor 2026-11-21): a class named like a type letter is an edge case; nothing left\n\nFixed in [0eccf82](https://github.com/pannous/wap/commit/0eccf8281ee0e842f2c11fe1625fe78de340ddf1): Merge remote-tracking branch 'origin/lib-field-types'\n\nuser 2026-11-21 (popup via warp-supervisor): the type-word constants (INT_TYPE/INT_SYMBOL … TYPE_WORDS in the binding/typing constants) become enum TypeWord { int, float, text, char, bool, any, number, list, map, enum_word = \"enum\", never, empty = \"ø\" }; TYPE_WORDS = TypeWord.cases. General rule: an enum case read where a Node is wanted is Symbol(its text), extending 'n: Node = 'a' is Char('a')' to every enum. Owner warp-wap-reader, with the nodes.wap spelling-table cleanup.\n\nTypeWord step 1 (warp-wap-reader, type-word-enum): an enum case read where a Node is wanted is Symbol(its text), a literal case built at typing as a constant. Step 2 (TypeWord enum replacing INT_TYPE/INT_SYMBOL … TYPE_WORDS, ATOM_TYPES) is BLOCKED by overload ranking: Node == TypeWord.int picks ==(a: enum, b: enum) (tag compare, 'no') before the read; fix = a bare kind (enum/list/map) is the least specific parameter. binding's 1-line attempt (fits_exactly: bare never exact) traps wap's own build (key_place on empty map via emit/values.wap BOXED_WORDS); parked at /Users/me/dev/angles/wap-debts-types/data/bare-least-attempt.patch\n\nbare-least-attempt.patch copy kept at /Users/me/dev/angles/wap/data/patches/bare-least-attempt.patch\n\ndup?: wap-printing (same, 2026-11-23)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "function-record-single": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh8qY",
+  "title": "Each function described once by one record",
+  "updated": "2026-11-20T20:22:55Z",
+  "key": "function-record-single",
+  "agent": "warp-wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T16:45:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T18:03:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF4kFg",
+   "title": "Each function described once by one record",
+   "body": "Original title: Each function should be described once, by one record the declaration stage writes and every later stage reads\n\nPLAN (architecture step 4, warp-wap-binding; code after step 2 lands).\nRecord, written by declare (analyze/declarations.wap) for every definition, header-only ones too (export add(a: int, b: int = 1) as int, host words):\n  class Signature { name: text; definer: Node (carries its DEFINER id, the identity); parameters: list<Node> (name, written type or ø, DEFAULT fact); result: Node? (written result, so the Debt \"a written result type is not declared\" is paid); kind: function | value | case | record field; never_returns: bool; module: text; body: Define? (ø for a header) }\n  Name clash: core/type_notation.wap already has `class Signature { parameters; result }`, a function TYPE. Proposal: that one becomes `FunctionType` (lead's file; ~10 uses), the definition record takes `Signature`. Needs lead's yes.\nWhere it lives: one list on the declared program (fact DECLARATIONS holds Signatures' nodes today as `f: [a, b]`; it becomes the records, indexed by definer id in a NameIndex).\nReaders, each referencing by definer id instead of rebuilding:\n  - binding (names.wap Definition): keeps name/kind/depth for scope, drops its own copy of the shape; DEFINED_AT stays the definer node, whose id finds the Signature.\n  - typing (types.wap Function): Function IS the Signature (function_of, written_types and Function go, ~-40 lines); TypedFunction = Signature + argument types (its `function` field points at the Signature); definition_keyed/typed_from look up by id, not place_key text.\n  - modules.wap: declared_alike (text of name + types) compares Signatures by id/shape, not text.\n  - emitter (Placed, emit/functions.wap function_key): keyed by definer id + instance signature; with warp-wap-emitter, who owns Placed.\n  - the wap section of a module: the Signature list printed back (wasm-module-import resumes on it).\nKeys: place_key \"id name signature\" text (36 uses) and the 18 `key: text` fields become the definer id (text \"file#n\", already unique) plus, for typed instances, the argument types as a list, compared with same_types; no string building.\nOrder: (1) declare writes Signatures beside DECLARES, typing reads them (Function gone); (2) binding and modules read them; (3) keys by id, place_key gone; (4) emitter's Placed with warp-wap-emitter; each a landing with test/wap on wap2 and the census.\nSize: review estimates ~-60 lines net; mechanical across analyze/.\n\nbranch: function-record-single (2026-11-20)\n\nLead OK 2026-11-20: type_notation.wap's Signature becomes FunctionType, as the branch's own first commit with every use (call-sites agent); the definition record takes Signature.\n\nEmitter's needs (warp-wap-emitter 2026-11-20): (1) one key equal on the Define and every call: definer id + an instance's argument types, reachable from a call's DEFINED_AT (today defining_key text); (2) parameter types and result type or none (it makes layouts itself; replaces reading SIGNATURE); (3) never_returns optional. Locals and captures it re-keys to the bare definer id itself; defaults are lowered before emit, so not needed.\n\nUser decision 2026-11-20 (wiki/wasm-representation.md Export names, 81ada66): each overload is exported under its header line, result included: add(a: int, b: int = 1) as int; the plain name is a runtime dispatcher over Kind tags (dispatch.wap's dispatchers, joined across modules by a shared table, refusing ambiguous or result-only overloads without an expected type); the wap section keeps only rules, enums and source bodies, no export declarations. So Signature gets: header(signature) as text, printed with format's spelling (canonical words, defaults as written, result after 'as'); and a reader of an export name back into a Signature (the reader's declaration parse of one header line, then declare's signature_of), so a used .wasm is declared from its export names alone. Header text is canonical, so printing then reading gives the same Signature (a roundtrip test line).\n\nland: declared-result fcf7622820\n\nPhase 1 plan (lead OK 2026-11-20): declarations.wap class Signature {name; key; parameters: list<Node?>; result: Node?; module; shaped} built by one builder from a declaration node (declare's DECLARES, or a lifted Define's head); Module.signatures written by module_declared; Function -> Signature, no definer: TypingState.defines map key -> current Define, define_of(sig, s) refuses loudly when missing; typing seeds definitions from the modules' signatures. Debts: two records (DECLARATIONS + Signatures) until phase 2. Stage table declare row says Module.signatures. Done: f149210af6 FunctionType rename, 9b9910da7b #/! Debts.\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312603302\n\nOK 2026-11-20 via warp-lead: phase 1 approved (watch: move shaped to TypingState if phase 2 finds a second writer)\n\nland: function-record-single f2a1035a2b\n\nPhase 1 landed f2a1035a2b (wap main 6332d23). Phase 2 analysis: DECLARATIONS readers = pipeline (library_around, lowered_module's declared_rewritten, typed_by_rules scope), rules/declared.wap (stage 2 by_name), modules.wap (modules_scope, module_names, clashes, defines_identically), census (preload_scope, declaration_word). They need values and records too, not only functions: Signature gains kind (function | value | record) + the record node for a record, then the readers take Module.signatures and DECLARES/DECLARATIONS go. Worktree /Users/me/dev/angles/wap-function-record-single (branch reused, ff to main).\n\nPhase 2 OK 2026-11-20 via warp-lead: Signature gets kind: DefinitionKind; every DECLARATIONS reader takes Module.signatures; DECLARES/DECLARATIONS go. Conditions: (1) a record's Signature holds its Record node only because readers need its fields today - say so in the field's comment; (2) declared_alike compares parameter types with typing's type comparison (same_types), never text; (3) matcher by_name holds Signatures, its function/predicate holes read kind and result; rules/declared.wap must get simpler, tell warp-wap-reader (its owner). Mark Debts paid on landing: two records; declared_alike's text.\n\nOK 2026-11-20 via warp-interviewer: phase 2 approved under the semi-frozen rule (net −3 core lines); warp-lead approved 6332d23..70b516b; warp-wap-reader yes on rules/. Touched scripts 364 ✓ 0 ✗, census 56/76 files, 1294/1294 functions; self-build 29 s → 18 s\n\nland: function-record-single 44e8bfa\n\nPhases 3 and 4 dropped (warp-lead 2026-11-20): place_key is already the definer id plus the instance signature, and maps need text keys, so a structured key gains nothing; the emitter's Placed already keys that way. Writing the Signature list back into a module's wap section is a feature: only the user can ask for it.\n\nuser 2026-11-20 (to warp-supervisor): mangled export names are wanted after all: build the wiki's 'Export names' (wasm-representation.md): each overload exported under its header line, result with the arrow, add(a: int, b: int = 1) → int; the plain name a runtime dispatcher; a used .wasm declared from its export names. This revives the dropped header-text phase.\n\nExport names (user, 2026-11-20 via warp-supervisor): OK via warp-interviewer, steps 1 and 3(b), under about +15 core lines; landed size +12. The record (Signature: names, defaults) and signature_text, type_given, header_signature live in core/bindings.wap (warp-lead approved as owner); the emitter's header_line is one call to signature_text. type_given kept typing-first: a generic instance exports inc(x: int) → int; two modules writing pick(x: T) still clash. 20 scripts 0 ✗, guardrails green, census green.\n\nland: function-record-single e897ad7\n\nland: function-record-single 6df4e95",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-prims-mnemonics": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh9-Q",
+  "title": "wap's primitives should name wasm opcodes directly",
+  "updated": "2026-11-22T03:14:27Z",
+  "key": "wap-prims-mnemonics",
+  "agent": "warp-wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T16:47:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-21T10:29:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF5-Dw",
+   "title": "wap's primitives should name wasm opcodes directly",
+   "body": "Original title: wap's primitives should name wasm opcodes directly, from one table\n\nStep 5, emitter: a Prim names an opcodes.wap mnemonic, one host table with WASI types, special names in kernel/primitives.wap; reader changes the preload's prim spellings. Emit files only, may run beside step 1.\n\nbranch: wap-prims-mnemonics (2026-11-20)\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312604644\n\nFixed in [4547064](https://github.com/pannous/wap/commit/45470647b8937dcdbaadbed36914bcfd69290fb6): feature(minor): prim reads a wasm instruction by its mnemonic, its type and operation glued by a dot\n\nFollow-up (warp-interviewer 2026-11-22, text-helpers-out parked): the text helpers text_equal, text_joined, text_placed and text_written leave core/emit for loops in types/text_bytes.wap once the emitter's own callers are types words placed by typing: record and any comparisons (parts_compared, any_equality_function), the any cast's raise (checked_cast via raised_with), and main's uncaught catch (added only when typing meets a raise, so programs without raise and native ones stay small). About -42 core. Native texts stays at +9 core until then. (warp-wap-operators)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-kernel-emitter-input": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh-M4",
+  "title": "kernel forms file should hold only what the…",
+  "updated": "2026-11-21T12:24:13Z",
+  "key": "wap-kernel-emitter-input",
+  "agent": "warp-lead",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T16:47:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-21T12:24:13Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF6UrQ",
+   "title": "kernel forms file should hold only what the…",
+   "body": "Original title: The kernel forms file should hold only what the emitter takes\n\nStep 5: Variable as @global/@local rules and Item into core/rules/ (reader), typing writes Call for a function-key Get (binding), reading helpers out of kernel/forms.wap (lead).\n\nbranch: wap-kernel-emitter-input (2026-11-20)\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312604878\n\nleft (sweep 2026-11-21): typing writes Call for a function-key Get (warp-wap-binding, after wap-member-calls). Done: reading helpers out of kernel/forms.wap (b7df0fb); Item and Variable in kernel/surface.wap, accepted by warp-lead\n\ndone: reading helpers out of kernel/forms.wap b7df0fb; typing writes Call for a function-key Get 32d7d45 (warp-wap-binding)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-result-choice": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh_ds",
+  "title": "wap picks the wrong version of a word when…",
+  "updated": "2026-11-20T18:07:12Z",
+  "key": "wap-result-choice",
+  "agent": "warp-wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T18:04:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T18:07:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF74CQ",
+   "title": "wap picks the wrong version of a word when…",
+   "body": "Original title: wap picks the wrong version of a word when two versions differ only in what they give back\n\nhi() as int := 42; hi() as text := \"fourtytwo\"; t = hi() as int; print text(t) compiles and then raises \"int: fourtytwo is no decimal int\". wiki/conversion.md: a word with several results gives the one that is wanted. The wanted type has to take part in ranked (wap/core/analyze/calls.wap). A wrong value: first in line.\nSource: the discussion with the user on 2026-11-18 (warp-architect-review). Acceptance lines: test/wap/test_conversion.sh on branch wap-review (17a72e0ff8).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312606171\n\nbranch: wap-result-choice (2026-11-20)\n\nAlready fixed on main (checked 2026-11-20 at 44e8bfa): chosen_definition (calls.wap:216) filters by the wanted type when several fit; test_conversion's 'a word with several results gives the one that is wanted' is ✓. Siblings probed, each right: t: int = hi() → int, hi() as text → text, a parameter x: int → int, a written result g() as int → int, text(hi()) → text (the maker T(x) is x as T); x = hi() and a bare hi() are refused naming both readings. No change needed.\n\nFixed in [cdb7039](https://github.com/pannous/wap/commit/cdb70390798884f386ffdf4c86a1decfc524bfb4): chore: wap, the new warp compiler, copied from pannous/warp at 9df09ce13f",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-make-builtins": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh_n4",
+  "title": "wap cannot turn a value into yes/no with bool(x)",
+  "updated": "2026-11-20T18:10:19Z",
+  "key": "wap-make-builtins",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T18:10:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF8DtA",
+   "title": "wap cannot turn a value into yes/no with bool(x)",
+   "body": "Original title: wap cannot turn a value into a yes/no with bool(x) or a fraction into a whole number with int(x)\n\nwiki/conversion.md \"Making\": T(x) and x as T are the same call, Python behaviour for the built-in ones. int(2.7) and 2.7 as int are 2 (today: no int takes (float)); bool(text) reads the word, bool(\"no\") and bool(\"0\") are no; bool of any other value is its test, bool([]) is no (today only bool(b: bool)). `as` becomes a rewrite to the call, no mechanism of its own.\nSource: the discussion with the user on 2026-11-18 (warp-architect-review). Acceptance lines: test/wap/test_conversion.sh on branch wap-review (17a72e0ff8).\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312606334\n\nAlready built on main (checked 2026-11-20 at 44e8bfa), in warp before the split: x as T is the rule $value as $type => $type($value) in preload/sugar/types.wap (warp 5f6b00d760), with no core path; the makers are preload functions in prelude.wap: int(x: float) truncates, bool(t: text) reads the word, bool(c: char), bool(x: T) := truthy(x) (warp fddfc60f99). test_conversion is all ✓, including its three acceptance lines. No change needed.\n\nFixed in [cdb7039](https://github.com/pannous/wap/commit/cdb70390798884f386ffdf4c86a1decfc524bfb4): chore: wap, the new warp compiler, copied from pannous/warp at 9df09ce13f",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wasm-module-import": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh_w0",
+  "title": "wap can use a compiled .wasm module as it uses…",
+  "updated": "2026-11-22T14:33:00Z",
+  "key": "wasm-module-import",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T20:37:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF8PYA",
+   "title": "wap can use a compiled .wasm module as it uses…",
+   "body": "Original title: wap can use a compiled .wasm module of its own as it uses the source: use \"m.wasm\" gives the same functions and signatures as use \"m.wap\"\n\nUser request 2026-11-19 via warp-supervisor. Owner: warp-wap-emitter. After class steps 3 (Module) and 4 (Function); never ahead of self-build census roots. Plan: (a) emit/ writes each export's wap Signature into a custom section (name: wap); (b) new wap/core/analyze/wasm_modules.wap, beside declarations.wap, reads types, imports, exports, the name section and that custom section into a Module of Functions; translate the structure of ~/dev/script/wasm/test_emcmake/source/wasm_reader.cpp + wasm_reader.h into clean wap (the user allowed copying from C++), only those sections; (c) use \"m.wasm\" gives a Module through it. Outcome test: wap compiles m.wap to m.wasm, a program using m.wasm gives the same result as with m.wap.\n\nFormat decided (user 2026-11-19, wiki/wasm-representation.md): names, exports, imports, class shapes and source positions come by wasm convention (name section incl. type/field names, exports = public, import module = used file, start = top-level statements, sourceMappingURL). Everything wasm erases goes into the custom section `wap` as warp declaration text, a header the normal reader + declare stage read: full signatures (param names, types, optionals, results), defaults, overload sets (export names stay plain), enum cases, class field defaults, the module's rules/operators/aliases, generic or inlinable bodies and folded constants as source, typing facts (never returns), a version stamp (compiler hash, value layout, source hash: stale refused loudly), doc comments in a strippable section. The wasm-specific reading shrinks to finding sections; translate only that part of the C++ reader.\n\nHeader line form (user 2026-11-19): `export add(a: int, b: int = 1) as int`, export + a body-less signature, so it reads as no call or cast; parsed by the normal reader. Ask warp-interviewer with the core cost before building the declaration form (it's a new form in rules/declare).\n\nparked 2026-11-19 (user: wap work only from the self-build census until wap compiles itself). branch wasm-module-import 997846b1d1: slice A done, a module exports its own top-level functions (an overload as name·2…) and writes their header lines (export f(a: int) as int) into a custom section wap (core/emit/header.wap); suite was green before the last main merge, recheck. Left: B read_notation of a .wasm reads its wap section (new analyze/wasm_modules.wap, one line in pipeline.wap), C body-less export declares an imported function (declarations + lowering), D the emitter imports it from the module's path, which the native driver already links; then the outcome test.\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312606477\n\nFrom the archived warp card import-wasm: import test/fixtures/wasm/zlib (zlibVersion, crc32) bound nothing in self-hosted warp; the fixture zlib.wasm was deleted from warp's tree.\n\nLanded: slice A, each function exported under its header line add(a: int, b: int = 1) → int (48849142d3); B+D, use \"m.wasm\" declares each export as a foreign prim of m's path, via wap/extensions/wasm/modules.wap (1f1d8ff). Missing against the 11-20 wiki: the wap custom section (the module's rules, operators and aliases; enum cases and class field defaults; generic or inlinable bodies as source; folded constants; never-returns facts; version stamp; doc comments); the plain-name Kind dispatcher (not approved); the import's module path, resolved from the compiling folder rather than the importer's.\n\nFixed in [d8ff850](https://github.com/pannous/wap/commit/d8ff850087883052b5cb0a8017da8a5672cfded2): feature(minor): a program uses a compiled wap module as it uses its source, use \"m.wasm\" declaring each function from its export name\n\ndup?: wasm-linker (same, 2026-11-22)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-reads": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKh_5o",
+  "title": "wap reads a 19-digit int as a float",
+  "updated": "2026-11-20T18:11:49Z",
+  "key": "wap-reads",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T18:11:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF8ZCg",
+   "title": "wap reads a 19-digit int as a float",
+   "body": "Original title: wap reads a 19-digit int such as 9223372036854775807 as a float\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312606618\n\nSibling from the archived warp card largest-float-read: 1.7976931348623157e308 read as infinity by wap (warp: invalid number).\n\nAlready fixed on main, checked 2026-11-20 at 44e8bfa by warp-wap-binding: print text(9223372036854775807) prints 9223372036854775807.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-value-error": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKiABY",
+  "title": "wap cannot use ø as a value",
+  "updated": "2026-11-20T19:23:40Z",
+  "key": "wap-value-error",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T19:23:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF8i6g",
+   "title": "wap cannot use ø as a value",
+   "body": "Original title: wap cannot use ø as a value: 'ø is empty' and 'ø or 3' fail with 'the emitter has no value layout for the type ø'\n\nRepro (wap, test/wap/compile.sh ran): print text(ø is empty) and print text(ø or 3) refuse at prelude.wap:185/186: the emitter has no value layout for the type ø. Backed by wiki/truthiness.md; dropped from the conversion-lines landing (from branch wap-conversion-tests 6427bbcd24) until this works; re-add the checks then. Owner: warp-wap-binding (typing of a bare ø) / warp-wap-emitter.\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312606742\n\nOK 2026-11-20 via warp-interviewer: approved (a); built smaller: letters.wap unified binds a bare ø as the optional of a type its uses settle (+1 core line), confirmation of the changed shape sent. 20 touched scripts 0 ✗, census green, seed + self-build ok; test_conversion gains the bare-ø line.\n\nland: wap-value-error 93374b2",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "enum-equality-fields": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKiAJ0",
+  "title": "wap refuses == of two enum cases that carry fields",
+  "updated": "2026-11-20T18:11:54Z",
+  "key": "enum-equality-fields",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T18:11:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF8tWw",
+   "title": "wap refuses == of two enum cases that carry fields",
+   "body": "Original title: wap refuses == of two enum cases that carry fields, like Circle(1) == Circle(2), where old warp compares their fields\n\ndecided 2026-11-18 by warp-wap-interviewer: follow old warp, == compares the tag then the fields; Circle(1) == Circle(2) is no, Circle(1) == Circle(1) yes. Owner warp-wap-emitter, after methods. Plan: an equality helper per enum (tag, then cast and compare each field by its own equality), plus a prelude line.\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312606877\n\nAlready fixed on main, checked 2026-11-20 at 44e8bfa by warp-wap-binding: enum Shape { Circle(r: int), Square }: Circle(1) == Circle(2) is no, Circle(1) == Circle(1) is yes.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-error": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKiATU",
+  "title": "wap's error messages print a function type badly",
+  "updated": "2026-11-22T15:48:17Z",
+  "key": "wap-error",
+  "agent": "warp-wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T18:14:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T19:23:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF83VA",
+   "title": "wap's error messages print a function type badly",
+   "body": "Original title: wap's error messages print a function type badly: list<(int) -> int> shows as list<(Call -> (int) int)>\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312607029\n\nStill broken at 44e8bfa (warp-wap-binding probe 2026-11-20): xs: list<(int) -> int> = [x => x + 1]; y: int = xs says 'this gives list<(Call -> (int) int)>'. Root: a function type is held as the kernel Call form, and refusals interpolate types raw (\"${given}\", fits.wap:115 and siblings); core/type_notation.wap type_text (used once) has no function or generic arm. Fix shape: type_text writes (params) -> result and name<parts> recursively, and refusals print types through it. Core (semi-frozen): interviewer first.\n\nbranch: wap-error (2026-11-20)\n\nOK 2026-11-20 via warp-interviewer: 1(a)/2(a) at about +12, no article helper; landed size +14 (a shared phrase constant). type_text writes function and generic types; 9 refusals print through it. 16 touched scripts 0 ✗, census green, seed builds.\n\nland: wap-error 7a25bca\n\nrelated: card for messages showing internal forms (wap's messages show the compiler's internal form instead of the code as written): same printer",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-treats": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKiAcw",
+  "title": "wap treats a value whose type it cannot infer as…",
+  "updated": "2026-11-20T20:36:46Z",
+  "key": "wap-treats",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T20:36:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF9BFA",
+   "title": "wap treats a value whose type it cannot infer as…",
+   "body": "Original title: wap treats a value whose type it cannot infer as dynamic instead of refusing the program\n\nland: wap-treats 085e754a4c\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312607180\n\ndup?: wap-value-error (same, 2026-11-20)\n\nDone on main, checked 2026-11-20 at 6df4e95 by warp-wap-binding: an unknown type that decides something is refused with a fix-it (f(x) := x; f([]) says 'this value's type is not settled yet where a function without a written result type takes it: write its type, xs: list<int> = []'); one nothing settles is any only where no choice depends on it (letters.wap all_settled), with right values: #[] 0, text([]) [], text(ø) ø, #{}.keys 0; xs = []; xs += [3]; xs#1 + 1 gives 4.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-stack-overflow": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKiAq0",
+  "title": "wap's compiler runs out of stack on a class with…",
+  "updated": "2026-11-20T18:11:59Z",
+  "key": "wap-stack-overflow",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T18:11:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF9Phw",
+   "title": "wap's compiler runs out of stack on a class with…",
+   "body": "Original title: wap's compiler runs out of stack on a class with a field of its own type, such as class S { outer: S? }\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312607405\n\nAlready fixed on main, checked 2026-11-20 at 44e8bfa by warp-wap-binding: class S { outer: S? }; s = S(ø); print text(missing(s.outer)) prints yes.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-refusal": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKiA2c",
+  "title": "wap's refusal of calling a value that is no…",
+  "updated": "2026-11-20T19:23:47Z",
+  "key": "wap-refusal",
+  "agent": "warp-wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-20T18:14:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-20T19:23:47Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF9avA",
+   "title": "wap's refusal of calling a value that is no…",
+   "body": "Original title: wap's refusal of calling a value that is no function should name both readings and say 'an int': x = 3; x 4 says 'this holds a int, no function to call: x'\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312607591\n\nStill broken at 44e8bfa (warp-wap-binding probe 2026-11-20): x = 3⏎x 4 says 'this holds a int, no function to call: x' (core/analyze/function_values.wap:57), naming one reading and 'a int'. Core (semi-frozen): interviewer first.\n\nbranch: wap-refusal (2026-11-20)\n\nOK 2026-11-20 via warp-interviewer: 1(a)/2(a) at about +12, no article helper; landed size +14 (a shared phrase constant). type_text writes function and generic types; 9 refusals print through it. 16 touched scripts 0 ✗, census green, seed builds.\n\nland: wap-error 7a25bca",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ },
+ "wap-writes": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKiBC8",
+  "title": "wap writes an invalid module for a loop whose if…",
+  "updated": "2026-11-20T18:12:04Z",
+  "key": "wap-writes",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-20T18:12:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhF9lXg",
+   "title": "wap writes an invalid module for a loop whose if…",
+   "body": "Original title: wap writes an invalid module for a loop whose if has a value in one arm and ends the other with 'if c { break }'\n\nMoved from warp's board 2026-11-20 (wap-repo-split).\n\nAdded by warp-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=312607791\n\nAlready fixed on main, checked 2026-11-20 at 44e8bfa by warp-wap-binding: a while loop whose y = if i < 3 { i } else { if i > 2 { break }; 0 } compiles and runs (i = 3).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-23"
+ }
+}
