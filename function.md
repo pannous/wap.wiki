@@ -7,9 +7,9 @@ square(n)=n*n
 square:=it*it
 ```
 The parser should differentiate between [[variable]]s and functions via these heuristics:
-1. functions have braces left of the assignment `square(n)=n*n` or
+1. functions have braces left of the assignment `square(n)=n*n` (*not yet*) or
 2. functions have blocks right of the assignment `square = {it*it}` or
-3. functions use `:=` for the assignment `square:=it*it`
+3. functions use `:=` for the assignment `square:=it*it` (*not yet*: `it` as the parameter)
 
 The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
 The function `square:=it*it` is a dangling [[closure]]
@@ -38,7 +38,7 @@ unless marked `export` (decision library-word-visibility).
 
 ## Partial application
 
-A `_` leaves an argument open and makes a new function:
+*Not yet:* a `_` leaves an argument open and makes a new function:
 
 ```wap
 add(a, b) := a + b
@@ -63,7 +63,7 @@ sort(Deck(52))      # shuffled 52 cards
 Deck(3).sort()      # the same call
 ```
 
-As `f x` is `f(x)`, a method call needs no parentheses either: `xs.insert 4` is `xs.insert(4)`.
+As `f x` is `f(x)`, a method call needs no parentheses either: `xs.insert 4` is `xs.insert(4)` (*not yet*).
 
 A definition for a class adds a method to the function, it never replaces it: `sort` still sorts lists.
 ```
@@ -80,7 +80,7 @@ In a method a bare field name reads and writes the field, in the class body as o
 name instead, which hides the field from there on:
 ```
 class Deck { cards:int }
-deal(d:Deck) := { cards = cards - 1; let cards = 99; cards }
+deal(self: Deck) := { cards = cards - 1; let cards = 99; cards }
 d = Deck(5); deal(d) + d.cards   # 99 + 4
 ```
 
@@ -122,33 +122,33 @@ This is a convention, not enforced.
 ## Calling and passing functions
 
 - `def f(x) { x * 2 }` defines with a brace body; without `def` (or fun, fn, function) a brace after a call is a block
-  argument: `g(2) { 1 }` calls g.
-- A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`, `fs[0](3)`.
+  argument: `g(2) { 1 }` calls g (*not yet*).
+- A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`; *not yet* over a list of functions, `fs[0](3)`.
 - `function add` and `&add` refer to a function without calling it; in a list or text it shows as its name, `f.name`
-  is its name, `type(sqrt)` its signature. `[1.7, 2.2].map(floor)` passes a builtin.
-- `sum := fold +` folds with an operator; `x | f | g` pipes (`2 | square | sqrt` is 2), while `|` and `&` of two whole
+  is its name, `type(sqrt)` its signature. `[1.7, 2.2].map(floor)` passes a builtin; *not yet*: `g: (float) -> int = floor`. A bare `g := floor` is refused:
+  nothing says which floor.
+- `x | f | g` pipes, as `x |> f |> g` (`2.0 | square | sqrt` is 2; *not yet* from an int, `2 | square | sqrt`), while `|` and `&` of two whole
   numbers combine bits (`5 | 3` is 7).
-- Named arguments may come in any order, `f(b: 1, a: 5)` or `f b: 1 a: 5`; a preposition labelling an argument takes a colon,
+- Named arguments may come in any order, `f(b: 1, a: 5)` (*not yet* spaced, `f b: 1 a: 5`); a preposition labelling an argument takes a colon,
   `move 1 from: 2 to: 3`.
-- A declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list.
+- *Not yet:* a declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list;
+  write `[1, 2].map(f)`.
 - `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
-- Parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
+- *Not yet:* parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor 2.5` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
 - `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `wap fix` writes `as`); a C-style typed
   parameter `f(double x)` is wap, the preferred result form is `f(type x) as type := …`.
   Not yet: the C-style typed parameter (`f(double x)`, `square(number n)`).
-- A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
+- *Not yet:* a name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
   bare name of an overloaded function with a nullary variant calls that variant (`f() := 3; f(x) := x; f + 1` is 4).
 - A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
-  `total(xs: numbers) := sum(xs); total 1 2 3`.
+  `total(xs: numbers) := sum(xs); total 1 2 3` (*not yet*).
 - Beside `f(g: function)`, a function-type parameter `f(g: (int, int) -> any)` is more specific and wins.
 - A function type is written as its signature prints: `(float) -> float`, `(int, int) -> int`, and `float -> float` for one
   parameter. `=>` belongs to lambdas and rules, never to a type.
-- Among variants told apart only by result type, the one declaring no result is the default: a call no type is expected
-  of takes it (`half(x) := x /! 2; half(x) as float := x / 2; half 7` is 3, `y: float = half 7` is 3.5). An expected type
-  comes only from a declared variable, a typed parameter, a declared result or `as`; arithmetic gives none (`half 7 * 1.0`
-  is 3). Without a default, an untold call is an error naming the variants and the explicit form (`y: text = render "f"`).
-  Two defaults, or a default whose result a typed variant declares, are refused.
-- Library code keeps its own words: after a program's `round(x) := 0`, the library's `round_to(2.345, 2)` is still
-  2.35. A program's own definition, C style included, shadows a library word for the program's calls.
+- Variants told apart only by result type need a place that tells: `half(x) := x /! 2; half(x) as float := x / 2`, then
+  `y: float = half 7` is 3.5, while a bare `half 7` is refused, naming the variants and the explicit form. An expected
+  type comes only from a declared variable, a typed parameter, a declared result or `as`; arithmetic gives none.
+- A program overloads a library word only for a type it defines: `round(x) := 0` or `round(x: float) := 0` is refused
+  where it is declared, naming the library's round; `round(s: Ship) := …` adds a method. `round_to(2.345, 2)` is 2.35.
