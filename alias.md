@@ -19,11 +19,7 @@ aliases can be added at compile time and runtime via keyword `alias` :
 The arrow says which word is the standard form; plain `alias length = count` is refused with that fix, and `wap fix`
 rewrites it.
 
-# aliasing internal keywords
-
-internal keywords can have aliases too, similar to c's `#define`, but they need to be quoted as [[symbol]] :
-
-`alias typedef => :alias`
+<!-- dropped (user via the interviewer, as on symbol.md): aliasing a keyword quoted as a symbol, `alias typedef => :alias` -->
 
 # type aliases
 
@@ -68,10 +64,9 @@ The `alias` syntax of other aliases:
     alias i32u => u32
 -->
 
-# aliases.wasp
+# operator aliases
 
-#operator alias are important for unicode :
-The following shall be mapped early to minus early in parsing (done: `5 – 3` is 2):
+Operator aliases matter for unicode: the dashes below all read as minus, `5 – 3` is 2:
 ```text
 0x2010  8208    HYPHEN  ‐
 0x2011  8209    NON-BREAKING HYPHEN ‑
@@ -81,11 +76,7 @@ The following shall be mapped early to minus early in parsing (done: `5 – 3` i
 0x2015  8213    HORIZONTAL BAR  ―
 ```
 
-etc
-
-range
-
-# aliases in wasm
+<!-- internal: aliases in wasm
 
 To express aliases inside wast/wasm use the `_alias_` naming convention prefix:
 
@@ -101,8 +92,9 @@ Wap takes care of the semantics.
 ⚠️ Todo: does wasp have access to the (func $log10) name? otherwise this convention is dependent on previous declaration of `(export "log10" (func $log10))`.
 
 Ugly workaround: `(export "_alias_log₁₀__log10")`
+-->
 
-# Todo how to norm?
+<!-- Todo how to norm? -->
 
 <!-- dropped: the alias-preferences file
 when to warn developers about the standard form and when not:
