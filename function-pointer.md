@@ -1,22 +1,15 @@
-Functions in Wap are [[charged]], like in ruby/[[crystal]]:  
-:warning: **Functions are invoked without parentheses!**
+Functions in Wap are [[charged]], like in ruby/[[crystal]]: a function without parameters is called by its name.
 ```
 time := now
-time # prints 2020-11-11|11:00.12 or similar
-time # prints 2020-11-11|11:00.13 or similar
+time    # the time of this call
 ```
-In [[blocks]] (function body declarations), the [[evaluation]] is [[delayed]], as seen above
+In [[blocks]] (function body declarations), the [[evaluation]] is [[delayed]], as seen above.
 
-Unlike ruby function pointers are first class citizens in Wap:
-The symbol :now is different from the function pointer &now.
+Unlike ruby, function pointers are first class citizens in Wap: `&square` refers to the function without calling it,
+as `function square` does.
 
-If one prefers verbal syntax to sigils, function pointers can be used with `function` or `func` keyword:  
-`map function square on [1 2 3] == [1 4 9]` 
+Explicit function pointers are only necessary when the name could be mistaken for a call otherwise:
+`map [1 2 3] square == [1 4 9]` works as well, because map takes a function there.
 
-:warning: Explicit function pointers are only necessary when the symbol could be mistaken for a function call otherwise:
-
-`map square on [1 2 3] == [1 4 9]` would work just as fine because 
-1.) map has [[signature]]  map of block and object ...`
-2.) square is followed by keyword 'on' which can not be an argument to square 
-(unless there was a signature  `square on list = ...` even then the [[ambiguity]] might be resolved)
-
+<!-- dropped (user 2026-11-23): `map square on [1 2 3]` and `map function square on [1 2 3]` (`on` without a colon
+labels nothing), the printed times `2020-11-11|11:00.12`, and the symbol `:now` -->

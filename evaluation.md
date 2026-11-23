@@ -5,17 +5,18 @@ the vocabulary, are specified in [[charged]].
 * Call arguments are evaluated before the call, except for parameters declared `block`.
 * `( … )` groups are evaluated on the spot; `{ … }` is data or a [[block]] by default; `[ … ]` lists evaluate their
   elements.
-* `x()` runs a block once, `interpret x` fully ([[full-evaluation]]); `do x` is `x()` ([[do]]). `x!` runs nothing:
+* `x()` runs a block once ([[full-evaluation]] runs it fully); `do x` is `x()` ([[do]]). `x!` runs nothing:
   it unwraps an [[optional]].
 * The compiler computes [[pure]] parts as early as it can (constant folding, hoisting, memoization; compiler-only, no user memoization syntax); this never changes
   what a program observes ([[charged]] section 3). Effects such as State and Eval block that path ([[effects]]).
-* The [[shell]] can keep assignments symbolic and show the evaluation step by step.
+<!-- hidden (user 2026-11-23): The [[shell]] can keep assignments symbolic and show the evaluation step by step. -->
 
 Related keywords: [[result]] (the last value), [[it]] (the implicit argument).
 
 ### calling a function value
-A [[closure]] is called by giving it a group on the right: `((x -> x * 2) 7)` is 14. Since a group of one
-element is the element itself, `(x) == x`, there is an [[ambiguity]] if the parentheses are omitted.
+A [[closure]] is called by a glued `(`: `(x => x * 2)(7)` is 14.
+<!-- dropped (user 2026-11-23): `((x -> x * 2) 7)` as a call; since a group of one element is the element itself,
+`(x) == x`, there was an [[ambiguity]] if the parentheses are omitted -->
 
 `eval` runs its text as a separate program; values go in explicitly, `eval("x*2", with: {x: 5})` is 10, while a bare
 `eval("x*2")` refuses x as unknown: it never sees the caller's scope.
