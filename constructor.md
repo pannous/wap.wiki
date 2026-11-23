@@ -1,47 +1,31 @@
 # constructors
 
-There is a subtle difference between  
-`person{name:"Joe" address{street:"no way 123"}}`  
-`person:{name="Joe" address:{street="no way 123"}}`
-
-While both construct an object person, the variant with colon constructs pure data while the variant without colon constructs the person via a constructor, if available.
+`Person{name: "Joe"}` and `Person(name: "Joe")` both build a person through its constructor, `init`, if the class has one.
 ```
-class person{
- init{
-    id=random()
- }
+class Person {
+  id: int = 0
+  name: text = ""
+  init() := { id = random() }
 }
 
-a=person{} // preferred way
-a=person() // works as constructor unless person is a function
+a = Person{}   // preferred way
+a = Person()   // works as constructor unless Person is a function
 ```
 
-By default classes are extendible, so
-`person{name:"Joe" address{street:"no way 123"}}`
-works as expected: the person object now has a name field and an id field via the `init` constructor.
+By default the data given is matched to the fields: `Person{name: "Joe"}` has a name field and an id field via the
+`init` constructor.
 
-There are situations where objects are meant to be [[immutable]] or non-[[extendible]], or where successful construction
-depends on the right data at initialization time. These [[required]] fields can be denoted via exclamation wasp:
-```
-class person{
-  name!
-  parent?
-  address
-}
-```
-Now every construction `person{name:"blah"}` must provide the name argument/field property.
+A field without a default is [[required]]: every construction must give it, and `Person{}` is refused when `name: text`
+has no default. A field typed `parent: text?` is [[optional]]. Function arguments are optional the same way, by a
+default value: `log(n, base = 10) := …`.
 
-The [[optional]] default for class fields is opposite to the function argument defaults, where un-required args can be marked with '?' or with default value. 
-`function log(n, base=10)=…`
-
-To avoid senseless redundant constructors, given fields _need not be explicitly set by the constructors_!!  
-Instead all data given to the constructor gets matched automatically to the fields (as seen above in person{address=…} )  
-Only if special logic on the fields is desired, can they be set:  
+To avoid senseless redundant constructors, given fields _need not be explicitly set by the constructors_!!
+All data given to the constructor gets matched automatically to the fields. Only if special logic on the fields is
+desired, can they be set:
 ```
-class person{
-  init(name){
-    this.name=name.upperCase
- }
+class Person {
+  name: text
+  init(name) := { self.name = name.upper }
 }
 ```
 The constructor is called `init`. The constructor names of other languages work too, with a note naming `init`:
@@ -51,10 +35,12 @@ also calls as a method (`p.new(2)`) stays a method. `new person()` builds what `
 
 In general, this special logic is to be avoided and it is often a sign of bad style.
 
-Instead it should be moved to class functions, traits or even avoided altogether if there are generalized functions for those fields: 
-``` print capitalized name of person ```
-works perfectly fine if we have
-```text
-name is a string
-capitalized string = it.upper
+Instead it should be moved to class functions, traits or even avoided altogether if there are generalized functions
+for those fields:
 ```
+capitalized(s: text) := s.upper
+print capitalized(person.name)
+```
+
+<!-- dropped (user 2026-11-23): `person:{name="Joe" …}` with a colon building pure data; required fields marked `name!`;
+`print capitalized name of person` with `name is a string` and `capitalized string = it.upper` -->
