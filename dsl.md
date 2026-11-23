@@ -63,7 +63,7 @@ query {select: [name age], from: people}
 ## Raw block
 
 A parameter typed `raw` takes a braced block in another language, kept verbatim as text: its own operators (`&&`,
-`0u`), its own comments (`//`, `/* */`) and its own lines stay as written. Braces inside its comments do not count,
+`0u`), its own comments (`//`, `/* */`) and its own lines stay as written. The block ends at its matching closing brace,
 and the common indentation is taken off. Inside it, `$name` is a hole that reads the wap value `name`:
 
 ```wap
