@@ -14,7 +14,7 @@ wap app page.wap         # show its page in a window of its own (macOS web view)
 ```
 
 `wap build` makes a standalone executable (no wap needed to run it), with the modules it loads at run time beside it;
-`--wasm` makes the WebAssembly modules instead (app.wasm, app.full.wasm, app.mod.wasm). <!-- Later (decision build-kinds-detected): `wap build` detects the kind of program, so a page program builds into an app
+`--wasm` makes the WebAssembly modules instead (app.wasm, app.full.wasm, app.mod.wasm). <!-- `wap build` detects the kind of program, so a page program builds into an app
 that shows its page, and a program with routes builds a server; no option word. -->
 `--wasm`'s compile gives three modules:
 - `app.full.wasm`: the program with wap's whole runtime copied in front of it, as compiled
@@ -25,7 +25,7 @@ that shows its page, and a program with routes builds a server; no option word. 
 A plain run (`wap app.wap`, `wap run app.wap`) writes no files.
 An executable calls C functions as wap does (`use c`, `use sqlite3`): it carries their signatures, which the compiler
 keeps in the module, and loads the library where it runs.
-Later: a page program's build also writes app.wasm for a web page, with the modules it imports as .wasm files beside it.
+<!-- a page program's build also writes app.wasm for a web page, with the modules it imports as .wasm files beside it -->
 
 ## Formatting
 
@@ -36,7 +36,7 @@ Later: a page program's build also writes app.wasm for a web page, with the modu
 wap format samples            # rewrite every .wap file below samples/
 wap format check app.wap     # only list what would change: app.wap:3: layout: <rule>, exit 1 if anything would
 wap format hash-comments a.wap   # also turn // comments into # comments
-wap beautify app.wap         # the layout plus the best-practice rewrites (so far: // comments become #)
+wap beautify app.wap         # the layout plus the best-practice rewrites (// comments become #)
 wap format help               # the usage
 ```
 
@@ -58,7 +58,7 @@ The options are words, not `--flags`: see the [[style guide|style-guide]].
 ## Options
 
 `wap help options` lists them, each before the command or file: `--no-window` (no window: a painting is written as a
-PNG; or `WARP_WINDOW=0`), `--mute` (no sound, or `WARP_SOUND=0`), `--no-hints`, `--lib <folder>` (compile with that
+PNG), `--mute` (no sound), `--no-hints`, `--lib <folder>` (compile with that
 lib/), `--backtrace`, `--profile`; `wap fuel <steps> app.wap` counts steps. A CI machine runs with `--no-window
 --mute`. Everything else a program chooses is written in the program, never in an environment variable.
 
@@ -109,4 +109,4 @@ model: Accepted("int")
 wap: Accepted
 ```
 
-The first run builds the model, which takes minutes <!-- card types-first-run -->.
+<!-- The first run builds the model, which takes minutes. -->
