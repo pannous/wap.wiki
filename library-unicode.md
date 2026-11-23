@@ -1,6 +1,6 @@
 # Unicode normalization
 
-The normalization forms NFC, NFD, NFKC, NFKD (UAX #15) and full case folding, Unicode 15.1.
+The normalization forms NFC, NFD, NFKC, NFKD (UAX #15) and full case folding, Unicode 17.0.
 
 ```wap
 use unicode
