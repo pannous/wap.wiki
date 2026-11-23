@@ -10,13 +10,13 @@ This is different to c, where char is an ascii [[byte]].
 See [[string]] for character sequences
 
 # a character as text
-As in Python, a character is just a text of length one. Length does not mean byte length though, but grapheme count.
-Use size() for byte count, or count(byte())
+As in Python, a character is just a text of length one. Length does not mean byte length though, but codepoint count.
+Use `byte_size` for the byte count: `byte_size("aβc")` is 4.
 
 # the characters of a text
 
-`"abc".chars` is the list of its characters and prints `['a' 'b' 'c']`; its type is `list of codepoint`.
-A one-character text is a character (`'a' == "a"`), so it prints the same inside a container: `["a" "bc"]` → `['a' "bc"]`.
+`"abc".chars` is the list of its characters, `["a", "b", "c"]`; its type is `list of codepoint`.
+A one-character text is a character (`'a' == "a"`). Texts print in double quotes whatever their length: `["a" "bc"]` → `["a", "bc"]`.
 
 # counting characters
 
@@ -24,7 +24,7 @@ because there are many different aspects in the size of characters sequences, Wa
 ways of counting and [[iteration]] :
 count bytes of "abc" == 3
 count chars of "aβc" == 3
-count graphemes of "⚠️βć" == 3  [[todo]]
+count graphemes of "⚠️βć" == 3
 count footprint of "aβc" == 31 # memory footprint of object including meta fields
 
 # graphemes
@@ -33,9 +33,8 @@ We intentionally boycott control codes that influence the color/appearence of ch
 🫲 ≈ 🫲🏻
 ⚠️ ≈ ⚠ + ef b8 8f
 
-Of cause these can appear in Wap [[string]]s, just don't use these where string indexing or manipultation is required.
-If you make use of these and rely on safe string manipultation, please use a third party library or wait for
-the [[grapheme]] iterator to be implemented.
+These can appear in Wap [[string]]s. `#` counts and indexes codepoints, so a character made of several codepoints
+counts as several; `t.graphemes` lists the [[grapheme]]s, the characters as a reader sees them.
 
 # direct access
 
@@ -52,12 +51,6 @@ Likewise
 "aβc"#2 == 'β' is safe but
 "aβc"[3] can yield unexpected results.
 
-# internals
-
-The internal representation of strings as utf-8 sequence or char32_t sequence should be completely oblique to
-users/developers except for bare metal indexing.
-
-Remeber:
-
-In Wap, [[char]] is shorthand for utf-8 character ( [[codepoint]] ), different to unsigned int of 8 bit == [[byte]]
-(historically ascii-char with ill defined 0x80-0xFF latin ... range)
+Remember: in Wap, [[char]] is a unicode character ( [[codepoint]] ), different from an 8-bit [[byte]].
+<!-- internals: texts are stored as utf-8; the representation shows only through bare-metal byte indexing.
+history: C's char was an ascii byte with an ill-defined 0x80-0xFF latin range -->
