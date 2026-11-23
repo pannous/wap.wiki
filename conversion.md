@@ -68,13 +68,15 @@ characters has those characters. What does not hold the same value is not repack
 
 A repacked list is a new list, and the compiler says so where a function changes its parameter.
 
+<!-- internals:
 ### implementations
 Protocol implementations are different types, and the conversion is a library constructor.
 
 ### Layouts
 Layouts of one class are the same type, and only the compiler knows the fields and their offsets, so the compiler has to derive the copy field by field. That is the same kind of derived code as equality by parts.
 
-The compiler juggles between linear memory classes and boxed node classes and WebAssembly garbage collection struct class instances. 
+The compiler juggles between linear memory classes and boxed node classes and WebAssembly garbage collection struct class instances.
+-->
 
 ⚠️ Automatic repackaging loses identity, and so-called by-reference might yield unexpected results.
 <!-- See notes/primitive.md and Footguns.md how the compiler can alleviate this.   -->
@@ -143,8 +145,8 @@ bool([])               // no: for every value but a text, bool(x) is its test
 ```
 
 ## declared type via `as`
-`as` does not mean convervsion when used declaratively (on the left hand side):
-- A variable's type `person: text` rather than `person as text`.
+`as` does not mean conversion when used declaratively (on the left hand side):
+- `person as text = "Joe"` declares, as `person: text = "Joe"` does (`:` is canonical, `wap fix` writes it).
 - A function's result type keeps `as`  `fib(i: int) as int := …`. 
 <!-- - There it declares; it converts nothing. in its head, before `:=`: -->
 <!-- TODO - An enum case's number is a property: `Coin.Dime.position`, not `Coin.Dime as position`. -->
