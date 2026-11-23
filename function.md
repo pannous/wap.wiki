@@ -8,7 +8,7 @@ square:=it*it
 <!-- parked (user 2026-11-23): the C-style typed parameter, `square(number n)=n*n` -->
 The parser should differentiate between [[variable]]s and functions via these heuristics:
 1. functions have braces left of the assignment `square(n)=n*n` or
-2. functions have blocks right of the assignment `square = {it*it}` or
+2. functions have blocks right of `:=`: `square := {it*it}` or
 3. functions use `:=` for the assignment `square:=it*it`, `it` the parameter
 
 The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
