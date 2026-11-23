@@ -30,13 +30,7 @@ Items after the rest count from the end, a bare `..` takes the rest unnamed:
 match [1, 2, 3] { [.., last] => last }  // 3
 ```
 
-An item pattern followed by `...` fits every item of the list; each of its names takes the list of its values:
-
-```wap
-points = [[1, "a"], [2, "b"]]
-match points { [[n, label]...] => label }               // ["a" "b"]
-match [[1, 2], 3] { [[a, b]...] => "pairs"; _ => "no" }  // no
-```
+<!-- dropped: the each-item list pattern, `[[n, label]...]` -->
 
 ## Tuples
 
