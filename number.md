@@ -1,4 +1,6 @@
-Number is an abstract type in Wap.
+`number` is a protocol with several implementations: `exact`, the precise one (whole numbers, fractions and
+decimals, unbounded; the type of a number written without a type), and the fast `int` (64 bits, wraps) and `float`
+(float64). A parameter typed `number` takes any of them.
 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 
