@@ -96,17 +96,11 @@ r = try 10/2 finally n = 7
 r + n   # 12
 ```
 
-### `on error of f`: a handler from outside
-<!-- not yet -->
-
-A handler attached to a function from outside: every call of the function that fails gives the handler's value, as if
-its body were `try body else handler`.
-```wasp
-divide(x) := 10/x
-on error of divide { 0 }
-divide(0) + divide(5)   # 2
-```
-`on error of f: 0` and `on error of f do 0` are the same.
+<!-- dropped (user 2026-11-23): `on error of f`, a handler from outside, as if the body were `try body else handler`:
+    divide(x) := 10/x
+    on error of divide { 0 }
+    divide(0) + divide(5)   # 2
+`on error of f: 0` and `on error of f do 0` the same. -->
 
 ## Errors are not signals
 

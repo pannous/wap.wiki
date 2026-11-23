@@ -63,15 +63,12 @@ x=2 # ok in JavaScript
 let x=2 # error
 ```
 
-Immutable lists are equivalent to **tuples** in other languages and can be defined as such:
+Immutable lists are equivalent to **tuples** in other languages and are declared `const`:
 
-<!-- not yet: immutable / tuple declarations (card immutable-tuple) -->
 ```text
-immutable a=(1,2,3)
 const b=(1,2,3)
-tuple c(1,2,3)
-a==b==c
 ```
+<!-- dropped (user 2026-11-23): `immutable a=(1,2,3)` and `tuple c(1,2,3)` beside const (card immutable-tuple) -->
 
 # self mutation
 

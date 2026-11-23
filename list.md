@@ -40,18 +40,14 @@ Lists with different enclosures and groupings can be nested to form
 higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)` <!-- not yet -->
 
-# custom enclosures
-Utf has a variety of enclosures, Wap supports them out of the box. 
-<!-- not yet / partial: many Unicode enclosures still fail under wap eval (e.g. ﴾ ﴿) (card unicode-enclosures) -->
-```text
+<!-- dropped (user 2026-11-23), edge cases: custom Unicode enclosures (card unicode-enclosures), circumfix operator overloading
 () ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
 {} ﹛﹜｛｝    ﹝﹞〔〕〘〙  
 [] 〚〛〖〗【】『』「」｢｣ ⁅⁆
 «» 《》〈〉〈〉
 ︷ ︵ ﹁ ﹃ ︹ ︻ ︽
 ︸ ︶ ﹂ ﹄ ︺ ︼ ︾
-```
-By default these act just like common [[group]]s<!-- however custom circumflex operator overloading is planned -->.
+-->
 
 also see ‖…‖ norm, floor and ceiling operators 
 
@@ -66,16 +62,14 @@ square([1 2 3]) == [1 4 9]
 
 Bare `square 1 2 3` still errors (arity); broadcasting needs a list argument — see [[broadcasting]].
 
-lists have outer operators, inner operators and element wise operators:
-<!-- planned, card inner-outer-operators --> The inner `\+` and outer `/+` operators:
+lists have outer and element wise operators:
 ```text
 x={1 2}
 x x = (1 2; 1 2) // outer concatenation
 x + x = (1 2 1 2)  // list concatenation
 x .+ x = (2 4)  // element wise addition
-x \+ x = (2 4)  // inner addition
-x /+ x = (2 3; 3 4) // outer addition
 ```
+<!-- dropped (user 2026-11-23): the inner `x \+ x = (2 4)` and outer `x /+ x = (2 3; 3 4)` operators (card inner-outer-operators) -->
 
 ### Appending
 `+` and `+=` append an item that is no list; a list is concatenated. `t = []` starts a list:
@@ -190,12 +184,10 @@ person{
 ```
 means class person has an array of type number and and array of type address as [[field]]
 
-equivalent syntax <!-- planned: `x = number[]` as an empty list and `list of numbers`, card list-type-forms -->:
+equivalent syntax <!-- planned: `list of numbers`, card list-type-forms; dropped (user 2026-11-23): `number[] x`, `x = number[]` -->:
 ```text
 numbers x  // Wap style
-number[] x  // c style
 x : [number]  // Swift style
-x = number[]
 x is list of number
 x is list of numbers
 ```
@@ -235,13 +227,7 @@ person{
 }
 ```
 
-Speakable syntax for list initialization:
-<!-- not yet: speakable fixed-length list init (card list-type-forms) -->
-```text
-    id of 8 numbers
-    id is 8 numbers
-    id as 8 numbers
-```
+<!-- dropped (user 2026-11-23): speakable fixed-length list init, `id of 8 numbers`, `id is 8 numbers`, `id as 8 numbers` (card list-type-forms) -->
 
 `[]` is empty, not missing: `[] is empty` is yes, `[] == ø` is no.
 
