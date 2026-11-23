@@ -313,7 +313,7 @@ fib(it - 1 + fib(it - 2))`; a function defined with `:=` takes an identifier arg
 <!-- Decision: the argument extends over arithmetic and a nested braceless call in it is a diagnostic; this is the reading of the
 wasp test suite (`3 + id 3+3` → 9, `1+2 + square 3+4` → 52) and the only one that keeps `f 3-1` the same in every position
 (alternatives: argument is one atom (Haskell, the old operand behavior, contradicts statement level); diagnostic for any operator
-after a braceless argument (rejects the solved `f 3-1`); whitespace-sensitive extent `f it - 1` vs `f it-1` (wiki/Bad.md warns
+after a braceless argument (rejects the solved `f 3-1`); whitespace-sensitive extent `f it - 1` vs `f it-1` ([wiki/Bad.md](wiki/Bad.md) warns
 against significant whitespace)). Not yet: multi-parameter functions at statement level keep the list form, `add 3 4 > 5` passes
 the comparison as last argument. -->
 
@@ -322,7 +322,7 @@ the comparison as last argument. -->
 Wap: `log(x) := puts x⏎square(x) := log(x) ! Pure⏎square(3)` →
 `Error('effect violation at 2:1: square is declared ! Pure but performs IO via square → log → puts')`.
 Effects are inferred along the call chain and a module without IO calls has no WASI import at all, so it *cannot* do IO
-<!-- DESIGN.md → Effects as enforced capabilities -->. (`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
+<!-- [DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities) -->. (`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
 
 ### Integer overflow
 **C, Java, Go, Rust --release**: `INT64_MAX + 1` → *INT64_MIN*; `x*x` for `x = 3037000500` → *-9223372036709301616*; **Java**: `Math.abs(Long.MIN_VALUE)` → *negative*  
@@ -333,7 +333,7 @@ i64 [[fast]] path wraps or overflows, in fast mode we don't care!
 (🐞 `as i64` inside a function body still panics, `test_explicit_wrap_inside_function`).
 `law square(x) >= 0` now holds at runtime; `law` still turns a false property into a loud failure:
 `dec(x) := x-1⏎law dec(x) >= 0⏎dec(0) → Error('law (dec x)>=0 violated: counterexample x=0')`
-<!-- DESIGN.md → Progressive verification -->.
+<!-- [DESIGN.md → Progressive verification](DESIGN.md#progressive-verification-law) -->.
 
 ### Big literals
 **JS**: `100000000000000000000` → *1e+20* (a double); 
@@ -443,14 +443,14 @@ source span, and `#-1` (last element, only if spelled so) is not implemented, so
 <!-- Wap before: `int("12a") → 0`, `float("1.5x") → 0.0`, `int("123456789012345678901234567890")` → a truncated double. -->
 Wap: `int("12a")`, `float("1.5x")`, `int("") → Error('invalid number')`; only a text that is one whole number literal
 converts (`int(" -12 ") → -12`, `int("2.7") → 2`, big literals stay exact). <!-- Not yet: the error aborts the program
-instead of being a recoverable `Result` (DESIGN.md → Effects), and runtime (non-literal) text is not converted at all. -->
+instead of being a recoverable `Result` ([DESIGN.md → Effects](DESIGN.md#effects)), and runtime (non-literal) text is not converted at all. -->
 (`test_invalid_number_text_is_an_error`)
 
 ### Aliasing
 **Python, JS, Java**: `a=[1]; b=a; b[0]=9; a` → *[9]*  
 <!-- Wap before: `a=(1 2);b=a;b#1=9;a#1 → 9`, and even strings: `x="ab";y=x;y#1="z";x → 'zb'`; worse, equal literals
 share one string-table entry, so `x="ab";y="ab";y#1="z";x → 'zb'` without any alias. -->
-Wap: value semantics <!-- DESIGN.md → Ownership -->: `y#i=v` stores an updated copy
+Wap: value semantics <!-- [DESIGN.md → Ownership](DESIGN.md#ownership-and-resource-inference) -->: `y#i=v` stores an updated copy
 in `y` (`node_with_at`: a list copies the cells up to `i` and shares the tail, a text gets fresh bytes), nothing is mutated in
 place, so all three examples leave `x`/`a` unchanged. <!-- Not yet: no uniqueness analysis, so every index assignment copies
 (O(i) for lists, O(length) for texts, runtime texts are bump-allocated and never freed). -->
@@ -505,7 +505,7 @@ Wap: tasks (`go f(x)`, `go { … }`) run on real threads, but each in its own in
 ([[thread]]<!-- P33 -->): two tasks never write the same variable. What tasks share must be declared `shared` (a value,
 `shared n = 0`<!-- P106 -->, or an array, `shared xs = int[8]`<!-- P44 -->), and every write to it is atomic in the host, so
 `n += 1` from two tasks never loses an update (`test_shared_values`). Parallelism beyond that is only inferred for code
-proved pure <!-- DESIGN.md → Cautions -->.
+proved pure <!-- [DESIGN.md → Cautions](DESIGN.md#cautions) -->.
 
 ### String comparison
 **Java**: `new String("abc") == "abc"` → *false*; **Python**: `a is b` works for `256` but not `257`; **JS**: `[1,2]==[1,2]` → *false*  
@@ -624,7 +624,7 @@ instantiation → `Error('could not run the program: …')`, never the parsed pr
 error). (`test_compiler_failures_are_error_values`)  
 <!-- Not yet: runtime traps carry no
 source span (wasm code offsets are not mapped back to source yet), `Result<T, E>` as data
-(DESIGN.md → The compiler is a query interface). -->
+([DESIGN.md → The compiler is a query interface](DESIGN.md#the-compiler-is-a-query-interface)). -->
 ### SQL and shell injection
 **Every language with string building**: `"SELECT * FROM t WHERE name='" + name + "'"` with `name = "x' OR '1'='1"` → *all rows*  
 <!-- Wap before: no SQL or shell API; building a query was plain text concatenation. -->
@@ -796,7 +796,7 @@ on the literal: `1.5:int`, `0.1:float` and the C/Java/C# suffixes `0.1f`/`0.1d` 
 ### Guessing intent
 `if fib 3 = 5` ([wiki/Bad.md](wiki/Bad.md)): no parser can know whether `=` means assignment, definition or comparison.  
 Wap: never guess in the emitter; an ambiguity is resolved once (by the programmer or an agent) and the choice is persisted,
-keyed by content hash <!-- DESIGN.md → Content-addressed resolutions -->. So: Really? The guess is impossible, the footgun is not.
+keyed by content hash <!-- [DESIGN.md → Content-addressed resolutions](DESIGN.md#content-addressed-resolutions) -->. So: Really? The guess is impossible, the footgun is not.
 Wap: every syntactic ambiguity found so far is a diagnostic listing all readings as fix-its, never a silent choice:
 `3 & 4 == 4 → `ambiguous: `&` mixed with a comparison … fix: 3 & (4 == 4) or (3 & 4) == 4``;
 `1==1==1 → `ambiguous: equality does not chain … fix: 1==1 and 1 == 1 or (1==1) == 1``;
@@ -827,7 +827,7 @@ Footguns no language can remove in general, because the limit is mathematical or
 ### Deciding termination and exact behaviour
 **Halting problem, Rice's theorem**: no compiler can tell for every program whether it terminates, which effects it really performs or what it costs.  
 Wap: effects are over-approximated (the union of everything reachable, `tests/test_effects.rs`), costs are declared in
-signatures and checked by benchmarks, never derived in general <!-- DESIGN.md → Cautions -->.
+signatures and checked by benchmarks, never derived in general <!-- [DESIGN.md → Cautions](DESIGN.md#cautions) -->.
 Truly impossible to decide in general; Wap handles both sides without a proof assistant.
 Runtime: exact step counts on request: `use fuel` in the program or `wap fuel <steps> app.wap` count fuel
 (default 10^11 steps, `out of fuel after N steps`), which makes calls about four times slower.

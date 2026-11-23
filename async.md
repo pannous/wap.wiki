@@ -22,7 +22,7 @@ Here `await` makes sure the task is started (if it was paused) and waits for its
 (`!` after a method mutates in place and `x!` unwraps an optional, so `job!` is not await; a block runs by a call,
 `x()`.) <!-- decision blocks-run-by-call -->
 
-Real threads <!-- wap, 2026-10-04, user decision; design in notes/threads.md -->: `go f(x)` runs f on its own thread, in a
+Real threads <!-- wap, 2026-10-04, user decision; design in [notes/threads.md](https://github.com/pannous/warp/blob/main/notes/threads.md) -->: `go f(x)` runs f on its own thread, in a
 fresh instance of the program, so two tasks overlap:
 
 ```wasp
@@ -97,7 +97,7 @@ In the browser tasks run on Workers (the playground isolates itself for shared m
 
 Sharing a tree between tasks: you don't, you hand it over (pass a copy, return pieces, or let one owner task apply
 changes sent through a channel); only numbers are truly `shared`.
-<!-- notes/sharing_between_tasks.md -->
+<!-- [notes/sharing_between_tasks.md](https://github.com/pannous/warp/blob/main/notes/sharing_between_tasks.md) -->
 
 ## Channels
 
@@ -115,7 +115,7 @@ unbuffered channels do. Sending on a closed channel is an error, and so is waiti
 `channel()` lives in one run; `channel "chat"` is the machine-wide channel of that name, with the same words.
 
 <!-- How it is built and where it goes next (isolates on real threads, the native port's steps, and green threads in
-WebAssembly: stack switching, JSPI, Asyncify): notes/threads.md -->
+WebAssembly: stack switching, JSPI, Asyncify): [notes/threads.md](https://github.com/pannous/warp/blob/main/notes/threads.md) -->
 
 Shared arrays are the one thing tasks share<!-- P44 -->: `shared hits = int[1]` makes Ints every task reaches (`float[n]`
 makes floats), `go count(hits)` passes the same array, and `hits#1 += 1` adds atomically:
