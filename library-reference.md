@@ -28,9 +28,29 @@ Guides to library modules, each with its `use` line and example calls; every res
 - [[Markdown|library-markdown]]: `use markdown`
 - [[Templates (Mustache)|library-template]]: `use template`
 - [[XML|library-xml]]: `use xml`
-- [[Regular expressions and capture groups|library-regex]]: `use regex` (and temp_folder, delete_file of `use file`)
+- [[Regular expressions and capture groups|library-regex]]: `use regex`
 - [[Command line options and commands|library-cli]]: `use cli`
 - [[Dogfood apps|library-dogfood-apps]]: recipe_scaler, meeting_planner, name_matcher, comment_board (fractions, intervals, unicode, html)
 - Encodings (parked): `use encoding` has base64, hex, base32, base58, ascii85 and z85: `base64_encode("foo")` is "Zm9v".
 
 Samples combining them, in [samples/modules](https://github.com/pannous/warp/tree/main/samples/modules): csv_report.wap (csv, tables), free_slots.wap (intervals, time), config_patch.wap (map, diff), slug_paths.wap (slugs, path). Whole programs in [samples/apps](https://github.com/pannous/warp/tree/main/samples/apps), checked against [test/apps/expected](https://github.com/pannous/warp/tree/main/test/apps/expected): recipe_scaler.wap (fractions, tables), meeting_planner.wap (intervals), name_matcher.wap (unicode, tables), comment_board.wap (html), next to invoice_report, log_analyzer, todo_cli, config_validator, dependency_resolver and site_generator; see [[dogfood apps|library-dogfood-apps]].
+
+## Temporary files
+
+`temp_folder()` and `delete_file(path)` are in the file module (`use file`):
+
+```wap
+temp_folder()
+```
+→ `/tmp`
+
+```wap
+p = temp_folder() + "/warp_wiki_example.txt"
+write(p, "x")
+[exists(p), delete_file(p), exists(p), delete_file(p)]
+```
+→ `[yes, yes, no, no]`
+
+
+`temp_folder()` is `$TMPDIR` without its trailing `/`, else `/tmp`. `delete_file` gives yes when the file was there
+and is removed; it calls C's unlink, so it works natively, not yet in a page.

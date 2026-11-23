@@ -1,8 +1,9 @@
 # Regular expressions (regex)
 
-Matching, finding and replacing with regular expressions, and the capture groups of a match. Natively the patterns are
-POSIX extended regular expressions (on macOS with `\s \w \d \b`), JS RegExp in the browser: write what both read alike
-(no look-around, no backreferences, no `(?:…)` on Linux).
+Matching, finding and replacing with regular expressions, and the capture groups of a match. One engine in plain wap
+([lib/regex.wap](https://github.com/pannous/wap/blob/main/lib/regex.wap)), the same natively and in a page: POSIX
+extended syntax (`.` `[abc]` `[^a-z]` `*` `+` `?` `{n,m}` `|` `( )` `^` `$`) with `\d \w \s \b` and non-capturing
+`(?:…)`; no look-around, no backreferences.
 
 ```wap
 use regex
@@ -43,7 +44,7 @@ replace_all("2026-11-05", "([0-9]+)-([0-9]+)-([0-9]+)", "$3.$2.$1")
 → `05.11.2026`
 
 
-In a replacement `$1` … `$9` (or `${1}`) is a group and `$$` a dollar. Inside a wap text `"${1}"` is read as
+In a replacement `$1` … `$9` (or `${1}`, `${12}` for any group) is a group, `$0` the whole match and `$$` a dollar. Inside a wap text `"${1}"` is read as
 interpolation, so write `"$1"`.
 
 ## match_groups and find_all_groups
@@ -78,30 +79,6 @@ match_groups(line, "^([0-9.]+) .*[[]([^]]+)[]] ([A-Z]+) ([^ ]+) ([0-9]+)$")
 → `["10.0.0.7", "05/Nov/2026:09:15:11 +0100", "GET", "/api", "401"]`
 
 
-Limits, while the host has no match-with-groups word (card core-regex-host-groups): the groups come through
-`replace_all` with marker characters, so
-- at most 9 groups (more raise an error);
-- the text may not hold the characters chr(2) or chr(3) (it raises an error);
-- no named groups (POSIX has none); a group that took no part is `""`, not ø.
+A group that took no part is `""`.
 
 See [samples/apps/log_analyzer.wap](https://github.com/pannous/warp/blob/main/samples/apps/log_analyzer.warp).
-
-## Temporary files
-
-`temp_folder()` and `delete_file(path)` are in the file module (`use file`):
-
-```wap
-temp_folder()
-```
-→ `/tmp`
-
-```wap
-p = temp_folder() + "/warp_wiki_example.txt"
-write(p, "x")
-[exists(p), delete_file(p), exists(p), delete_file(p)]
-```
-→ `[yes, yes, no, no]`
-
-
-`temp_folder()` is `$TMPDIR` without its trailing `/`, else `/tmp`. `delete_file` gives yes when the file was there
-and is removed; it calls C's unlink, so it works natively, not yet in a page.
