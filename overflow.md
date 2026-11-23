@@ -11,6 +11,6 @@ may not be different to javascripts bignum).
 
 In rare situations where developers interact with primitive types directly overflow appears as following:
 
-The 4 extra bits of [[int60]] handle [[sign]] ±[[infinity]] [[nan]]/[[undefined]] and [[overflow]].
+The 4 extra bits of int60 handle [[sign]] ±[[infinity]] [[nan]]/[[undefined]] and [[overflow]].
 [[overflow]] is useful because an overflow number is still comparible: infinity < overflow < max-int.
 -->

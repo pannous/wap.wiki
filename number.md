@@ -5,7 +5,7 @@ decimals, unbounded; the type of a number written without a type), and the fast 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 
 as well as primitive types [[bool]], [[byte]] (unsigned int8), int32 and i64 (always signed)
-<!-- internal: [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]] -->
+<!-- internal: [[leb128]] and [[smart pointers]] : [[int28]] and int60 -->
 
 The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting,
 up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can
