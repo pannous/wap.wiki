@@ -122,15 +122,18 @@ This is a convention, not enforced.
 
 ## Calling and passing functions
 
-- `def f(x) { x * 2 }` defines with a brace body; without `def` (or fun, fn, function) a brace after a call is a block
-  argument: `g 2 {1}` calls `g(n: int, block)` as `repeats` is called (*not yet*).
-- A glued `(` calls a function value: `(x => x * 2)(5)` is 10, `adder(5)(1)`; *not yet* over a list of functions, `fs[0](3)`.
-- `function add` and `&add` refer to a function without calling it; in a list or text it shows as its name, `f.name`
-  is its name, `type(sqrt)` its signature. A function is a value wherever a call of it with the wanted arguments would
+- `def f(x) { x * 2 }` defines with a body; 
+- without definition a block can be given as argument: `g 2 {print "ok"}` calls `g(n: int, block)` see [[charged]] [[lambda]] 
+- A glued `(` calls a function value: `(x => x * 2)(5)` is 10, Which can be omitted for properly named functions: max 2 3 == 3
+- `function add` and `&add` without arguments refer to a function without calling it; in a list or text it shows as its name, `f.name`
+  is its name, `type(sqrt)` its signature. 
+  <!-- A function is a value wherever a call of it with the wanted arguments would
   be: `is_long(value: any)` serves where `(text) -> bool` is wanted, `twice(x: float)` where `(int) -> float` is.
   `[1.7, 2.2].map(floor)` passes a builtin; *not yet*: `g: (float) -> int = floor`. A bare `g := floor` is refused:
-  nothing says which floor.
-- `x | f | g` pipes, as `x |> f |> g` (`2.0 | square | sqrt` is 2; *not yet* from an int, `2 | square | sqrt`), while `|` and `&` of two whole
+  nothing says which floor. -->
+- `x | f | g` pipes  `2.0 | square | sqrt` is 2    while `|` and `&` of two whole
+<!-- - , as `x |> f |> g` -->
+<!-- - (`2.0 | square | sqrt` is 2; *not yet* from an int, `2 | square | sqrt`),  -->
   numbers combine bits (`5 | 3` is 7).
 - Named arguments may come in any order, `f(b: 1, a: 5)` (*not yet* spaced, `f b: 1 a: 5`); a preposition labelling an argument takes a colon,
   `move 1 from: 2 to: 3`.
