@@ -7,7 +7,7 @@ square(n)=n*n
 square:=it*it
 ```
 The parser should differentiate between [[variable]]s and functions via these heuristics:
-1. functions have braces left of the assignment `square(n)=n*n` (*not yet*) or
+1. functions have braces left of the assignment `square(n)=n*n` or
 2. functions have blocks right of the assignment `square = {it*it}` or
 3. functions use `:=` for the assignment `square:=it*it`, `it` the parameter
 
@@ -29,17 +29,16 @@ f(x) := x * 2; f(3)                                         // 6
 f(x) := x * 2; f("ab")                                      // "abab"
 describe(x: any) := type(x); [describe(3), describe([1])]   // [class nat, class list of int]
 ```
-Not yet: one untyped function called with different types in the same program gets one version per kind
-(card untyped-param-inference); today it is inferred once.
-Not yet: `type(x)`, a value's type as a value (`type(sqrt)` too).
+One untyped function called with different types in the same program gets one version per kind.
+`type(x)` is a value's type as a value (`type(sqrt)` too).
 
 For clashes between libraries both count as untyped: neither says what the function is about, so overloading can't
 keep two modules' versions apart. A library word without a parameter type or a return type is private to its module
-unless marked `export` (decision library-word-visibility).
+unless marked `export`.
 
 ## Partial application
 
-*Not yet:* a `_` leaves an argument open and makes a new function:
+A `_` leaves an argument open and makes a new function:
 
 ```wap
 add(a, b) := a + b
@@ -64,7 +63,7 @@ sort(Deck(52))      # shuffled 52 cards
 Deck(3).sort()      # the same call
 ```
 
-As `f x` is `f(x)`, a method call needs no parentheses either: `xs.insert 4` is `xs.insert(4)` (*not yet*).
+As `f x` is `f(x)`, a method call needs no parentheses either: `xs.insert 4` is `xs.insert(4)`.
 
 A definition for a class adds a method to the function, it never replaces it: `sort` still sorts lists.
 ```
@@ -138,21 +137,19 @@ This is a convention, not enforced.
 <!-- - (*not yet* spaced, `f b: 1 a: 5`);  -->
 - a preposition labelling an argument takes a colon,
   `move 1 from: 2 to: 3`.
-- *Not yet:* a declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list;
-  write `[1, 2].map(f)`.
+- A declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list.
 - `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
-- *Not yet:* parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
+- Parentheses in a definition head are optional: `square x := x*x`, `add a b := a + b`.
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor(2.5)` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
 - Arguments need no commas, `f 1 2`; a list written alone where no definition takes one argument gives its items as
   the arguments: `no_comma(a, b) := a + b; no_comma (1, 2)` is 3, as `no_comma [1, 2]` is.
 - `f() as int := 3` reports its result as int (`f(): int := 3` reads the same; `wap fix` writes `as`); a C-style typed
   parameter `f(double x)` is wap, the preferred result form is `f(type x) as type := …`.
-  Not yet: the C-style typed parameter (`f(double x)`, `square(number n)`).
-- *Not yet:* a name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
+- A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A
   bare name of an overloaded function with a nullary variant calls that variant (`f() := 3; f(x) := x; f + 1` is 4).
 - A call with more arguments than parameters whose last parameter is a list gathers the rest into it:
-  `total(xs: numbers) := sum(xs); total 1 2 3` (*not yet*).
+  `total(xs: numbers) := sum(xs); total 1 2 3` is 6.
 - Beside `f(g: function)`, a function-type parameter `f(g: (int, int) -> any)` is more specific and wins.
 - A function type is written as its signature prints: `(float) -> float`, `(int, int) -> int`, and `float -> float` for one
   parameter. `=>` belongs to lambdas and rules, never to a type.
