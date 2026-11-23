@@ -14,28 +14,27 @@ we have a problem with [[significant whitespace]] though:
 
 as defined by commaless [[list]] semantics
 
-so spaced, `3 x` stays the list; only a unit multiplies when spaced (`5 m` is 5m, with a hint to write `5m`), decisions #3.
+so spaced, `3 x` stays the list, and so does `5 m`, which is [5, m]; a unit multiplies only glued, `5m`.
 
 since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:
 
 ```
-3km+10m == 3010 meters
+3km+10m == 3010meters
 ```
 
 ## Runs today (wap)
 
-A quantity is a number with a unit, written glued (`3km`) or spaced with the short or long name (`3010 meters`).
-A unit after an expression belongs to its last amount, so it binds tighter than a comparison; `in` converts:
+A quantity is a number with a unit glued to it, by the short or the long name (`3km`, `3010meters`); `in` converts:
 
 ```wasp
-3km + 10m == 3010 meters
+3km + 10m == 3010meters
 ```
 
 ```wasp
-90 minutes in hours
+90minutes in hours
 ```
 
-A quantity prints in the unit it was written in: `print 2 h; print 120 min` prints 2h and 120min; `in` changes it.
+A quantity prints in the unit it was written in: `print 2h; print 120min` prints 2h and 120min; `in` changes it.
 
 A variable or parameter named like a unit is the variable: `meters = 5; meters + 1` is 6, `s => s + 1` takes s.
 
@@ -53,7 +52,7 @@ in a loop or a function a temperature is a loud error.
 ## In variables, loops and functions
 
 Quantities compute at run time too; the compiler checks their units, so a mismatch is an error before the program
-runs. A unit is written on its number (`5m`); `5 m` works with a hint.
+runs. A unit is written on its number (`5m`); spaced, `5 m` is the list [5, m].
 
 ```wap
 speed(d, t) := d/t
@@ -81,11 +80,11 @@ q.in("m")             # 5500
 
 ## Sums, lists, values and conversions
 
-A sum of quantities shows in the finer unit, and `2h + 30min` is 2.5h. A unit after a list applies to each item:
-`[3, 4] cm` is [3cm, 4cm]. Quantity names are types: `3 cm is length` is yes; the time quantity is `duration`, and
+A sum of quantities shows in the finer unit, and `2h + 30min` is 2.5h.
+Quantity names are types: `3cm is length` is yes; the time quantity is `duration`, and
 speed, area, volume and frequency are predefined. wap says quantity (length, speed), axis for width or height and rank
 for the number of axes; `dimension` is only another name for quantity. A glued unit beats a number suffix: `2L` is 2
-litres. A pixel is its own quantity: `3 cm as px` is a DimensionError; `3 cm * display.dpi` makes pixels.
+litres. A pixel is its own quantity: `3cm as px` is a DimensionError; `3cm * display.dpi` makes pixels.
 
 Units are values: lib/units.wap's Quantity, a unit a quantity of magnitude 1, so `5km` is `5 * km` and `90km/h` or
 `9.81m/s²` need no rule of their own. A parameter typed with a quantity finds the unit by name without `use units`
