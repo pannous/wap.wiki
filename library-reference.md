@@ -31,7 +31,7 @@ Guides to library modules, each with its `use` line and example calls; every res
 - [[Regular expressions and capture groups|library-regex]]: `use regex`
 - [[Command line options and commands|library-cli]]: `use cli`
 - [[Dogfood apps|library-dogfood-apps]]: recipe_scaler, meeting_planner, name_matcher, comment_board (fractions, intervals, unicode, html)
-- Encodings (parked): `use encoding` has base64, hex, base32, base58, ascii85 and z85: `base64_encode("foo")` is "Zm9v".
+- Encodings: `use encoding` has base64, hex, base32, base58, ascii85 and z85: `base64_encode("foo")` is "Zm9v".
 
 Samples combining them, in [samples/modules](https://github.com/pannous/warp/tree/main/samples/modules): csv_report.wap (csv, tables), free_slots.wap (intervals, time), config_patch.wap (map, diff), slug_paths.wap (slugs, path). Whole programs in [test/apps](https://github.com/pannous/wap/tree/main/test/apps), checked against [test/apps/expected](https://github.com/pannous/wap/tree/main/test/apps/expected): recipe_scaler.wap (fractions, tables), meeting_planner.wap (intervals), name_matcher.wap (unicode, tables), comment_board.wap (html); see [[dogfood apps|library-dogfood-apps]].
 
