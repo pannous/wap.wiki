@@ -399,7 +399,7 @@ Uniscript entities are much more comprehensive and all cryptic abbreviations hav
 &block; U+02588 █ entity    
   
 &blacksquare; U+025AA ▪ entity  
-&blacktriWarp; U+025B4 ▴ entity  
+&blacktriangle; U+025B4 ▴ entity  
 &blank; U+02423 ␣ entity NOT BLANK;)    
   
 &bottom; U+022A5 ⊥ entity  

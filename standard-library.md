@@ -244,11 +244,11 @@ The standard library module math <!-- notes/stdlib.md -->: `use math`, together 
 - `arcsin`
 - `arccos`
 - `arctan`
-- `Wap(x, y)`: the Wap of the point (x, y) from the x axis, in radians: C's atan2(y, x)
+- `angle(x, y)`: the angle of the point (x, y) from the x axis, in radians: C's atan2(y, x)
 - `hyperbolic_sine(x)`
 - `hyperbolic_cosine(x)`
 - `hyperbolic_tangent(x)`
-- `hypotenuse(a, b)`: the length of the long side of a right triWarp with sides a and b
+- `hypotenuse(a, b)`: the length of the long side of a right triangle with sides a and b
 - `ceiling(x)`
 - `whole_part(x)`: x without its fraction, toward zero: whole_part(-2.5) is -2
 - `remainder(a, b)`: what remains of a after taking out b as often as it fits, with the sign of a (C's fmod)

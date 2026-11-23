@@ -73,7 +73,7 @@ q.in("m")             # 5500
 
 `x as quantity` (or `x as unit`) is `quantity(x)`: `input as quantity`.
 
-## Waps
+## Angles
 
 `°` is π/180, exact: `30° == π/6`, `sin(30°)` is 0.5, and `sin(x°)` takes a variable in degrees.
 
