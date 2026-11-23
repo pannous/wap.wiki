@@ -9,7 +9,7 @@ square:=it*it
 The parser should differentiate between [[variable]]s and functions via these heuristics:
 1. functions have braces left of the assignment `square(n)=n*n` (*not yet*) or
 2. functions have blocks right of the assignment `square = {it*it}` or
-3. functions use `:=` for the assignment `square:=it*it` (*not yet*: `it` as the parameter)
+3. functions use `:=` for the assignment `square:=it*it`, `it` the parameter
 
 The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
 The function `square:=it*it` is a dangling [[closure]]

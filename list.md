@@ -252,7 +252,7 @@ Speakable syntax for list initialization:
 - `xs + item` and `xs += 3` append an item that is no list; a list on the right concatenates, `[1, 2] + [4]`.
   `.+` adds element-wise.
 - Spaced values are a list: `xs = 1 2 3` has three items.
-- `xs where it > 1` filters (*not yet*); `xs.pop()` gives the last item.
+- `xs where it > 1` filters; `xs.pop()` gives the last item.
 - Lists and maps are shared like instances: after `n = m; n.a = 2`, m.a is 2; `x.copy()` copies.
 - A list of numbers' Euclidean length is `norm(v)`; `length` stays the count.
 - A range holds only its ends; `1 to 4`
