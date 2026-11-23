@@ -5,7 +5,7 @@ which may have a value or children, thus acting as list or map!
 
 Just like how in lisp everything is a list, in Wap everything is a map.  
 
-Or internally: a [[node]] with internal [[kind]], parent, children and values.
+<!-- Or internally: a [[node]] with internal [[kind]], parent, children and values.
 
 `Peter{address="Home 1"}`
 
@@ -60,6 +60,8 @@ The value property can hold many different [[type]]s and will soon be unified wi
 
 `{a{b c} d:e} => a(children:[b c] next:d(value:e))` =>
 `{a{b c} d:e} => a(value:(b next:c) next:d(value:e))`
+-->
+
 ## Nodes from wap code
 
 `data …` keeps code as a node instead of running it; wap code reads its parts and builds new ones:
