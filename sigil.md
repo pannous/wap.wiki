@@ -34,7 +34,7 @@ via universal [[broadcasting]]
 The equivalent keywords for sigil operators have the exact same [[precedence]] associativity etc:
 ```wap
 2+3×4==14
-two plus three times four is fourteen
+<!-- dropped (edge case, user via the interviewer): `two plus three times four is fourteen` -->
 ```
 Siri already outputs the mathematical version and it is much easier to read, however there are situations in which one or more of the keywords are not input as symbols or operators. For example writing pi on a keyboard is easier than typing π.
 
