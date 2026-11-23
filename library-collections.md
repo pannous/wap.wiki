@@ -49,4 +49,18 @@ for x in [10, 20, 30] { r.push(x) }
 ```
 → `[10, [20, 30, 40]]`
 
-Source: [lib/collections.wap](https://github.com/pannous/wap/blob/main/lib/collections.wap). Back to the [[library reference|library-reference]].
+## Sorted maps and sets
+
+`use sorted`: a SortedMap keeps its keys in order, numbers by value and texts by their characters, each with its
+value; a SortedSet keeps its items so. `sorted_map(entries)` and `sorted_set(items)` make them. `set`, `add` and
+`remove` give a new collection and leave the receiver; a missing `get` is ø. `rank(k)` is a key's place from 1, 0 when
+it is absent; `at(i)` is the i-th smallest key; `between(low, high)` the keys from low to high.
+
+```wap
+use sorted
+board = sorted_map([[980, "Bea"], [1200, "Ada"], [1500, "Cal"], [90, "Fay"]])
+[board.at(4), board.get(1500), board.rank(980), board.between(900, 1300)]
+```
+→ `[1500, Cal, 2, [980, 1200]]`
+
+Source: [lib/collections.wap](https://github.com/pannous/wap/blob/main/lib/collections.wap), [lib/sorted.wap](https://github.com/pannous/wap/blob/main/lib/sorted.wap). Back to the [[library reference|library-reference]].
