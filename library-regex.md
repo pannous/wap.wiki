@@ -81,4 +81,4 @@ match_groups(line, "^([0-9.]+) .*[[]([^]]+)[]] ([A-Z]+) ([^ ]+) ([0-9]+)$")
 
 A group that took no part is `""`.
 
-See [samples/apps/log_analyzer.wap](https://github.com/pannous/warp/blob/main/samples/apps/log_analyzer.warp).
+See [samples/apps/log_analyzer.wap](https://github.com/pannous/samples/blob/main/apps/log_analyzer.wap).
