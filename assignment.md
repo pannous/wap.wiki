@@ -21,6 +21,8 @@ In a type, `:` declares a field: `class Person { name:String age:i64 }`.
 Foo(bar: 3)   # object creation
 foo = {bar: 3} # variable assignment
 ```
+An item's assignment works out its right side first, then reads the list it changes, as Python does: in
+`xs#1 = grown()`, if grown() replaces xs, the new list gets the item.
 
 ## variables vs functions
 Names parted by commas take a list's items:
