@@ -21,6 +21,9 @@ foo(3)       # 6
 foo("abc")   # 3
 ```
 Each line adds a variant of `foo`; a call picks the one its argument's type fits.
+A variant the arguments fit as they are wins over one they fit only through a [[conversion]]: beside
+`not(b: bool)` and `not(p: Prop)`, `not yes` is the bool variant and `not Equal(nat, 1, 2)` the Prop one. Variants
+that fit alike are refused as ambiguous, naming both.
 
 An untyped `foo(x) := 1` next to typed variants is the variant for every other value:
 `foo("abc")` takes the text variant, `foo(2.5)` the fallback.
