@@ -45,6 +45,11 @@ Wap: handlers are program-wide, like function definitions: `emit ping; on ping {
 Wap: a handler made in a loop keeps its own iteration's variable (P70c):
 `fs = 0; for i in 1 to 3 { on click { fs += i } }; emit click; fs → 6`.
 
+### Writing the loop's name
+**C, JS**: `for (i = 1; i <= 5; i++) { i += 10 }` → *the loop runs once*  
+Wap: writing the loop's name changes only this round, the next round takes the next item:
+`rounds = 0; for i in 1 to 5 { i = i + 10; rounds += 1 }; rounds → 5`.
+
 ### Stale state in handlers
 **React**: a `useEffect` listener reads the state of the render that subscribed it  
 Wap: a handler reads variables when it runs: `x = 1; on ping { print x }; x = 2; emit ping` prints `2`.
