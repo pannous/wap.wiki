@@ -1,333 +1,203 @@
-The concepts [[class]] and type are synonymous and represent prototypic [[schema]]tics of data.
+A type says which values a place may hold. In wap a type is itself a value: `int`, `list<text>` and `vector(int, 3)`
+are written, passed and computed like any other value, and two types are the same type when they compute to the
+same: `vector(int, 2 + 1)` and `vector(int, 3)` are one type.
 
-[[code]] and [[data]] in [[Wap]] is a tree of [[node]]s.
-A node has a [[type]], which is itself a node (object/class), 
-not to be confused with the [[kind]] of a node which are primitive internal type enums used in serialization.
+Types are never required. A script without a single type works, and precision is added a step at a time where it
+helps: plain types, then [[subtype]]s by a condition, types that depend on values, and [[law]]s with [[proof]]s.
 
-# Types
+# Writing a type
 
-Types in Wap can be added to [[variable]]s  with these [[syntax]]es:
-```
-i is 7 as integer
-i as integer is 7 
-integer i=7
-i:integer=7
-```
-The `as` keyword eventually adds a cast to the guaranteed type.
+A type follows a name after a colon, or comes before it:
 
-The `as` keyword also denotes [[return]] types of functions, which is no coincidence:
-philosophically [[charged]] variables are just [[closure]]s without parameters.
-
-# typed arrays
-
-[[list]]s in Wap can be typed with these [[syntax]]es:
-
-```
-letters : chars
-letters = chars
-letters = char[]
-letters = [char]
+```wap
+i: int = 7
+int j = 7
+k = 7 as int
+fib(n: int): int := if n < 2 then n else fib(n - 1) + fib(n - 2)
 ```
 
-## fixed length typed lists
+A parameter named like a type is of that type ([[matching]] by type name):
 
-```wasp
-upcases = 26 * char
-letters = char[3]
+```wap
+fibonacci number := if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
 ```
 
-<!-- dropped: `N * person` needs a defined person type/value that multiplies like char
-```text
-friends = 3 * person
-```
--->
+A parameter without a type and a parameter of type `any` are not the same: `f(x)` asks the compiler to find the type
+at each call and make a fitting version, `f(x: any)` takes every value as a [[node]] and looks at it when the program
+runs. See [[function]] "Untyped and `any` parameters".
 
-# typed arguments
-[[argument]]s have an additional syntax in which the type and the variable name conincides 
+A name keeps the type of its first value. Giving it a value of another type is refused; a union says that it may hold
+either:
 
-```
-fibonacci number = if number<2 : number else fibonacci(number - 1) + fibonacci it - 2
-```
-
-Types can have [[alias]]es and [[cast]] operators to keep the forest of types clean.
-
-Note how [[number]] simulataneously acts as [[type]] and [[variable]] name.  
-This is called [[matching]] by type name.
-
-When scripting or writing small projects, developers may chose to omit types thanks to [[type-inference]].
-Otherwise adding types is encouraged, though never obligatory:
-```
-fib of int = if it<2 : it else fib(it - 1) + fib it - 2
+```wap
+x = 1
+x = "a"              // refused: x holds an int; write x: int or text
+y: int or text = 1
+y = "a"              // fine
 ```
 
-An omitted type and `any` are not the same: `f(x)` asks the compiler to infer the type and build a fitting version,
-`f(x: any)` takes every value boxed (as a [[node]]) and decides at run time. See [[function]] "Untyped and `any`
-parameters".
+# Naming a type
 
-# Custom types
-    type Human = {
-      name: string;
-      age: number;
-    }
+`type` names a type. The name is the same type under another name ([[alias]]):
 
-## Optional types and optional values
-
-### Optional types
-Wap is an optionally typed language meaning types are allowed but not strictly required.
-Types on variables and parameters are encouraged and often helpful for the compiler and humans, but mostly optional due to [[type inference]].
-### optional values
-Even though sounding similar, optional types and [[optional]] values are different concepts:
-Optional values means that the developer can express the fact that a value may be absent or on the other hand: [[required]].
-
-Example:
+```wap
+type Long = int
+3 is Long            // yes
 ```
- contact {
-    name required,
-    phone number,
-    email optional
-  }
+
+With `where` it names a [[subtype]], the values of a type that meet a condition:
+
+```wap
+type char = text where #it == 1
+type positive = int where it > 0
 ```
-Here the field name must always have a provided value, but the type of name is not specified, inferred to be Name
-by [[type matching]], which is compatible to [[String]], as all node_pointer in Wap.
 
-Here phone number on the other hand has a provided type of Number (through syntax and inference rules) but the field is
-not marked as required, making it semi optimal by default.
+# The type of a value
 
-Here email has inferred type Email but optional values:  
-It can be [[absent]] or [[missing]] or [[empty]], which is internally expressed by different kinds of typed [[null]]:  
-A [[missing]] person can never be handed to a function which expects numbers.
+`type of` gives a value's type, and `is` tests it:
 
-### Unions
+```wap
+type of 3            // int
+type of [1, 2]       // list<int>
+type of "a"          // text
+3 is int             // yes
+```
 
-`or` (or `|`) joins types: the place takes a value of either, and refuses others:
+A type is a value, so it has a type too: `type of int` is `Type`. See [[universe]].
+
+# Lists, maps and other types with arguments
+
+A type can take other types: `list<int>`, `map<text, int>`. `list of int` and `ints` say the same as `list<int>`.
+
+A list whose items differ holds their union: `[1, "a"]` is a `list<int or text>`. `any` holds every value, and only
+where it is written.
+
+# Types that depend on values
+
+A type can also take values. `vector(T, n)` is the type of the lists of `n` items of type `T`:
+
+```wap
+type vector(T, n: nat) = list<T> where #it == n
+type index(xs: list<T>) = nat where 1 <= it and it <= #xs
+type matrix(m: nat, n: nat) = vector(vector(number, n), m)
+```
+
+A one-letter name that nothing defines, like `T`, `n` or `m`, is an argument the compiler finds from the others:
+
+```wap
+dot(a: vector(number, n), b: vector(number, n)): number := sum(a .* b)
+dot([1, 2, 3], [4, 5, 6])          // 32
+dot([1, 2, 3], [4, 5])             // refused: dot takes two vectors of one length
+append(a: vector(T, m), b: vector(T, n)): vector(T, m + n) := a + b
+at(xs: list<T>, i: index(xs)): T := xs#i       // the type of i names the argument before it
+```
+
+`char[3]` and `3 * char` are spellings of `vector(char, 3)`.
+
+A quantity's unit is an argument of its type in the same way, so `3m + 2s` is refused when the program is compiled.
+
+A type may depend only on values the program computes without acting: `vector(int, read_number())` is refused.
+
+# Classes and enums
+
+A [[class]] is a type with fields; an [[enum]] is a type with cases. Both can take arguments:
+
+```wap
+class Point { x: int; y: int }
+class Pair<A, B> { first: A; second: B }
+enum Shape { Dot(size: int), Circle(radius: float), Square(side: float) }
+enum Tree { leaf(value: int), branch(children: list<Tree>) }
+```
+
+Two enums may name each other, with no keyword:
+
+```wap
+enum Expression { number(n: int), block(body: list<Statement>) }
+enum Statement { show(e: Expression), assign(name: text, e: Expression) }
+```
+
+A function over an enum takes it apart with `match` and recursion; see [[pattern-matching]].
+
+# Optional values and unions
+
+`T?` holds a `T` or ø, nothing else. `A or B` (also `A | B`) holds a value of either type and refuses others:
 
 ```wap
 s: int or text = 3     // fine, as is "three"
-p: int | text = [1]    // error: a list is no int or text
+p: int | text = [1]    // refused: a list is no int or text
 ```
 
-Unions work for variables, fields, parameters and result types (`def f(x) as int or text {…}`), and with classes:
-`s: Circle or Square`. `x is (int or text)` tests one.
+Unions work for variables, fields, parameters and results, and with classes: `s: Circle or Square`. `x is (int or
+text)` tests one.
 
-A union can also type the first parameter of a function. A following comparison applies to the function's result:
+A call on a union picks, for each value, the definition that takes it:
 
 ```wap
-is! 'f(v: int or text) := v; [f(2), f("a")]' [2, "a"]
-is! 'f(x: int or text) := if x is int then x else 0; f 2 < 3' true
+describe(n: int) := "number"
+describe(t: text) := "text"
+s: int or text = 3
+describe(s)            // "number"
 ```
 
-`type` reports the inferred element type of a list when one is known:
+The way from `any` to a type is always a check when the program runs:
 
 ```wap
-is! 'type([1/2, 3/4])' 'list of rational'
+x: any = [1, "a"]
+n: int = x#1           // checked when the program runs
 ```
-
-### Empty fields
 
 A field holds ø only when its type says so with `?`. A class whose field needs its own class can never be built:
 
 ```wap
-class Tree{left: Tree?; v:int}   // left may be ø
-class Node{next: Node; v:int}    // error: next can never be filled; fix: next: Node?
+class Tree { left: Tree?; v: int }   // left may be ø
+class Node { next: Node; v: int }    // refused: next can never be filled; fix: next: Node?
 ```
 
-### type declarations
-Similar to c# 10 namespaces, per file classes can be declared as declarations to get rid of unnecessary indentation:
-```
-namespace test; //applies to the whole file
-class Foo; //applies to the whole file
-int bar (){ 42 }
-// …
-int boom (){ -1 } // declares test.Foo.boom
-```
+# Functions
 
-IDE support to display the current context is desirable
+A function has a type too: `(int) -> text` takes an int and gives a text. The result type may name the argument:
+`(n: nat) -> vector(int, n)` gives a list of exactly `n` ints. The [[effects]] a function may have are part of its
+type: `(text) -> unit ! IO`.
 
-By the way an [[alias]] for class is type, and for namespace is [[context]]
-
-## internal and user types
-
-Wap and wasp have internal types which should mostly be isolated from users,  
-as well as exposed types which should be the ones used by developers:
-
-### user types
-
-* [[number]]
-* [[string]]
-* [[any]] object, implicit default type 
-* [[list]]s and [[map]]s often don't need their type exposed: `x=[1 2 3];y={a:1 b:2 c:3}`  
-
-Having [[list]]s and [[map]]s as universal builtin types with no explicit type may come as surprise, but this is one of them main premises if not [[inventions]] of wasp.
-
-How can any, list and map be the default type at the same time?  
-Any node can have arbitrary children and thus act as a list.
-Any node can have arbitrary properties and thus act as a map.
-Any list can contain pairs and thus act as a map.
-In fact map are just lists of pairs under the hood.
-
-
-While every node is any node, there are specializations:
-
-### Internal types
-
-A node has these different **internal primitive** types(kinds),  
-all aligning to 64 bits in the form of [[smart pointer]]s:
-
-* [[nil]]s : Null types
-* [[object]]s : {…} [[block]] [[data]]  with children denoted by {}, closures
-* [[group]]s : (…) meta params parameter attributes lists denoted by ()
-* [[pattern]]s : […] selectors matches, annotations! [public export extern] function mul(x,y){x*y}
-* [[string]]s
-* [[long]]s : also for storing ints and bools 
-* [[real]]s : for storing floats and doubles
-* [[pointer]]s : internal wasm [[pointer]]
-
-Adding children to primitive types is allowed yet usually discouraged.
-Since mostly primitive are held by [[reference]]s (in [[variable]] [[pair]]s), this is a non-issue as
-properties can be added to references freely:
-<!-- dropped: meta on plain values
-```text
-x=4
-x.even=true // meta information
-```  
--->
-This will internally be represented as (psydocode:)
-
-```text
-# pseudocode (not runnable): internal node shape
-{node name="x" value=4 kind=long children=[{even=true}]}
-```
-
-[[NodeTypes.h]] and [[NodeValues.h]]
-To avoid name clashing, all type names end with s:
-
-# Internal types
-
-There are three types of type in Wap:
-wasm types  (i32u etc)
-wasp types  ([[kind]] of [[node]]) number, strings etc primitives Wap types (classes of [[node]] [[object]]s) Date,
-Time, etc
-
-# Classes
-
-When speaking of type in the context of Wap one usually refers to the last type of type, as they are the only ones
-that can be user defined:
-
-```
-class person{name, email?, address{street,city?}}
-```
-
-## Callable instances
-
-An instance with a `call` method can be called like a function. The method receives the instance and the arguments:
+An instance with a `call` method is called like a function:
 
 ```wap
-is! 'class A { k: int; call(x) := x + k }; a = A(1); [a(2), A(10)(2)]' [3, 12]
+class Adder { k: int; call(x) := x + k }
+a = Adder(1)
+a(2)                   // 3
 ```
 
-A separately defined `call(a: A, x)` also works; a value can be passed to the instance with `x |> a`.
+# Proved or checked
 
-# Algebraic datatypes
+A type with a condition puts an obligation on each value that fills it: the index is in range, the divisor is not
+zero, the text has one character, the two lengths agree. For each one the compiler does the first of these that
+works:
 
-While classes are product types, enums and unions are classical sum types. This concept is extended in languages like [[rust]]:
+1. it computes it: `"a"` is a char because `#"a" == 1` is yes; a condition that is no is refused at once;
+2. it finds it among the facts it knows there: the parameter's own condition, the condition of the `if` or `match`
+   arm around it, a proved [[law]];
+3. it proves it;
+4. it checks it when the program runs, if the condition can be decided: a failed check raises an error that names the
+   condition, and the function has the effect Fail;
+5. it refuses, naming the condition and how to fix it: state it as a parameter's condition, or test it with `if`.
 
-type WebData
-        = NoRequest
-        | Loading
-        | Failure HttpError
-        | Success MyData
-        
-Which allows for great safe pattern matching     
+`wap check` lists the obligations left to the run, so a program's assurance rises without touching its source.
+`! Pure` on a function, and `wap check --strict` for a whole program, refuse every obligation that is not proved.
 
-Advanced algebraic types would be
-* Finite limits: a generalisation of finite products (i.e. the ADT product type), where we additionally require intersection types.
-* Finite colimits: generalisation of finite sums (i.e. the ADT union type), where we additionally require quotient types 
-
-Functions are exponential types
-
- (A^B)^C = A^(B*C):
-   (f) => (b, c) => f(c)(b)
-   (f) => c => b => f(b, c)
-
-Obviously not part of the MVP Wap implementation
-
-# Records and equality
-
-By default all [[data]] and all classes in Wap that dont define their own [[equality]] [[method]] are records:
-Records are distinct from classes in that record types use value-based equality. Two variables of a record type are
-equal if the record type definitions are identical, and if for every field, the values in both records are equal. For
-data the equality comparison descends into children with other children, but value focussed: a:{x=3.0} and b:{x=3} are
-equal, because the root name is considered the variable name and the fields x=3.0 and x=3 are [[compatible]].
-
-# Functions, methods, properties
-
-Record types in Wap are the same as other class types, as all methods live outside classes, just like in [[julia]],
-via multi-[[dispatch]]:
-
-```wasp
-class person{}
-class dog{}
-to kill a person { "BYE!" }
-to kill a dog { "WUF!" }
-```
-
-(`tell him` / `tell it` English forms are separate; the dispatch needs declared classes.)
-
-The register for functions including their [[properties]] exists separately in memory.
-
-## Internal [[value]] kind
-
-The internal value [[type]] known as node “kind” corresponds losely with the node “type” which is a pointer to another
-node.  
-Example pseudocode:
-
-```text
-# pseudocode (not runnable): internal value kind vs type pointer
-node{
-    value.longy=1
-    kind=longs,
-    type=BoolType
-}
-node{
-    value.longy=1
-    kind=longs,
-    type=Integer
-}
-```
-
-Hereby [[enum]]s and other complex data with the same primitive value can still be differentiated unless the emitted
-wasm is optimized.
-
-### Typed [[list]]s / arrays
-Internal representation 
-Typed arrays have Node kind `Type::arrays` and any Node type.
-
-### Todo `in` and as operators for typing
-Usually the "[[in]]" operator checks the existence in lists.
-Usually the "[[as]]" operator casts to a different type.
-Todo: can they have a double function as such: ?
-<!-- not yet: `in` / `as` as field typing (same as [[field]]) -->
-```text
-person{
-    age in years
-    name as string
-}
-```
-
-### Representation
-
-In object space types are just references to [[Node]] 
-
-A variable constructed with `let` or `const` has a fixed type, others give a warning when changed.
-Such a variable holds the type both values meet in from its first value on: `x = 1; x = "a"` makes x an any, with
-the warning. A map whose value type would hold itself holds any: `out = {}; section = out; section = {};
-out["a"] = section` makes out a `map<text, any>`.
-an int widening to a float is always fine and a list without a declared type stays a list of any.
-`type(ø)` is `class empty` or `empty`
-
-## Foreign type names and generic letters
+# Foreign type names and generic letters
 
 Kotlin and Java type names (Int, Long, Double, Float, String, Boolean, Char) are aliases of int, float, text, bool and
-codepoint, with a hint naming the wap word; a program's own `class Int` shadows them. A declared alias wins over the
-one-letter generic reading: after `type T = int`, `f(x: T)` takes ints. `n is Key(h, Op.Define, b)` matches a node
-case and binds its parts.
+char, with a hint naming the wap word; a program's own `class Int` shadows them. A declared alias wins over the
+one-letter reading: after `type T = int`, `f(x: T)` takes ints.
+
+See also: [[subtype]] · [[proposition]] · [[proof]] · [[quotient]] · [[universe]] · [[class]] · [[enum]] · [[alias]]
+
+<!-- dropped in the rewrite (dependent types, notes/coc-plan.md), for the user to confirm:
+- "Types" spellings `i is 7 as integer`, `i as integer is 7`; "typed arrays" `letters = chars`, `char[]`, `[char]`
+  (kept: `list of char`, `chars`); `26 * char` (now `3 * char` as a vector, any count)
+- "Custom types" (`type Human = {…}`, now a class), "optional values" with `required` / `optional` fields
+- "type declarations" (namespace, per-file class), "internal and user types", "Internal types", "Internal value kind",
+  "Typed lists / arrays", "Todo in and as operators for typing", "Representation" (`x = 1; x = "a"` making x an any:
+  now refused), "Algebraic datatypes" (now "Classes and enums"), "Records and equality" (now [[quotient]] and
+  [[equality]]), "Functions, methods, properties" (`to kill a person`, now [[function]])
+-->
