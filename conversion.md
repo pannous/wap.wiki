@@ -87,8 +87,9 @@ The compiler juggles between linear memory classes and boxed node classes and We
 
 `T(x)` makes a T from x. It is an ordinary function with one definition per kind of x, so a class adds its own.
 
-`x as T` is the same call, written after the value. The built-in ones behave as in Python: a float made into an
-int is cut toward zero.
+`x as T` is the same call, written after the value, except that a value that is a T already stays itself: an `any`
+holding a T is that T, checked when the program runs. The built-in ones behave as in Python: a float made into an int
+is cut toward zero.
 
 A value that does not fit the wanted type fails with an error that can be caught. `x as! T` forces it, by the one
 lossy rule the wanted type declares: an int or byte wraps, a colour channel or sound sample stops at its limit, a map
