@@ -56,7 +56,7 @@ type positive = int where it > 0
 
 # The type of a value
 
-`type of` gives a value's type, and `is` tests it:
+`type of` gives a value's type, and `is` tests it; for a [[subtype]], `is` tests its condition:
 
 ```wap
 type of 3            // int

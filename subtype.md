@@ -6,6 +6,8 @@ type positive = int where it > 0
 type adult = person where it.age >= 18
 ```
 
+The sized whole numbers are subtypes of `int` the same way: `i32` is an `int where` the value fits in 32 bits.
+
 A char is a text of length 1: every char is a text, and a text is a char when its length is 1. `it` is the value the
 condition speaks of.
 
@@ -35,6 +37,8 @@ initial("")                                           // refused: #"" > 0 does n
 ```wap
 "a" is char          // yes
 "ab" is char         // no
+3 is i32             // yes
+3_000_000_000 is i32 // no
 ```
 
 # Using a subtype as its type

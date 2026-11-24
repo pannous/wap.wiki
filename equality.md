@@ -45,7 +45,10 @@ is combines Different aspects of equality into one question:
 yes
 🌀3 is int
 yes
-<!-- dropped: `3 is i32`, `3 is i64` (a derivable type, 'can be') -->
+🌀3 is i32
+yes
+🌀3_000_000_000 is i32
+no
 • a is 'equal':
 🌀3 is 3
 yes
