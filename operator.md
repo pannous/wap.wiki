@@ -153,6 +153,15 @@ infix operator ⇔(a: bool, b: bool) := a == b
 ```
 Used undefined, it says how: `operator ⇔ is not defined (define it with infix operator ⇔(a, b) := …)`.
 
+Every Unicode symbol that is not a letter is an operator symbol. ℕ ℝ ⅈ ∞ ∅ € count as letters: `∞x` is a name.
+
+A symbol glued to a word can be declared as one operator:
+```wap
+infix operator ⊕s(a: int, b: int) := a * 10 + b
+1⊕s 2    // 12
+```
+Outside a quote ’ is such a symbol, so `’s` can be declared; inside a quote it stays text: `"it’s"`.
+
 ## Operator overloading
 
 The behavior of operators can be documented or changed by declaring either the symbol or the name
