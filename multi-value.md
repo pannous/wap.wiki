@@ -14,7 +14,8 @@ x, y = y, x             // several values on the right: all evaluated first, so 
 ```
 `divmod` compiles to `(func $divmod (param i64 i64) (result i64 i64))`. A function that returns several values does so
 on every `return` and ends with one; a destructuring with the wrong number of names is an error
-(`x, y, z = divmod(17, 5)`: divmod returns 2 values, not 3). `a = 1, 2, 3` is a list; names before the `=` take the values apart.
+(`x, y, z = divmod(17, 5)`: divmod returns 2 values, not 3). `a = 1, 2, 3` is a list, and so is `x := 1, 2, 3`: the comma binds tighter than a definition, so in
+`a = 1, b = 2, 3` each definition takes the values after it (b is [2 3]). Names before the `=` take the values apart.
 
 <!-- # multi-value allows riddence of smart pointers
 
