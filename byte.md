@@ -7,7 +7,7 @@ In [[string]]s byte length is different to [[char]] length if the string contain
 `byte_size(t)` gives the bytes a text takes, `size(t)` and `count(t)` its characters:
 
 ```wap
-byte_size("aβc")   // 4
-size("aβc")        // 3
+byte_size "aβc"    // 4
+size "aβc"         // 3
 ```
 <!-- dropped: `byte_size` of a list, its in-memory size -->

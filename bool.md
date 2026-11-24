@@ -4,7 +4,7 @@ or no and compares like the numbers 1 and 0:
 ```wap
 no == 0       // yes
 yes == 1      // yes
-bool(0)       // no
+bool 0        // no
 ```
 
 Only the number 0 equals `no`. Empty values such as `''`, `[]`, `{}` and ø are not equal to `no`, but they are falsy:
@@ -18,7 +18,7 @@ and 0 and the empty text are no, any other text is yes:
 
 ```wap
 "no" as bool       // no
-bool("0")          // no
+bool "0"           // no
 "hello" as bool    // yes
 ```
 

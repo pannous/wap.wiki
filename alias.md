@@ -56,7 +56,7 @@ A list type too, a plural type word or a type phrase:
 ```wap
 type Bytes = list of byte
 f(b: Bytes) := #b
-f([0x00, 0x61, 0x73, 0x6D])       // 4
+f [0x00, 0x61, 0x73, 0x6D]        // 4
 ```
 
 An alias is only another name. When the values are something of their own, say wasm code that prints and checks

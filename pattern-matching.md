@@ -21,7 +21,7 @@ A rest `...rest` (or `*rest`) takes the items the other names leave:
 
 ```wap
 total(xs) := match xs { [] => 0; [first, ...rest] => first + total(rest) }
-total([1, 2, 3])  // 6
+total [1, 2, 3]   // 6
 ```
 
 Items after the rest count from the end, a bare `..` takes the rest unnamed:
@@ -249,7 +249,7 @@ swap(c) := match c { data($a - $b) => data($b - $a); _ => c }
 swap(data(x - 1))                                               // data(1 - x)
 drop_first(c) := match c { data($f($first, $rest...)) => data($f($rest...)); _ => c }
 drop_first(data(g(1, 2, 3)))                                    // data(g(2, 3))
-field = data(width)
+field = data width
 data(m.pop($(text(field))))                                     // data(m.pop("width"))
 ```
 
@@ -262,7 +262,7 @@ A parameter can be a pattern; its names take the parts of the argument:
 
 ```wap
 add_pair([a, b]) := a + b
-add_pair([3, 4])          // 7
+add_pair [3, 4]           // 7
 first_of([a, ...rest]) := a
 class Point{x:int; y:int}
 total(Point{x, y}) := x + y
@@ -281,7 +281,7 @@ answers:
 fib(0) := 0
 fib(1) := 1
 fib(n) := fib(n - 1) + fib(n - 2)
-fib(10)                   // 55
+fib 10                    // 55
 mul(0, y) := 0
 mul(x, y) := x * y
 ```

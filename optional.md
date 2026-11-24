@@ -81,7 +81,7 @@ result is read as optional:
 ```wap
 def half(x: int) as int { if x < 0 { return ø }; x / 2 }
 // warning: half can answer ø; declare `: int?`   (the fix adds the ?)
-half(-1)   // ø
+half -1    // ø
 ```
 
 A body can answer ø through a bare `return`, a last value that is ø, an `if` without `else`, a loop, a branch of a

@@ -2,7 +2,7 @@
 Most errors need not be thrown at all: return one as a value and let the caller test it.
 ```wasp
 f(x) := if x < 0 then error "neg" else x
-r = f(-1)
+r = f -1
 if r failed then 1 else 2   # 1
 ```
 Only a raised error (`raise`, `1/0`, an index out of range) propagates; a bare [[try]] keeps it as a value

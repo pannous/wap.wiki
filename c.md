@@ -10,11 +10,11 @@ the same number, 0 for NULL. Handles end with the run, and wap frees nothing in 
 
 ```wap
 use sqlite3
-db = sqlite3_open(":memory:")                        // the sqlite3 ** out-pointer is the result
+db = sqlite3_open ":memory:"                         // the sqlite3 ** out-pointer is the result
 stmt = sqlite3_prepare_v2(db, "select 1+2, 'wap'", -1)
-sqlite3_step(stmt)                                   // 100, a row
-sqlite3_column_int(stmt, 0)                          // 3
-sqlite3_column_text(stmt, 1)                         // "wap"
+sqlite3_step stmt                                    // 100, a row
+sqlite3_column_int stmt 0                            // 3
+sqlite3_column_text stmt 1                           // "wap"
 sqlite3_finalize(stmt); sqlite3_close(db)
 ```
 

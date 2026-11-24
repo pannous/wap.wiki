@@ -53,8 +53,8 @@ is wanted, and one implementation is repacked into another where a particular on
 
 ```wap
 size(xs: list) := #xs
-size([1, 2, 3])        // a list<int> where a list is wanted
-size(1 to 3)           // a range is a list of its numbers
+size [1, 2, 3]         // a list<int> where a list is wanted
+size 1 to 3            // a range is a list of its numbers
 bytes: list<byte> = [1, 2, 3]   // the same items, held as bytes
 ```
 
@@ -96,23 +96,23 @@ made into a class drops the fields it does not know. A type without such a rule 
 refuses `as!`. The compiler warns where it already knows a value will not fit.
 
 ```wap
-int(2.7)               // 2
+int 2.7                // 2
 2.7 as int             // 2
 300 as byte            // error: too big for a byte
 300 as! byte           // 44
-text(3)                // "3"
-list(1 to 3)           // [1, 2, 3]
+text 3                 // "3"
+list 1 to 3            // [1, 2, 3]
 celsius(f: fahrenheit) := celsius((f.degrees - 32) * 5 / 9)
 ```
 
 **Made from a text, a value is read from it.** This is one rule for every type, bool included:
 
 ```wap
-int("40")              // 40
-float("2.5")           // 2.5
-bool("no")             // no
-bool("0")              // no
-int("forty")           // error: "forty" writes no int
+int "40"               // 40
+float "2.5"            // 2.5
+bool "no"              // no
+bool "0"               // no
+int "forty"            // error: "forty" writes no int
 ```
 
 **Made from a map, an instance is built field by field**, each field made into its type. This is where data from
@@ -142,8 +142,8 @@ A test is not a `bool(x)` conversion but answered by an internal function checki
 
 ```wap
 if "0" then 1 else 2   // 1: the text is not empty
-bool("0")              // no: the text is read
-bool([])               // no: for every value but a text, bool(x) is its test
+bool "0"               // no: the text is read
+bool []                // no: for every value but a text, bool(x) is its test
 ```
 
 ## declared type via `as`

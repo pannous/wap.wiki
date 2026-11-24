@@ -8,7 +8,7 @@ class image{width:int height:int}
 image like photo
 
 area(p:photo) := p.width * p.height
-area(image{width:3 height:4})   // 12
+area image{width:3 height:4}    // 12
 ```
 
 ## Duck typing, by design
@@ -38,9 +38,9 @@ class thumb{width:int}
 thumb like photo
 
 keep(p:photo) := p.width
-keep(thumb{width:3})            // 3
+keep thumb{width:3}             // 3
 area(p:photo) := p.width * p.height
-area(thumb{width:3})            // error: no field height
+area thumb{width:3}             // error: no field height
 ```
 
 ## Rules

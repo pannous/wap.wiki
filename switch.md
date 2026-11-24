@@ -56,7 +56,7 @@ match age { 0 to 12 => "child"; 13 to 19 => "teen"; other => "adult" }   // teen
 
 ```wap
 f(n) := match n { 0 => "zero"; n if n < 0 => "negative"; _ => "positive" }
-f(-5)   // negative
+f -5    // negative
 ```
 
 ## Types
@@ -65,8 +65,8 @@ A type word as key tests the value's type; `name: type` also names it:
 
 ```wap
 describe(v) := match v { i: int => i + 1; t: text => t + "!" }
-describe(3)     // 4
-describe("a")   // a!
+describe 3      // 4
+describe "a"    // a!
 ```
 
 Class names test instances (`Circle => …`), and types mix with values: `0 or text => …`. The same test outside a

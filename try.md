@@ -28,7 +28,7 @@ assert item.count > 0 else outOfStock
 A function that returns an error value needs no try at all: the caller tests the result.
 ```wasp
 f(x) := if x < 0 then error "neg" else x
-r = f(-1)
+r = f -1
 if r failed then 1 else 2   # 1
 ```
 `try` is for raised errors (`raise`, `1/0`, an index out of range), which propagate instead ([[Error]]).

@@ -11,7 +11,7 @@ Merge the concept of type and variable (name) in simple functions:
 ```wap
 class contact{name:text; image:text}
 to assign a photo to a contact: contact.image = photo
-c = contact("Ann", "")
+c = contact "Ann" ""
 assign "me.png" to c
 c.image   // me.png
 ```
@@ -44,7 +44,7 @@ last word names the parameter and the words before it are its type:
 
 ```wap
 to plus number a to number b: a+b
-plus(1.5, 2)   // 3.5
+plus 1.5 2     // 3.5
 ```
 
 - Without a written type, the name is matched as a type: a known type (`int`, `number`, a plural, a declared class)

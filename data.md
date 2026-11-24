@@ -38,7 +38,7 @@ A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, a
 `parse` turns a text into such data, the same Node that `data (…)` gives, and the [[node]] words read it:
 
 ```wap
-x = parse("n * 1")
+x = parse "n * 1"
 x == data(n * 1)   // yes
 x.op               // *
 ```

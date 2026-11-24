@@ -5,13 +5,13 @@
 ```wap
 use sound
 beep
-play(440Hz, 0.5s)
+play 440Hz 0.5s
 play 440Hz for: 0.5s            // the same: the label `for:` names the duration
-play(C4)                        // a note by name: C4, F#4, Bb3, C♯5
-play([[C4 E4 G4]], 1s)          // a chord: a list inside the list
-melody([C4 D4 E4], 200ms)        // one after another
+play C4                         // a note by name: C4, F#4, Bb3, C♯5
+play [[C4 E4 G4]] 1s            // a chord: a list inside the list
+melody [C4 D4 E4] 200ms          // one after another
 melody [C4 E4] each: 100ms
-tone(220Hz, 300ms, "square")    // sine, square, triangle, sawtooth
+tone 220Hz 300ms "square"       // sine, square, triangle, sawtooth
 ```
 
 `play ./song.mp3` plays a music file, `stop(sound)` stops everything, `wait(sound)` waits until all has played.
@@ -92,7 +92,7 @@ tempo = 110
 live_loop bass 4 { play("c3 ~ [c3 c3] <~ c3?>") }
 live_loop 2 { play(euclid(C5, 3, 8) + euclid(E5, 2, 8), beat(1/2)) }
 await bass
-wait(sound)
+wait sound
 ```
 
 `swing = 0.6` delays every second step.
@@ -127,7 +127,7 @@ siren(t) := {
 	phase = phase + 2 * pi * pitch / sample_rate
 	0.3 * sin(phase)
 }
-play(siren, 4s)
+play siren 4s
 ```
 
 The phase adds up each sample's step, so the glide stays smooth; state between samples lives in globals.
@@ -144,7 +144,7 @@ chord(left, right, t) := for i in 1 to #left {
 	left#i = 0.4 * low + 0.1 * high
 	right#i = 0.1 * low + 0.4 * high
 }
-play(chord, 3s)
+play chord 3s
 ```
 
 They run as samples: `wap samples/sound/siren_sound.wap` and `wap samples/sound/stereo_sound.wap`.

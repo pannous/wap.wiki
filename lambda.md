@@ -11,7 +11,7 @@ A lambda's parameters may declare their types; a function value picked from a li
 
 ```wasp
 half = (x:float) => x / 2
-half(3)
+half 3
 ```
 
 ```wasp
@@ -25,7 +25,7 @@ A library word is a function value too: passed to `map`, referenced with `functi
 ```wasp
 [1.5 2.5].map(floor)      // [1 2]
 f = function floor
-f(2.5)                    // 2
+f 2.5                     // 2
 g := floor                // g is floor
 [0 0].map(cos)            // [1 1]: sin, cos, tan, exp and ln too
 ```

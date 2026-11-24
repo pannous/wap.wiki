@@ -1,7 +1,7 @@
 # range
 ```text
 # a program and its output
-print(1…5)
+print 1…5
 [1, 2, 3, 4, 5]
 
 for i in 1…5

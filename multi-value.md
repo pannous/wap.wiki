@@ -8,8 +8,8 @@ Functions can just leave n elements on the stack for n-tuples returns.
 `x, y = f()` stores them straight into x and y, without allocating a list:
 ```
 divmod(a, b) := return a /! b, a % b
-q, r = divmod(17, 5)    // q = 3, r = 2
-divmod(17, 5)           // used whole: the list [3 2]
+q, r = divmod 17 5      // q = 3, r = 2
+divmod 17 5             // used whole: the list [3 2]
 x, y = y, x             // several values on the right: all evaluated first, so this swaps
 ```
 `divmod` compiles to `(func $divmod (param i64 i64) (result i64 i64))`. A function that returns several values does so

@@ -30,7 +30,7 @@ The program answers with `on <event> { answer }`:
 ```wap
 price(net) := net * (1 + emit tax_rate)
 on tax_rate { 0.2 }
-price(100)    // 120
+price 100     // 120
 ```
 Every `emit tax_rate` gets the handler's value, 0.2, in every function, however deep the call; the code that asked
 goes on with it. An emit nobody handles does nothing and warns "no handler for event tax_rate". Used as a value, like in

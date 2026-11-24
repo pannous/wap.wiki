@@ -15,7 +15,7 @@ twice(x) := x + x
 law twice_doubles:
   for x: int
   twice(x) == 2 * x
-twice(4)   // 8
+twice 4    // 8
 ```
 
 ## Checking a law

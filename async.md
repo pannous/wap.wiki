@@ -130,11 +130,11 @@ A block starts as a task too: `go { … }` runs while the program goes on, and t
 it ends. The block gets copies of the variables it reads, as they are when it starts:
 
 ```wasp
-def hi: {sleep(1000 ms); print("hi")}
+def hi: {sleep(1000 ms); print "hi"}
 go {
   hi()
 }
-print("faster")
+print "faster"
 ```
 
 prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`, `sleep 300ms`); a bare number counts seconds, with a warning that asks for the unit.

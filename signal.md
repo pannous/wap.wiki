@@ -115,7 +115,7 @@ stays a signal there (samples/signals/signal_fields.wap):
 watch(p) := on change p.age { print "age now " + value }
 birthday = 30
 person = {name: "Alice", age: birthday}
-watch(person)
+watch person
 birthday = 31        // age now 31
 person.age = 32      // age now 32
 ```

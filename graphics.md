@@ -5,9 +5,9 @@ its canvas:
 
 ```wap
 use draw
-canvas(320, 200)
-clear(paper)
-circle(160, 100, 40, red)
+canvas 320 200
+clear paper
+circle 160 100 40 red
 show()
 ```
 
@@ -117,7 +117,7 @@ why, and does not guess.
 A list of shaders is a pipeline, run in the order written, as a list of notes plays as a melody:
 
 ```wap
-paint([advect, pressure, show])
+paint [advect, pressure, show]
 ```
 
 A shader reads a field by its name. It sees the latest value written earlier in the frame, or else last frame's
@@ -130,7 +130,7 @@ its own is the body of a fragment shader, with `at` the pixel's position, so a p
 
 ```wap
 spread = shader { return mix($ink(at.xy), $ink(at.xy + vec2f(1.0, 0.0)), 0.5); }
-paint([ink, spread, show])
+paint [ink, spread, show]
 ```
 
 A pass that needs values of its own names them beside it: `paint([poisson with {which: 1}, poisson with {which: 2}, show])`.
@@ -141,10 +141,10 @@ A function reads a field at a cell, `velocity(x, y)`, filtered between cells. Th
 does, at the painting's size:
 
 ```wap
-ink = field(1, 320, 180)
+ink = field 1 320 180
 spread(x, y) := (ink(x - 1, y) + ink(x + 1, y) + ink(x, y - 1) + ink(x, y + 1)) / 4
 show(x, y) := [ink(x / 3, y / 3), 0, 0]
-paint([ink: spread, show])
+paint [ink: spread, show]
 ```
 
 Every list of functions shares the fields the program declares, so a frame can draw them in one list and show them in
