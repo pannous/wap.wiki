@@ -26,15 +26,13 @@ A parameter without a type and a parameter of type `any` are not the same: `f(x)
 at each call and make a fitting version, `f(x: any)` takes every value as a [[node]] and looks at it when the program
 runs. See [[function]] "Untyped and `any` parameters".
 
-A name keeps the type of its first value. Giving it a value of another type is refused; a union says that it may hold
-either:
+A union says that a name may hold either type:
 
 ```wap
-x = 1
-x = "a"              // refused: x holds an int; write x: int or text
 y: int or text = 1
 y = "a"              // fine
 ```
+<!-- open for the user (2026-11-24): what `x = 1; x = "a"` does without a declared union; decided on card coc-plan -->
 
 # Naming a type
 
