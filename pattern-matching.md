@@ -30,8 +30,6 @@ Items after the rest count from the end, a bare `..` takes the rest unnamed:
 match [1, 2, 3] { [.., last] => last }  // 3
 ```
 
-<!-- dropped: the each-item list pattern, `[[n, label]...]` -->
-
 ## Tuples
 
 A tuple pattern fits a tuple of its length:

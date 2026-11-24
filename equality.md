@@ -2,7 +2,6 @@
 
 Two values are equal if their types are [[compatible]] and every field, or item, is equal. Equality descends into
 children and is value focussed: `{x: {y: 3.0}} == {x: {y: 3}}` is yes, since an int equals a float of the same value.
-<!-- dropped: the root name as the variable name in `a:{x:{y=3.0}}` and `b:{x:{y=3}}` -->
 
 ## Types and functions
 

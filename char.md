@@ -25,7 +25,6 @@ ways of counting and [[iteration]] :
 count bytes of "abc" == 3
 count chars of "aβc" == 3
 count graphemes of "⚠️βć" == 3
-<!-- dropped: `count footprint of "aβc"`, the memory footprint, an internal -->
 
 # graphemes
 

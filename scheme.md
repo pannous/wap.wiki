@@ -4,12 +4,6 @@
 The idea is to push the [[optional]]ity of fields to specific use cases:
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
-<!-- dropped: of … with definitions
-```text
-age of car with year = car.year
-age of car{year} = car.year
-```
--->
 
 Now the function `age` is applicable to all classes and sub-classes of `car` _provided they have a year property_!
 

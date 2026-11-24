@@ -25,7 +25,6 @@ Fibonacci in Wap is
 to fibonacci number: if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
 fibonacci 10   // 55
 ```
-<!-- dropped: the bare head `fibonacci number = if number<2 : number else …` -->
 
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
 type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
@@ -52,7 +51,7 @@ plus 1.5 2     // 3.5
 - A name of several words is typed by its last word (`to call a phone number: number+1` takes a number), unless the
   words name a declared class (`class full name {…}`).
 - A lone type word is also `it`: `to foo of int: it + it; foo 3` is 6.
-  <!-- dropped: the bare head `foo of int = it + it` -->
+
 - An article (`a an the`) followed by a type word is an article: `to square a number: …` names the parameter
   `number`, not `a`. Standing alone it is a name: `to join a to b: a+b`.
 - Two definitions that differ only by unknown nouns are an error that asks for the classes: `to kill a person: 1;

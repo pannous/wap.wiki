@@ -74,7 +74,6 @@ A parameter that shadows a global does not count as a State read (`global y=1; f
 A violation is an error naming the chain: "effect violation at L:C: f is declared ! Pure but performs IO via f → log → puts".
 `! Effects` on a non-function (e.g. `answer := 42 ! Pure`) is a loud "misplaced effect constraint" error.
 
-<!-- dropped: the run-time `!` that runs a block (Eval via `!`); Eval stays for `interpret` -->
 <!-- internals:
 <! -- Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" -- >
 - Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `EffectSet` is a u16 bitset, `Pure` = empty set.

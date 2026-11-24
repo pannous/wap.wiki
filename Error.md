@@ -96,12 +96,6 @@ r = try 10/2 finally n = 7
 r + n   # 12
 ```
 
-<!-- dropped: `on error of f`, a handler from outside, as if the body were `try body else handler`:
-    divide(x) := 10/x
-    on error of divide { 0 }
-    divide(0) + divide(5)   # 2
-`on error of f: 0` and `on error of f do 0` the same. -->
-
 ## Errors are not signals
 
 `emit`, `on` and the other [[signal]] words are a separate mechanism: `emit alarm` runs the `on alarm` handlers and

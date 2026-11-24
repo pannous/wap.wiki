@@ -4,7 +4,6 @@ characters.
 text="hi you"
 for word in text.words { print word }
 ```
-<!-- dropped: the loop name choosing what a text walks, `for word in text` walking words -->
 
 A singular name (`each friend`) walks the list of its plural (`friends`), and `words of text` calls `words` (module text).
 ```wap

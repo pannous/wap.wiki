@@ -83,7 +83,6 @@ Whether a string is a template is checked at construction together with the leng
 Since unicode offers multiple quotation brackets some of them can be used for special templating behavior.
 
 To avoid accidental interpolation use single quotes '$100' or special quotes “no $interpolation”
-<!-- dropped: `$0`, `$1` … as names of a function's arguments; `it` and named parameters do that -->
 
 ## Reading a text step by step: Cursor
 

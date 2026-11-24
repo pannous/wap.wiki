@@ -7,24 +7,6 @@ Operators are usually [[pure]] meaning that they are side effects free and do no
 Purity can be declared or **inferred** (empty [[effects]] set = Pure; State, Eval, IO, … are not pure — see [[effects]], [[charged]] §3)
 
 `effects of square` works ([[effects]]).
-<!-- dropped: the predicates and `purely`
-```text
-square x = x*x
-square.pure? true
-
-purely square x = x*x  # ok declared purity confirmed inferred purity by compiler
-square.pure? true
-
-time := now!
-time.input? true # reads time from system
-time.random? true # time changes and is somewhat random
-time.output? false
-
-purely calculate fibonacci number n := fib_cache[n]=fib(n)  # error: function declared as pure uses externals
-purely calculate fibonacci number n := return fib_cache[n]  # error: function declared as pure has side effects 
-purely calculate fibonacci number n := fibonacci(n-1) + fibonacci(n-2) # ok, declared purity confirmed by compiler
-```
--->
 
 Pure functions have the benefit that they can be [[inline]]d implicitly or explicitly on demand.
 Pure functions allow for a better code analysis, optimization and correctness proving.

@@ -111,8 +111,6 @@ hint: prefer `x and y` over `x && y`
 - **Configurable**: Teams can choose their preferred canonical forms
 - **Gradual**: Users learn the canonical forms over time through gentle nudges
 
-<!-- dropped: `let x = 5` → `x := 5` as a canonical form, and single quotes as the canonical string quote -->
-
 <!-- the warp implementation:
 The canonical forms are configurable via the `Style` struct in `src/normalize.rs`.
 To change which form is preferred, modify the `Style::default()` implementation.

@@ -7,7 +7,6 @@ twice := it*2       // charged: a function of one argument, twice(3) is 6
 map [1 2 3] {it*it} // a block using it is a one-parameter closure: [1 4 9]
 twice = it*2        // a value, now: it is self or the last result
 ```
-<!-- dropped: `twice : it*2`, an uncharged block run by `twice!` -->
 `It` is the last result at the top level; in a method it is self already.
 
 `it` belongs to the innermost block: in a nested block it is that block's own parameter, as in Kotlin.

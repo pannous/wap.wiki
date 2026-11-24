@@ -31,7 +31,6 @@ Fibonacci in Wap is
 ```
 to fibonacci number: if number < 2 then 1 else fibonacci(number - 1) + fibonacci(number - 2)
 ```
-<!-- dropped: the bare head `fibonacci number = if number<2 : 1 else …` -->
 
 Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
 type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional

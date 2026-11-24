@@ -31,4 +31,3 @@ argument is code the function runs with a call, `body()`, when it wants to (`if 
 
 The literal type keyword forces uninterpreted reading of each character when parsing, near identical to the contents
 of a double-quoted string.
-<!-- dropped: `import literal package = …` beside `import string package = …` -->

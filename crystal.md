@@ -37,4 +37,3 @@ Interesting:
 * a non-captured block is always inlined
 
 <!-- https://github.com/pannous/cheats/edit/master/cheats.crystal -->
-<!-- dropped: the trailing `if` after a statement, `a = 2 if some_condition` (an edge case) -->

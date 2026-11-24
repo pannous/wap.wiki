@@ -158,26 +158,6 @@ Color#1 is red
 * peter in friends == friends[peter]
 * friends.peter == friends[peter]
 
-<!-- dropped: gap filling / gap feeding, parameters fed from same-named locals
-### Gap filling
-[[Gap filling]] :
-Use local variables as missing arguments to functions
-```text
-f(x):=x*x
-x=7;f() # 7
-```
-
-### Gap Feeding
-Gap Feeding of missing arguments with locals in [[function]] [[call]]s
-```text
-to integrate a function from a to b ...
-from = 1
-to = 2
-integrate sin  # feeds locals as arguments
-[[Bad]] idea?
-```
--->
-
 ### universal in-place assignment
 Each operator automatically works with assignment: `x ⊛= b` is always a shorthand for `x = x ⊛ b`.  
 If x was not [[mutable]] an error occurs at compile time.
@@ -204,15 +184,6 @@ delete files in ls /   # 🧐
 ```
 -->
 Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
-<!-- dropped: printf
-```text
-print numbers = print "one at a time please"
-print number  = printf("%d",d)
-
-print [1 2 3] = "one at a time please"
-print all [1 2 3] = "1" "2" "3"
-```
--->
 
 
 ### Context sensitive `is` '='

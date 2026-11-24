@@ -22,14 +22,4 @@ delete files in ls /   # 🧐
 
 In some cases the destructor `all` can differentiate between function signatures:
 
-<!-- dropped: printf, print dispatching on a list
-```text
-print numbers = print "one at a time please"
-print number  = printf("%d",d)
-
-print [1 2 3] == "one at a time please"
-print [1 2 3] == "1" "2" "3"
-```
--->
-
 `double all [1, 2]` maps (`[2, 4]`); `all xs are even` and `is any xs even` test every or some element.

@@ -10,17 +10,10 @@ class car{
  year: date?   // optional
 }
 ```
-<!-- dropped: `year?: date` (flow syntax), `?year: date` (conflicts with the ternary), `brand?` (an untyped optional field) -->
 
 Semantically optional types (should) always belong to variables or parameters: It makes sense that someone is maybe a person, but less so to say that someone is a "maybe-person".
 
 Fields can be made required in function declarations via `with` [[keyword]] or nested [[schemas]]:
-<!-- dropped: of … with definitions
-```text
-age of car with year = car.year
-age of car{year} = car.year
-```
--->
 
 <!-- sketches of schemes in function heads:
 The [[scheme]] of the type can be adhoc and deep within function declarations:   
@@ -86,6 +79,4 @@ half -1    // ø
 
 A body can answer ø through a bare `return`, a last value that is ø, an `if` without `else`, a loop, a branch of a
 choice that can, or a call of a function that can.
-
-<!-- dropped: ø reaching a place declared `list` becomes `[]` (`f(xs: list) := xs; f(ø)` gives []), while `list?` keeps the ø -->
 

@@ -68,7 +68,6 @@ Immutable lists are equivalent to **tuples** in other languages and are declared
 ```text
 const b=(1,2,3)
 ```
-<!-- dropped: `immutable a=(1,2,3)` and `tuple c(1,2,3)` beside const -->
 
 # self mutation
 
@@ -97,7 +96,6 @@ The following are identical:
 x.uppercase!
 uppercase! x
 ```
-<!-- dropped: `uppercase x!`, which reads as uppercase of x unwrapped -->
 
 Discarding a non-mutating “[[pure]]” function results in a warning or error.
 

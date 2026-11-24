@@ -9,8 +9,6 @@ whereas [[undefined]] is an ill defined null.
 
 All types can be expressed to be [[optional]], that is their values are allowed to be [[missing]] [[empty]] or in old terms: [[null]].
 
-<!-- dropped: the words `name required`, `maybe email`, `phone optional` in a class body -->
-
 The optionality is part of the variables (and parameters). It is written with its own [[sigil]], `?` after the type:
 
 ```
@@ -33,15 +31,6 @@ It is important that (except in unsafe code) null is a keyword, not an object.
 In English we say John is a missing person, not John is a missing.
 
 Instead of the [[swift]]y `if let x_found=maybe_x {}` syntax, Wap uses `if truthy {}` control flow analysis:
-
-<!-- dropped: the type in front, `String? x = …`; `possibly_email: String? = …` works.
-```text
-String? possibly_email=some_func()
-if possibly_email {
-   print(possibly_email.size) // surely not missing
-}
-```
--->
 
 Conversely to test if an [[optional]] value `may_be_missing` is empty, check with
 ```text

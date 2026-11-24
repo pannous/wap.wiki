@@ -42,5 +42,3 @@ capitalized(s: text) := s.upper
 print capitalized(person.name)
 ```
 
-<!-- dropped: `person:{name="Joe" …}` with a colon building pure data; required fields marked `name!`;
-`print capitalized name of person` with `name is a string` and `capitalized string = it.upper` -->

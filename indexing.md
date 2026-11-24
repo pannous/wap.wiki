@@ -24,7 +24,7 @@ ten.
 
 * `{a:1, b:2}["a"] == 1`
 * `{a:1, b:2}.a == 1`
-<!-- dropped: the bare-word key `{a:1 b:2}[a]`, `a in {a:1 b:2} == 1`, `a of {a:1 b:2} == 1` -->
+* `a of {a: 1, b: 2} == 1`, as `of` reads a field ([[possessive]])
 
 # Direct access
 

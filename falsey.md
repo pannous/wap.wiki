@@ -10,8 +10,6 @@ The following objects behave as falsy (and would thus result in z above):
 [[null]] non-existent, typed or untyped ≈ nil, ø
 an empty list, map, text or [[block]]: `[]`, `()`, `{}`, `""`
 
-<!-- dropped: `ø empty` as a bullet of its own; the words unknown, undefined, missing and error as
-falsy values; empty objects like cat{} -->
 <!-- Internally they are those with `explicit operator Node::bool()` == false -->
 
 A class overrides its truthiness by defining `empty(b: Bag): bool`.
@@ -28,4 +26,3 @@ Default: an instance without its own empty is not empty, so it counts as yes.
 One consequence to accept: 0 is empty and ø is empty are then yes, because the same word answers both questions.
 -->
 
-<!-- dropped: ø reaching a list place turns into [] -->

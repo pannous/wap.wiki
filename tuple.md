@@ -2,7 +2,6 @@ A tuple is a [[list]] with fixed length and fixed size.
 A named tuple is a map with fixed keys, length and size.
 
 Round lists join as lists do, `(1 2 3) + (4 5 6)` is `[1 2 3 4 5 6]`; `.+` adds item by item.
-<!-- dropped: element-wise + of tuples, `( 1 2 3 ) + ( 4 5 6 ) == (5 7 9)` -->
 
 Unlike in some other languages, tuples in Wap can be both mutable and immutable (constant final).
 

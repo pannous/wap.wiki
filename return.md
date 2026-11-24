@@ -14,7 +14,6 @@ Different [[list]] separators have different bindings: While 1,2,3 binds as one 
 
 
 A return type is written after the parameters, with `as`, `->` or `:`
-<!-- dropped: the C-style return type in front of the name, `real calculate(int a, real b)` -->
 <!-- planned: the phrase form (card phrase-typed-params) and `a as int` parameters (card param-as-type); the other forms work. -->
 ```text
 // preferred wasp style:

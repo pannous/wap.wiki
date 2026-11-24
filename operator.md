@@ -119,7 +119,7 @@ Keywords that resolve to operators depending on context:
 is in of to from sub super
 ```
 
-<!-- dropped: the '=' operator is context sensitive: usually it acts as assignment like :=, in conditions it acts as comparison like == -->
+`=` assigns like `:=`; inside a condition it compares like `==` ([[assignment]]).
 
 Operators are usually [[pure]] meaning that they are side effects free and do not use global information.
 

@@ -16,7 +16,6 @@ truthy, unless its class defines `empty`).
 [[Error]]s are falsy but should be tested differently. Everything else is truthy, including `{x:1}`, `[1]`, `{x:0}` and `[0]`.
 
 Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so `0 == false` is true.
-<!-- dropped: the identity operators `0 =!= false`, `0 === false`; `'' == false` and `[] == false` (an edge case) -->
 <!-- TODO -->
 
 A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to

@@ -8,7 +8,6 @@ for i in 1…5
     print i
 1 2 3 4 5
 ```
-<!-- dropped: a range running a `do` block for each item, `1…5 do print it` -->
 
 see [[iteration]] and [[for]] loops:
 

@@ -17,16 +17,6 @@ these two instances of symbol 'a' exist independently side-by-side.
 they can naturally be accessed by it.a (==4) and it.b.a (==5)
 
 sub scopes have access to parent variables:
-<!-- dropped: it.b.a of the block above
-```text
-{
- c:4
- b:{a:c}
-}
-it.b.a==4
-it.b.c==4
-```
--->
 <!-- ideally future IDEs offer support for different layout of those inherited properties in auto completion:
 integrate parent properties alphabetically or separate by degree of inheritance. -->
 
@@ -62,7 +52,6 @@ Here `colors.red` can be understood
 * as a reference path for the parent scopes
 * in an agnostic way
 
-<!-- dropped: `let person be…`, `the person`, `a person` as declarations and references -->
 ## Writing through, forcing and defaults
 
 A block given as an argument writes the caller's names: `n = 0; twice { n += 1 }; n` is 2. A lambda or a block kept in

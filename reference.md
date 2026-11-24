@@ -45,15 +45,6 @@ One needs to distinguish between changing the reference and changing the value o
 
 In Wap this might be achieved with special keywords `reference` or `value` or `inout`: -->
 
-<!-- dropped:
-```text
-peter=person#2
-peter=person#3 // changing reference
-value of peter=James // now person#3 is charged to James (following reference)
-person#3=John // now peter points to John too (reference following)
-```
--->
-
 As in swift, reference is the standard modus operandi, only when attributes are charged will a true copy occur :
 Swift doesn't copy until there's a mutation or the possibility of mutation. 
 

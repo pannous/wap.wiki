@@ -40,15 +40,6 @@ Lists with different enclosures and groupings can be nested to form
 higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
 `m=(1 2; 3 4)` <!-- not yet -->
 
-<!-- dropped, edge cases: custom Unicode enclosures, circumfix operator overloading
-() ﴾ ﴿ ﹙﹚（ ） ⁽ ⁾  ⸨ ⸩
-{} ﹛﹜｛｝    ﹝﹞〔〕〘〙  
-[] 〚〛〖〗【】『』「」｢｣ ⁅⁆
-«» 《》〈〉〈〉
-︷ ︵ ﹁ ﹃ ︹ ︻ ︽
-︸ ︶ ﹂ ﹄ ︺ ︼ ︾
--->
-
 also see ‖…‖ norm, floor and ceiling operators 
 
 A dot product is `dot(x, y)`.
@@ -69,7 +60,6 @@ x x = (1 2; 1 2) // outer concatenation
 x + x = (1 2 1 2)  // list concatenation
 x .+ x = (2 4)  // element wise addition
 ```
-<!-- dropped: the inner `x \+ x = (2 4)` and outer `x /+ x = (2 3; 3 4)` operators -->
 
 ### Appending
 `+` and `+=` append an item that is no list; a list is concatenated. `t = []` starts a list:
@@ -176,15 +166,6 @@ Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1
 
 # Typed lists
 Lists of objects are denoted by semantic plural 's'.
-<!-- dropped: a field named and typed by one plural word, refused with the fix-it `addresses: numbers`:
-```
-person{
-    numbers
-    addresses
-}
-```
-means class person has an array of type number and and array of type address as [[field]]
--->
 
 Equivalent syntax <!-- planned: `list of numbers`; dropped: `number[] x`, `x = number[]` -->:
 ```text
@@ -216,26 +197,6 @@ enum Type {
 
 
 # List initialization
-<!-- dropped: bare plural field names:
-As Wap is both a high level and low level programming language, it allows abstract arrays and construction of memory bound arrays:
-```wasp
-person{
-    numbers
-    addresses
-}
-```
-
- not yet: bare field names next to a fixed-length typed field 
-```text
-person{
-    numbers
-    addresses
-    id:int[8]
-}
-```
--->
-
-<!-- dropped: speakable fixed-length list init, `id of 8 numbers`, `id is 8 numbers`, `id as 8 numbers` -->
 
 `[]` is empty, not missing: `[] is empty` is yes, `[] == ø` is no.
 

@@ -18,15 +18,6 @@ The same call form works as the one statement of a control-flow block:
 if yes { sum [1 2] } // 3
 ```
 
-<!-- dropped: gap feeding of missing arguments with locals 
-```text
-to integrate a function from a to b ...
-from = 1
-to = 2
-integrate sin  # feeds locals as arguments
-```
--->
-
 <!-- internals:
 ### dynamic calls
 

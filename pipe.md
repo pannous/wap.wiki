@@ -29,7 +29,6 @@ If the result is a [[multi-value]] or list, naturally it will be passed as list 
 The argument to such composed function can appear on the left or right side:
 ` x|f|g := g(f(x))` 
 ` (f|g)(x) := g(f(x))` 
-<!-- dropped: `f|g x` and `x (f|g)`, a spaced call after a composition, and `&` as a second pipe: `(a&b)(c)`, `square & print 2` -->
 
 Unfortunately the Natural Language representations of such command chaining is a bit tricky and uses often ambiguous operator 'and' 'comma' and 'then￼':
 

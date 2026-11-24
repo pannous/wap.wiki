@@ -10,4 +10,3 @@ In [[string]]s byte length is different to [[char]] length if the string contain
 byte_size "aβc"    // 4
 size "aβc"         // 3
 ```
-<!-- dropped: `byte_size` of a list, its in-memory size -->
