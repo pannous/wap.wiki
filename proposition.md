@@ -98,4 +98,4 @@ For the same reason, the x of an `exists` stays inside proofs; a program that ne
 wap's logic proves what it can show. "A or not A" for every A, and choosing an x from an `exists`, come with `use
 classical`; every proof that uses them names them in its report ([[proof]] "What a proof rests on").
 
-See also: [[proof]] · [[law]] · [[type]] · [[universe]] · [[subtype]]
+See also: [[proof]] · [[law|laws]] · [[type]] · [[universe]] · [[subtype]]
