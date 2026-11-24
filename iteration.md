@@ -7,8 +7,6 @@ square [1 2 3] == [1 4 9]
 square [a:1 b:2 c:3] == [a:1 b:4 c:9]
 ```
 
-<!-- dropped: shell / path broadcasting: delete file = run `rm $file.name`; delete files in ls / -->
-
 The [[all]] keyword takes a [[block]] on the left or right making it a [[functor]] similar to [[map]]:
 `delete all files`
 `all files {delete it}`

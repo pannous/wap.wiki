@@ -57,45 +57,6 @@ plus 1.5 2     // 3.5
 - Two definitions that differ only by unknown nouns are an error that asks for the classes: `to kill a person: 1;
   to kill a dog: 2` says "kill is defined twice; declare class person and class dog to dispatch on them".
 
-<!-- dropped: untyped record fields matched by type name:
-A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
-
-```
-class contact {
- name 
- email?
- phone?
- address {
-  street
-  city
-  zip?
- }
-}
-```
-
-Again we have the concept of [[matching]] by type name: The field email is inferred to have type Email
-
-Usually if fields of the same type occur more than once there are natural distinguishing aspects:
-```text
-class full name{
-    first name
-    last name
-}
-```
-
-However in some situations one may chose to disconnect the variable name from its [[type]]:
-
-```
-class foo{
-    bar name
-    buz name
-    box name
-}
-```
-
-Todo: In case of future multi-word class names without hyphones: How to avoid undesired matching of class names from different contexts.
--->
-
 ## switch pattern matching
 
 To match a [[list]] of items against criteria, we could adopt the beautiful [[Rust]] syntax:

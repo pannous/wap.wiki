@@ -46,9 +46,6 @@ wins:
 5. the library word of the value's built-in type: `xs.first`, `x.round`
 6. otherwise the error that the word is undefined
 
-<!-- dropped: a program's definition shadowing a library word at its own number of arguments, `first(x) := x * 2;
-first([5,6,7], 2)`; a program overloads a library word only for a type it defines ([[function]]) -->
-
 
 ### return type polymorphism
 

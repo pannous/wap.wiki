@@ -203,8 +203,6 @@ Note that suffix operators correspond to (prefix) functions:
 x² = square x 
 ```
 
-<!-- dropped: suffix operators as -ed forms of every function, `x² = x squared`, `verb x == x verbed` -->
-
 <!-- See k programming language
 https://estradajke.github.io/k9-simples/k9/index.html
 https://news.ycombinator.com/item?id=28493283 -->

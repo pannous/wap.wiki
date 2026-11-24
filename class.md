@@ -8,8 +8,14 @@ class Contact {
  address: Address
 }
 ```
-<!-- dropped: untyped fields whose type is inferred from their name (`email?` as an Email), and the
-nested `address { street city zip? }` -->
+
+A field named like a type needs no type, as a parameter named like one ([[matching]]): `email?` alone is an
+`Email?`.
+
+```wap
+class Email { at: text }
+class Order { id: int, email }     // email: Email
+```
 
 An instance built by position reads by position too, its fields in the order the class declares them:
 

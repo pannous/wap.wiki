@@ -172,17 +172,6 @@ peter's friend == friend of peter == peter[friend]
 
 ### universal broadcasting
 All functions are automatically broadcasting on lists and pair values:
-<!-- dropped: run `…` shell commands
-```text
-square number=number*number
-square [1 2 3] == [1 4 9]
-
-square [a:1 b:2 c:3] == [a:1 b:4 c:9]
-
-delete file = run `rm $file.name`
-delete files in ls /   # 🧐
-```
--->
 Use [[all]]all keyword and polymorphism if fine-grained behavior is required:
 
 

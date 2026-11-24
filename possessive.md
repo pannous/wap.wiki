@@ -4,4 +4,3 @@
    * with index syntax person["name"]
    * with possessive syntax `name of person`
 
-<!-- dropped: the index form person[name:] and the English possessive `person's name` -->

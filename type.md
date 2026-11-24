@@ -192,14 +192,8 @@ Kotlin and Java type names (Int, Long, Double, Float, String, Boolean, Char) are
 char, with a hint naming the wap word; a program's own `class Int` shadows them. A declared alias wins over the
 one-letter reading: after `type T = int`, `f(x: T)` takes ints.
 
+`int[]` and `[int]` are other spellings of `list of int`, for any item type. A field marked `optional` is one
+marked `?`, and `required` marks a plain field: `phone optional` is `phone?`.
+
 See also: [[subtype]] · [[proposition]] · [[proof]] · [[quotient]] · [[universe]] · [[class]] · [[enum]] · [[alias]]
 
-<!-- dropped in the rewrite (dependent types, notes/coc-plan.md), for the user to confirm:
-- "Types" spellings `i is 7 as integer`, `i as integer is 7`; "typed arrays" `letters = chars`, `char[]`, `[char]`
-  (kept: `list of char`, `chars`); `26 * char` (now `3 * char` as a vector, any count)
-- "Custom types" (`type Human = {…}`, now a class), "optional values" with `required` / `optional` fields
-- "type declarations" (namespace, per-file class), "internal and user types", "Internal types", "Internal value kind",
-  "Typed lists / arrays", "Todo in and as operators for typing", "Representation" (`x = 1; x = "a"` making x an any:
-  now refused), "Algebraic datatypes" (now "Classes and enums"), "Records and equality" (now [[quotient]] and
-  [[equality]]), "Functions, methods, properties" (`to kill a person`, now [[function]])
--->

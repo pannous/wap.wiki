@@ -17,8 +17,7 @@ class Person {
 
 `age as int` types a field as `age: int` does.
 
-<!-- dropped: untyped fields whose type is inferred from their name (`person{ name address }`), the
-prefixed `Name secret_name` and suffixed `secret Name` field types, and unit typing `age in years` -->
+A field named like a type is of that type: `email` alone is an `Email`, `email?` an `Email?` ([[class]]).
 <!-- hidden: Todo: DoubleType types: what if both Secret and Name are types in `secret name`? Multiple inheritance?
 postpone this problem. DoubleType coloned type `secret::name` (as in which other languages?) -->
 
