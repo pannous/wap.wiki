@@ -68,4 +68,4 @@ to_ini({db: {host: "localhost"}})
 host = localhost
 ```
 
-Source: [lib/yaml.wap](https://github.com/pannous/wap/blob/main/lib/yaml.wap), [lib/toml.wap](https://github.com/pannous/wap/blob/main/lib/toml.wap), [lib/ini.warp](https://github.com/pannous/wap/blob/main/lib/ini.warp). Back to the [[library reference|library-reference]].
+Source: [lib/yaml.wap](https://github.com/pannous/wap/blob/main/lib/yaml.wap), [lib/toml.wap](https://github.com/pannous/wap/blob/main/lib/toml.wap), [lib/ini.wap](https://github.com/pannous/wap/blob/main/lib/ini.wap). Back to the [[library reference|library-reference]].
