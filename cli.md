@@ -34,14 +34,14 @@ keeps in the module, and loads the library where it runs.
 
 `wap format app.wap` writes the one canonical layout of wap code in place; give it files or folders.
 `wap lint` is the same command.
-`wap fix app.wap` is like format, and applies the structural suggestions to the file.
+`wap fix app.wap` is like format, and applies the structural suggestions to the file; `wap beautify` is the same command.
 `wap optimize app.wap` strips unused functions, constants and uses.
 
 ```sh
 wap format samples            # rewrite every .wap file below samples/
 wap format check app.wap     # only list what would change: app.wap:3: layout: <rule>, exit 1 if anything would
 wap format hash-comments a.wap   # also turn // comments into # comments
-wap beautify app.wap         # the layout plus the best-practice rewrites (// comments become #)
+wap fix app.wap              # the layout plus the best-practice rewrites (// comments become #)
 wap format help               # the usage
 ```
 
@@ -51,7 +51,7 @@ program means: whitespace can be meaning in wap (`f it-1`, `1 -1`), so every cha
 and after, and one that would change the program is left out. A file that does not parse is reported and kept.
 
 Soft hints come with every run but never fail it: abbreviations (`cnt` → count) and `//` comments (`#` reads better; `//` is a
-comment, floor division is `/!` or `÷`); a hint that `wap beautify` resolves names that command with the file. Only wap files are changed: `.wap` and `.wasp` files and scripts whose
+comment, floor division is `/!` or `÷`); a hint that `wap fix` resolves names that command with the file. Only wap files are changed: `.wap` and `.wasp` files and scripts whose
 first line is a `#!` line running wap. Folders named `golf/` are skipped (code golf counts bytes).
 
 The options are words, not `--flags`: see the [[style guide|style-guide]].
