@@ -34,6 +34,8 @@ keeps in the module, and loads the library where it runs.
 
 `wap format app.wap` writes the one canonical layout of wap code in place; give it files or folders.
 `wap lint` is the same command.
+`wap fix app.wap` is like format, and applies the structural suggestions to the file.
+`wap optimize app.wap` strips unused functions, constants and uses.
 
 ```sh
 wap format samples            # rewrite every .wap file below samples/
