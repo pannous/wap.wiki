@@ -208,7 +208,7 @@ see ratios <!-- src/wasm_emitter/exact.rs -->. `x /= y` keeps an integer `x` an 
 Wap: exact numbers (ints and ratios) raise `divide by zero`, an error `try` catches: `1/0`, `-1/0` and `0/0` are
 `Error("divide by zero")`, `try 1/0 else 0 → 0` <!-- decision footgun-divzero, P66 -->. A computed IEEE float keeps IEEE:
 `x = 1.0 as float; x/0 → inf`, `x = 0.0 as float; x/0 → NaN`, and NaN never equals itself (`y == y → no`).
-`sqrt(-1) → ⅈ`, the exact imaginary unit, not NaN.
+`sqrt -1 → ⅈ`, the exact imaginary unit, not NaN.
 
 ### Octal literals
 **C, Java, sloppy JS**: `010` → *8*  
@@ -441,8 +441,8 @@ source span, and `#-1` (last element, only if spelled so) is not implemented, so
 ### Parsing numbers from text
 **C `atoi`, PHP**: `atoi("12a")` → *12*, `(int)"abc"` → *0*  
 <!-- Wap before: `int("12a") → 0`, `float("1.5x") → 0.0`, `int("123456789012345678901234567890")` → a truncated double. -->
-Wap: `int("12a")`, `float("1.5x")`, `int("") → Error('invalid number')`; only a text that is one whole number literal
-converts (`int(" -12 ") → -12`, `int("2.7") → 2`, big literals stay exact). <!-- Not yet: the error aborts the program
+Wap: `int "12a"`, `float "1.5x"`, `int "" → Error('invalid number')`; only a text that is one whole number literal
+converts (`int " -12 " → -12`, `int "2.7" → 2`, big literals stay exact). <!-- Not yet: the error aborts the program
 instead of being a recoverable `Result` ([DESIGN.md → Effects](DESIGN.md#effects)), and runtime (non-literal) text is not converted at all. -->
 (`test_invalid_number_text_is_an_error`)
 
@@ -550,7 +550,7 @@ Python 3 and Wap before, wrong for `👍🏽` and flags; (b) `size` counts bytes
 [wiki/string.md](https://github.com/pannous/wasp/wiki/string) specifies "size defaults to byte length, length defaults to
 codepoint (todo: graphemes)", wiki/char.md asks for `count graphemes` and wiki/ABI.md calls "UTF-8 + iterator of grapheme
 clusters" ideal; Footguns' intent "`#` by grapheme" keeps `x#(#x)` the last visible character. --> Memory is `byte_size`
-(lists: 8 bytes per element, `byte_size(pixels) → 24`, `size(pixels) → 3`). <!-- Not yet: `[]` is still `#` shifted by one, not the byte access
+(lists: 8 bytes per element, `byte_size pixels → 24`, `size pixels → 3`). <!-- Not yet: `[]` is still `#` shifted by one, not the byte access
 wiki/indexing.md describes; typed iteration (`for byte in text`) and the wiki's `count bytes of x` phrasing; Hangul jamo,
 Indic conjuncts and Prepend marks beyond the table. -->
 
@@ -670,8 +670,8 @@ DST gap is an error for literals, never a silent shift; `1 day` on a zoned time 
 (alternatives: Temporal's default `constrain` for `+` (hides the footgun behind a quiet clamp), JS/`java.util.Date` rollover
 (the footgun itself), a single timestamp type plus zone field (Python naive/aware datetime: mixing them fails only at runtime),
 constructor-only dates with no literal (safe but verbose; the RFC 3339 form is already unambiguous data, as in TOML).)
-Wap: implemented as decided. `2024-02-29.month → 2`, `date(2024,0,1) → Error('month out of range: 0 …')`,
-`date(2024,2,30) → Error('day out of range: 2024-02-30')`, `2024-01-31 + 1 month → Error('2024-02-31 does not exist: use
+Wap: implemented as decided. `2024-02-29.month → 2`, `date 2024 0 1 → Error('month out of range: 0 …')`,
+`date 2024 2 30 → Error('day out of range: 2024-02-30')`, `2024-01-31 + 1 month → Error('2024-02-31 does not exist: use
 add(…, overflow: clamp) …')`, `add(2024-01-31, 1 month, overflow: clamp) == 2024-02-29` → true (Int 1, as all eval booleans), `2024-03-01 - 2024-02-01 → 29`,
 `now.hour` → the hour where the program runs, `(2024-03-31T01:30Z in "Europe/Berlin").hour → 3`,
 `2024-03-31T02:30[Europe/Berlin] → Error('… does not exist in Europe/Berlin …')`, `date < local time` and
@@ -700,7 +700,7 @@ operations to be explicit; inferred mutability is the same fact the ownership an
 ### Rounding mode
 **Python 3, .NET** `round(2.5)` → *2* surprises users of **JS/Excel** (`3`) and vice versa.  
 Wap: `round` of an exact half may go either way: `round(2.5)` is `2` or `3`, and nothing should rely on which.
-When the half matters, say so: banker's rounding is `round_even`: `round_even(2.5) → 2`, `round_even(3.5) → 4`.  
+When the half matters, say so: banker's rounding is `round_even`: `round_even 2.5 → 2`, `round_even 3.5 → 4`.  
 Glyphs: `⌊x⌋` floor, `⌈x⌉` ceil, `⌊x⌉` round; `x as int` truncates toward zero.  
 <!-- Not yet: rounding goes through f64 (exact rationals could round exactly). -->
 (`test_rounding_mode_is_named`)
@@ -719,7 +719,7 @@ A `%` with a negative literal or negated operand is linted: "`-7 % 3` is 2: % is
 ### Booleans count as 1/0
 **Python, C, JS**: `True + True` → *2*  
 Wap: `true + true → 2`, `false * 3 → 0`, `(1<2) + 1 → 2`: in arithmetic a bool counts as 1 or 0, a literal like a
-variable <!-- P195 -->. `bool` is a shallow type of its own: `type(yes) → bool`, and a bool prints as `yes`/`no`
+variable <!-- P195 -->. `bool` is a shallow type of its own: `type yes → bool`, and a bool prints as `yes`/`no`
 (`3 > 2 → yes`); `true`/`false` stay accepted as input. `==` stays loose, `===` compares the type too <!-- P196 -->:
 `0 == false → yes`, `0 === false → no`.  
 <!-- Decision (user, card bool-type): "Yes is 1, no is 0", with bool as its own type; the earlier analyzer error "arithmetic
