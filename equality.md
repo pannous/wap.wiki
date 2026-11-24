@@ -10,12 +10,14 @@ children and is value focussed: `{x: {y: 3.0}} == {x: {y: 3}}` is yes, since an 
 `type(0) == number` is false. A value never equals a type: `3 == int` is false, with a hint toward `is`. Nor
 is a type a text: `type(x) == "int"` is false, with a hint toward the type word `type(x) == int`.
 
-Function values are equal when their written definitions (parameter names aside) and captured values are:
+`f == g` between two functions says they give equal results for every argument. The compiler decides it: with a
+proof it is yes, with a counterexample no, and where it finds neither the comparison is refused. So are function
+values known only when the program runs.
 
 ```wap
 make(n) := (x => x + n)
-make(1) == make(1)   // yes
-make(1) == make(2)   // no
+make(1) == make(1)   // yes: both compute the same function
+make(1) == make(2)   // no: any argument is a counterexample
 ```
 
 ## The four comparisons
@@ -27,10 +29,14 @@ From loosest to strictest; each one that holds makes every looser one hold too.
 | `a ~ b` | (roughly)similar | the class: `similar(other)` |
 | `a ≈ b` | circa/approximately | the class: `approximately(other)`; numbers within rounding |
 | `a == b` | equal/same | the class: its own `==`; without one, equal field by field, lists item by item |
-| `a === b` | identical | the compiler; no class can change it |
+| `a === b` | strict | the compiler: field by field, no conversion, no class's own `==` |
 
 `==` is the soft comparison: it compares values, not types, so `3 == 3.0` and `0 == no` are yes, and a class decides
 what equal means for it. A class that defines only one of `similar` and `approximately` uses it for both `~` and `≈`.
+
+`===` is the strict test the compiler derives for a type, field by field: nothing is converted before it, so
+`3 === 3.0` and `0 === no` are no, and a class's own `==` takes no part in it. It compares values, never the identity of
+two objects: `a = [1]; b = [1]; a === b` is yes. It is refused on a quotient and on functions.
 
 # is
 is combines Different aspects of equality into one question:
@@ -51,7 +57,7 @@ Point(1, 2) == Point(1, 2)     // yes: field by field
 0 == no                        // yes
 0 === no                       // no
 ```
-<!-- TODO (wap-architect-review, 2026-11-18) what `===` asks is stated two ways:
+<!-- DONE (user 2026-11-24: never the identity, a === b is yes) (wap-architect-review, 2026-11-18) what `===` asks is stated two ways:
      notes/decisions.md:136 (P207): same value and same kind of thing, `1 === 1.0` yes (both numbers), `≡` spells it,
      "identity, if ever needed, gets its own word". The user, 2026-11-18: `===` is the identity.
      They differ here: a = [1]; b = [1]; a === b   (same kind and value: yes; identity: no). -->
