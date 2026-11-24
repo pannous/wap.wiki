@@ -86,4 +86,14 @@ type index(xs: list<T>) = nat where 1 <= it and it <= #xs
 `[1, 2, 3]` is a `vector(int, 3)`, and `xs#i` with an `i` of type `index(xs)` needs no check when the program runs.
 See [[type]] "Types that depend on values".
 
+A type may hold a subtype of itself, a sized list of its own values:
+
+```wap
+class Quad { parts: vector(Quad, 4) }
+enum Tree { leaf, node(children: vector(Tree, 2)) }
+```
+
+The condition holds of every value inside it too: `node([leaf, leaf])` is a `Tree`, and `node([leaf])` is refused
+where a `Tree` is wanted, since `#it == 2` does not hold of its children.
+
 See also: [[type]] · [[alias]] · [[char]] · [[proposition]] · [[proof]]
