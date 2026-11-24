@@ -325,8 +325,8 @@ the comparison as last argument. -->
 
 ### Hidden side effects / "pure" functions that are not
 **Every mainstream language**: a helper deep in the call tree prints, logs or phones home and nothing says so.  
-Wap: `log(x) := puts x⏎square(x) := log(x) ! Pure⏎square(3)` →
-`Error('effect violation at 2:1: square is declared ! Pure but performs IO via square → log → puts')`.
+Wap: `log(x) := puts x⏎square(x) := log(x)⏎effects of square` → `IO`, found along the call chain without a word
+written, and a proof about `square` is refused: `square is not pure: IO via square → log → puts`.
 Effects are inferred along the call chain and a module without IO calls has no WASI import at all, so it *cannot* do IO
 <!-- [DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities) -->. (`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
 
@@ -640,8 +640,8 @@ change the query's shape.
 (`c#3`), nothing parses it as shell. Misuse is a diagnostic with position and fix-it: `sql("…'" + name + "'")` →
 `sql takes a literal template`, a hole inside SQL quotes (`'$name'`) → `a parameter is a value`, `sh "ls | grep x"` →
 `no shell`, `sh "cp --out=$f" → a sh hole must be a whole argument`, `execute q` of plain text → `execute takes a sql template`.
-Running is a capability: `execute` (sql) and `exec` (process) are IO externals, so `effects of` shows them and `! Pure`
-rejects them along the call chain, and `eval` grants neither: `execute sql "SELECT 1"` →
+Running is a capability: `execute` (sql) and `exec` (process) are IO externals, so `effects of` shows them and a proof
+refuses them along the call chain, and `eval` grants neither: `execute sql "SELECT 1"` →
 `capability denied: execute needs the sql capability, which eval does not grant` ([DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities)).
 Decision: tag-prefixed templates `sql "…"` / `sh "…"` with holes as parameters, `?` placeholders, shell commands as argv
 without a shell, runners gated by the `sql` / `process` capability (alternatives: an escaping function like `quote(name)`
@@ -838,8 +838,8 @@ Runtime: exact step counts on request: `use fuel` in the program or `wap fuel <s
 (default 10^11 steps, `out of fuel after N steps`), which makes calls about four times slower.
 Compile time: the effect system has Koka's `Div`. Recursion that moves one parameter by a positive literal toward a guarded
 literal bound (`fib(n) := n<2 ? n : fib(n-1)+fib(n-2)`) is total; `while`, unguarded or unbounded recursion
-(`f(n) := n==0 ? 1 : n*f(n-1)` diverges for n<0) and mutual recursion are Div. `f ! Pure` rejects a function that may
-diverge, `effects of f` reports `Div`. Conservative: when unsure, Div.
+(`f(n) := n==0 ? 1 : n*f(n-1)` diverges for n<0) and mutual recursion are Div. Such a function still runs; a proof refuses
+it, and `effects of f` reports `Div`. Conservative: when unsure, Div.
 Deep recursion: the wap command gives a program a 512 MB stack, so `f(n) := if n == 0 then 0 else 1 + f(n - 1)` runs
 `f(1000000)` (a million frames) without overflowing.
 <!-- Tests: test_infinite_loop_runs_out_of_fuel, test_fuel_budget_can_be_raised, test_shrinking_recursion_is_total,

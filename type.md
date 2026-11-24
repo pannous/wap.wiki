@@ -184,7 +184,7 @@ works:
 5. it refuses, naming the condition and how to fix it: state it as a parameter's condition, or test it with `if`.
 
 `wap check` lists the obligations left to the run, so a program's assurance rises without touching its source.
-`! Pure` on a function, and `wap check --strict` for a whole program, refuse every obligation that is not proved.
+A proof, and `wap check --strict` for a whole program, refuse every obligation that is not proved.
 
 # Foreign type names and generic letters
 
