@@ -483,6 +483,8 @@ the subtraction is written `1 - 1`. Only after a number literal: `x -1` subtract
 ### Compound assignment to an element
 <!-- Wap before: `a=(1 2);a#1 += 1;a#1` → compiler panic `Expected symbol in compound assignment`. -->
 Wap: `2`; `x#i op= v` is `x#i = x#i op v` with the same value semantics as `x#i = v`. (`test_compound_index_assignment`)
+`a op= b` reads `a` before `b`: when `f` appends to `x.lines` itself, `x.lines += [f(x)]` keeps only `f`'s result, not
+its append. Call `f` first into a name: `line = f(x); x.lines += [line]`.
 
 ### `const` ignored
 <!-- Wap before: `const x=5;x=6;x → 6`. -->
