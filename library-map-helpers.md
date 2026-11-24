@@ -33,4 +33,11 @@ filter_entries({a: 1, b: 2, c: 3}, (k, v) => v > 1)
 ```
 → `{b: 2, c: 3}`
 
+`copy(m)` is a new map of the same entries, which grows apart from the first.
+
+```wap
+copied = copy({a: 1}); copied["b"] = 2
+```
+→ `copied` is `{a: 1, b: 2}`, the first still `{a: 1}`
+
 Source: [lib/map.wap](https://github.com/pannous/wap/blob/main/lib/map.wap). Back to the [[library reference|library-reference]].
