@@ -3,6 +3,9 @@
 `wap app.wap` runs a program; `wap "2+2"` runs a line of code (4); `wap help` lists every command.
 `wap '2+3'` runs code too, even when it starts with a command's name as a variable: `wap 'lower = "abc"; lower'`
 gives "abc", not the `lower` command.
+`wap -` (or `wap <compiler> - out.wasm`) reads the program from standard input: `echo 'print 1' | wap -`. Code given in
+place of a file, on the command line, from standard input or in the console, runs in the current folder, and its
+errors name only the line: `line 1:5: this text is never closed`.
 
 ```sh
 wap app.wap              # run it
