@@ -80,7 +80,7 @@ sort [dot(2) dot(1)]
 A class may claim a trait; the claim is checked:
 
 ```wasp
-class dot{x:int} is Comparable    // error until compare(a:dot, b:dot) is defined
+class dot: Comparable {x:int}    // error until compare(a:dot, b:dot) is defined
 ```
 
 ## Declaring a trait
