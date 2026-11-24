@@ -84,6 +84,19 @@ Leaving out `Dime` is the compile error "match on Coin misses Dime".
 
 When one case carries values, the enum is a tagged union, see [[variant]]: `enum Shape { Circle(r), Dot }`.
 
+## Arguments and result types
+
+What is written after an enum's name is the same in every case; what differs from case to case stands in the result
+type, after a colon, and each case says its own:
+
+```wap
+enum list<T> { empty, item(first: T, rest: list<T>) }                    // T is the same in every case
+enum Even: nat -> Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }  // the number differs by case
+enum Equal(a: T): T -> Prop { refl: Equal(a, a) }                        // a is the same, the second place differs
+```
+
+`Even` and `Equal` are [[proposition]]s.
+
 ## The recursor
 
 Every enum has a recursor, `nat.recursor` for `nat`: the one function that every `match` and every recursion over the
