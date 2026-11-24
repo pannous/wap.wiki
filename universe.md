@@ -59,6 +59,14 @@ pair_type(int, text)                // Pair<int, text>
 pair_type(int, Type)                // Pair<int, Type>, a Type(1)
 ```
 
+A level can also be written, in square brackets glued to the name, with the found arguments after it:
+
+```wap
+identity[1](Type, int)              // int: identity at level 1, with T = Type
+```
+
+A definition's level names are the ones its own signature uses, in the order they first appear.
+
 `list`, `map`, `Pair` and every class or enum with type arguments are defined once for every level in the same way.
 
 See also: [[type]] · [[proposition]] · [[proof]]
