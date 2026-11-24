@@ -15,7 +15,8 @@ The difference to `square=it*it` is that variables get evaluated instantly and o
 The function `square:=it*it` is a dangling [[closure]]
 
 An argument reaches right while it still fits the parameter: `sqrt 4 + 5` is `sqrt(9)`. `neg 1 > 3` is `neg(1 > 3)`
-and `count xs > 3` is `count(xs > 3)`, the parameter's type never regroups a phrase; the count compared is
+and `count xs > 3` is `count(xs > 3)`, the parameter's type never regroups a phrase, except a `word`
+parameter's, which ends at the next blank ([[dsl]]); the count compared is
 `count(xs) > 3`.
 
 ## Untyped and `any` parameters

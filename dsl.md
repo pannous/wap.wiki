@@ -1,10 +1,11 @@
 # Phrases and DSLs
 
-A library word can take its argument four ways, from a line of raw text to a whole foreign program:
+A library word can take its argument five ways, from a line of raw text to a whole foreign program:
 
 | parameter | takes                                      | example                         |
 |-----------|--------------------------------------------|---------------------------------|
 | `phrase`  | the rest of the line, raw text             | `date 2024-06-01T12:00Z`        |
+| `word`    | the next word, up to a blank, raw text     | `version 1.10.0`                |
 | `block`   | wap code, read and checked, run later      | `on Key.escape { … }`           |
 | `data`    | wap-shaped structure, never evaluated      | `query {select: [name age]}`    |
 | `raw`     | a braced block in another language, verbatim | `shader { … WGSL … }`         |
@@ -32,6 +33,9 @@ A phrase reaches as far as any spaced call's argument, only raw: the whole rest 
 ```wap
 date(2024-03-10) - date(2024-03-01)   # 9 days
 ```
+
+A parameter typed `word` takes only the word after it, up to the next blank, and its call ends there:
+`version 1.9 < version 1.10.0` compares two versions.
 
 Without the word in front the text is ordinary wap.
 
