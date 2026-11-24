@@ -46,7 +46,7 @@ is! 'denominator(-1/3)' 3
 # Number methods
 
 `x.word` is `word(x)`, with or without parentheses: `x.round`, `x.floor()`, `x.ceil`, `x.abs`, `x.sqrt`, `x.cbrt`
-work like `round(x)` and `sqrt x`. A field of that name wins: `{"round":7}.round` is 7.
+work like `round(x)` and `sqrt x`. A field of that name wins: `{round: 7}.round` is 7.
 
 # Upcasting
 
