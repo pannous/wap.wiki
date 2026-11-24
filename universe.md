@@ -59,10 +59,17 @@ pair_type(int, text)                // Pair<int, text>
 pair_type(int, Type)                // Pair<int, Type>, a Type(1)
 ```
 
+A letter like `T` stands for a type of any level, Prop included; written out, identity is
+
+```wap
+identity(T: Sort(u), a: T): T := a
+```
+
 A level can also be written, in square brackets glued to the name, with the found arguments after it:
 
 ```wap
-identity[1](Type, int)              // int: identity at level 1, with T = Type
+identity[1](int, 3)                 // 3: int is a Sort(1)
+identity[2](Type, int)              // int: Type is a Sort(2)
 ```
 
 A definition's level names are the ones its own signature uses, in the order they first appear.
