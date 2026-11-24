@@ -3,7 +3,7 @@ are written, passed and computed like any other value, and two types are the sam
 same: `vector(int, 2 + 1)` and `vector(int, 3)` are one type.
 
 Types are never required. A script without a single type works, and precision is added a step at a time where it
-helps: plain types, then [[subtype]]s by a condition, types that depend on values, and [[law]]s with [[proof]]s.
+helps: plain types, then [[subtype]]s by a condition, types that depend on values, and [[laws]] with [[proof]]s.
 
 # Writing a type
 
@@ -175,7 +175,7 @@ works:
 
 1. it computes it: `"a"` is a char because `#"a" == 1` is yes; a condition that is no is refused at once;
 2. it finds it among the facts it knows there: the parameter's own condition, the condition of the `if` or `match`
-   arm around it, a proved [[law]];
+   arm around it, a proved [[law|laws]];
 3. it proves it;
 4. it checks it when the program runs, if the condition can be decided: a failed check raises an error that names the
    condition, and the function has the effect Fail;

@@ -84,6 +84,22 @@ Leaving out `Dime` is the compile error "match on Coin misses Dime".
 
 When one case carries values, the enum is a tagged union, see [[variant]]: `enum Shape { Circle(r), Dot }`.
 
+## The recursor
+
+Every enum has a recursor, `nat.recursor` for `nat`: the one function that every `match` and every recursion over the
+enum is made of. It takes what to give for each case, and the value. For a case that holds a value of the enum
+itself, it also hands over the result for that value:
+
+```wap
+enum nat { zero, successor(n: nat) }          // the prelude's natural numbers
+
+double(n: nat): nat := nat.recursor(0, (k, double_k) => double_k + 2, n)
+double(3)                                     // 6
+```
+
+This is the same function as `match n { zero => 0; successor(k) => double(k) + 2 }`. A program rarely calls a recursor
+itself, but it can; a [[proof]] by induction is a call of one.
+
 <!-- hidden, an interop note that contradicts numbered cases above:
 On hold: written values, C's `enum Coin { Penny = 1, Dime = 10 }`. WebAssembly's WIT enums carry no values,
 so a case is known by its name and its place only; an FFI that needs C's numbers works around it.
