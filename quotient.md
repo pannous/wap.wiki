@@ -1,5 +1,6 @@
 A quotient makes values equal that a relation joins. 1/2 and 2/4 are two different pairs of numbers, but the same
-rational number; a quotient type says so once, and from then on `==` treats them as one value.
+rational number; a quotient type says so once, and from then on `==` treats them as one value. A type is a quotient
+only where `quotient(…)` is written.
 
 ```wap
 class fraction { top: int; bottom: int where it != 0 }
@@ -41,20 +42,6 @@ When the program runs, a rational is stored as a fraction and `lift` is a plain 
 - `set<T>` is the quotient of lists by holding the same items: `set([1, 2, 2]) == set([2, 1])` is yes.
 - `i64` is the quotient of the whole numbers by their difference being a multiple of 2^64: the 64-bit integers that
   wrap around.
-
-# A type with its own equality
-
-A [[class]] that defines its own `equals` is a quotient by it: `==` on it means `equals`, and every function of the
-type must give one answer for values `equals` joins. For that, `equals` must be proved to behave like equality: every
-value equals itself, `a` equals `b` exactly when `b` equals `a`, and two values equal to a third are equal to each
-other.
-
-```wap
-class word { letters: text }
-equals(a: word, b: word) := a.letters.lower == b.letters.lower
-word("Hi") == word("hi")       // yes
-first_letter(w: word): text := w.letters#1     // refused: "H" for Hi and "h" for hi
-```
 
 # Equal functions
 

@@ -43,6 +43,10 @@ law four: 2 + 2 == 4 := refl
 law five: 2 + 2 == 5 := refl     // refused: 2 + 2 computes to 4, not 5
 ```
 
+`==` is a type's own test. For enums, classes, lists, texts and whole numbers it is the test wap derives from their
+parts, and that test is equality: equal values by it can stand for each other everywhere, and laws rewrite with it.
+Floats are the exception: `y == y` is no when y is NaN.
+
 Equal values can stand for each other everywhere: in a value, in a type, in a proof. Two functions are equal when they
 give equal results for every argument; two propositions are equal when each implies the other.
 
@@ -67,16 +71,19 @@ if exists n: nat where n * n == 2 { … }     // refused: wap cannot decide whet
 An [[enum]] can define a proposition with an argument, by saying how it can be proved:
 
 ```wap
-enum Even(n: nat): Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }
+enum Even: nat -> Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }
 ```
+
+`nat -> Prop` after the name says that Even takes a number and gives a proposition; each case says which one it
+proves. `n` in `step` is a letter the compiler finds.
 
 `Even(0)` is proved by `Even.zero`, `Even(4)` by `Even.step(Even.step(Even.zero))`, and `Even(3)` has no proof.
 
 Two such enums may name each other; here Even is defined together with Odd:
 
 ```wap
-enum Even(n: nat): Prop { zero: Even(0), next(o: Odd(n)): Even(n + 1) }
-enum Odd(n: nat): Prop { next(e: Even(n)): Odd(n + 1) }
+enum Even: nat -> Prop { zero: Even(0), next(o: Odd(n)): Even(n + 1) }
+enum Odd: nat -> Prop { next(e: Even(n)): Odd(n + 1) }
 ```
 
 # What a proof keeps to itself
