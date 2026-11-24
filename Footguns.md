@@ -282,8 +282,9 @@ as in C; `&` bitwise and tighter than `==`, answer `false` as in Python, breaks 
 ### Chained comparison
 **C, JS**: `3 > 2 > 1` → *false* (`true > 1`)  
 Wap: `3>2>1 → true`, `1<3<2 → false`: mathematical chaining as in Python, `a<b<c` means `a<b and b<c` (also with `<=` `>=`); `==` and `!=`
-never chain with them <!-- user, 2026-10-03 -->: `1<2==2` is `(1<2)==2 → false`, `1<2 == 2<3` compares the two results and
-`1==1==1` is refused as ambiguous. Explicit grouping does not chain: `(3>2)>1 → false`.
+chain among themselves the same way, `1+1 == 2 == 2 → yes`, but never with `<` <!-- user, 2026-10-03 -->: `1<2==2` is
+`(1<2)==2 → false` and `1<2 == 2<3` compares the two results. A chain of truth values reads two ways and is refused:
+`p == q == r`, fix: `(p == q) == r` or `p == q and q == r`. Explicit grouping does not chain: `(3>2)>1 → false`.
 (`test_chained_comparison`, `test_equality_never_chains`)
 
 ### Assignment in a condition
@@ -803,7 +804,7 @@ Wap: never guess in the emitter; an ambiguity is resolved once (by the programme
 keyed by content hash <!-- [DESIGN.md → Content-addressed resolutions](DESIGN.md#content-addressed-resolutions) -->. So: Really? The guess is impossible, the footgun is not.
 Wap: every syntactic ambiguity found so far is a diagnostic listing all readings as fix-its, never a silent choice:
 `3 & 4 == 4 → `ambiguous: `&` mixed with a comparison … fix: 3 & (4 == 4) or (3 & 4) == 4``;
-`1==1==1 → `ambiguous: equality does not chain … fix: 1==1 and 1 == 1 or (1==1) == 1``;
+`p == q == r` (truth values) → `a chain of truth values reads two ways … fix: (p == q) == r or p == q and q == r`;
 `2 * 1.5 as int` → warning ``converts the whole `2*1.5` … fix: (2*1.5) as int or 2 * 1.5:int``;
 `x=1;if x=2 {3} else {4} → 4` (`=` compares in conditions); braceless calls take the whole argument consistently: `1 + f 3-1 → 1 + f(3-1)`.
 <!-- Left open: persisting a resolution (content-addressed, DESIGN.md) is designed, not implemented. -->

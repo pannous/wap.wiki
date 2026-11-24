@@ -51,9 +51,9 @@ theorem swap(a: int, b: int): a + b + 0 == b + a := by add_zero, add_commutes
 
 ```wap
 theorem swap_steps(a: int, b: int): a + b + 0 == b + a := chain
-	a + b + 0
-	== a + b       by add_zero
-	== b + a       by add_commutes
+	a + b + 0 ==
+		a + b       by add_zero ==
+		b + a       by add_commutes
 ```
 
 **Left open.** `assume` leaves a gap to fill later. The theorem counts as proved for the ones after it, and every
