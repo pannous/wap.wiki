@@ -18,7 +18,7 @@ Each result was printed by running `use <module>`, the lines before the last, th
 
 ```wap
 use yaml
-parse_yaml("name: wap\nversion: 1.5\ntags: [lang, wasm]\n")
+parse_yaml "name: wap\nversion: 1.5\ntags: [lang, wasm]\n"
 ```
 → `{name: "wap", version: 1.5, tags: ["lang", "wasm"]}`
 
@@ -36,7 +36,7 @@ tags:
 
 ```wap
 use toml
-parse_toml("title = \"demo\"\n[server]\nport = 8080\nhosts = [\"a\", \"b\"]\n")
+parse_toml "title = \"demo\"\n[server]\nport = 8080\nhosts = [\"a\", \"b\"]\n"
 ```
 → `{title: "demo", server: {port: 8080, hosts: ["a", "b"]}}`
 
@@ -54,7 +54,7 @@ port = 8080
 
 ```wap
 use ini
-parse_ini("debug = true\n[db]\nhost = localhost\nport = 5432\n")
+parse_ini "debug = true\n[db]\nhost = localhost\nport = 5432\n"
 ```
 → `{debug: "true", db: {host: "localhost", port: "5432"}}`
 

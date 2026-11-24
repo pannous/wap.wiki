@@ -35,7 +35,7 @@ format("1h30m" as Duration, iso: yes)
 → `PT1H30M`
 
 ```wap
-relative_time(0, 7200000)
+relative_time 0 7200000
 ```
 → `2 hours ago`
 

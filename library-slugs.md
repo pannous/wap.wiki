@@ -9,27 +9,27 @@ use slugs
 ## Examples
 
 ```wap
-slug("Crème Brûlée: A Recipe!")
+slug "Crème Brûlée: A Recipe!"
 ```
 → `creme-brulee-a-recipe`
 
 ```wap
-ascii_fold_german("Müller Größe")
+ascii_fold_german "Müller Größe"
 ```
 → `Mueller Groesse`
 
 ```wap
-snake_case("HTTPServer")
+snake_case "HTTPServer"
 ```
 → `http_server`
 
 ```wap
-camel_case("parse_url2_text")
+camel_case "parse_url2_text"
 ```
 → `parseUrl2Text`
 
 ```wap
-truncate_words("the quick brown fox jumps", 3)
+truncate_words "the quick brown fox jumps" 3
 ```
 → `the quick brown…`
 

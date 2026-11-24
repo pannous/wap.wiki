@@ -36,7 +36,7 @@ bfs(graph_of([["a", "b"], ["a", "c"], ["b", "d"]], no), "a")
 they were apart, `connected`, `size_of` and `components` read them.
 
 ```wap
-people = disjoint_set(5)
+people = disjoint_set 5
 for pair in [[1, 2], [2, 3], [4, 5]] { people.unite(pair[0], pair[1]) }
 [people.components(), people.size_of(1)]
 ```

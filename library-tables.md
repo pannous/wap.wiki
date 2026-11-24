@@ -11,7 +11,7 @@ use tables
 Each result was printed by running `use <module>`, the lines before the last, then `print(…)` of the last line; texts print without quotes.
 
 ```wap
-display_width("中文 ok")
+display_width "中文 ok"
 ```
 → `7`
 
@@ -40,7 +40,7 @@ table_text([{name: "Ada", age: 36}, {name: "Alan", age: 41}], style: box)
 ```
 
 ```wap
-truncate_display("a long description", 10)
+truncate_display "a long description" 10
 ```
 → `a long de…`
 

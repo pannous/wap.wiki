@@ -48,7 +48,7 @@ Samples combining them, in [samples/modules](https://github.com/pannous/warp/tre
 
 ```wap
 p = temp_folder() + "/warp_wiki_example.txt"
-write(p, "x")
+write p "x"
 [exists(p), delete_file(p), exists(p), delete_file(p)]
 ```
 → `[yes, yes, no, no]`

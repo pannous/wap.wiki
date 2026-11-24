@@ -11,7 +11,7 @@ use markdown
 Each result was printed by running `use <module>`, the lines before the last, then `print(…)` of the last line; texts print without quotes.
 
 ```wap
-markdown_html("# Title\n\nSome *emphasis* and `code`.")
+markdown_html "# Title\n\nSome *emphasis* and `code`."
 ```
 →
 ```
@@ -20,7 +20,7 @@ markdown_html("# Title\n\nSome *emphasis* and `code`.")
 ```
 
 ```wap
-markdown_html("- one\n- two")
+markdown_html "- one\n- two"
 ```
 →
 ```
@@ -31,7 +31,7 @@ markdown_html("- one\n- two")
 ```
 
 ```wap
-markdown_html("| a | b |\n|---|--:|\n| 1 | 2 |")
+markdown_html "| a | b |\n|---|--:|\n| 1 | 2 |"
 ```
 →
 ```

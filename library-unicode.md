@@ -26,7 +26,7 @@ casefold("Straße") == casefold("STRASSE")
 → `yes`
 
 ```wap
-nfkc("ﬁ ①")
+nfkc "ﬁ ①"
 ```
 → `fi 1`
 

@@ -27,27 +27,27 @@ parse_url("https://u:p@example.com:8080/a?q=1#top").port
 → `8080`
 
 ```wap
-resolve_url("http://a/b/c/d;p?q", "../g")
+resolve_url "http://a/b/c/d;p?q" "../g"
 ```
 → `http://a/b/g`
 
 ```wap
-query_map("a=1&b=x+y")
+query_map "a=1&b=x+y"
 ```
 → `{a: "1", b: "x y"}`
 
 ```wap
-url_encode("Grüße, 100%")
+url_encode "Grüße, 100%"
 ```
 → `Gr%C3%BC%C3%9Fe%2C%20100%25`
 
 ```wap
-ip_text("2001:0db8:0000:0000:0000:0000:0000:0001")
+ip_text "2001:0db8:0000:0000:0000:0000:0000:0001"
 ```
 → `2001:db8::1`
 
 ```wap
-cidr_contains("10.0.0.0/8", "10.2.3.4")
+cidr_contains "10.0.0.0/8" "10.2.3.4"
 ```
 → `yes`
 

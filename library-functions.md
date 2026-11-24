@@ -13,7 +13,7 @@ Each result was printed by running `use <module>`, the lines before the last, th
 ```wap
 global calls = 0
 slow(n) := { calls += 1; n * n }
-fast = memoize(slow)
+fast = memoize slow
 [fast(4), fast(4), calls]
 ```
 → `[16, 16, 1]`
@@ -21,7 +21,7 @@ fast = memoize(slow)
 ```wap
 global tries = 0
 flaky() := { tries += 1; if tries < 3 { raise "busy" }; "ok after " + text(tries) }
-retry(flaky, 5, 1)
+retry flaky 5 1
 ```
 → `ok after 3`
 

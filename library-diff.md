@@ -9,12 +9,12 @@ use diff
 ## Examples
 
 ```wap
-diff([1, 2, 3], [1, 3, 4])
+diff [1, 2, 3] [1, 3, 4]
 ```
 → `[Keep(1), Delete(2), Keep(3), Insert(4)]`: each edit a case of `enum Edit { Keep(item), Delete(item), Insert(item) }`
 
 ```wap
-unified_diff("a\nb\nc", "a\nx\nc")
+unified_diff "a\nb\nc" "a\nx\nc"
 ```
 → 
 ```
@@ -38,7 +38,7 @@ c
 ```
 
 ```wap
-similarity("kitten", "sitting")
+similarity "kitten" "sitting"
 ```
 → `0.6153846153846154`
 

@@ -58,7 +58,7 @@ it is absent; `at(i)` is the i-th smallest key; `between(low, high)` the keys fr
 
 ```wap
 use sorted
-board = sorted_map([[980, "Bea"], [1200, "Ada"], [1500, "Cal"], [90, "Fay"]])
+board = sorted_map [[980, "Bea"], [1200, "Ada"], [1500, "Cal"], [90, "Fay"]]
 [board.at(4), board.get(1500), board.rank(980), board.between(900, 1300)]
 ```
 → `[1500, Cal, 2, [980, 1200]]`

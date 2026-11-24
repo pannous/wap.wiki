@@ -9,17 +9,17 @@ use math
 ## Examples
 
 ```wap
-primes(30)
+primes 30
 ```
 → `[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]`
 
 ```wap
-next_prime(100)
+next_prime 100
 ```
 → `101`
 
 ```wap
-prime_factors(360)
+prime_factors 360
 ```
 → `[2, 2, 2, 3, 3, 5]`
 

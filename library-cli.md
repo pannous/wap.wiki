@@ -41,7 +41,7 @@ spec = [
 	{name: "out", required: yes, help: "where to write"},
 	{name: "files", positional: yes, many: yes, help: "the inputs"}
 ]
-parse_args(spec, ["-vn3", "--out=report.txt", "a.csv", "--tag", "x", "-ty", "--", "-b.csv"])
+parse_args spec ["-vn3", "--out=report.txt", "a.csv", "--tag", "x", "-ty", "--", "-b.csv"]
 ```
 → `{help: no, verbose: yes, count: 3, tag: ["x", "y"], mode: "safe", out: "report.txt", files: ["a.csv", "-b.csv"]}`
 
@@ -54,7 +54,7 @@ spec = [
 	{name: "out", required: yes, help: "where to write"},
 	{name: "files", positional: yes, many: yes, help: "the inputs"}
 ]
-parse_args(spec, ["--out", "o", "--no-verbose", "--count=-2", "--mode", "fast"])
+parse_args spec ["--out", "o", "--no-verbose", "--count=-2", "--mode", "fast"]
 ```
 → `{help: no, verbose: no, count: -2, tag: [], mode: "fast", out: "o", files: []}`
 
@@ -112,7 +112,7 @@ spec = [
 	{name: "out", required: yes, help: "where to write"},
 	{name: "files", positional: yes, many: yes, help: "the inputs"}
 ]
-cli_help("prog", spec)
+cli_help "prog" spec
 ```
 →
 ```
@@ -144,7 +144,7 @@ commands = {
 	add: {help: "add a todo", options: [{name: "priority", short: "p", choices: ["low", "high"], default: "low"}, {name: "title", positional: yes, many: yes}]},
 	done: {help: "mark one done", options: [{name: "id", kind: "int", positional: yes}]}
 }
-parse_commands(globals, commands, ["-f", "work.json", "add", "-p", "high", "call", "Ada"])
+parse_commands globals commands ["-f", "work.json", "add", "-p", "high", "call", "Ada"]
 ```
 → `{help: no, file: "work.json", command: "add", priority: "high", title: ["call", "Ada"]}`
 
@@ -154,7 +154,7 @@ commands = {
 	add: {help: "add a todo", options: [{name: "priority", short: "p", choices: ["low", "high"], default: "low"}, {name: "title", positional: yes, many: yes}]},
 	done: {help: "mark one done", options: [{name: "id", kind: "int", positional: yes}]}
 }
-parse_commands(globals, commands, ["done", "3"])
+parse_commands globals commands ["done", "3"]
 ```
 → `{help: no, file: "todo.json", command: "done", id: 3}`
 
@@ -174,7 +174,7 @@ commands = {
 	add: {help: "add a todo", options: [{name: "priority", short: "p", choices: ["low", "high"], default: "low"}, {name: "title", positional: yes, many: yes}]},
 	done: {help: "mark one done", options: [{name: "id", kind: "int", positional: yes}]}
 }
-cli_commands_help("todo", globals, commands)
+cli_commands_help "todo" globals commands
 ```
 →
 ```
@@ -195,7 +195,7 @@ commands = {
 	add: {help: "add a todo", options: [{name: "priority", short: "p", choices: ["low", "high"], default: "low"}, {name: "title", positional: yes, many: yes}]},
 	done: {help: "mark one done", options: [{name: "id", kind: "int", positional: yes}]}
 }
-cli_command_text("todo", commands, "add")
+cli_command_text "todo" commands "add"
 ```
 →
 ```

@@ -19,17 +19,17 @@ integrate(x => x * x, 0, 3)
 → `9`
 
 ```wap
-poly_roots([1, -3, 2])
+poly_roots [1, -3, 2]
 ```
 → `[0.5, 1]`
 
 ```wap
-linear_interpolate([0, 10], [0, 100], 2.5)
+linear_interpolate [0, 10] [0, 100] 2.5
 ```
 → `25`
 
 ```wap
-polyfit([0, 1, 2], [1, 3, 5], 1)
+polyfit [0, 1, 2] [1, 3, 5] 1
 ```
 → `[1, 2]`
 

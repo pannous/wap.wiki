@@ -31,7 +31,7 @@ decompress(compress("hello")) == to_utf8("hello")
 → `yes`
 
 ```wap
-adler32("Wikipedia")
+adler32 "Wikipedia"
 ```
 → `300286872`
 

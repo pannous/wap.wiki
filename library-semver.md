@@ -22,7 +22,7 @@ semver("v1.2.3-rc.1+b5").prerelease
 → `["rc", "1"]`
 
 ```wap
-semver_sort(["1.0.0", "1.0.0-alpha.1", "1.0.0-alpha", "0.9.9", "1.0.0-beta"])
+semver_sort ["1.0.0", "1.0.0-alpha.1", "1.0.0-alpha", "0.9.9", "1.0.0-beta"]
 ```
 → `["0.9.9", "1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-beta", "1.0.0"]`
 
@@ -32,12 +32,12 @@ semver_sort(["1.0.0", "1.0.0-alpha.1", "1.0.0-alpha", "0.9.9", "1.0.0-beta"])
 → `[yes, no, no]`
 
 ```wap
-satisfies("2.5.0", "1.2.7 || >=2.0.0 <3.0.0")
+satisfies "2.5.0" "1.2.7 || >=2.0.0 <3.0.0"
 ```
 → `yes`
 
 ```wap
-satisfies("1.2.4-beta.2", ">=1.2.3-beta.1")
+satisfies "1.2.4-beta.2" ">=1.2.3-beta.1"
 ```
 → `no`: the prerelease is of another version than the range names.
 
