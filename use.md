@@ -106,9 +106,9 @@ use uniscript >= 1.0          // the same
 A module declares its own version with a top level `version 1.0.0`. A version its default branch does not satisfy
 comes from the matching git tag (`v0.1.0`).
 
-`version` is a soft keyword: a keyword only before a version (`version 1.10`, `version "1.10"`), otherwise a plain
-name (`version = 2`). A number with two dots or more is a version literal: `1.2.3`, also as git tags write it: `v1.2.3`
-(`v2` and `v1.2` stay names and member access).
+`version` is a function of a [[dsl]] phrase: it takes the version as written, so `version 1.10` stays 1.10, and the
+git tag spelling `version v1.2.3` is 1.2.3. Versions compare part by part as whole numbers, a missing part 0:
+`version 1.9 < version 1.10.0` is yes, `version 1.2.0 == version 1.2` is yes.
 Versions compare part by part: `1.9 < 1.10.0`, `1.2.0 == 1.2`.
 A package used twice is loaded once; a second `use` asking for another version is an error naming both.
 
