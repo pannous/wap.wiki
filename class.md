@@ -36,7 +36,6 @@ ann.family      // "Lee"
 ```
 
 The spaced words name the class wherever it is used, also as a parameter type (`to greet a full name: …`).
-Fields can be named by several words, `first name` and `last name` <!-- dropped -->.
 
 ## Defaults, receivers and inheritance
 
