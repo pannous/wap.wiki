@@ -67,11 +67,12 @@ theorem hard(n: nat): n * n >= n := assume
 
 `wap verify file.wap` prints one verdict per theorem, law and axiom:
 
-- `Proved`: it holds for every value; its proof was checked, or the provers found one.
+- `Proved`: it holds for every value; its proof was checked, or the provers found one. A proof that uses an axiom
+  stays Proved and names the axioms it rests on: `uses_choice: Proved, rests on choice`.
 - `Tested`: a law every tested value holds; nobody has proved it yet.
 - `FAILED, counterexample n = 1`: a tested value breaks a law.
 - `Untested`: a law no value could be tried on.
-- `Assumed`: it rests on an `assume`.
+- `Assumed`: it rests on an `assume`; only an `assume` makes a law Assumed.
 - `Axiom`: taken as true.
 
 It exits 1 when a law fails. A wrong proof is refused when the program is compiled, showing the statement it proves
