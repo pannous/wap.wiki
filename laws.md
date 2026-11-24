@@ -7,6 +7,9 @@ law square(-x) == square(x)
 
 A `law` states a property once. Its assurance rises without touching the source.
 
+A law needs no proof: it is a hint, tested where it can be, and it never stops the program. A statement that must
+be proved is a `theorem` ([[proof]]).
+
 A law can also have a name, with one `for` line per variable; it is the same law as the short form, and the name
 labels its reports:
 
@@ -47,7 +50,6 @@ samples/laws/project_laws.wap is the project's own contract, owned by people: ag
 | Level | What happens | Where |
 | --- | --- | --- |
 | stated | `law <expr>` is split from the program, bound to the first user function it calls, and free variables get the kinds of the parameters they feed (`x:float` → Float, otherwise Int) | `law::separate_laws` |
-| asserted | debug builds (`cfg!(debug_assertions)`): each law call like `square(x)` is matched against concrete program calls `square(3)`, and the instance is evaluated. A violation replaces the result with `Error("law … violated: counterexample x=3")` | `law::assert_laws`, called from `wasm_emitter::eval` |
 | tested | `PROPERTY_TRIALS` (64) deterministic inputs: edge cases 0, ±1, ±2, i64::MAX, i64::MIN and ±3037000500 (the first square past i64::MAX) first, then xorshift values in ±1000. Each instance runs through the full parse → wasm → Node path (`eval_parsed`) | `law::property_test` |
 | proved | pure integer functions and the law are exported to Lean 4 as unbounded `Int` and checked | `law::lean::prove` |
 

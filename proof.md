@@ -1,36 +1,41 @@
 A proof shows that a [[proposition]] holds. In wap a proof is a value, and its type is the proposition it proves: a
 program that has the right type is a proof, and the compiler checks it like any other program.
 
-# Laws with and without proofs
+# Theorems, laws and axioms
 
-A [[law|laws]] states a proposition. Without a proof, wap tests it, and proves it where it can:
+A [[law|laws]] states a proposition. It needs no proof: wap tests it where it can and proves it where it can, and a
+law nobody proves is a hint that never stops the program:
 
 ```wap
 double(n: nat): nat := match n { zero => 0; successor(k) => double(k) + 2 }
 law double(n) == n + n
 ```
 
-After `:=` a law carries its own proof:
+A `theorem` must be proved: its proof follows `:=`, and a theorem without one is refused:
 
 ```wap
-law double_even(n: nat): Even(double(n)) :=
+theorem double_even(n: nat): Even(double(n)) :=
 	match n { zero => Even.zero; successor(k) => Even.step(double_even(k)) }
+theorem zero_right(n: nat): n + 0 == n    // refused: a theorem must be proved
 ```
 
-`law name(parameters): statement := proof` is a function: for each `n` it gives a proof of `Even(double(n))`.
+`theorem name(parameters): statement := proof` is a function: for each `n` it gives a proof of `Even(double(n))`. A
+law may carry a proof the same way, and is then proved like a theorem.
+
+An `axiom` is assumed: see "What a proof rests on" below.
 
 # Ways to prove
 
 **By computing.** `refl` proves an equation whose two sides compute to the same:
 
 ```wap
-law four: 2 + 2 == 4 := refl
-law double_three: double(3) == 6 := refl
+theorem four: 2 + 2 == 4 := refl
+theorem double_three: double(3) == 6 := refl
 ```
 
 **By cases.** A `match` proves a statement for each case of a value; it must cover every case.
 
-**By induction.** Inside its own proof, a law may call itself on a smaller value: `double_even(k)` above is the
+**By induction.** Inside its own proof, a theorem may call itself on a smaller value: `double_even(k)` above is the
 statement for `k`, used to prove it for `successor(k)`.
 
 **By other laws.** A proved law is used by calling it, like a function: `add_commutes(a, b)` is a proof of
@@ -39,39 +44,41 @@ statement for `k`, used to prove it for `successor(k)`.
 **By the provers.** `by` hands the rest to wap's provers, with the laws they may use:
 
 ```wap
-law swap(a: int, b: int): a + b + 0 == b + a := by add_zero, add_commutes
+theorem swap(a: int, b: int): a + b + 0 == b + a := by add_zero, add_commutes
 ```
 
 **By a chain of steps.** `chain` writes equal steps, each with its reason:
 
 ```wap
-law swap_steps(a: int, b: int): a + b + 0 == b + a := chain
+theorem swap_steps(a: int, b: int): a + b + 0 == b + a := chain
 	a + b + 0
 	== a + b       by add_zero
 	== b + a       by add_commutes
 ```
 
-**Left open.** `assume` leaves a gap to fill later. The law counts as proved for the laws after it, and every report
-says that it is assumed:
+**Left open.** `assume` leaves a gap to fill later. The theorem counts as proved for the ones after it, and every
+report says that it is assumed:
 
 ```wap
-law hard(n: nat): n * n >= n := assume
+theorem hard(n: nat): n * n >= n := assume
 ```
 
 # Checking proofs: `wap verify`
 
-`wap verify file.wap` checks every law and prints one verdict per law:
+`wap verify file.wap` prints one verdict per theorem, law and axiom:
 
-- `Proved`: the law holds for every value; its proof was checked.
-- `Tested`: every tested value holds, but nobody has proved it yet.
-- `FAILED, counterexample n = 1`: a tested value breaks the law.
-- `Assumed`: the law rests on an `assume`.
+- `Proved`: it holds for every value; its proof was checked, or the provers found one.
+- `Tested`: a law every tested value holds; nobody has proved it yet.
+- `FAILED, counterexample n = 1`: a tested value breaks a law.
+- `Untested`: a law no value could be tried on.
+- `Assumed`: it rests on an `assume`.
+- `Axiom`: taken as true.
 
 It exits 1 when a law fails. A wrong proof is refused when the program is compiled, showing the statement it proves
 and the one it should:
 
 ```wap
-law wrong(n: nat): Even(double(n)) := Even.zero    // refused: Even.zero proves Even(0), not Even(double(n))
+theorem wrong(n: nat): Even(double(n)) := Even.zero    // refused: Even.zero proves Even(0), not Even(double(n))
 ```
 
 # What a proof rests on
@@ -99,11 +106,12 @@ refused where a proof is wanted ([[effects]]):
 
 ```wap
 loop(): False := loop()        // fine as a program: it runs, and has the effect Div
-law oops: False := loop()      // refused: loop may not end, and a proof must
-law oops2: False := raise "no" // refused: a proof cannot raise
+theorem oops: False := loop()      // refused: loop may not end, and a proof must
+theorem oops2: False := raise "no" // refused: a proof cannot raise
 ```
 
-Only Proved laws prove: a proof that uses a law that is only Tested is refused, naming that law.
+Only what is proved proves: a proof may use theorems, laws with a proof and axioms; one that uses a law without a
+proof is refused, naming that law.
 
 # The recursor of an enum
 
