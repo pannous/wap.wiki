@@ -2786,5 +2786,1187 @@
    "type": "Issue"
   },
   "left_board": "2026-11-25"
+ },
+ "lazy-arguments": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLHA4I",
+  "title": "Arguments to a word that wants code are evaluated…",
+  "updated": "2026-11-23T21:37:12Z",
+  "key": "lazy-arguments",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T15:20:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:37:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhug5aQ",
+   "title": "Arguments to a word that wants code are evaluated…",
+   "body": "Original title: Arguments to a word that wants code are evaluated at once unless written as a block, and a field typed block cannot be called\n\nspec: wiki/task.md, wiki/async.md, wiki/block.md (wap-wiki-lib; costed by wap-binding).\n(1) Lazy arguments: where every declaration of the word wants code, any argument other than a lambda or a bare name is wrapped as a parameterless function (go f(3), log_debug expensive(), check(c, message: \"…${expensive()}\")); beside an overload taking a value nothing is wrapped (declaration-level gate). ~1-2 core lines in core/rules/lowering.wap (the twice { 4 } rule without its curly-only condition). block.md: '… where code is wanted' gains 'or any expression'.\n(2) A field typed bare block or function is callable: type_notation.wap reads bare block as () -> any, ~1-2 lines; emitter side to be probed. class Button { on_click: block }; Button(on_click: { print \"hi\" }).on_click() prints hi.\n\nOK 2026-11-23 via wap-interviewer: user decided build both (core, these shapes).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315032450\n\nbranch: lazy-arguments (2026-11-23)\n\nwap-binding: costed together with named-events as one binding mechanism (written parameter type decides: phrase as written, () -> any deferred), ~18 core lines; waits for the user's OK, nothing built\n\n2026-11-23: built through the general argument-mode mechanism of card named-events (user OK ~18 core there).\n\nland: lazy-arguments 6683927 (sound; part (2), a callable block field, came with block-field 11cca94)\n\nA literal given where code is wanted, `both 3`, is deferred too, as a function giving 3: intended, the general rule (wap-reader asked).\n\nFixed in [66839279](https://github.com/pannous/wap/commit/668392793c6292a03144bb104c88cd57e57f57ed): feature(minor): any expression given where every declaration wants code runs by the call, go f(3) as go { f(3) } (user OK, card lazy-arguments)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "front-bugs": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLH_b4",
+  "title": "Front-end bugs: is <type> called the conversion…",
+  "updated": "2026-11-23T13:20:39Z",
+  "key": "front-bugs",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T12:38:36Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T13:20:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhvn2zA",
+   "title": "Front-end bugs: is <type> called the conversion…",
+   "body": "Original title: Front-end bugs: is <type> called the conversion, and assigning to ø or a literal was not refused\n\nBranch front-bugs 73fcbc6 (wap-reader). matcher.wap +2: a name that is a type (type word or declared class/record) after is is a type test; layout.wap +2 and a sugar rule: [] as list<text>; lowering.wap: one general 'no place to assign' (a place that is no name, variable, part or item); plus ~2 lines so a typed place's name that a rule rewrites standing alone (ø/nothing, yes, break) is no name: nothing: list<text> = [\"a\"] is refused (the example the user was shown). #{1 2 3} dropped. Test rename bc33e45 approved.\n\nOK 2026-11-23 via wap-interviewer: user picked x is <type>, no place to assign, [] as list<text>; dropped #{…}.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315096510\n\nFixed in [dae7b2a](https://github.com/pannous/wap/commit/dae7b2ae79444fa3d2ccddd12b02143f4d7e0841): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "one-char-literal": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLIJRg",
+  "title": "A one-character quoted literal is a char, so…",
+  "updated": "2026-11-23T17:22:06Z",
+  "key": "one-char-literal",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T16:55:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T17:22:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhvypow",
+   "title": "A one-character quoted literal is a char, so…",
+   "body": "Original title: A one-character quoted literal is a char, so [\"x\", \"n\"] and [\"x\", \"no\"] get different types\n\nParked by the user 2026-11-23. Root (wap-reviewer): atoms.wap:126 'one character is a Char', pinned by wiki/char.md:19; a spelling with two readings by length. Symptoms: f([\"x\", \"n\"]) with overloads f(list<text>)/f(list<int>) refused as list<char>; graphs page prints ['b']. Options: (a) a double-quoted literal is always text, 'x' is a char, ~-2 core plus source fixes; (b) keep the rule, hint from the one candidate matching the literal's kind (refining calls.wap:45), +4 to +6. Rejected: list<char> fits list<text> (hidden copy).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315106584\n\n2026-11-23: wap-reader's branch char-show dd96982 (show a run-time one-character text as 'x', per char.md:19; reds test_lists.wap:126, test_data.wap:57) is held by the interviewer: it extends the length rule the user parked here. Decide together with this card.\n\n2026-11-23 wap-lead: bites again in json/yaml: g(x: any) := x is text; g(\"a\") → no (Footguns.md:180 says a char is a text); to_json([\"a\"]) writes [a]. Red line test_json.wap 'a text of one character written' (wiki-samples 9174f4c).\n\nbranch: one-char-literal (2026-11-23)\n\nwap-binding: call part on branch one-char-literal ce280a1 (+2 net, calls.wap results_written answers for literals, generic takers block a hint), test_char_page green, at wap-reviewer. Run-time part (boxed char passes 'is text', narrowing converts) sent to wap-emitter. char-show dd96982 untouched.\n\nFixed in [bcd5a55](https://github.com/pannous/wap/commit/bcd5a55bf165638d980871fe4b6904519265367f): Merge commit 'f83d0ff' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "x-minus-one": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLIMGA",
+  "title": "x -1 with x a variable should be the list [x, -1]",
+  "updated": "2026-11-23T13:20:49Z",
+  "key": "x-minus-one",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T12:51:25Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T13:20:49Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhv1nJw",
+   "title": "x -1 with x a variable should be the list [x, -1]",
+   "body": "Branch x-minus-one d16b20e (wap-binding), ~3 core lines: a phrase headed by a non-function value is a list (same rule as (1 2)).\n\nOK 2026-11-23 via wap-interviewer: user ticked '[x -1] is a list' in the reader-forms batch (lead's item l).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315109472\n\nFixed in [dae7b2a](https://github.com/pannous/wap/commit/dae7b2ae79444fa3d2ccddd12b02143f4d7e0841): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "declared-global": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLIM94",
+  "title": "main-level global x cannot be changed in…",
+  "updated": "2026-11-23T13:20:53Z",
+  "key": "declared-global",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T12:52:07Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T13:20:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhv2UqQ",
+   "title": "main-level global x cannot be changed in…",
+   "body": "Original title: A main-level global x = … cannot be changed by a function of the same file, though variable.md says it can\n\nspec: wiki/variable.md:72; found by wap-wiki-lib (library-functions.md memoize example, red line). Shape (wap-binding): core/analyze/variables.wap ~3: a main-level Set written with global marks its variable declared; in a function of the same file a plain x = … / x += … writes it. Undeclared main-level variables and other files keep today's refusal.\n\nOK 2026-11-23 via wap-interviewer: user decided build it (core, this shape).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315110366\n\nFixed in [dae7b2a](https://github.com/pannous/wap/commit/dae7b2ae79444fa3d2ccddd12b02143f4d7e0841): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "use-root-first": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLIpQM",
+  "title": "use regex is refused because a warp crate spec in…",
+  "updated": "2026-11-23T13:56:11Z",
+  "key": "use-root-first",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T13:31:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T13:56:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhwTtlg",
+   "title": "use regex is refused because a warp crate spec in…",
+   "body": "Original title: use regex is refused because a warp crate spec in a lib/ folder has the same name\n\nspec: wiki/use.md:11. core/analyze/declarations.wap module_named searches lib/ and its folders as equals; lib/crates/regex.warp (warp's crate adapter spec) clashes with lib/regex.wap. Shape: lib/ itself first, its folders only when the root has none; two folder modules with none at the root still refused. 1 core line.\n\nOK 2026-11-23 via wap-interviewer: user decided root first (core, this shape).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315139331\n\nbranch: use-root-first (2026-11-23)\n\nFixed in [cbd284f](https://github.com/pannous/wap/commit/cbd284f01f3f330ebfd45273c6214344e1734d19): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "function-type-result": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLIrzQ",
+  "title": "function type written as a result is refused",
+  "updated": "2026-11-23T14:48:33Z",
+  "key": "function-type-result",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T13:27:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T14:48:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhwWanw",
+   "title": "function type written as a result is refused",
+   "body": "Original title: A function type written as a function's result, memo(f: (int) -> int): (int) -> int, is refused\n\nFrom wap-lead (wap-wiki-lib, lib/functions.wap memoize). Error: this function's body gives another type than its signature says: (Call -> (int) int). Test: memo(f: (int) -> int): (int) -> int := f; check(\"a function type as a written result\", memo(x => x + 1)(2), 3). Owner wap-reader.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315141940\n\nbranch: function-type-result (2026-11-23)\n\nNot the head's parsing. A one-expression body works: h(n: int): (int) -> int := x => x + n. The written result's type does not flow into a block's last value: h(n: int): (int) -> int := { x => x + n } fails (emit/functions.wap:50), and so does an untyped g = x => x + n then g. Typing the lambda by the wanted result is core/analyze (wap-binding). Typed g: (int) -> int = … works.\n\nReleased 2026-11-23 by wap-reader: not reader: the wanted result type does not reach a block's last value (core/analyze, wap-binding); evidence in the note\n\nOK 2026-11-23 via wap-interviewer: user decided land it (2 core lines, analyze/function_values.wap).\n\nFixed in [bd6646a](https://github.com/pannous/wap/commit/bd6646aa11f2b6e1adc79ca4e4d650f59947d77e): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "resultless-lambda": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLIzdo",
+  "title": "lambda whose body gives no value is refused where…",
+  "updated": "2026-11-23T21:30:22Z",
+  "key": "resultless-lambda",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:28:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:30:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhweaTw",
+   "title": "lambda whose body gives no value is refused where…",
+   "body": "Original title: A lambda whose body gives no value, like i => print(i), is refused where a function is wanted\n\nOK 2026-11-23 user via wap-interviewer: a λ whose body gives no value (i => print(i), i => xs.add(i)) fits a function type, giving ø and taking the wanted result. ~3-5 core: core/analyze/letters.wap function_value_bound binds it as giving ø (an any holds ø, -> R settles R as any), and its instance is emitted with the wanted result (where a λ's Define takes its result). The raise-only λ stays declined. Shape and cost by wap-binding. Test: each(n: int, item: (int) -> any) := { for i in 0 upto n { item(i) } }; xs: list<int> = []; check(\"a lambda adding to a list fits an any-result parameter\", (each(2, i => xs.add(i)); #xs), 2). Owner wap-binding, queued by wap-lead under the one-form-at-a-time rule.\n\nAdded by wap-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315149786\n\nmerged from the duplicate card 'A callback whose body gives no value (i => print(i)) fits no function parameter' (board keeper 11-23): from wap-wiki-lib (lib each), costed by wap-binding; -> R settles R as any (~1 core/analyze/letters.wap), instance emitted with the wanted result (~2-4 where a λ's Define takes its result), ~3-5 core. Workaround today: i => { xs.add(i); i }. OK 2026-11-23 via wap-interviewer: user decided build it; the raise-bodied λ stays declined.\n\nbranch: resultless-lambda (2026-11-23)\n\nland: resultless-lambda 84fb1478. Built already by 78ad2552 (function_value_bound gives a resultless function ø); this branch adds the card's test line to test_functions_calls.wap (green). i => print(i) runs too.\n\nFixed in [980e03b2](https://github.com/pannous/wap/commit/980e03b21fd86612e8c94a76eec8b7dabb3db64a): merge resultless-lambda: a lambda giving nothing fits a function parameter, pinned by a test line (tests)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "open-map": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLIzpU",
+  "title": "variable declared a: map or a: list cannot take…",
+  "updated": "2026-11-23T13:56:07Z",
+  "key": "open-map",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T13:28:34Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T13:56:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhwemDw",
+   "title": "variable declared a: map or a: list cannot take…",
+   "body": "Original title: A variable declared a: map or a: list cannot take entries (a[\"k\"] = 1 and #a fail)\n\nBranch open-map e6e374a (wap-binding), ~5 core: a variable declared with a bare container kind reads as its open type (map<α, β>, list<α>), settled by uses, as {} and [] are. Parameters keep meaning any list/map. spec: wiki/map.md.\n\nOK 2026-11-23 via wap-interviewer: user ticked 'a: map is open' in the reader-forms batch (~7 lines in places.wap estimated).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315149973\n\nFixed in [cbd284f](https://github.com/pannous/wap/commit/cbd284f01f3f330ebfd45273c6214344e1734d19): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "no-comma-spread": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLJRm8",
+  "title": "A list given alone to a function of several…",
+  "updated": "2026-11-23T15:20:31Z",
+  "key": "no-comma-spread",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T13:56:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T15:20:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhw9sXQ",
+   "title": "A list given alone to a function of several…",
+   "body": "Original title: A list given alone to a function of several parameters is spread into its arguments\n\nUser OK 2026-11-23 via wap-interviewer/wap-lead (~2 core lines in analyze/calls.wap). no_comma (1, 2) is no_comma(1, 2) where no definition takes one argument; spec wiki/function.md (ad6f4b6). Branch no-comma-spread, tip 79fff21, handed to wap-integrator; fixes test_functions_calls.wap not compiling on main. Added by wap-binding with todo add.\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315180655\n\nbranch: no-comma-spread (2026-11-23)\n\nOK 2026-11-23 via wap-interviewer: user decided literals in any bracket (no_comma (1, 2), [1, 2], (1 2) give 3; a list variable stays refused). Branch 79fff21, 2 core.\n\nFixed in [822108d](https://github.com/pannous/wap/commit/822108dd9570ba069080a22973ae11713f63fd9f): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "loop-capture": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLLUO0",
+  "title": "function made in a loop sees the loop's last value",
+  "updated": "2026-11-23T17:02:19Z",
+  "key": "loop-capture",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T15:57:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T17:02:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhy91SQ",
+   "title": "function made in a loop sees the loop's last value",
+   "body": "Original title: A function made in a loop at program level sees the loop's last value ([2, 2] instead of [0, 1])\n\nWrong values (wap-binding probe): for i in 0..3 { fs.add(n => n + i) } gives [2, 2]; Footguns' while … { x=i; f(y):=x+y; x=100; r+=f(0) } gives 300 instead of 6. Inside a function it works. Shape: a function made in a loop captures the variables that loop sets as they are when it is made. ~6 core (scope/variables).\n\nOK 2026-11-23 via wap-interviewer: user decided fix it, high priority.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315314413\n\nbranch: loop-capture (2026-11-23)\n\nland: loop-capture b8fde93 (handed to wap-integrator). The Footguns while example with a named f(y):=x+y inside the loop is now refused (a named function reading the variables around it: not yet) instead of giving 300; a λ in the loop works\n\nFixed in [9986a3d](https://github.com/pannous/wap/commit/9986a3df0626281a408f1e337bf6fd0df83762c4): merge loop-capture: a function made in a loop of the program's statements captures the variables it reads as they are then (core; OK 2026-11-23 user via wap-interviewer, card loop-capture; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "single-overload-value": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLLUls",
+  "title": "library word named as a value is refused even…",
+  "updated": "2026-11-23T22:00:58Z",
+  "key": "single-overload-value",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:25:15Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:00:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhy-H2g",
+   "title": "library word named as a value is refused even…",
+   "body": "Original title: A library word named as a value (g := floor) is refused even when it has one overload\n\nspec: wiki/lambda.md (function floor), charged.md. Shape (wap-lead): 1 sugar rule for 'function floor'; ~2-3 core in bind: a library word named as a value with no expected type takes its single overload; several are refused naming them. Replaces the old 'bare g := floor refused' note when one overload.\n\nOK 2026-11-23 via wap-interviewer: user decided build it.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315314779\n\nwap-binding: the overload-by-parameter-type gap (hmac(k, m, sha1)) is built on branch shared-parameter-hint (pushed): an argument is typed as the parameter every definition of the call's count shares there; ~5 net core lines in calls.wap, parked to go with this card\n\nwap-binding: user 2026-11-23: shared-parameter-hint stays parked, not landed (hash writes HashAlgorithm.sha1); branch pushed as is\n\nbranch: single-overload-value (2026-11-23)\n\nland: single-overload-value 0b6d4899. One sugar rule (calls.wap: rule function $name: Symbol => $name). The bind part already holds on main: g := floor and f = floor give floor, abs with two overloads is refused. No core lines needed. test_lambda_wanted line 4 is green.\n\nwap-reviewer: sound. Follow-up: the several-overloads refusal's fix-it says `f: (int) -> text = abs` (a made-up type); it should show the overload actually wanted, `abs as (int) -> int`, the general mechanism for picking one.\n\nFixed in [67b5dc13](https://github.com/pannous/wap/commit/67b5dc1354fbd151e89440181fe4cd67dfaf040a): Merge origin/main: bare-kind-narrows, block-overload (standing OK, wap-reviewer sound), single-overload-value (one sugar rule, spec wiki/lambda.md, user OK on its card, wap-reviewer sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "inline-block-free": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLL0d0",
+  "title": "block written inline as an argument cannot change…",
+  "updated": "2026-11-24T09:37:56Z",
+  "key": "inline-block-free",
+  "agent": "wap-binding",
+  "try": "/Users/me/dev/bin/wap: c = 0; twice(body: block) := { body(); body() }; twice { c += 1 }; print c   # 2",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:25:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:34:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhzcFjA",
+   "title": "block written inline as an argument cannot change…",
+   "body": "Original title: A block written inline as an argument (twice { c += 1 }) cannot change the variables around it without global\n\nUser decision 2026-11-23 via wap-interviewer: a block written directly as an argument (twice { c += 1 }, each xs { total += it }) changes the surrounding variables without global, like a loop body; only a block stored with := follows the function rule (global for a variable changed later). Consequence of 'blocks read names like functions' (charged.md §3), which stays for stored blocks. Core cost to be measured (wap-binding); block.md's 'global c' line reverts to 'c = 0'.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315347421\n\nwap-binding cost: today twice { c += 1 } is refused in both places ('this could change the Global/Local c or make a new variable'), no wrong value. (1) At the program's top: ~3 core lines on top of named-events' 18. A block written as the argument is bound so its writes reach the writer's variables, as a loop body's do (variables.wap assigned_variables skips a name the writer has, scope.wap marks the block); those are globals, which a λ already writes. (2) Inside a function: the writer's local must be shared with the λ by reference: a cell per local an inline block writes, made and read through in both functions, ~20-25 core lines, mostly the emitter. Until then it is refused there as today. It does not change the 18's design: the deferred argument stays a λ made where binding sees the call; inline-ness (a block written in the call) is one more fact at that same place.\n\nbranch: inline-block-free (2026-11-23)\n\nWIP branch inline-block-free (/Volumes/Worktrees/analyze-split): lowering marks a block written as a call's argument with fact IN_PLACE (stage.wap); scope.wap binds such an Fn in place at the program's depth (handler_bound, as a Try handler), so its writes reach the program's variables like a loop body's. Inside a function it stays the closure rule (refused) until locals get cells. Probes: twice { c += 1 } → 2, each [1,2,3] { total += it } → 6, bump := {count += 1} stays refused.\n\nlanded-to-integrator dcbbb265. Left: inside a function the block still can't write that function's locals (cells, ~20–25 lines, mostly emitter). Found while pinning a stored block: (1) handlers + [handler] with handlers: list<block> refused, no + takes (list<function>, list<fn λ>), a fits gap; (2) &idle of a nullary function idle := { 0 } is called, not referenced, against wiki/function.md:127.\n\nland: inline-block-free dcbbb265\n\nuser OK 2026-11-24 (core) via wap-interviewer: a block passed to a block parameter (whenever x > 5 { n += 1 }, on Key.escape { count += 1 }) writes outer variables directly, like a loop body; this covers the inside-a-function case too (cells for locals, ~20-25 core lines).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "samples-wap-extension": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLNbCA",
+  "title": "The samples are still named .warp, though they…",
+  "updated": "2026-11-23T18:42:52Z",
+  "key": "samples-wap-extension",
+  "agent": "wap-wiki-lib",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T17:43:08Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T18:42:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1H2Jg",
+   "title": "The samples are still named .warp, though they…",
+   "body": "Original title: The samples are still named .warp, though they are wap programs: rename all of them to .wap and let the ones wap can't run yet show red\n\nUser 2026-11-23 (via wap-interviewer): rename all .warp samples to .wap; what native wap can't handle stays red until it can. A plain git mv of every samples/**/*.warp (the samples repo, /Users/me/dev/angles/samples, shared with warp), plus the path references to renamed files (imports, READMEs). No rewriting to make them pass, no skipping beyond the headless list until --no-window lands. wap's scripts/coverage.sh finds *.wap. warp's scripts (samples.sh, samples-web.sh, sample-assets.sh, bee-full.sh, browser-dry-run.sh) glob *.warp: warp runs .wap fine, so their glob takes both or they lose the samples.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315452448\n\nbranch: samples-wap-extension (2026-11-23)\n\nland: samples-wap-extension e8510009e5 (warp repo; wap side 3b4d6a8 landed on main, samples repo ee5e828 pushed; README names wait for the user's review)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "host-port-extensions": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLNb_Q",
+  "title": "wap has none of the C pieces the native host port…",
+  "updated": "2026-11-25T03:15:23Z",
+  "key": "host-port-extensions",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T17:45:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T18:38:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1I-9w",
+   "title": "wap has none of the C pieces the native host port…",
+   "body": "Original title: wap has none of the C pieces the native host port needs: structs by value, u32 and owned text, the driver hook and C header constants\n\nUser 2026-11-23 (via wap-interviewer): copy all of warp's native host (/Users/me/dev/angles/warp/lib/host/native_host*, 3427 lines over SDL3/wgpu/CoreText/AudioToolbox/WKWebView) into wap, so wap has its own native host. Port it straight: copy warp's code and translate, don't redesign. The extension lines the port needs are pre-approved. Every run is headless (--no-window; until it lands, no run of a window, gpu or sound program at all). The port lives in wap's lib/host/native_host/, same file layout as warp's. A form wap can't read yet goes to wap-lead, never a workaround.\nThis card: the extension pieces (extensions/c, extensions/native, types/c.wap): struct by value (bytes<N>), u32/int/owned_text, the driver hook that answers host words from the wap library, and C header constants (SDLK_*, CF_UTF8, ...; the general mechanism if it's under 50 lines, else hand-written constants), plus native_host.warp and platform.warp (66 lines). The other three port cards build on it.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315453428\n\nbranch: host-port-extensions (2026-11-23)\n\nland: host-port-extensions c246e10 (step 1: u32, owned_text, C imports resolved at first call). Next: struct by value as bytes<N>, the driver hook, header constants as enums, native_host.warp + platform.warp.\n\nland: host-port-extensions 685c8f8 (step 2: a C struct of more than 16 bytes by value on ARM64; reviewer sound)\n\nFixed in [2adfc83](https://github.com/pannous/wap/commit/2adfc83babab7d655d47c2d326573d27aa564354): Merge block-colon: a block-taking rule's word takes what follows its colon as its block (core +12; user OK 2026-11-23 via wap-interviewer; spec: wiki/for.md)\n\ndup?: host-port-window (same, 2026-11-25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "host-port-window": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLNcXg",
+  "title": "wap's native host has no window, drawing or text…",
+  "updated": "2026-11-25T03:15:23Z",
+  "key": "host-port-window",
+  "agent": "wap-host-port-window",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T18:15:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T19:00:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1JU8g",
+   "title": "wap's native host has no window, drawing or text…",
+   "body": "Original title: wap's native host has no window, drawing or text rendering: port warp's window.warp\n\nUser 2026-11-23 (via wap-interviewer): copy all of warp's native host (/Users/me/dev/angles/warp/lib/host/native_host*, 3427 lines over SDL3/wgpu/CoreText/AudioToolbox/WKWebView) into wap, so wap has its own native host. Port it straight: copy warp's code and translate, don't redesign. The extension lines the port needs are pre-approved. Every run is headless (--no-window; until it lands, no run of a window, gpu or sound program at all). The port lives in wap's lib/host/native_host/, same file layout as warp's. A form wap can't read yet goes to wap-lead, never a workaround.\nThis card: native_host/window.warp (443 lines, SDL3 + CoreText: canvas, paint, text, input, frames).\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315453816\n\n2026-11-23 wap-lead (from wap-emitter/review): bindings write wap's canonical C words: i32 i64 f32 f64 u32 bool handle text texts bytes out length owned_text ø; not warp's int/long/double/string/pointer, never float for a C float (f32). Struct by value: info: bytes<40> (not bytes40), coming in host-port-extensions step 2. Uncallable C functions no longer stop linking (c246e10). Compiler gaps → wap-lead.\n\nbranch: host-port-window (2026-11-23)\n\nc1123d5: window.wap, platform.wap, root native_host.wap, lib/native/SDL3.wap ported (compiles with stand-ins, never run). Typed host words per wap-emitter's hook shape; each part its own uses; window ↔ gpu by use \"gpu.wap\". Red until: windowless()/muted() as wap words (os.warp env reads removed), exit(code) in types (wap-emitter), the bare-return guard bug (wap-binding), int[n] (test_array_wanted), the driver hook, gpu.wap (host-port-gpu), sound/webview (host-port-media). Branch includes the unlanded host-port-extensions merge.\n\nland: host-port-window c1123d5 (express: test_hello ✓, compiler-growth ✓; land after host-port-extensions, which it contains)\n\nland: host-port-window 521ed94 (review fixes: Window instance, key table, raised failures; test_hello ✓, compiler-growth ✓ on abbab9e merge + one platform commit; after wap-reviewer's sound)\n\nFixed in [403723d](https://github.com/pannous/wap/commit/403723ddc0e6d4a1da6a976a0f43a097050b0d55): Merge origin/main: i31-opcodes (exact numbers, user OK via wap-interviewer), list-pattern-rest (user OK ~5-6 via wap-interviewer), host-port-window (port rule: sound), standing-OK small fixes range-end-once, letter-number-equal, dispatcher-place, enum-case-name, resultless-return, unknown-word; struct-words, library-exit, lib-cleanup-2\n\ndup?: host-port-gpu (same, 2026-11-25)\n\ndup?: host-port-media (same, 2026-11-25)\n\ndup?: host-port-extensions (same, 2026-11-25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "host-port-gpu": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLNcqI",
+  "title": "wap's native host has no GPU passes",
+  "updated": "2026-11-25T03:15:16Z",
+  "key": "host-port-gpu",
+  "agent": "wap-host-port-gpu",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T18:42:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:11:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1Jm3g",
+   "title": "wap's native host has no GPU passes",
+   "body": "Original title: wap's native host has no GPU passes: port warp's gpu.warp\n\nUser 2026-11-23 (via wap-interviewer): copy all of warp's native host (/Users/me/dev/angles/warp/lib/host/native_host*, 3427 lines over SDL3/wgpu/CoreText/AudioToolbox/WKWebView) into wap, so wap has its own native host. Port it straight: copy warp's code and translate, don't redesign. The extension lines the port needs are pre-approved. Every run is headless (--no-window; until it lands, no run of a window, gpu or sound program at all). The port lives in wap's lib/host/native_host/, same file layout as warp's. A form wap can't read yet goes to wap-lead, never a workaround.\nThis card: native_host/gpu.warp (2204 lines, wgpu), the bulk.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315454114\n\n2026-11-23 wap-lead (from wap-emitter/review): bindings write wap's canonical C words: i32 i64 f32 f64 u32 bool handle text texts bytes out length owned_text ø; not warp's int/long/double/string/pointer, never float for a C float (f32). Struct by value: info: bytes<40> (not bytes40), coming in host-port-extensions step 2. Uncallable C functions no longer stop linking (c246e10). Compiler gaps → wap-lead.\n\nbranch: host-port-gpu (2026-11-23)\n\ngpu.warp → lib/host/native_host/gpu.wap, translated and typed, compiles behind probe stubs (compile only, nothing run). Based on host-port-extensions: lands after it. Still red, each owned elsewhere: guard { return } before a final assignment refused (wap-binding, 7 functions), memcpy cells<i32> (wap-emitter after the driver hook), GPU lists (warp extensions/gpu_lists, none in wap), system_value from the driver, os's slow (units-chain), names of native_host's other parts (host-port-window). Details: notes/native.md.\n\nland: host-port-gpu d06d451\n\nland: host-port-gpu f4babb7 (window state as window.<field>, host_value)\n\nland: host-port-gpu c8d8b0c (contains host-port-media; after host-port-extensions)\n\nland: host-port-gpu 550b010 (on host-port-window, no media)\n\ndup?: host-port-window (same, 2026-11-25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "host-port-media": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLNc-I",
+  "title": "wap's native host has no sound, midi, web view or…",
+  "updated": "2026-11-25T03:15:18Z",
+  "key": "host-port-media",
+  "agent": "wap-host-port-window",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T18:26:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:11:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1J7Kg",
+   "title": "wap's native host has no sound, midi, web view or…",
+   "body": "Original title: wap's native host has no sound, midi, web view or clipboard: port warp's sound.warp and webview.warp\n\nUser 2026-11-23 (via wap-interviewer): copy all of warp's native host (/Users/me/dev/angles/warp/lib/host/native_host*, 3427 lines over SDL3/wgpu/CoreText/AudioToolbox/WKWebView) into wap, so wap has its own native host. Port it straight: copy warp's code and translate, don't redesign. The extension lines the port needs are pre-approved. Every run is headless (--no-window; until it lands, no run of a window, gpu or sound program at all). The port lives in wap's lib/host/native_host/, same file layout as warp's. A form wap can't read yet goes to wap-lead, never a workaround.\nThis card: native_host/sound.warp (356, AudioToolbox, midi) and webview.warp (358, WKWebView, clipboard, plus its .js files).\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315454434\n\n2026-11-23 wap-lead (from wap-emitter/review): bindings write wap's canonical C words: i32 i64 f32 f64 u32 bool handle text texts bytes out length owned_text ø; not warp's int/long/double/string/pointer, never float for a C float (f32). Struct by value: info: bytes<40> (not bytes40), coming in host-port-extensions step 2. Uncallable C functions no longer stop linking (c246e10). Compiler gaps → wap-lead.\n\nbranch: host-port-media (2026-11-23)\n\nPort shape (wap-lead, decided): plain wap over `from 'c'` — native_host files are used as source, a module's finished() runs at the run's end, no host_* words, no driver hook. run_options is parked (headless parked by the user).\n\nland: host-port-media 63ddbd3 (contains host-port-window). sound.wap, webview.wap ported; host words → plain library functions (wap-lead's shape); read_bytes, library_folder (driver, wap-emitter: sound), remove_prefix/suffix. normal path: test_hello ✓, compiler-growth ✓, files+native+text_words 56 ✓. Red until: resultless C callbacks (wap-binding), js_called_back/js_released (use js native port, parked), windowless/muted (parked).\n\nland: host-port-media ff1d0e2 (review fixes: loud C statuses, page load raises, library_folder in platform.wap raising; test_hello ✓, growth ✓, files/native/text_words ✓; test_c 3 ✗ not from this branch: sqlite prints an extra 0, a non-handle error check, qsort's c_callback crashes in core typing written_parameters (function-value-letters 83e3840 on main))\n\nland: host-port-media 0f540ce (reviewer sound; + comment-only nit)\n\ndup?: host-port-window (same, 2026-11-25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "shell-to-wap-scripts": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLNePM",
+  "title": "wap's own scripts are still shell scripts:…",
+  "updated": "2026-11-23T23:56:27Z",
+  "key": "shell-to-wap-scripts",
+  "agent": "wap-wiki-lib",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:12:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T23:56:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1LZAg",
+   "title": "wap's own scripts are still shell scripts:…",
+   "body": "Original title: wap's own scripts are still shell scripts: rewrite them in wap as soon as wap can run them\n\nUser 2026-11-23 (via wap-interviewer): 'Replace all shell scripts with wap scripts as soon as it works, hopefully very soon.' Today: 32 scripts in scripts/ and test/wap/, 2021 lines. A script moves when wap has what it needs (process start, exit status, files, environment-free options, time caps); start with the smallest and the ones without job-slot or tmux plumbing; the bootstrap ones (test_hello.sh, compile.sh, refresh-seed.sh) go last, since they must run before a wap exists. Each port keeps the script's outcome identical and replaces it in one commit; what wap lacks goes to wap-lead.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315455731\n\nbranch: shell-to-wap-scripts (2026-11-23)\n\nOrder (wap-wiki-lib, 2026-11-23), smallest self-contained first, each port one commit, outcome identical:\n1. test scripts that only run wap on a program and compare its output: test_interpolation, test_warning_wanted, cli, test_apps, test_terminal, test_cli_wanted, test_cli, test_tasks, test_raise, test_files, format_checks, test_records, test_types, test_rules, test_reader, test_operators, test_functions, test_c, test_modules, test_native, test_guarded.\n2. tool scripts over git and files: repeated-code, compiler-growth, coverage, ratchet_census, test_self, test_guardrails.\n3. bootstrap, last: scripts/lib/{wap-host,platform,slots,wap-beside}.sh, guarded, job-slot, test/wap/compile.sh, run.sh, test_hello, refresh-seed.\nBlocker for all of tier 1 onward: wap has no process start. Needed from lib/os.wap (wap-host-port-window ports os): run(argv) giving stdout, stderr and exit status (posix_spawnp + pipes + waitpid over C; texts already crosses as char*[]), a working folder for the child, a time cap (guarded/timeout), later lockf and nice for job slots. Asked wap-lead 2026-11-23.\n\nprocess-run fb706c9 (on 0253cb1) handed to integrator: lib/process.wap run(words, folder:, seconds:) over posix_spawnp; next: tier-1 test script ports\n\nland: shell-to-wap-scripts 1d48115 (after library-modules-compile 0253cb1, supersedes process-run): run.sh runs test/wap/test_<area>.wap scripts; 8 in wap. Left tier 1: files, records, types, rules, reader, operators (format_checks.sh), functions, c, modules, native, guarded; then tier 2/3\n\nqueued from wap-lead (after this card): 1) after uniscript-case lands, regenerate unicode_data.wap at Unicode 17.0 (gen-unicode-tables.py), then delete lib/case_table.warp and case_tables.warp; 2) port lib/reals and hyperreal onto lib/exact.wap, typed, without any\n\nparked: the assert default-parameter fold lands with the next seed refresh (the seed's language lowers the types module and refuses a default there; wap-binding traced it)\n\nFixed in [038e9d9](https://github.com/pannous/wap/commit/038e9d967facb4641a68d659280ce19e82c033f4): test: test_functions is a wap script, with the shell script's outcomes; scripted.wap's grepped, matches_of and spaced stand for grep, grep -o and tr\n\nreopened: 14 tier-1 scripts landed (dcc613a); left: reader, operators (+format_checks.sh), c, modules, native, guarded; tier 2 tools; tier 3 bootstrap\n\nland: shell-to-wap-scripts-2 8e117d0f (c, reader, operators, modules; format_checks.sh gone). Left tier 1: native (needs run's stdin: wap repl is fed a line), guarded (tests scripts/guarded.sh, goes with it in tier 2)\n\nlanded 2-batch ae6eabb7. land: shell-to-wap-scripts-3 61f2e1e5 (run's input:). test_native → tier 3 (native build + pty). Tier 2 naming question with wap-interviewer (CLAUDE.md names the tools); next: guarded.sh + test_guarded, test_guardrails\n\nland: shell-to-wap-scripts-4 1f775b8e (process start/exited/waited/stop; os, png, jpeg_wanted, web_wanted). Parked: guarded-wap (exit 137 refused by wasmtime, seed lib lacks start: asked wap-lead). Left: test_guardrails, test_native/test_hello (tier 3), tier-2 tools (naming question with interviewer)\n\nguarded-wap 46d21163 complete, parked: waits for the user's 124 (wap-lead recommended) and a seed refresh after shell-to-wap-scripts-4 lands\n\nland: shell-to-wap-scripts-5 b50d967e (test_guardrails in wap; review by wap-emitter). Left: tier-2 tools (naming question at the interviewer), guarded-wap parked (124 + seed refresh), test_native/test_hello with tier 3\n\nguarded-wap rebased onto main after the seed refresh as branch guarded-wap-2 (0e679354; test_guarded 5 ✓); handoff waits only for the user's yes on a runaway's status 124 (wasm exits below 126)\n\nFixed in [c6dcd663](https://github.com/pannous/wap/commit/c6dcd66360d2dd87c3190599ffe0b37d4bfd8e20): merge shell-to-wap-scripts-5: test_guardrails as a wap script, its 16 rules line for line (tests, notes)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-38": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLN5oU",
+  "title": "wap's types read and write a 64-bit int in memory…",
+  "updated": "2026-11-23T18:38:32Z",
+  "key": "simplify-38",
+  "agent": "wap-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T18:11:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T18:38:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1n-JA",
+   "title": "wap's types read and write a 64-bit int in memory…",
+   "body": "Original title: wap's types read and write a 64-bit int in memory by one pair of functions instead of three spellings\n\nbranch simplify-38: memory_int/set_memory_int moved from types/c.wap to types/host.wap; clock_nanos and sleep_ms use them (-25)\n\nAdded by wap-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315483781\n\nbranch: simplify-38 (2026-11-23)\n\nland: simplify-38 279831f (warp-reviewer OK)\n\nFixed in [2adfc83](https://github.com/pannous/wap/commit/2adfc83babab7d655d47c2d326573d27aa564354): Merge block-colon: a block-taking rule's word takes what follows its colon as its block (core +12; user OK 2026-11-23 via wap-interviewer; spec: wiki/for.md)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "host-port-gpu-lists": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLOOJU",
+  "title": "wap has no GPU lists, so the ported gpu host…",
+  "updated": "2026-11-23T21:11:29Z",
+  "key": "host-port-gpu-lists",
+  "agent": "wap-host-port-gpu",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T18:31:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:11:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh19xZQ",
+   "title": "wap has no GPU lists, so the ported gpu host…",
+   "body": "Original title: wap has no GPU lists, so the ported gpu host can't hand a list to the GPU: port warp's extensions/gpu_lists\n\nPart of the native host port (user 2026-11-23: copy warp's code, our own native host; extension lines pre-approved for what the port needs). warp: /Users/me/dev/angles/warp/extensions/gpu_lists (415 lines). Goes to wap/extensions/gpu_lists, by the port rule (notes/agents/worker.md): copy the functionality, not warp's slop. Found by host-port-gpu (red 3).\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315504789\n\nbranch: host-port-gpu-lists (2026-11-23)\n\nSupervisor OK 2026-11-23: built as plain wap in gpu.wap, 0 compiler lines, not as wap/extensions/gpu_lists: typed-width lists hold their cells and cells<T> hands them to C packed; the cell type comes from the shader's array element; f16/bf16 packing as two functions; view_order_into goes with lib/splats.wap's port.\n\nPlain wap, no extension (supervisor agreed): with the user's typed-width lists a list<f32>/list<i32> already holds its cells, and cells<T> hands it to C, so warp's separate GPU list kind (BigInt limbs, staging room, declaration pass, refused list words) has nothing left to do. A storage array's numbers cross as cells of the element its shader declares (f32, i32, u32, f16 two to a word); lib/bits gives f16/bf16 through one IEEE narrowing. view_order_into (splat depth sort) belongs to lib/splats.wap's port. land: host-port-gpu-lists 68db2ff (after host-port-gpu)\n\nland: host-port-gpu-lists bc335f6 (after host-port-gpu; reviewer: sound)\n\nland: host-port-gpu-lists 5ee7d1d (merged origin/main; reviewer sound at bc335f6, merge only since). is list<any> kept: bare is list narrows to an unusable bare list (sent to wap-lead)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "yaml-reader-values": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLORdQ",
+  "title": "YAML's reader moves its place and rewrites its…",
+  "updated": "2026-11-23T21:11:36Z",
+  "key": "yaml-reader-values",
+  "agent": "wap-wiki-lib",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T19:04:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:11:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh2Be5w",
+   "title": "YAML's reader moves its place and rewrites its…",
+   "body": "Original title: YAML's reader moves its place and rewrites its rows in place instead of returning the new position\n\nFrom wap-reviewer's lib cleanup review (2026-11-23). lib/yaml.wap: has_row advances r.at as a side effect; sequence_of overwrites r.rows[r.at] to read an item's content as its own row. Wanted: reader functions that return their value and the new position. Also on this card: the delimiter texts (flow_value's ends, SPECIAL_STARTS) are searched with contains on a text; make them lists of chars. Owner: wap-wiki-lib.\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315508180\n\nbranch: yaml-reader-values (2026-11-23)\n\nland: yaml-reader-values 0c03435 (reviewer: sound), after lib-cleanup-2\n\nclosed too early by the integrator: 0c03435 is in batch f1e2fe1, testing, not on main yet",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "raw-block": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLOXNo",
+  "title": "A function can take a braced block verbatim",
+  "updated": "2026-11-23T22:55:09Z",
+  "key": "raw-block",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T18:41:09Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:55:08Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh2Hs-Q",
+   "title": "A function can take a braced block verbatim",
+   "body": "Original title: A function can take a braced block in another language (a shader, SQL, HTML) as verbatim text\n\nUser OK via wap-lead 2026-11-23: a parameter typed raw takes a braced block verbatim (wiki/dsl.md Raw block). Reader keeps the block as text; the shader library (holes, fragment wrapping) follows in the gpu port.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315514074\n\nbranch: raw-block (2026-11-23)\n\nbranch raw-block tip 9b2bec1: careful path green (self 78, census ceiling 131927, growth OK), reviewer sound, wap-binding sound on shapes.wap line; perf +1% hello. Waiting for user's re-approval at ~41 core (wap-lead → interviewer) before handoff.\n\nUser OK at ~41 core, relayed by wap-lead 2026-11-23 (\"the user approved raw at ~41\"); now ~38. Handed to the integrator: land raw-block a8c2b6d.\n\nFixed in [c595392b](https://github.com/pannous/wap/commit/c595392be3fec1948df5363a4d5e2a895a3d5433): Merge origin/main: raw-block (raw parameter blocks, user OK ~41 core 2026-11-23, spec wiki/dsl.md; characters.wap split from texts.wap), commaless-map, comprehension-order, field-in-lambda (standing OK, wap-reviewer sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "graphics-libraries-port": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLPE0w",
+  "title": "The drawing libraries don't load under wap",
+  "updated": "2026-11-23T23:05:22Z",
+  "key": "graphics-libraries-port",
+  "agent": "wap-host-port-gpu",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:12:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:08:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh229ig",
+   "title": "The drawing libraries don't load under wap",
+   "body": "Original title: The drawing libraries (draw, image, color, splats, meshlets, pga_draw, forest, graphics, frames, display) don't load under wap\n\nPart of the user's 'copy all the old warp code' (2026-11-23), split off library-modules-compile (wap-host-port-window keeps the rest of lib/). These libraries sit on the native host port (window, gpu), so the gpu port's worker ports them: straight from warp's lib/, under the port rule in notes/agents/worker.md; compile-only, never run (coverage.sh --runnable skips them anyway). Includes splats' view_order_into (left out of host-port-gpu-lists).\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315560780\n\nbranch: graphics-libraries-port (2026-11-23)\n\nplan (wap-host-port-gpu): first commit renames gpu.wap's host_gpu_* words to the library's names (gpu_render, gpu_show, gpu_picture, gpu_fields, gpu_pass_recorded, …), as media named sound_played; then each lib file a .wap beside its deps, its 'from host' declarations replaced by use \"host/native_host/gpu.wap\" / window.wap; color, frames, display first (no host), then draw, image, shaders, splats (+view_order_into from warp's extensions/gpu_lists), meshlets, forest, pga_draw. Compile-only via a calls harness. Starts once host-port-gpu or host-port-gpu-lists lands.\n\ncolor, jpeg, png already ported by library-modules-compile (4874b49): build image/draw on lib/color.wap's Color and Picture {width, height, pixels: list<Color>}. gpu.wap's own class Picture {width, height, pixels: list<int>} clashes: gpu.wap takes color.wap's Picture (a Color is its argb int) once both landed.\n\nlib/scene.warp (3d) added by wap-lead: ported after gpu.wap, with the others\n\nwhen wap-binding's bare-is narrowing lands (is list → list<any>, is map → map<any, any>): gpu.wap's 10 kind tests become is list / is map (version at host-port-gpu-lists data/probe/gpu_bare_is.wap)\n\nheadless paint parked (user: skip --no-window). When it returns (wap-lead's pick): paint without a window writes ./paint.png, then paint-2.png …, printing 'painted ./paint.png': painting_written(pixels, w, h) := { paintings_written += 1; path = './paint' + (if paintings_written == 1 then '' else '-' + paintings_written) + '.png'; write_bytes(path, png_bytes(Picture(w, h, pixels.map(p => Color(p))))); print('painted ' + path) } in lib/host/native_host/paint.wap\n\nprogress e28b747a: ported draw, image, display, splats, frames, shown_frames, pga (+test_pga_page), pga_draw, scene (+test_scene), gpu_passes. Red: frames on the lambda/library-global emitter crash (fix: foreign-globals-first 2bdb5ac, awaiting OK); pga_draw on aliases leaking across modules (pga's segment vs draw's segment; per-file aliases awaiting the user). In flight: meshlets+forest, shaders (needs function reflection f.params/body/calls/reads, option A with wap-lead → interviewer).\n\nFixed in [ff11149d](https://github.com/pannous/wap/commit/ff11149d9ff00826843a2501bd4e3b685eb2d9d1): refactor: shaders runs a block's leading statements through one word\n\nland: graphics-libraries-port ff11149d (handed to wap-integrator; queued after e568fc51)\n\nland: graphics-libraries-port d8e12da5 (review fixes in). Follow-up when reflection lands: shaders.wap value_width/painted_value as overloads per type (wap-reviewer), reflected f typed function.\n\nbranch graphics-libraries-port tip e4655472 (pushed; merged origin/main, gpu.wap adapted to main's bits.wap: both_bits gone → &, Cell.F16 qualified; splats.wap uses ByteOrder.little). test_hello 0 ✗; area tests pga_page/scene/meshlets/forest were still running at restart. Next: confirm area tests green, refresh patch in ~/Library/Logs/warp/graphics-libraries-port/, hand tip to wap-integrator (note: main's own gpu.wap has the same bits break, fixed by this landing). Reds waiting on others: frames (emitter foreign-globals-first 2bdb5ac), pga_draw (alias scoping, wap-reader), shaders entry words (function reflection option A).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "rule-word-guard": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLPLMA",
+  "title": "rule's where takes only one word",
+  "updated": "2026-11-24T17:22:42Z",
+  "key": "rule-word-guard",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T20:39:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:37:17Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh29V3A",
+   "title": "rule's where takes only one word",
+   "body": "Original title: A rewrite rule's where takes only one word, so it can't say which words a hole may be\n\nwap/core/rules/stages.wap:81 takes a guard only as `where <word>` (last word). lib/storage.warp and lib/markup.warp (warp) use `where $x in [a, b] and $y is unbound`. In wap, `rule ($word $head := $body) where $word in [global, public, const, def] => …` is not guarded at all and rewrites every `<word> f := …`, export included (it turned test_native red in batch-f1e2fe1). Uses: wap/sugar/definitions.wap (global/public/def/const := rules), lib/storage (port), lib/markup (port). Until then definitions.wap keeps four rules.\n\nAdded by wap-wiki with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315567296\n\nAlso: a guard the engine can't read (`where` followed by more than one word) must be refused with a fix-it, not silently dropped so the rule matches everything. stages.wap:81 now drops it whenever the last word is not `where <word>`.\n\nbranch: rule-word-guard (2026-11-23)\n\nplan (supervisor): step 1, standing OK small fix: a where guard the engine can't read (more than one word) is refused loudly with the rule's line, never silently ignored. Step 2, a guard of several words ($x in [a, b] and $y is unbound) is a new form: to wap-interviewer with its core line count and uses definitions.wap, storage, markup; then definitions.wap's four rules become one. Owner review: wap-reader.\n\nstep 1 done: branch rule-word-guard 7d8f773, refusal at stages.wap:82 (+1 line, standing OK small fix); test_hello, compiler-growth, test_rules green. Step 2 (multi-word guard) at wap-interviewer.\n\nland: rule-word-guard 7d8f773 (wap-reader: sound; handed to wap-integrator)\n\nwap-reviewer: sound (sent to integrator). The ports of lib/markup.warp, lib/storage.warp and lib/timers.warp (`where $x in [...]`, `$x is symbol`, `is unbound`) meet the refusal and stay red until step 2: a guard that is an expression over the holes.\n\nFixed in [7d8f773c](https://github.com/pannous/wap/commit/7d8f773ccdae22c3d7f5423d307fde597e2bc5f6): fix: a rule's where guard of more than one word is refused, never dropped so the rule fires everywhere (standing OK small fix)\n\nwhen this lands: add 'class X is P {…}' as an alias of the claim 'class X: P {…}' (user asked 2026-11-24, see theory-statements-effects).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "cron-field-data": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLQuu4",
+  "title": "lib/cron.wap compares a field's name to find the…",
+  "updated": "2026-11-23T21:21:43Z",
+  "key": "cron-field-data",
+  "agent": "wap-host-port-window",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:12:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:21:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh4oHRw",
+   "title": "lib/cron.wap compares a field's name to find the…",
+   "body": "Original title: lib/cron.wap compares a field's name to find the day of the week, and spells its macros as a list\n\nwap-reviewer's nits on library-modules-compile: the day-of-week case becomes data on Field (no name compare); CRON_MACROS becomes a map. Plus test_cron_wanted's lines that go green once method-if-argument (0db2121) lands move to the page file.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315669230\n\nbranch: cron-field-data (2026-11-23)\n\nland: cron-field-data 6ff5dc5d (hello + cron 15 ✓)\n\nland: cron-field-data bdc51715 (5-7 works; hello + cron 16 ✓; replaces 6ff5dc5d)\n\nFixed in [b3292025](https://github.com/pannous/wap/commit/b32920258e7cab6e6ad16cc935b4a5faa4f84fcf): merge cron-field-data: cron's day of week reads 0-7, 7 as 0 in the field's data, so 5-7 works; test_cron green (lib, tests)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "narrow-show": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLQ_1c",
+  "title": "A list of int32 or float32 fails to compile when…",
+  "updated": "2026-11-24T07:50:10Z",
+  "key": "narrow-show",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:29:45Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:31:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh440jA",
+   "title": "A list of int32 or float32 fails to compile when…",
+   "body": "Original title: A list of int32 or float32 fails to compile when it is shown\n\nshow(xs: list<T>) (types/lists.wap:163) calls show on each item; no show took int32/float32. From the gpu port (lib/splats.wap SplatFrame). Fix: show(n: int32), show(x: float32) in types/numbers.wap. Branch narrow-show 8376bdf4.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315686743\n\nbranch: narrow-show (2026-11-23)\n\nland: narrow-show 8376bdf4 (patch /Volumes/Worktrees/wap-build/data/narrow-show.patch; test_hello ✓, growth ✓, primitive_page + numbers ✓)\n\ndefault_of (core/emit/wasm.wap) has no F32 branch: a float32 local would start as REF_NULL + F32, invalid wasm, and there is no f32_const. It can't be reached while `x: float32 = 1.5` is refused (gives float); when float32 values land, default_of needs a zero for F32 too (f32.const).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "wap-regular": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRS-k",
+  "title": "wap's regular expressions are slow:…",
+  "updated": "2026-11-23T22:57:11Z",
+  "key": "wap-regular",
+  "agent": "wap-wap-regular",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:40:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:57:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5KmIw",
+   "title": "wap's regular expressions are slow:…",
+   "body": "Original title: wap's regular expressions are slow: test_guardrails takes 19 s in wap where grep took 3.4 s\n\nlib/regex.wap runs patterns by backtracking over a list of chars per call (program_of compiles the pattern again on every first_match/find_all). test/wap/test_guardrails.wap calls it over every line of wap's source per rule. Seen by wap-emitter's review of shell-to-wap-scripts-5. Likely wins: compile a pattern once and reuse it; a literal-prefix skip; a DFA for patterns without groups.\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315706345\n\nbranch: wap-regular (2026-11-23)\n\nland: wap-regular d92266a1 — regex compiles each pattern once and skips starts its first step can't take; test_guardrails 53 s → 30 s. Left as further wins: decode the text once per line rather than per call, and a DFA for patterns without groups.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "comprehension-order": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRT7Q",
+  "title": "list comprehension with three for clauses runs…",
+  "updated": "2026-11-23T22:55:03Z",
+  "key": "comprehension-order",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:49:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:55:03Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5LWvw",
+   "title": "list comprehension with three for clauses runs…",
+   "body": "Original title: A list comprehension with three or more for clauses runs its first two loops in swapped order.\n\nReported by wap-lead: [[a, b, c] for a in 0 .. 2 for b in 0 .. 2 for c in 0 .. 2] runs b outermost. The cause is in wap/sugar/loops.wap: since 'in' is an operator, the head's $others... sits inside the second clause, so a third clause makes $value... take the first one. Fix: the head ends in one rest. Branch comprehension-order.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315707316\n\nbranch: comprehension-order (2026-11-23)\n\nland: comprehension-order 05fee512; standing OK small fix, wap-reviewer sound; hello, rules, keyword_page, loops green\n\nFixed in [c595392b](https://github.com/pannous/wap/commit/c595392be3fec1948df5363a4d5e2a895a3d5433): Merge origin/main: raw-block (raw parameter blocks, user OK ~41 core 2026-11-23, spec wiki/dsl.md; characters.wap split from texts.wap), commaless-map, comprehension-order, field-in-lambda (standing OK, wap-reviewer sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "exact-reals": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRVTU",
+  "title": "wap has no exact π, square roots or hyperreals",
+  "updated": "2026-11-23T22:01:17Z",
+  "key": "exact-reals",
+  "agent": "wap-wiki-lib",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:50:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:01:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5MqsA",
+   "title": "wap has no exact π, square roots or hyperreals",
+   "body": "Original title: wap has no exact π, square roots or hyperreals: port lib/reals.warp and lib/hyperreal.warp onto lib/exact.wap\n\nPort warp's lib/reals.warp (π, τ, √n kept exact, their sums) and lib/hyperreal.warp onto lib/exact.wap, typed, without any (wap-lead's queue, supervisor 2026-11-23, user's copy-all-of-warp rule: warp's functionality, wap's shape, red rather than ugly). Move the hex.md and numerator/denominator wanted lines if they go green.\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315708725\n\nbranch: exact-reals (2026-11-23)\n\nLeft open: whether π (and √ of an int) in types become exact (the interviewer was asked: A = types' π is the Real, B = keep exact_pi). lib/exact_values.warp (the exact x and x as exact rules) stays for card exact-numbers. The wanted lines numerator(6/8) and denominator(-1/3) need exact literals, so exact-numbers too; hex.md's are unrelated.\n\nFixed in [64ee32a8](https://github.com/pannous/wap/commit/64ee32a8e782625bd7cfa8d211d5df7bb888e186): chore: the int-side overload blocks point at card library-widening (wap-reviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABh1lxzw",
+    "title": "Numbers without a written type should be exact"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "unicode-17": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRvfQ",
+  "title": "wap's Unicode tables are version 15.1 while…",
+  "updated": "2026-11-23T22:22:52Z",
+  "key": "unicode-17",
+  "agent": "wap-wiki-lib",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:19:19Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:22:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5oc3w",
+   "title": "wap's Unicode tables are version 15.1 while…",
+   "body": "Original title: wap's Unicode tables are version 15.1 while warp's case tables were 17.0\n\nwap-lead's queue: regenerate lib/unicode_data.wap at Unicode 17.0 with scripts/gen-unicode-tables.py, then delete lib/case_table.warp and lib/case_tables.warp (warp's, now covered by uniscript's case words).\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315735540\n\nbranch: unicode-17 (2026-11-23)\n\nland: unicode-17 49b28b50, handed to wap-integrator",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "seed-on-arm64": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRyyU",
+  "title": "seed refresh stops because the warp host lacks…",
+  "updated": "2026-11-23T22:28:56Z",
+  "key": "seed-on-arm64",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:23:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:28:56Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5sVMw",
+   "title": "seed refresh stops because the warp host lacks…",
+   "body": "Original title: The seed refresh stops because the warp host lacks the C function on_arm64\n\ntypes/c.wap c_struct called prim foreign c on_arm64, defined only in extensions/native/main.c; the types module's imports are all eager, so stage C on the warp host ran no hello. Fix: the check goes (ARM64-only noted in the DEBT). Branch seed-on-arm64 7c6601ef.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315738917\n\nbranch: seed-on-arm64 (2026-11-23)\n\nland: seed-on-arm64 7c6601ef (test_hello ✓, c+native 60 ✓, refresh-seed --check stage C runs hello; patch /Volumes/Worktrees/wap-build/data/seed-on-arm64.patch)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
  }
 }
