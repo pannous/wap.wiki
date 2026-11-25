@@ -80,13 +80,13 @@ A proof (`refl`, `wap check --strict`) refuses a function that is not pure, nami
 `! IO` on a value that is no function (e.g. `answer := 42 ! IO`) is a loud "misplaced effect constraint" error.
 
 <!-- internals:
-<! -- Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities" -- >
+(Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities")
 - Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `EffectSet` is a u16 bitset, `Pure` = empty set.
 - **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, `/`, `%`, `rem`, `/=`, `%=`, `//` and `div`
   by a divisor that is not a nonzero literal, and library or crate calls that answer with an Error (std adapters,
-  `foreign_call`). `try` removes it; a proof refuses it; folding ignores it. <! -- not tracked yet: indexing, fields and casts (card fail-effect-indexing) -- >
+  `foreign_call`). `try` removes it; a proof refuses it; folding ignores it. (not tracked yet: indexing, fields and casts (card fail-effect-indexing))
 - Trusted signatures: `TRUSTED_EXTERNALS` (fetch/read/warning → Host/IO, print/puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe, execute → Sql/IO, exec → Process/IO).
-  FFI functions declared by `import f from lib` / `use lib` get `FFI` <! -- via `analyzer::extract_ffi_imports` -- >, except libm which is Pure (capability Libm).
+  FFI functions declared by `import f from lib` / `use lib` get `FFI` (via `analyzer::extract_ffi_imports`), except libm which is Pure (capability Libm).
   The host word `run_block` (run-time `!` / `interpret`) gets `Eval` (capability Host).
 - Resolution reuses `analyzer::extract_user_functions`; every symbol naming a user function or external
   counts as a call. Nested definitions and `import`/`use` statements are skipped. Top-level code is the
@@ -99,7 +99,7 @@ A proof (`refl`, `wap check --strict`) refuses a function that is not pure, nami
   - **Allocation** — a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by `effects of f`, but construction is [[pure]], so proofs, folding and memoization ignore it
   - **Async** — starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
 ## Effect Eval (run-time `!`)
-A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5) <! -- src/lowering/control/run_time_blocks.rs -- >. That call carries effect **Eval**: the function and every caller are not [[pure]].
+A block known only at run time is compiled and run through the host import `run_block` ([[charged]] §5) (src/lowering/control/run_time_blocks.rs). That call carries effect **Eval**: the function and every caller are not [[pure]].
 
 ```wap
 f(xs) := interpret(xs#1)
