@@ -1,6 +1,6 @@
-`number` is a protocol with several implementations: `exact`, the precise one (whole numbers, fractions and
-decimals, unbounded; the type of a number written without a type), and the fast `int` (64 bits, wraps) and `float`
-(float64). A parameter typed `number` takes any of them.
+`number` is a protocol with several implementations: `int`, the whole numbers, unbounded and exact; `exact`, the
+precise one for fractions and decimals too, unbounded; `float` (float64); and the machine words `i32` and `i64`, which
+wrap. A parameter typed `number` takes any of them.
 
 It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
 
@@ -96,10 +96,12 @@ this would be hard to achieve and currently the easiest workaround is to drop th
 
 # Whole numbers, rounding and division
 
-A whole value shows its type as `nat` (`type(3)`), a declared int as `int`. A number is exact and never overflows: a
-whole number without a type grows into a big number instead of trapping: `xs = [2^62]; xs#1 * 4` is
-18446744073709551616. A number is exact unless its type is written: `x: int` and `x: float` are the fast machine numbers, which wrap and round as
-the machine does. A literal that does not fit its declared type is refused while compiling: `x: int = 2^70`. A power of exact numbers stays exact; the
+A whole numeral is an `int`: `type(3)` is int. An `int` is a whole number, unbounded and exact, and never overflows:
+`xs = [2^62]; xs#1 * 4` is 18446744073709551616. `nat` is `int where it >= 0`, and a numeral is a nat only where a nat
+is wanted. A difference is an int: `0 - 3` is -3, and `#xs - 1` is -1 for an empty list. `i32` and `i64` are the
+machine words, written where wrapping is wanted: they wrap as the machine does, `(9223372036854775807 as i64) + 1` is
+-9223372036854775808. `x: float` rounds as the machine does. A literal that does not fit its declared type is refused
+while compiling: `x: i64 = 2^70`. A power of exact numbers stays exact; the
 float power runs only for floats. `number` keeps an exact value, only `float` converts. An element-wise operator
 applies to a plain number too (`3 .* 3` is 9).
 
