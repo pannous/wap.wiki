@@ -1118,5 +1118,1673 @@
    "type": "Issue"
   },
   "left_board": "2026-11-24"
+ },
+ "make-keyboard": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK4aEs",
+  "title": "Make keyboard shortcuts and arrow keys work again…",
+  "updated": "2026-11-24T03:15:13Z",
+  "key": "make-keyboard",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:53:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhfB7vA",
+   "title": "Make keyboard shortcuts and arrow keys work again…",
+   "body": "Original title: Make keyboard shortcuts and arrow keys work again in the Wap Rappel.\n\nduplicate of keyboard-shortcuts-arrows (warp-fixer)\n\nFixed in [6c384e3](https://github.com/pannous/wap/commit/6c384e33237d398bbb0abcd4cd334aed2a0eeeed): merge native-plain-enum: a plain enum case its i32 tag in a native build, an uncaught raise says its text and exits 1, the console edits its line on a terminal (arrows, history); exports counted by name (user OK 11-22, arrow keys)\n\ndup?: keyboard-shortcuts-arrows (same, 2026-11-24)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "circumfix-operators": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhKunIU",
+  "title": "Circumfix operators like ‖x‖ for abs are refused",
+  "updated": "2026-11-23T13:55:53Z",
+  "key": "circumfix-operators",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T11:44:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T13:55:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhUJEUQ",
+   "title": "Circumfix operators like ‖x‖ for abs are refused",
+   "body": "lib/math.warp:1 `circumfix operator ‖ ‖ := abs` (wiki/operator.md:193–200: `‖-5‖+1` is 6; also ⌊x⌋ floor, ⌈x⌉ ceil, ⟦x⟧ round) is refused: \"wap does not lower this form yet\". Blocks 15 lib files that use lib/math.warp.\n\nPlan (approved shape, parked by warp-interviewer 2026-11-21 until native wap):\n- `circumfix operator A B := f` records the pair (operator_table.wap declaration shape, a Language map opener → closer; types/operators.wap the word `circumfix`).\n- Where an operand can start, A … B reads as Call(A, [inside]), the inside its own phrase, nesting counted when A ≠ B (operators.wap).\n- sugar/definitions.wap: `rule (circumfix operator $open $close := $f) => ($open(it) := $f(it))`.\n- A same-glyph pair with another of the glyph inside (‖ … ‖ … ‖) reads two ways: refuse with a fix-it naming brackets.\nAbout 12 core lines. Owner: warp-wap-reader.\n\nbranch: circumfix-operators (2026-11-23)\n\nland: circumfix-operators 34699a4 (pushed; patch ~/Library/Logs/warp/wap-reader/circumfix-operators.patch). Core +~30 code lines: the pair map, the declaration, closing_at in tokens_read, a used file operated first (pipeline), a sign glued after an operand's end splits (fixes x³+1 too), ⟦⟧ glyph range. Careful path pending (test_self + census by integrator). Limit: same-glyph nesting glued ‖‖x‖‖ lexes as one run.\n\nOK 2026-11-23 via wap-interviewer: user decided land 34699a4 at ~30 core (beyond the 11-21 shape's ~12: used files' operators read in the user file; a sign glued after an operand is the operator, x³+1). Known limit ‖‖x‖‖ glued.\n\nFixed in [cbd284f](https://github.com/pannous/wap/commit/cbd284f01f3f330ebfd45273c6214344e1734d19): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "any-values": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK5xb8",
+  "title": "any value used as its own type",
+  "updated": "2026-11-23T23:56:22Z",
+  "key": "any-values",
+  "agent": "wap-a6",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:40:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T23:56:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhgdNdw",
+   "title": "any value used as its own type",
+   "body": "Original title: A value held in an any is used as its own type: shown, counted and read by key, and a block runs where code is wanted\n\nBranch any-values (pannous/wap). Red lines in test/wap/test_types.sh (an any holding a list shown/counted, a map entry read by key) and test/wap/test_functions.sh (twice { 4 } with a block or () -> int parameter). Fix: dispatchers test every list/map type boxed into an any for generic definitions, completed after typing (dispatch.wap, fits.wap, types.wap, data.wap); a code block given where every definition takes code is lowered as a function value (lowering.wap, shapes.wap, type_notation.wap).\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314164671\n\nOK 2026-11-22 via warp-interviewer: plan A for an any holding a list or a map (generic dispatch completed after typing, 40-60 core lines) and twice { 4 } (+20 lines); warp-reviewer: sound with work list, refused deeper nesting, library words — built in\n\nland: any-values eaf41c3\n\nOK 2026-11-22 via warp-interviewer: user decided any-values (a) lands, twice{4} included; +12 refusal dropped\n\nland: any-values eaf41c3\n\nland: any-values bf763ed\n\nfollow-up branch dispatch-rounds f3ba13f (warp-reviewer): boxed types once a round + DEBT on precompiled modules; +10 nodes, morning queue via warp-interviewer\n\nOK 2026-11-22 via warp-interviewer (night): the DEBT comment lands alone, 0 code\n\nland: dispatch-debt 0b097ff\n\nhandover: branch dispatch-rounds f3ba13f (boxed types once a round, +10 nodes, census 1930/1930, self 84 ✓); state: morning queue; next: on the user OK merge main, raise the ceiling by its measured nodes, hand off\n\nboard keeper 11-23: every land: tip (eaf41c3, bf763ed, 0b097ff) is on main; what is left is branch dispatch-rounds f3ba13f, waiting for the user's OK, and the card has no live owner: back to Next\n\nFrom lib/template.wap (wap-wiki-lib 2026-11-23): after x is map / x is list the value narrows to a bare map/list that has and x[key] refuse (no has takes (map, text)); an empty list literal {items: []} cannot be passed to a parameter typed any (α1 unknown). With wap-binding.\n\nbranch: any-values (2026-11-23)\n\nFixed in [10fb6b7f](https://github.com/pannous/wap/commit/10fb6b7f9f3ca17de71e69da14fa1c42969688bf): merge dispatch-debt: a DEBT note on dispatches_completed (comment only)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "matcher-token-classes": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6Z8E",
+  "title": "rule matcher and lexer's tokens are each one class",
+  "updated": "2026-11-23T08:52:40Z",
+  "key": "matcher-token-classes",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:52:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhJcUw",
+   "title": "rule matcher and lexer's tokens are each one class",
+   "body": "Original title: The rule matcher and the lexer's tokens are each one class carrying every field: make them enums whose cases hold only their own fields.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314206145\n\nmeasured 2026-11-22: Matcher as enum −2 nodes (7555→7553); with arm narrowing (+43 nodes) ≈ +16 overall: no shrink. WIP branch matcher-token-classes 875de10, not handed off; options (drop / arm narrowing alone / all) with warp-interviewer\n\ndropped 11-22 (user via warp-interviewer): no size win, arm narrowing not built (no new features today); branch matcher-token-classes 875de10 kept as a record\n\nClosed as obsolete: dropped by the user 11-22 (via warp-interviewer): no size win; branch matcher-token-classes 875de10 stays as a record (board keeper 11-23)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "program-compile": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6bu8",
+  "title": "program's compile warnings print only on first run",
+  "updated": "2026-11-23T10:26:42Z",
+  "key": "program-compile",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T09:25:18Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T10:26:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhLlGg",
+   "title": "program's compile warnings print only on first run",
+   "body": "Original title: A wap program's compile warnings print only on its first run: the native wap reuses the cached compiled program and never shows them again. Body: driver.wap caches program-<hash>.cwasm in wap-seed/ and skips compiling; the hints (retyping, spaced map) are lost. Keep the warnings with the cached program and print them on every run.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314207983\n\nOK 2026-11-22 via warp-interviewer: retyping warning drops the internal form (branch retype-message, separate from this card's cache fix)\n\ncorrection: the note above belongs to card retyping-warning, not here\n\nbranch: program-compile (2026-11-23)\n\nland: fix-program-compile 2144fa7 (extensions/native +18, 0 core; normal: hello + native + raise 47 ✓)\n\nUser 2026-11-23 via wap-interviewer: leave as is: hints print once, on the compiling run only. Branch fix-program-compile 2144fa7 (extensions/native +18) is not landed.\n\nReleased 2026-11-23 by wap-fixer: done: notes-file fix built and tested (native+raise 47 ✓); left: user 2026-11-23 keeps hints on the compiling run only, not landing; branch: fix-program-compile 2144fa7 (parked, pushed)\n\nClosed as obsolete: the user decided 2026-11-23 (via wap-interviewer): hints print once, on the compiling run only; branch fix-program-compile 2144fa7 stays parked, unlanded (board keeper 11-23)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "wap-reads-command": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6b40",
+  "title": "wap reads warp's command-line options as code",
+  "updated": "2026-11-23T10:26:39Z",
+  "key": "wap-reads-command",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T10:26:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhLw1w",
+   "title": "wap reads warp's command-line options as code",
+   "body": "Original title: wap reads warp's command-line options as code: wap --no-window file.wap says nothing defines window. Body: wap should accept warp's options (--no-window, --mute …) or refuse each by name.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314208141\n\nFixed in [41e3694](https://github.com/pannous/wap/commit/41e3694d95fc5be730c308e895bb6e13fc32afcd): merge wap-help: the native wap's commands and options one table, wap help lists it, an unknown option refused (user OK 11-22) (merge wap-help: an unknown option is refused with the options list instead of run as code (board keeper 11-23: wap --no-window f.wap now says 'no option --no-window' and lists the options))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "retyping-warning": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6dPg",
+  "title": "retyping warning ends with an internal node like…",
+  "updated": "2026-11-23T08:52:42Z",
+  "key": "retyping-warning",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:52:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhNL9g",
+   "title": "retyping warning ends with an internal node like…",
+   "body": "Original title: The retyping warning ends with an internal node like (Set x \"ab\") that users should never see.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314209528\n\nOK 2026-11-22 via warp-interviewer: drop the internal form, the position names the line\n\nland: retype-message bf36b5a\n\nOK 2026-11-22 via warp-interviewer: user OK, retype-message lands (discussed)\n\nland: retype-message bf36b5a\n\nFixed in [af432a7](https://github.com/pannous/wap/commit/af432a73ec1139cfb1b5783e1681f3918b4941c9): merge retype-message: the retyping warning without its internal node (user OK 11-22) (merge retype-message: the retyping warning without its internal node (board keeper 11-23: bf36b5a is on main))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "lib-ini": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6mvg",
+  "title": "lib/ini.warp drops every key before the first…",
+  "updated": "2026-11-23T08:52:44Z",
+  "key": "lib-ini",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:52:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhXVBg",
+   "title": "lib/ini.warp drops every key before the first…",
+   "body": "Original title: lib/ini.warp drops every key before the first section when its maps are untyped: parse_ini(\"top = 1\\n[db]\\nhost = x\") loses top. Body: typed again (map<text, any>) on branch ini-typed; the untyped form is a core miscompile of  aliasing a self-referencing map (decision untyped-nested-maps).\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314219256\n\nthe untyped form miscompiles section = out (a variable aliasing a self-referencing map): top-level writes go to a copy (decision untyped-nested-maps); core cause not fixed here\n\nland: ini-typed 52164e5\n\nFALSE ALARM (warp-wap-lang 2026-11-22): untyped ini keeps top-level keys on main; my probe cut the first output line with tail -4. No data loss, no core cause. ini-typed stays only as the user's ask to write the types; its test line passes either way.\n\nFixed in [4a0b5b9](https://github.com/pannous/wap/commit/4a0b5b9eb1a8d3697222b5c8dd8423ccae17027b): merge ini-typed: lib/ini.warp types its maps map<text, any> again, so keys before the first section are kept (card lib-ini, user 11-22) (merge ini-typed: keys before the first section are kept (board keeper 11-23: the tip 52164e5 is on main))",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhhXO6A",
+    "title": "Maps written without types should take their key and value types from their use"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "library-modules-compile": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6vT4",
+  "title": "library modules do not compile under wap yet",
+  "updated": "2026-11-23T22:45:06Z",
+  "key": "library-modules-compile",
+  "agent": "wap-host-port-window",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T18:51:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T21:11:32Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhf2NQ",
+   "title": "library modules do not compile under wap yet",
+   "body": "Original title: Most library modules do not compile under wap yet: only 16 of 121 pass use <module>. Body: list and root causes in notes/lib_coverage.md (branch lib-coverage); lib faults fixed in batches, compiler gaps listed with one-line causes (warp-supervisor 2026-11-22).\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314228030\n\nland: lib-coverage 4447631\n\nland: lib-coverage c3f2332\n\nland: lib-coverage ac5f046\n\nbranch: library-modules-compile (2026-11-23)\n\nbranch library-modules-compile 6148a4d: os.wap, net.wap, color.wap, jpeg.wap, png.wap ported with tests (process-run merged in); next router, wagi, web\n\nland: library-modules-compile 4874b49 (contains host-port-media 0f540ce and process-run fb706c9). Red as wanted: test_jpeg.sh (if as argument, not in: wap-reader), test_color_wanted (list text: wap-binding), test_web_wanted.sh (block after arguments, () -> any handlers, used module's globals beside a C bytes binding: wap-reader, wap-binding, wap-emitter)\n\nland: library-modules-compile 3cbbc64 (supersedes 4874b49)\n\nland: library-modules-compile eb1db97 (supersedes 3cbbc64: + clustering, idna, R, time zones, cron (red: dot-call if argument), float^float, shadowed twins deleted). Parked: english, agent (rewrite rules from a used module); repl, interpret, symbolic, wasm (eval / wasm loading in the running program); powershell (sorting and summing any-valued records); memory (memory primitives not visible outside types)\n\nmarkup parked (wap-lead): needs the data argument mode (block as nodes), at the user; probe kept as its test. Reviewer: sound; follow-up nits after landing: cron Field data instead of the weekday name branch, CRON_MACROS as a map.\n\nwap-reader: if-as-argument fixed in method-if-argument (0db2121, queued). Once it lands: cron red only on its own logic (expected green, move test_cron_wanted lines to test_cron); jpeg still waits on 'x not in xs' (at the user).\n\nland: library-modules-compile af23056 (on f611524: process.wap as its owner's 949a91e, os's map without the typed global)\n\nland: library-modules-compile 6156186 (rebuilt on f3e4a25, without module-global-2; process.wap as 949a91e; os unchanged)\n\nwap-lead: () => \"A\" fits () -> any on main; wap-binding makes a block field mean () -> any. router/web stay in spec shape; recheck test_web_wanted.sh once that lands.\n\nrouter/web on dcc613a: the block after arguments reads now; red only because a block argument is typed by its value when the function has overloads (router's get beside types' map get). Repro sent to wap-binding.\n\nrouter/web on block-overload 82b2a8c4: WAGI line green; web's 7 lines red only on invalid wasm when 'use yaml' (via json) sits beside a C bytes binding (scalar_of(t: text?): any, ref vs i64). 3-line repro sent to wap-emitter. Branch web-routes-green waits for both fixes.\n\nweb: test_web_wanted.sh 8 ✓ on block-overload 82b2a8c4 + foreign-globals-first 2bdb5ac (user OK pending). Once both land: rename it to test_web.sh.\n\nwap-lead: user approved data parameters (markup becomes a library over nodes; data/probe/mk.wap is its test) and extends (feeds, earthquakes, polymarket, wikipedia): port them once wap-reader lands each.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "enum-index-constant-time": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6zEU",
+  "title": "Converting an enum case to its number builds a…",
+  "updated": "2026-11-23T23:56:31Z",
+  "key": "enum-index-constant-time",
+  "agent": "wap-host-port-gpu",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:27:38Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T23:56:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhj2OQ",
+   "title": "Converting an enum case to its number builds a…",
+   "body": "Original title: Converting an enum case to its number or back builds a list of all cases each time, which makes packing slower\n\nsugar/records.wap rule indexed: int(self) is [cases...].index_of(self) - 1 and Name(index) is [cases...]#(index+1), a fresh list per call. Measured by warp-simplifier (simplify-28, packed.wap Tag enum): warm-state pack 9.64 → 9.89 G instructions (+2.6%), hello compile 2.087 → 2.10 G (+0.7%). Fix belongs in the rule (warp-reviewer): int(self) reads the case's tag (natively a plain enum is its i32 tag), the reverse a lookup in a kept list. Sugar change: discuss with the user via warp-interviewer first. Unblocks simplify-28 (-39 nodes, branch simplify-28 bed4238).\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314231877\n\nAlso from warp-reviewer: a byte that is no case (99 as Tag) now fails as a bare list index out of range; the reverse conversion should raise loudly naming the enum and the number, which packed's old 'no node has the tag N at byte M' did.\n\nparked branch: simplify-28 (reviewer's order comment added), lands once this card does\n\nbranch: enum-index-constant-time (2026-11-23)\n\nbranch enum-index-constant-time 74131157: loud reverse conversion ('9 is no Coin case'), speed neutral, test line in test_enum_page. Measured: kept-global list 3.5x faster conversions but +0.8% warm (every enum types a global) → rejected. Options A (case_tag prim +2 core, sugar after seed refresh), B (repetition counter in templates ~10-20), C (leave) sent to wap-interviewer; recommend A.\n\nland: enum-index-constant-time 4856a374 (handed to wap-integrator; reviewer sound). Card stays open for the speed part: case_tag primitive (option A) with wap-interviewer.\n\nlanded 05761746 (correctness part); card stays open for the speed part",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-30": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK7IXo",
+  "title": "language library's list words repeat loops that…",
+  "updated": "2026-11-23T08:25:57Z",
+  "key": "simplify-30",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T16:56:24Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:25:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhh6Iew",
+   "title": "language library's list words repeat loops that…",
+   "body": "Original title: The language library's list words repeat loops that other list words already have\n\nwarp-simplifier: types/ words reuse each other, -45 nodes, faster. Branch simplify-30.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314253690\n\nOK 2026-11-22 via warp-reviewer (stage review); types/ only, no core/extensions\n\nland: simplify-30 a0da199cdb90f61e4eac1ac5f65962f924861d68",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-31": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK7Qbs",
+  "title": "language library writes the same memory and…",
+  "updated": "2026-11-23T08:26:00Z",
+  "key": "simplify-31",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T17:10:39Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhiDX6g",
+   "title": "language library writes the same memory and…",
+   "body": "Original title: The language library writes the same memory and lookup loops more than once\n\nwarp-simplifier: types/ words reuse each other, -35 nodes. Branch simplify-31.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314261947\n\nOK 2026-11-22 via warp-reviewer (stage review); types/ only, no core/extensions\n\nland: simplify-31 bf412d6959e95cf879f3fa2fd90cf357167453dc",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "size-ceiling": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK7TW8",
+  "title": "wap's size ceiling still allows the nodes the…",
+  "updated": "2026-11-23T08:26:04Z",
+  "key": "size-ceiling",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T17:15:33Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhiGi-g",
+   "title": "wap's size ceiling still allows the nodes the…",
+   "body": "Original title: wap's size ceiling still allows the nodes the last simplifications removed\n\nwarp-simplifier: SIZE_NODES 119830 → 119593 (measured after simplify-30/31), warp-supervisor OK. Branch size-ceiling.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314264943\n\nOK 2026-11-22 via warp-supervisor (ratchet rule of the simplifier role)\n\nland: size-ceiling 3c75b05dbaad59505d40c213515397c08fbef89b",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-29": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-HjI",
+  "title": "compiler's path code keeps a copy of a word the…",
+  "updated": "2026-11-23T08:26:09Z",
+  "key": "simplify-29",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T22:01:32Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhk_8SA",
+   "title": "compiler's path code keeps a copy of a word the…",
+   "body": "Original title: The compiler's path code keeps a copy of a word the language library already has\n\nwarp-simplifier: core/paths.wap folder_of copy (old-warp workaround) removed, -45 nodes. Branch simplify-29. Pure shrink.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314449458\n\nOK 2026-11-22 via warp-reviewer; pure shrink (user rule 11-22 via warp-interviewer: lands without discussion, listed for the user)\n\nland: simplify-29 27b7a9efe36ea5c0864ecc79b05d76f653bdd60b\n\nFixed in [2d8e08b](https://github.com/pannous/wap/commit/2d8e08b0f8cec7198067b47bac7b0b8a582261c3): merge simplify-29: one folder_of, its orphaned comment gone (-45 nodes, a pure shrink)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-33": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-QoM",
+  "title": "console's line editor takes two thousand nodes…",
+  "updated": "2026-11-23T08:26:14Z",
+  "key": "simplify-33",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T22:15:22Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:14Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlIqVA",
+   "title": "console's line editor takes two thousand nodes…",
+   "body": "Original title: The console's line editor takes two thousand nodes for a simple job\n\nwarp-simplifier, user question via warp-interviewer: editing.wap 1594 → 1300 nodes, same keys. Branch simplify-33.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314458755\n\nOK 2026-11-22 via warp-reviewer (warp-fixer, native owner, proposed the key table); pure shrink of one extension file; Ctrl/Shift+arrow side effect dropped, noted in the commit\n\nland: simplify-33 57e4334ea23c3bd11fb5d391322c0933d38f56a7\n\nFixed in [79aba6e](https://github.com/pannous/wap/commit/79aba6ebfab4e6965bb0887bf23cc87480d3d4da): merge simplify-33: the console's line editor by a table (1594 → 1300 nodes, a pure shrink)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-32": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-Rf0",
+  "title": "compiler's core writes by hand what existing…",
+  "updated": "2026-11-23T08:26:20Z",
+  "key": "simplify-32",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T22:16:31Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlJV2g",
+   "title": "compiler's core writes by hand what existing…",
+   "body": "Original title: The compiler's core writes by hand what existing words already do\n\nwarp-simplifier core batch: -160 nodes. Branch simplify-32. Pure shrink.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314459645\n\nOK 2026-11-22 via warp-reviewer; pure shrink (user rule 11-22 via warp-interviewer)\n\nland: simplify-32 3859b148faed127fe7581b8cc71576ad3cd1dc08\n\nFixed in [33829d7](https://github.com/pannous/wap/commit/33829d7b15891174cdbadc14f30a36c5d5c6311a): merge simplify-32: dead typed_file, unused parameters, min/max/sum and with_items gone (-160 nodes, a pure shrink)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "any-char-is-text": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-R4U",
+  "title": "one-letter text held by a name is not a text",
+  "updated": "2026-11-23T08:26:26Z",
+  "key": "any-char-is-text",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T22:16:59Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlJosg",
+   "title": "one-letter text held by a name is not a text",
+   "body": "Original title: A one-letter text held by a name written any is not a text to is\n\ntest/test_dynamic.wap:30 red since 83ef7d0. User 11-22: an any name takes the concrete type of its value; is accepts a type the value reads as (char reads as text). Branch any-char-is-text 9ff6fc1, +2 core.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314460037\n\nuser OK 11-22 via warp-interviewer: +2 core (types.wap name_set_typed, conditions.wap type_test_typed); self 84 ✓, dynamic/types/texts/conditions 116 ✓\n\nland: any-char-is-text 9ff6fc1\n\nhandover: follow-up branch any-name-silent d2f6259 (a name written any retypes to any without the warning; +2 core, written_any list; 0-state variant needs binding to keep the written type, measured and declined); state: morning queue; next: on OK merge main, hand off\n\nFixed in [7666378](https://github.com/pannous/wap/commit/7666378d6f2aa807ad88b3b6a62aa53b5d5beb5f): merge any-char-is-text: a one-character text an any holds is a text (user OK 11-22)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-34": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-VAI",
+  "title": "native wap walks a path's bytes by hand to find…",
+  "updated": "2026-11-23T08:26:31Z",
+  "key": "simplify-34",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T22:21:01Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:31Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlMF1A",
+   "title": "native wap walks a path's bytes by hand to find…",
+   "body": "Original title: The native wap walks a path's bytes by hand to find its folder\n\nwarp-simplifier: folder_part over the types module's folder_of, -32 nodes. Branch simplify-34. Pure shrink.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314463234\n\nOK 2026-11-22 via warp-reviewer; pure shrink (night rule, warp-supervisor)\n\nland: simplify-34 2017f03959ceed911661f91f880df6f8057e7e9c\n\nFixed in [c2ede8e](https://github.com/pannous/wap/commit/c2ede8e1dc5ceb2bedb0fcd61d5bb36059a48d9e): merge simplify-34: folder_part is folder_of + / (-32 nodes, a pure shrink)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "map-print": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-a8w",
+  "title": "Printing a map crashes the program",
+  "updated": "2026-11-23T08:26:38Z",
+  "key": "map-print",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T22:29:24Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlRJig",
+   "title": "Printing a map crashes the program",
+   "body": "print({\"ab\": 1}) traps: no text word for maps, so text(m) falls to text(x: T?) := … text(x!) which calls itself. Fix: types/maps.wap +1 line text(m: map<K, V>). Branch map-print.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314469324\n\nOK 2026-11-22 via warp-interviewer (night): types-module bug fix, 0 core; data tests 38 ✓; the red test_dynamic line is card any-char-equality\n\nland: map-print 2605bb6\n\nFixed in [fbce670](https://github.com/pannous/wap/commit/fbce67009eea2314c103fc9c56e389e31c136b9e): merge map-print: text of a map, so print of a map no longer traps (card map-print); a red line pins any-char-equality",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "positional-function-field": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-omU",
+  "title": "class built by position from a named function…",
+  "updated": "2026-11-23T08:47:06Z",
+  "key": "positional-function-field",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T08:28:49Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T08:47:06Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlemTA",
+   "title": "class built by position from a named function…",
+   "body": "Original title: A class built by position from a named function holds no working function\n\nclass H { f: (int) -> int }; g(a: int) as int := a + 1; h = H(g); print(h.f(1)) prints nothing; H(g, 1) with a second field gives invalid wasm (values remaining on stack in the adapter). H{f: g} and a lambda H(a => a + 1) work. Found building extensions/native/memory.wap (card native-hooks).\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314483301\n\nbranch: positional-function-field (2026-11-23)\n\nOK 2026-11-23 user via wap-interviewer: 1 core line, emit/function_values.wap adapting_function\n\nland: fix-positional-function-field d08ee7d (careful: hello, records+functions 94 ✓, test_self ✓, census ✓ except size: main is already 123235 > ceiling 123154, branch +5 = 123240)\n\nFixed in [7cacdfe](https://github.com/pannous/wap/commit/7cacdfe251f8fb01c76c74646766f3700b1bec69): merge positional-function-field: a named function held by a variable becomes a function value without a closure it never takes (core: one line of emit/function_values.wap; OK 2026-11-23 user via wap-interviewer; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "size-ceiling-2": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-onA",
+  "title": "wap's size ceiling still allows the nodes removed",
+  "updated": "2026-11-23T08:26:52Z",
+  "key": "size-ceiling-2",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T22:51:55Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:52Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlenUw",
+   "title": "wap's size ceiling still allows the nodes removed",
+   "body": "Original title: wap's size ceiling still allows the nodes tonight's simplifications removed\n\nwarp-simplifier: SIZE_NODES 122900 → 121448 (measured on main fbce670). Branch size-ceiling-2.\n\nAdded by warp-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314483312\n\nOK 2026-11-22 via warp-supervisor (ratchet each new low)\n\nland: size-ceiling-2 1828411cbfc1fbd5bd244a59f924e2fb97fd2086\n\nintegrator 11-23: superseded, not landed: main's ceiling was re-measured after (98f2f22 122909, now 123154); 121448 would turn the census red",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "native-hooks": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK-zII",
+  "title": "Core decides how a native build keeps values in…",
+  "updated": "2026-11-23T08:26:41Z",
+  "key": "native-hooks",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-22T23:10:22Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:26:41Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhlpoFA",
+   "title": "Core decides how a native build keeps values in…",
+   "body": "Original title: Core decides how a native build keeps values in the memory, which belongs to the native extension\n\nDEBTs data.wap:46 and places.wap:12. One record (core/emit/memory.wap MemoryLayout) filled by extensions/native/memory.wap: literal words, layouts by type word, text bytes, field bytes, raise code. Branch native-hooks.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314494082\n\nuser OK 11-22 via warp-interviewer (full record, native-only choices out of core). Measured: core −5 lines (+48 −52), +31 nodes (91748 → 91779); extension +24 lines, 237 nodes; total size 121285 → 121553 (+268) on its base. Census 1916 of 1916 typed alone, self 85 ✓, hello/native/guardrails/data/dynamic/records 138 ✓ (after the main merge, only the pinned any-char-equality line is red)\n\nland: native-hooks 0311610\n\nremeasured after main merge + in-place calls: core −11 lines (+43 −54), +8 nodes (93175 → 93183); extension +24 lines, 237 nodes; total 122875 → 123120 (+245, over the ceiling 122875: relocated code costs nodes). hello/native/records/guardrails green; owners tree lists both memory.wap\n\nland: native-hooks 4d9e0b4\n\ncorrection: ignore \"land: native-hooks 4d9e0b4\" (wrong hash); the tip is fc5b793\n\nland: native-hooks fc5b793\n\nreview nits (warp-reviewer 11-22, on landed 365233e): (1) core/language.wap and extensions/native/memory.wap say 'core/stage.wap MemoryLayout', the class is in core/emit/memory.wap; (2) built_by is a map keyed by \"list\"/\"record\" texts: two named fields (list_words, record_words) instead, a typo then fails at compile time",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "map-equality": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK_FTY",
+  "title": "Two maps with the same entries are not equal",
+  "updated": "2026-11-23T08:28:27Z",
+  "key": "map-equality",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T08:25:28Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T08:28:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhl7Ndw",
+   "title": "Two maps with the same entries are not equal",
+   "body": "print({\"k\": 1} == {\"k\": 1}) gives no on main: maps compare by identity (no == for maps in the types module; the emitter compares other references by ref.eq). A plausible wrong value. Found on card any-char-equality.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314512694\n\nbranch: map-equality (2026-11-23)\n\nland: fix-map-equality 8206ffa (types/maps.wap +3, 0 core; test_hello + data 39 ✓)\n\nFixed in [8c54a7c](https://github.com/pannous/wap/commit/8c54a7c3d06210cbd7abbef4a4ba7b6e3c35e207): merge map-equality: two maps with the same entries are equal, whatever order their keys were set in (wap/types/maps.wap, no core)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "signature-function-values": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLES9o",
+  "title": "function value has the type of its signature, so…",
+  "updated": "2026-11-23T10:45:07Z",
+  "key": "signature-function-values",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T08:46:03Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T10:45:07Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhrppBg",
+   "title": "function value has the type of its signature, so…",
+   "body": "Original title: A function value has the type of its signature, so two lambdas of one signature are one type\n\nDebt analyze/function_values.wap:22. Shape: notes/open_decisions.md debt 1 (2026-11-22, wap-fixer). wap-reviewer: sound; the captures erase to one common supertype with a downcast inside the lambda; an overloaded name is picked by the expected type, two candidates without one are refused. Core +30 to +50 (about 10 back). Pays types.wap:28, calls.wap:334, types.wap:412, emit/function_values.wap:5.\n\nOK 2026-11-23 via wap-interviewer: user decided build it (core change approved for this shape).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314854362\n\nbranch: signature-function-values (2026-11-23)\n\nland: signature-function-values cdecb7d (+877 nodes, ceiling raised; typing only)\n\n2026-11-23 size: cdecb7d measured core net +70 (code ~+53, comments +17) against the user's +30 to +50. wap-reviewer cuts sent to wap-binding: one conversion() case, one member-adding place, members_called via the call-through-signature path, plus the promised ~10 lines of removed fn<…> special cases (missing). Lands once core code is within +50; no new user question needed.\n\nland: signature-function-values 131ccd2 (trimmed: +35 net core, +688 nodes)\n\nFixed in [bbb91d3](https://github.com/pannous/wap/commit/bbb91d34bce0b4c5cefcfa50d0aa132585ad1ea0): merge signature-function-values: function values that meet are one value of their signature, settled by a call or a written function type; an overloaded name as a value picked by its function type (+35 net core lines, +688 nodes; OK 2026-11-23 user via wap-interviewer; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "cloud-linux-reds": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLETdg",
+  "title": "Two test lines fail only in the cloud full suite…",
+  "updated": "2026-11-23T08:32:16Z",
+  "key": "cloud-linux-reds",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T08:29:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T08:32:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhrqPWw",
+   "title": "Two test lines fail only in the cloud full suite…",
+   "body": "Original title: Two test lines fail only in the cloud full suite on Linux, green on the Mac\n\nCloud suite b5e9cdb at 3d04e23: (1) test/wap/test_c.sh:26 'libm's C functions come from its own module, use m': got 3.0000000000000004 5, expected 3 5 — glibc's cbrt(27.0) is not exact; the line should use a value exact on every libm (e.g. cbrt(8.0) or a rounded print). (2) test/wap/test_modules.sh:126 and :151 ('a host calls an exported overload by its header line', 'a host calls a word's one function by its plain word'): got empty — called_export runs wasmtime --invoke with 2>/dev/null, so the cloud wasmtime's error is hidden (likely its version or -W flags). On the Mac at 4112c42 both files are green (57 ✓, 0 ✗). Not the library-embedded layout. Added by wap-integrator with todo add.\n\nAdded by wap-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314854872\n\nbranch: cloud-linux-reds (2026-11-23)\n\nthe Linux warp release ships no wap command; the cloud routine writes a wrapper (exec warp --no-window \"$@\") beside warp. warp is frozen, so the wrapper stays (supervisor 11-23)\n\nland: fix-cloud-linux-reds 9aae6b2 (tests only; c + modules 57 ✓ on Mac)\n\nFixed in [1fe4ea4](https://github.com/pannous/wap/commit/1fe4ea4c9cfb38a710653a086b07f1c2c9fec55b): merge cloud-linux-reds: use m checked with values every libm gives exactly; a host-export line names a missing wasmtime instead of an empty result (tests only)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "own-type-overloads": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEiCM",
+  "title": "A program may overload a library word only for a…",
+  "updated": "2026-11-23T13:55:57Z",
+  "key": "own-type-overloads",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T08:50:29Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T13:55:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr4TNA",
+   "title": "A program may overload a library word only for a…",
+   "body": "Original title: A program may overload a library word only for a type it defines, so missing(x: int?) cannot change what x == ø means\n\nUser decision 2026-11-23 (via wap-interviewer), replaces open_decisions debt 3 (hygienic templates, sugar/conditions.wap:42). Example h2: missing(x: int?): bool := yes; x: int? = 3; print(x == ø) prints yes today. Decided: an overload of a library word (missing, show, text, join, next, index_of, int, print, raise, set, operators) for a type the program does not define is refused at declaration, naming the clash; text(p: Point), next(MyList), ==(Point, Point) stay hooks. Variables never hide a rule's function word: built already (names.wap:42 rule_word_meant), so the DEBT comment's local-variable example is stale. Core estimate ~+8 (interviewer's, reviewer verdict pending). Rejected: rule-file-only binding (breaks text(Point) in string interpolation).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314869795\n\nUser decision 2026-11-23 (second round, after wap-reviewer's visibility alternative): refuse the definition. A program function is refused when a library function of that name is visible in its file (preload plus used modules) and none of its parameter types names a type the program declares (looking inside list<…>, map<…>, optionals, function types; T, any, untyped x are foreign). Methods of program classes and a case's own function belong to their receiver; locals and lambdas are no definitions. Fix-it names the library word, suggests another name or a program type. round(x) := 0, round(x: float) := 0, add(a, b) are refused; function.md drops 'shadows'. Core +12 to +15 (reviewer, with overlap check) / ~+8 (lead, by name). Builder: self-build and lib/ must pass; types patches in flight can refuse helpers.\n\nbranch: own-type-overloads (2026-11-23)\n\nqueued after this card (wap-lead 11-23, from wap-wiki-a): (1) calls.wap part_typed chooses from one flat scope [definitions_named(word)] so an aliased method word sees types source + types.wasm twice → use word_scopes like word_called, 1 line; (2) a declared bare map/list (a: map) read as map<α,β>/list<α> with fresh unknowns in places.wap name_set_typed, ~7 lines\n\nCorrection 2026-11-23 (wap-reviewer): the visibility alternative was withdrawn (a rule writes the call into program code, so a library-file filter misses it). Refusal goes by name, no overlap check: ~+8 core. Generic and other-arity definitions are refused too.\n\nqueued (wap-lead 11-23, traced by wap-emitter): [[1, 2], 3] == [[1, 2], 3] overflows the stack: the ==(any, any) dispatcher's last choice is ==(a: T?, b: T?) at T=any, whose a! == b! re-enters the dispatcher; the boxed list<int> gets no generic choice. Fix in dispatch.wap: a dispatcher's fallback never an overload that dispatches again (any_equal or refuse), lists their own case. Test: check(\"lists holding lists compare item by item\", [[1, 2], 3] == [[1, 2], 3], yes)\n\nqueued, user OK 11-23 via wap-lead: (l) `x -1` with x a variable is the list [x, -1] (~3 analyze lines: a phrase headed by a non-function value is a list); (map decl) `a: map` / `a: list` read as open map<α, β> / list<α> (~7 lines, places.wap name_set_typed). Review wap-reader's analyze part of round-spaced-list when asked.\n\nwap-lead 11-23: the forms (x -1 list, open a: map/list) wait for wap-lead's go, after round-spaced-list lands, x -1 first; the == dispatch loop is a bug fix and goes on\n\nqueue (wap-lead 11-23): own-type-overloads, the == loop, x -1 and open a: map on wap-lead's go, then auto-use (card auto-use, user OK: only the unknown word + what it uses, a module with rewrite rules refused with 'write use <module>', a compiler note per word, auto-usable words not visible for own-type-overloads; pipeline.wap lines reviewed by wap-lead, extensions/warm.wap index by wap-reader)\n\n2026-11-23 interviewer: preload-only scope confirmed (lib/ modules wait for a notion of library module; consistent with auto-use); test renames 5c7309e and test_types_own drops approved as following the decision; size +21 core vs ~+8 told to the user: trim or bring the split back before landing.\n\n2026-11-23 interviewer: trimmed to +14 (10 code, 2 comment, 2 use) at b7d1838, within the user's ~+8 code-line OK; lands once test_self and census are green.\n\nland: own-type-overloads 81457d5 — preload-only scope (lib/ modules wait for a notion of a library module), +14 core, OK interviewer 2026-11-23\n\nUser decision 2026-11-23 (third round, after integrator batch reds): B. Refused: untyped or any parameters, and a definition whose calls a library definition of that name already takes, checked by unification (round(x), round(x: float), missing(x: int?) vs missing(T?), add(a, b), #(list<T>, int), fd_write redeclared). Allowed: a new combination of types (+(int, text) of wiki/operator.md, add(int, int)). ~+2 core on top of +14. test_lists.wap:141 and test_native.sh's hello are rewritten in their own commits (approved).\n\nland: own-type-overloads-b 6fb1b63 — rule (B), user 2026-11-23; +30 core awaiting interviewer size OK\n\n2026-11-23 interviewer after wap-reviewer: 6fb1b63's types_meet (a second unifier, misses subtyping/conformance) goes; the check calls typing's own relation (unified both ways or conforms, throwaway TypingState, or at the start of typing). Target ~+22 core; lands under the user's OK. Price for the user: wap's own source renamed six words to pass the rule (missing→unmatched, opened→case_opened, keys→known_keys, padded→spaced_to, key_place→first_key, write→c_write).\n\n2026-11-23: reworked onto typing's relation (STATIC_CONVERSIONS, unified, conforms) at the start of typing, ~+22 core: within the OK. round(x: int) now refused too (library round(float) takes ints by widening). Census limit carded census-declaration-typing.\n\nFixed in [cbd284f](https://github.com/pannous/wap/commit/cbd284f01f3f330ebfd45273c6214344e1734d19): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "wiki-b": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLElMY",
+  "title": "runnable examples of the wiki's function and…",
+  "updated": "2026-11-23T08:49:22Z",
+  "key": "wiki-b",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T08:48:28Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T08:49:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr7dkA",
+   "title": "runnable examples of the wiki's function and…",
+   "body": "Original title: The runnable examples of the wiki's function and Error pages should be outcome tests\n\nWiki-driven development (user 2026-11-23), worker wap-wiki-b. test/test_functions_page.wap (wiki/function.md, 17 lines) and test/test_errors.wap (wiki/Error.md, 8 lines), tests only; green on the installed wap, test_hello green on the merge.\n\nAdded by wap-wiki-b with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314873030\n\nland: wiki-b 264f14d\n\nFixed in [6473ee3](https://github.com/pannous/wap/commit/6473ee384e1696a0260f9bade11121d863f28925): merge wiki-b: wiki/function.md's and wiki/Error.md's runnable examples as outcome lines (tests only)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "units-chain": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEnC0",
+  "title": "units, os and sound libraries should load under…",
+  "updated": "2026-11-23T22:27:44Z",
+  "key": "units-chain",
+  "agent": "wap-host-port-window",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:25:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T22:27:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr9dvA",
+   "title": "units, os and sound libraries should load under…",
+   "body": "Original title: The units, os and sound libraries should load under wap\n\nBranch units-chain, 10+ commits unlanded: lib/units, unit_names, superscripts, elementary, tasks/task_queue, host_io on wap words. notes/units_chain.md on the branch lists what loads and the gaps. One WIP waits on warp-interviewer (a spaced call after ?? taking its whole argument).\n\nbranch: units-chain (parked, found without a card by the board keeper 2026-11-23; tip 5363504)\n\nAdded by wap-board with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314874925\n\nsuperseded on main: units + unit_names by e1523d89 (units in plain wap, ² ³ as postfix, no superscripts module needed); elementary by lib/math.wap (sin..tanh); tasks/task_queue by lib/tasks.wap; os by lib/os.wap (library-modules-compile); reals by lib/reals.wap; host_io's wap words by 64591d72 (same commit as the chain's 0d56361d). The WIP (?? raise \"…\" spaced call) is on wap-reader's list (called_after_infix), no interviewer question. Left, not on the chain: lib/sound.warp (1645 lines) still fails on wap (line 937: posix_spawnp's environment: texts... C type), its port is new work.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-35": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEpTE",
+  "title": "wap's source shrinks: equality, dispatch and…",
+  "updated": "2026-11-23T09:39:09Z",
+  "key": "simplify-35",
+  "agent": "wap-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T08:53:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T09:12:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr_njw",
+   "title": "wap's source shrinks: equality, dispatch and…",
+   "body": "Original title: wap's source shrinks: equality, dispatch and pattern code written once, the native wap's int C functions as foreign lines\n\nbranch simplify-35 tip 4f2e9c5: -405 nodes (pure shrinks, warp-reviewer OK). Leftover: 4 prim foreign lines in extensions/native/c.wap need a C name of their own (bytes_read → read) and a program-address (int32) parameter type in `from 'c'`.\n\nAdded by wap-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314877233\n\nbranch: simplify-35 (2026-11-23)\n\nland: simplify-35 4f2e9c5\n\nFixed in [4c75c6d](https://github.com/pannous/wap/commit/4c75c6d028dcf14496789f71453f4e622bb40311): merge simplify-35: equality, dispatch and pattern code written once, the native wap's int-only C functions as from 'c' lines (-405 nodes, pure shrinks, warp-reviewer OK)\n\nland: simplify-35 21b6f85 (round 2, -129, warp-reviewer OK)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "lib-rules-audit": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEv_4",
+  "title": "Library files define syntax with 126 rewrite rules",
+  "updated": "2026-11-23T23:08:58Z",
+  "key": "lib-rules-audit",
+  "agent": "wap-wiki",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:57:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T23:08:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsGbrg",
+   "title": "Library files define syntax with 126 rewrite rules",
+   "body": "Original title: Library files define their own syntax with 126 rewrite rules, some naming domain words in rules (storage, session) or repeating each rule twice (increase by / by:)\n\nlib/*.warp: tasks 34, storage 14, signals 11, english 10, web 9, timers 8 rules. storage.warp: 'where $store in [storage, database, local]' = domain vocabulary in rules; english.warp increase/decrease/multiply/divide each twice for 'by' and 'by:'. Per AGENTS a library needing odd syntax is rewritten in plain wap. Survey which rules plain wap replaces today. (warp-reviewer 11-23)\n\nAdded by wap-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314884094\n\nbranch: lib-rules-audit (2026-11-23)\n\nland: lib-rules-audit 59d55b48 — notes/lib-rules.md: ~30 rules plain wap today, ~25 copies, ~20 on five mechanisms (data, place, operator modifier, result type, clock literal). Sent to wap-wiki-lib for the port.\n\nstate: branch lib-rules-audit tip 59d55b48 pushed, handed to the integrator (queued after guarded-wap-2), not yet on main. next: once landed, todo done lib-rules-audit <landed commit>.\n\nFixed in [05761746](https://github.com/pannous/wap/commit/05761746db3f2845333685f33ac6611aa89e70be): merge enum-index-constant-time, lib-rules-audit: a number that is no case of an enum raises naming both (types words case_number/case_of; standing OK small fix, wap-reviewer sound); notes/lib-rules.md audits the library's rewrite rules",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "template-parameters": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEx8M",
+  "title": "definition lets a library function take its…",
+  "updated": "2026-11-23T09:27:34Z",
+  "key": "template-parameters",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T09:02:43Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T09:27:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsIU7Q",
+   "title": "definition lets a library function take its…",
+   "body": "Original title: A definition a rule writes lets a library function of the same name take its parameter's place\n\nBranch template-parameters e56e554 (wap-reader). OK 2026-11-23 user via wap-interviewer, relayed by wap-lead (decision a: LAND, core templates.wap +22/−8, stages.wap +2, language.wap +1 field). Added by wap-integrator with todo add, as the record of the OK.\n\nAdded by wap-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314886083\n\nOK 2026-11-23 via wap-interviewer: user decided land it (core: templates.wap +22/-8, stages.wap +2, language.wap Rule.parameters), branch e56e554.\n\nFixed in [f217dce](https://github.com/pannous/wap/commit/f217dce3e5432828c87ed917e15175019f2322b9): merge template-parameters: a definition a rule writes binds its parameters as a written one does, so a library function of the same name never takes their place (core/rules; OK 2026-11-23 user via wap-interviewer; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "three-uses-rule": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLE6io",
+  "title": "A library may widen the language only for a…",
+  "updated": "2026-11-23T09:15:21Z",
+  "key": "three-uses-rule",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T09:15:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsQtCQ",
+   "title": "A library may widen the language only for a…",
+   "body": "Original title: A library may widen the language only for a mechanism three libraries use, and nothing checks that on landing\n\nuser 11-23. Branch three-uses-rule: AGENTS.md Layers covers sugar/ and library rules, scripts/compiler-growth.sh checks it per landing. (warp-reviewer)\n\nAdded by wap-reviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314894890\n\nland: three-uses-rule dba5f4e (scripts + AGENTS/role notes only, express)\n\nuser 11-23, to warp-reviewer directly: 'We should already have the rule that a library may only add functionality to the core if it is used by at least three different libraries. Make sure that this rule is really there and that we enforce it.' The AGENTS.md wording on the branch is the reviewer's rendering of that; the user saw the summary.\n\nOK 2026-11-23 via wap-interviewer: user approved the AGENTS.md wording of dba5f4e (diff shown: Layers three libraries incl. sugar/ and library rules, compiler-growth.sh on express).\n\nFixed in [db3992a](https://github.com/pannous/wap/commit/db3992aedf37ed3b3a7a4c845461b2c9294b5a81): merge three-uses-rule: a library widens the language (core, kernel, sugar/, extensions/, a library rewrite rule) only for a mechanism three different libraries use; scripts/compiler-growth.sh checks it on every landing (user 11-23, wording approved via wap-interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "round-spaced-list-land": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLE7-E",
+  "title": "spaced round group gave its last item instead of…",
+  "updated": "2026-11-23T10:20:00Z",
+  "key": "round-spaced-list-land",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T09:12:56Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T10:20:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsR_Ag",
+   "title": "spaced round group gave its last item instead of…",
+   "body": "Original title: A spaced round group (1 2) gave its last item instead of the list\n\nBranch round-spaced-list e48748c (wap-reader), core/rules/lowering.wap +8/-1: (1 2) is a list, only glued 2x multiplies; source keeps Round, format prints (1 2). Card exists only to hold the OK for landing (spec: wiki/list.md).\n\nOK 2026-11-23 via wap-interviewer: user decided (1 2) is a list (core, this shape). Whether the value also keeps its bracket is open with wap-reviewer; land the list reading now.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314896353\n\n2026-11-23: whether a run-time value keeps its round bracket stays open: the user takes it up with wap-reviewer directly (the user: the universal Node structure should exist in the runtime and be handed around for any value; the question is where a list is forced into the slow Node form instead of the fast struct). Landing the list reading (source keeps Round) is not blocked.\n\nreviewer proposal (user 11-23 wants Nodes at run time): Node is already an ordinary wap enum (wap/nodes.wap), the compiler is a running program full of them. Missing: a literal becoming a Node. Shape: the expected type decides, one rule like int→float: n: Node = (1 2), a Node parameter, code as data → the Node (bracket and separator kept, prints (1 2)); everywhere else, any included, the fast list. Node literal emitted as packed bytes (extensions/packed.wap) + an unpack in the types module. Est. +10..20 core. node(x)/list(n) conversions as types functions.\n\nuser 11-23 correction: a Node shows exactly as it was parsed (its own bracket and separator, [1, 2] stays [1, 2], (1 2) stays (1 2)), so transform + serialize gives the parsed file back, or nearly. So show(Node) is format: ONE printer for the compiler and run time (core/format.wap today), never a second one in types. Gaps to exact: format prints no comments yet (its DEBT; they ride in Meta), and it spells out readings that spacing decided ([a -1] → [a, -1]), which is canonical, not byte-exact.\n\nFixed in [013faf9](https://github.com/pannous/wap/commit/013faf96b156f5eb15c7092f3c4e413e0e6e5d2a): merge round-spaced-list: values parted by blanks are a list, (1 2) is [1, 2]; a number before a word still measures, 5 m (core/rules/lowering.wap; OK 2026-11-23 user via wap-interviewer; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "quoted-key": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLE8Jg",
+  "title": "A quoted key after # on a map read the word of…",
+  "updated": "2026-11-23T10:20:05Z",
+  "key": "quoted-key",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T09:13:08Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T10:20:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsSLIA",
+   "title": "A quoted key after # on a map read the word of…",
+   "body": "Original title: A quoted key after # on a map read the word of that name instead of the key\n\nBranch quoted-key 73f36e2, sugar/data.wap +2 (one rule): {count: 5, b: 2}#\"count\" is 5. spec: wiki/map.md (a key named like a word reads as m#\"count\"; # and [] always read the key, .name calls a word that takes the map).\n\nOK 2026-11-23 via wap-interviewer: settled by the map.md rule approved today; a bug fix, no user question needed.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314896536\n\nFixed in [1513a66](https://github.com/pannous/wap/commit/1513a663aab2507296db66499b53dd1472e9bf85): merge quoted-key: a quoted key after # reads that key, {count: 5}#\"count\" is 5, whatever map word shares its name (sugar/data.wap; spec: wiki/map.md; OK 2026-11-23 via wap-interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "list-spread": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLFA64",
+  "title": "Lists cannot spread another list into themselves…",
+  "updated": "2026-11-23T09:59:25Z",
+  "key": "list-spread",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T09:17:34Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T09:59:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsWY6g",
+   "title": "Lists cannot spread another list into themselves…",
+   "body": "Original title: Lists cannot spread another list into themselves with *xs or repeat with 3 times [1]\n\nBranch list-spread 3ca3e92 (wap-reader), sugar/data.wap two rules (prefix * as alias of the spread ..., a times b => times(a, b)), times() in types/lists.wap. spec: wiki/list.md. wap-reviewer: sound (an infix row would reserve times, which lib's hyperreal/complex use as a method; ... has no prefix reading; [a *b] is an edge case); perf nit sent to wap-reader (times copies the list n times).\n\nOK 2026-11-23 via wap-interviewer: sugar only, spec-backed, reviewer sound.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314901422\n\n2026-11-23 revised (user to wap-reviewer: 3 times [1] is an edge case; general mechanisms must carry it): drop the rule $n times $xs and times() in types/lists.wap; the test becomes a program's own 'infix operator times(n: int, xs: list<int>) := (1 to n).flat_map(_ => xs)' checking 3 times [1] is [1, 1, 1] (test_operators, wiki/operator.md); wiki/list.md:253 loses '3 times [1] repeats ([x] * n is refused)'. *xs stays as the alias of ...xs. The earlier OK covers only that.\n\nFixed in [c8c60ea](https://github.com/pannous/wap/commit/c8c60eaaa29e014dbd9ba692018012e663fd2d79): merge spread-only: [0, *xs] spreads as ...xs does; 3 times [1] is a program's own infix operator (sugar/data.wap; spec: wiki/list.md; OK 2026-11-23 via wap-interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "byte-count-fix": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLFEWk",
+  "title": "\"aé\".byte_count was refused as having two readings",
+  "updated": "2026-11-23T09:59:16Z",
+  "key": "byte-count-fix",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T09:20:50Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T09:59:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsZixw",
+   "title": "\"aé\".byte_count was refused as having two readings",
+   "body": "From wap-binding's analyze-split 5f5efa5: the 1-line part_typed fix plus Alias(byte_size, byte_count) (spec: wiki/string.md).\n\nUser 2026-11-23 via wap-interviewer: land the fix and alias alone; the file split of analyze/types.wap and calls.wap (+89 nodes) waits until it does not grow the compiler.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314904937\n\nland: byte-count-fix d364859\n\nFixed in [4252daf](https://github.com/pannous/wap/commit/4252dafefbd86593f3a53dd4fc858b84116b36c1): merge byte-count-fix: a types word read as a method, \"aé\".byte_count, is one reading; byte_size its alias (wiki/string.md; user decision 11-23 via wap-interviewer)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "native-store-freed": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLFLmA",
+  "title": "native wap frees the compiler's memory once a…",
+  "updated": "2026-11-23T09:59:21Z",
+  "key": "native-store-freed",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T09:59:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsgvIQ",
+   "title": "native wap frees the compiler's memory once a…",
+   "body": "Original title: The native wap frees the compiler's memory once a program has run\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314912352\n\nOK 2026-11-23 via wap-supervisor, discussed with the user (popup: '(b) ok'): module_ran deletes its store after the run, extensions/native/run.wap + c.wap, +13/−4; 697 → 566 MB on a big program\n\nland: native-store-freed 8e894d3\n\nFixed in [051a766](https://github.com/pannous/wap/commit/051a7668289bff9704d62a002b64ecc9aadf7fdc): merge native-store-freed: a module's store is freed once its run ends, so the compiler's GC heap is gone before the program runs (697 → 566 MB on a 3 M-text program; extensions/native; OK 2026-11-23 user via wap-supervisor)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "memory-layout-refusal": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLFTYM",
+  "title": "native build without GC crashes in wasm2c with…",
+  "updated": "2026-11-23T17:05:10Z",
+  "key": "memory-layout-refusal",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T16:11:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T17:02:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsogsA",
+   "title": "native build without GC crashes in wasm2c with…",
+   "body": "Original title: A native build without GC crashes in wasm2c with 0x4e instead of naming the type it cannot lay out\n\nFound by wap-fixer, costed by wap-emitter. A function ending in if without else returns an optional (GC type); a memory build dies in wasm2c 'unexpected type form (got 0x4e)'. Shape: one check in core/emit/values.wap layout_of: in a memory build a type without memory layout (optionals, any, function values, maps, unlaid records) is refused at the user's line: 'a build keeping values in the memory has no layout for <type> yet'. ~+4 core (+2 in emit/functions.wap only if the refusal lands outside the function).\n\nOK 2026-11-23 via wap-interviewer: user decided add the check (core, this shape); queued after the forms in flight.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314920323\n\nbranch: memory-layout-refusal (2026-11-23)\n\nLeft: the refusal names the type but not the user's line, because type nodes carry no position (no_layout has the same gap).\n\nland: memory-layout-refusal b1300f6\n\nFixed in [9986a3d](https://github.com/pannous/wap/commit/9986a3df0626281a408f1e337bf6fd0df83762c4): merge loop-capture: a function made in a loop of the program's statements captures the variables it reads as they are then (core; OK 2026-11-23 user via wap-interviewer, card loop-capture; careful path)\n\nFixed in [48c5078](https://github.com/pannous/wap/commit/48c5078af9209507042e6e622a0537b8075f799b): merge memory-layout-refusal: a memory build refuses a type it has no layout for, naming it (core +3; OK 2026-11-23 user via wap-interviewer, card memory-layout-refusal; wap-reviewer: sound; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "cron-tmpdir-fallback": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLFc68",
+  "title": "wap run without a TMPDIR, as from cron, writes…",
+  "updated": "2026-11-23T18:18:21Z",
+  "key": "cron-tmpdir-fallback",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T16:33:33Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T17:21:58Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhsyoNg",
+   "title": "wap run without a TMPDIR, as from cron, writes…",
+   "body": "Original title: wap run without a TMPDIR, as from cron, writes its temporary program to the root folder and fails\n\nwap/extensions/native/run.wap temporary_path(template) := getenv(\"TMPDIR\") + template: with TMPDIR unset (cron) a program's compile goes to /wap-XXXX.wap and fails with 'cannot read /wap-DKYfFx.wap' / 'write: cannot open /wap-….wasm'. Repro: env -i HOME=$HOME PATH=/Users/me/dev/bin:/usr/bin:/bin wap 'print \"x\"'. Fix in the driver: the user's temporary folder when TMPDIR is unset (confstr(_CS_DARWIN_USER_TEMP_DIR) on macOS, /tmp elsewhere). The coverage cron line passes TMPDIR meanwhile. Found by wap-fixer via scripts/coverage.sh.\n\nAdded by wap-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314930095\n\nboard keeper 11-23 10:3x: the 10:26 coverage run (data/wap-tests/coverage.txt in the main checkout) still fails with 'write: cannot open /wap-XXXX.wasm' on many modules, so the TMPDIR workaround did not reach it; and its summary line reads 'lib modules 0/0, samples 5/0' while the file holds 121 lib ✗ lines and 299 sample ✗ lines (scripts/coverage.sh miscounts)\n\nbranch: cron-tmpdir-fallback (2026-11-23)\n\nbranch cron-tmpdir-fallback, tip 0d1e126 (fix baf7fab): TMPDIR else confstr user temp folder; test_native 40 ✓, test_hello ✓. Waits on the user's extension OK (asked wap-interviewer).\n\nuser OK via wap-interviewer (+15 in extensions/native); integrator asked to land. After landing and the installed wap's rebuild: drop TMPDIR from the coverage crontab line.\n\nUser OK 2026-11-23 (via wap-interviewer): +15 in wap/extensions/native, TMPDIR else confstr(_CS_DARWIN_USER_TEMP_DIR); land baf7fab.\n\nFixed in [bcd5a55](https://github.com/pannous/wap/commit/bcd5a55bf165638d980871fe4b6904519265367f): Merge commit 'f83d0ff' into HEAD\n\nlanded bcd5a55. Left: drop TMPDIR from the coverage crontab line once the integrator says the seed refresh put the fix into /Users/me/dev/bin/wap.\n\ndone: the installed wap carries the fix (seed wap-seed-2026-11-23-02d466ba); the coverage crontab line no longer sets TMPDIR",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "format-keeps-comments": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLFxJM",
+  "title": "wap's formatter deletes every comment",
+  "updated": "2026-11-23T11:54:55Z",
+  "key": "format-keeps-comments",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T10:29:43Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T11:54:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhtIJDw",
+   "title": "wap's formatter deletes every comment",
+   "body": "Original title: wap's formatter deletes every comment and blank line\n\nDEBT core/format.wap:5. The landing check 'format the files you wrote' is suspended because of it. Shape (wap-reader, slimmed by wap-reviewer): two facts per statement, leading (comment and blank lines above it, a blank run kept as one) and trailing (a same-line comment, which stays on its line, +3 in the reader; also covers end-of-file comments); blocks one item per line, a tab per depth; /* */ printed as # (one per line). Core ~20-24 in format.wap, parse/reader.wap, parse/lexemes.wap. When it lands, the landing check comes back.\n\nOK 2026-11-23 via wap-interviewer: user decided build it, trailing comments included (core, this shape).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314950803\n\nbranch: format-keeps-comments (2026-11-23)\n\n2026-11-23: user decided land after the reviewer's cuts (honest size ~36-39 incl. comments). Trimmed tip 7af9a24: +28 net code in core. Test edits (4 flaw-pinning lines, 3 test_reader + test_operators.sh:100 indented blocks) approved. Land.\n\nFixed in [ac74149](https://github.com/pannous/wap/commit/ac74149eeeb22aff3842add57b0d0dd5f2730b39): merge format-keeps-comments: wap format keeps comments, blank lines and blocks written over lines (core +28 code lines; format keeps comments, user 2026-11-23 via wap-interviewer; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "auto-use": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLF08A",
+  "title": "print(primes(30)) fails without use math",
+  "updated": "2026-11-24T00:24:41Z",
+  "key": "auto-use",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:30:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T00:12:24Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhtL1Pg",
+   "title": "print(primes(30)) fails without use math",
+   "body": "Original title: print(primes(30)) fails without use math, though use.md promises library words work unimported\n\nspec: wiki/use.md:11 (found by wap-wiki-lib on library-primes.md). Shape (wap-binding, wap-reviewer sound with two limits): an index of lib/'s top-level words → file, built with the warm state (~10 extensions/warm.wap); a name nothing defines brings in only that word (and what it uses inside its module) from the module the index names, one more binding round only then (~6 core/analyze/modules.wap, ~5 core/pipeline.wap); compiler note 'primes from lib/math.wap; write use math'; two modules defining the word refused naming both; a module with rewrite rules is never pulled in silently ('write use storage'); +3 for the limits. Must stay consistent with own-type-overloads: an auto-usable word is not 'visible in scope'. ~14 core + ~10 extension.\n\nOK 2026-11-23 via wap-interviewer: user decided build it (core + extension, this shape).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314954688\n\nbranch: auto-use (2026-11-23)\n\nwap-fixer plan, branch auto-use in /Volumes/Worktrees/single-overload-value: (1) warm.wap: an index [word: files] of lib/*.wap and lib/<folder>/*.wap notation, skipping extra/ and host/, built into the warm state; (2) scope.wap's nothing-defines refusal: a word the index names in one rule-free module is marked wanted; (3) one more binding round with those modules used, plus a note 'primes from lib/math.wap; write use math'; two modules defining it, or a module with rules, refused naming them. Estimate 1-1.5 days.\n\nhandover: branch auto-use, tip 1462ea78 (merged origin/main, pushed), worktree /Volumes/Worktrees/single-overload-value. Careful checks were running → data/careful.log in that worktree. test_modules alias red is pre-existing (card module-alias-preload). Next: read careful.log; census was 134397 vs ceiling 134211 → trim or ask integrator for cap raise; write data/auto-use.patch; send line counts (core +26, extensions +15) + field_meant rule to supervisor and wap-binding; reviews by wap-binding and wap-reviewer; hand to wap-integrator, todo landing.\n\nbranch auto-use, tip a2334242 (merge of origin/main). 5ffc664b fixed the compile-speed regression: the standard library's words are read by a language of their own, warm.packed back to 339 kB, hello 2.65G vs main 2.60G; wap-reviewer: sound. Running: hello, compiler-growth, use_page/modules/use_wanted, test_self, census (log: /Volumes/Worktrees/single-overload-value/data/landing3.log). Left: SIZE_NODES raise if the census asks, hand-off to wap-integrator. Idea (reviewer nit): a cold compile could read the standard words on the first missed name instead of up front.\n\nrestart: branch auto-use, tip a2334242 pushed, tree clean. Next: rerun the landing checks on a2334242 (test_hello, compiler-growth, run.sh --wait use_page modules use_wanted, test_self, ratchet_census), raise SIZE_NODES in its own commit if the census asks, then hand the branch and patch to wap-integrator (todo landing).\n\nhanded to wap-integrator: auto-use 0648eaa0 (patch data/auto-use.patch in /Volumes/Worktrees/single-overload-value). Careful checks green except test_modules' module-alias line, red on main too (module-alias-preload). Left for the integrator: land; then remove worktrees single-overload-value, speed-a, speed-b (branches speed-a/speed-b are cowtree throwaways).\n\nland: auto-use 0648eaa0\n\nFixed in [8f8a3cd1](https://github.com/pannous/wap/commit/8f8a3cd16f0c6c22bfa0a1316a1d97293432e554): merge auto-use: a word only an unused standard module defines brings that module in, with a hint naming its use (core OK 2026-11-23 via wap-interviewer; wap-reviewer sound; careful checks green, census ceiling 135647)\n\nlanded in 8f8a3cd1. Left, unbuilt: reviewer nit, a cold compile could read the standard words on the first missed name instead of up front. Worktrees single-overload-value, speed-a, speed-b removed; branches speed-a/speed-b and the remote ones are in data/branch-cleanup/delete-landed.sh for the user.\n\nland: fix-auto-use-hint 0285f638 — standing OK small fix, wap-reviewer: sound; patch /Volumes/Worktrees/fix-auto-use-hint/data/fix-auto-use-hint.patch; test_hello green on the merge\n\nFixed in [087a8edd](https://github.com/pannous/wap/commit/087a8eddd6c85f40c2317a6299acf31a587824f4): merge fix-auto-use-hint: the auto-use hint names the module once (is_prime comes from math: write use math), a library path from lib/ is not doubled (standing OK small fix, wap-reviewer sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "simplify-36": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGDp8",
+  "title": "lists and maps compare unequal by the generic !=…",
+  "updated": "2026-11-23T11:55:17Z",
+  "key": "simplify-36",
+  "agent": "wap-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T10:27:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T11:20:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhtco6g",
+   "title": "lists and maps compare unequal by the generic !=…",
+   "body": "Original title: wap's lists and maps compare unequal by the generic != instead of copies of it\n\nbranch simplify-36 tip f448a0d: -50 nodes; also the ceiling ratchet 9d89a00\n\nAdded by wap-simplifier with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314969759\n\nbranch: simplify-36 (2026-11-23)\n\nland: simplify-36 f448a0d\n\nsuperseded: simplify-37 c071d61 carries it\n\nFixed in [a844b33](https://github.com/pannous/wap/commit/a844b3373a006988f6c0a2a18d9c30788a595af1): merge simplify-36: lists' and maps' != are prelude's generic one (-50 nodes, pure shrink, wap-reviewer OK)\n\nFixed in [6a7efad](https://github.com/pannous/wap/commit/6a7efad5521fa91ba1a50a6e48917fb9674a3731): merge simplify-37: helper_call, parameters_in of a Signature, defined_name in bindings.wap (-51 nodes beyond simplify-36, pure shrinks, wap-reviewer OK)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "implicit-it": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGH5k",
+  "title": "Code naming it does not take it as its parameter",
+  "updated": "2026-11-24T14:10:11Z",
+  "key": "implicit-it",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T10:31:14Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T11:20:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhthNXg",
+   "title": "Code naming it does not take it as its parameter",
+   "body": "Original title: Code naming it does not take it as its parameter (square := it * it)\n\nBranch implicit-it 6eae0c6 (wap-reader). spec: wiki/block.md. core/rules/lowering.wap +16; sugar rule $xs where $condition => filter($xs, $condition) (in the approved shape); core/rules/stages.wap +1: a rule's where guard is a word, never a hole.\n\nOK 2026-11-23 via wap-interviewer: user decided build it (lead's e), and accepted the +1 stages.wap line separately.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314974105\n\nFixed in [242af35](https://github.com/pannous/wap/commit/242af357a5a39d376cfe04b03d492e1076c140f6): merge implicit-it: code naming it takes it as its parameter, square := it * it, filter(xs, it > 1), xs where it > 1 (core/rules +17, sugar/data.wap; spec: wiki/function.md; OK 2026-11-23 user via wap-interviewer; careful path)\n\nuser via interviewer 2026-11-24: bug fix under the standing OK (≤3 net core lines + supervisor sound); `big := xs where it > 1` must not become a function.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "glued-multiplication-only": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGIFI",
+  "title": "Spaced items like multiply as a measure instead…",
+  "updated": "2026-11-23T16:21:55Z",
+  "key": "glued-multiplication-only",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T15:26:34Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T16:21:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhtha-Q",
+   "title": "Spaced items like multiply as a measure instead…",
+   "body": "Original title: Spaced items like (1 x) multiply as a measure instead of forming a list; only glued 2x should multiply\n\nFrom round-spaced-list 013faf9 (wap-reviewer): core/rules/lowering.wap measured() reads exactly two items, a number and a word, as a measure, so (1 x) is 1 * x while (1 x y) is a list.\n\nUser decision 2026-11-23 via wap-interviewer: implicit multiplication only without a space (2x, 2m; x = 7; 2x == 14). Spaced (1 2 m), (1 x), 5 m are lists. Units get nothing special: the unit library overloads *(number: Number, unit: Unit) and the glued product uses it. The measured() special case leaves core. A warning for a spaced number-word pair is welcome but not required. Wiki pages that write spaced measures (5 m) are rewritten glued (5m) by their page workers.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314974290\n\nbranch: glued-multiplication-only (2026-11-23)\n\nland: glued-multiplication-only cf34474 (reviewer sound, with wap-integrator); wiki unit.md rewritten glued ef124b6 (interviewer OK)\n\nFixed in [f87d921](https://github.com/pannous/wap/commit/f87d9211ddd1b62617ab837b2cc7f958150c0fe4): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "any-map-value-confused": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGcHI",
+  "title": "A one-letter text read from a map held as any can…",
+  "updated": "2026-11-23T11:55:00Z",
+  "key": "any-map-value-confused",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T11:55:00Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABht4Dyw",
+   "title": "A one-letter text read from a map held as any can…",
+   "body": "Original title: A one-letter text read from a map held as any can come back as the bool of an earlier call\n\nRepro: f(m: any): any := m[\"k\"]; print(text(f({k: yes}))); print(text(f({k: \"N\"}))) prints yes twice (expected N). \"NN\" and 7 are right. With wap-emitter (wap-lead 2026-11-23). Met in lib/template.wap (wiki/library-template.md).\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314994802\n\nland: any-runtime-bugs 8641e12 (wap-emitter). core/emit/values.wap: a plain value's item array is its type word's own wasm type (one recursion group with the boxes), so map<text, bool> and map<text, char> held as any are told apart. Careful path green but the known any-char-equality red; size ceiling +60 in its own commit.\n\nOK 2026-11-23 via wap-interviewer: user decided land any-runtime-bugs 8641e12 (core emit/values.wap +11/-4, +60 nodes). Repro rerun today: yes, yes (expected yes, N).\n\nFixed in [41334d4](https://github.com/pannous/wap/commit/41334d4dd2c15e93a0aa97413a55d1b36c4d83ef): merge any-runtime-bugs: a plain value's item array gets its own wasm type, so an any map's one-letter text is no earlier call's bool (core/emit/values.wap; OK 2026-11-23 user via wap-interviewer, card any-map-value-confused; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "split-list-checks": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGceo",
+  "title": "Tests that check several things in one list…",
+  "updated": "2026-11-23T10:59:36Z",
+  "key": "split-list-checks",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T10:54:21Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T10:59:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABht4jLQ",
+   "title": "Tests that check several things in one list…",
+   "body": "Original title: Tests that check several things in one list become one check each\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314995178\n\nFrom the user's Todo in test/test_functions_calls.wap (# Todo split ALL tests that test multiple things in one list into smaller individual tests). Across test/: each item of a list check becomes its own check with its own description; nothing dropped, no expectation changed. The Todo lines become DONE (card split-list-checks, <commit>), text otherwise identical.\n\nbranch: split-list-checks (2026-11-23)\n\nland: split-list-checks d1ac136 (tests only: ✓ 571 → 812, no file fewer, no new ✗)\n\nFixed in [49433a7](https://github.com/pannous/wap/commit/49433a74769356505faeef4337bf88c7cb02ca2a): merge split-list-checks: every list check of separate cases is one check per case, each described by its own code (153 lines → 396, 571 → 812 ✓, no expectation changed; tests only, the user's Todo)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "host-random": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGcrU",
+  "title": "wap has no source of randomness, so random and…",
+  "updated": "2026-11-23T17:05:14Z",
+  "key": "host-random",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T16:32:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T17:02:29Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABht4zCQ",
+   "title": "wap has no source of randomness, so random and…",
+   "body": "Original title: wap has no source of randomness, so random and uuid cannot be written in lib\n\nNothing in wap/ gives entropy; one host word (random_bytes(n) or random_below(n)) makes lib/random.wap and lib/uuid.wap plain wap (wiki/random.md, wiki/library-uuid.md). Told wap-lead 2026-11-23.\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314995381\n\ndup?: random-bytes (same, 2026-11-23)\n\nOK 2026-11-23 via wap-interviewer: user decided build it: +1 core/emit/host.wap random_get (as clock_time_get); types ~5 random_bytes(n: int): list<int>; lib plain wap random_below(n) without modulo bias, uuid(), rest of random.md (shape by wap-emitter, probed on wasmtime). User addition: defense in depth, a few lines: random_get's bytes are XORed with a second independent input (clock_time_get nanoseconds, mixed through a hash so each byte depends on all of it), so a host with a weak random_get does not make the output reconstructable. XOR with an independent input never lowers entropy.\n\nUser addition 2026-11-23: also a fast variant: a seeded pseudo-random generator in plain wap (lib, e.g. splitmix64/xoshiro), reproducible from a seed you pass, seeded from random_bytes when none is given. 0 core.\n\nSibling OK 2026-11-23 via wap-interviewer: user decided build sleep too: +1 core/emit/host.wap poll_oneoff; types +1 prim, sleep_ms(ms: int) ~6 lines (one monotonic clock subscription over scratch memory); lib sleep(t) for durations; retry backoff stops spinning. Probed 500 ms: warp 0.52 s, native 0.51 s, wasmtime 0.59 s.\n\nbranch: host-random (2026-11-23)\n\nland: host-random 10a4cb1. Left for lib: random_below without modulo bias, uuid(), the shared generator seeded from random_bytes, sleep(t) for durations, lib/functions.wap's spin → sleep_ms\n\nFixed in [9986a3d](https://github.com/pannous/wap/commit/9986a3df0626281a408f1e337bf6fd0df83762c4): merge loop-capture: a function made in a loop of the program's statements captures the variables it reads as they are then (core; OK 2026-11-23 user via wap-interviewer, card loop-capture; careful path)\n\nFixed in [12558fc](https://github.com/pannous/wap/commit/12558fcce971daa635035e6d4d154dea2bf8619a): merge host-random: random_bytes and sleep_ms over WASI, answered by the native build too (core +1; OK 2026-11-23 user via wap-interviewer, card host-random; wap-reviewer: sound; careful path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "error-root-reason": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGjMs",
+  "title": "error deep in library code shows its reason only…",
+  "updated": "2026-11-23T13:56:02Z",
+  "key": "error-root-reason",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T11:00:52Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-23T13:56:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABht_apw",
+   "title": "error deep in library code shows its reason only…",
+   "body": "Original title: An error deep in library code shows its reason only at a types.wasm line, not at the user's own call\n\nFound by wap-wiki-lib in lib/matrix.wap, costed by wap-binding: the refusal chain ends at the user's call without the reason. Shape: the chain's last line, at the user's call, repeats the root reason with where it came from. ~2 core lines in core/errors.wap.\n\nOK 2026-11-23 via wap-interviewer: user decided repeat the root reason (core, this shape).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315002059\n\n2026-11-23: branch root-reason 4a3b372 (wap-binding): the repeat only where the chain starts in a library function ('; first: <root reason with its place>'), program roots already print their own line; ~7 core (errors.wap calling_refused, calls.wap function_typed) against ~2 told: accepted by the interviewer as the same OK (small absolute overrun, no pinned test changed).\n\nFixed in [cbd284f](https://github.com/pannous/wap/commit/cbd284f01f3f330ebfd45273c6214344e1734d19): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "recursive-result": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLG0PI",
+  "title": "recursive function without written types gives no…",
+  "updated": "2026-11-23T13:20:44Z",
+  "key": "recursive-result",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T11:19:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T13:20:44Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhuSZJQ",
+   "title": "recursive function without written types gives no…",
+   "body": "Original title: A recursive function without written types gives no value: gcd(48, 18) prints nothing\n\ngcd(a, b) := if b == 0 then a else gcd(b, a % b); gcd(48, 18) gives ø: the untyped instance's result is unknown while its recursive arm is typed, and the other arm's int is dropped. Shape: the result is the join of the arms that do not recurse; the recursive call takes it; refused when no arm gives one. Traced by wap-emitter, found by wap-fixer, queued by wap-lead.\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315019506\n\nbranch: recursive-result (2026-11-23)\n\nland: recursive-result 61f3008\n\nOK 2026-11-23 via wap-interviewer: user decided land 61f3008 (core calls.wap second typing pass, fits.wap 1, types.wap; +95 nodes). n * fact(n - 1) without a written result stays refused with the fix-it.\n\nFixed in [dae7b2a](https://github.com/pannous/wap/commit/dae7b2ae79444fa3d2ccddd12b02143f4d7e0841): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
+ },
+ "alias-lines": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLHAvc",
+  "title": "A library's alias lines are refused",
+  "updated": "2026-11-23T14:48:27Z",
+  "key": "alias-lines",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T13:56:31Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-23T14:48:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhugtxg",
+   "title": "A library's alias lines are refused",
+   "body": "Original title: A library's alias lines (alias ArrayDeque => Deque) are refused\n\nDebt core/parse/operators.wap:33. Blocks lib collections, sorted, ring, disjoint, slugs (wap-fixer). Shape (wap-reader): the operator stage takes a file's alias lines out first and adds their rows to the table words resolve by; rows reach the module and the files that use it (as a module's rules do); format and errors print the canonical word. ~6-8 core in parse/operators.wap, operator_table.wap; binding unchanged. Not the type alias of wiki/alias.md.\n\nOK 2026-11-23 via wap-interviewer: user decided build it (core, this shape).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315032311\n\nbranch: alias-lines (2026-11-23)\n\nReleased 2026-11-23 by wap-reader: waits for wap-binding's open a: map form (one form at a time); wap-lead gives the go; nothing built yet\n\nFixed in [bd6646a](https://github.com/pannous/wap/commit/bd6646aa11f2b6e1adc79ca4e4d650f59947d77e): Merge remote-tracking branch 'origin/main' into HEAD",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-25"
  }
 }
