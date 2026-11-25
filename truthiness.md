@@ -41,7 +41,7 @@ yes  should be no!?-->
 
 
 `and` and `or` give one of their operands, never a bare yes/no: `a or b` is a when a is truthy, else b; `a and b` is b
-when a is truthy, else a. So `7 and "hi"` is "hi", `0 and 5` is 0, `0 or 5` is 5, and `or` gives a default:
+when a is truthy, else a. So `7 and "hi"` is "hi", `0 or 5` is 5, and `or` gives a default:
 `ø or 3` is 3, `name or "anonymous"` the name unless it is empty. A condition reads the result's truthiness, so
 `if 0 or 5` is taken.
 
