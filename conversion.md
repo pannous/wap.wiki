@@ -156,3 +156,5 @@ bool []                // no: for every value but a text, bool(x) is its test
 - Polymorphic return type selection:
 - `hi() as int` needs no rule of its own: `as int` wants an int from its value, and a word with several results
   gives the one that is wanted.
+
+Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1/6)` 0.16̅. 

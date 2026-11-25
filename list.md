@@ -111,8 +111,8 @@ a = 5
 `[a-1]` and `[a - 1]` subtract; outside brackets `x -1` is the list `[x, -1]` too.
 
 
-Todo: maybe add compiler warning for [] lists:  
-"patterns [] have special semantics in wasp and should be avoided as lists. Use () for lists instead"
+<!-- Todo: maybe add compiler warning for [] lists:   -->
+<!-- "patterns [] have special semantics in wasp and should be avoided as lists. Use () for lists instead" -->
 
 # Tuples
 A tuple is a [[list]] with fixed length and fixed size.
@@ -162,13 +162,12 @@ xs = [1 2]
 `a = []` and `b = {}` start empty, and Python's list and dict words work as aliases: `xs.pop(i)`, `xs.clear()`,
 `xs.extend(ys)`, `reversed(xs)`, `tuple(xs)`, `m.pop(k)`, `m.update(n)`, `m.setdefault(k, d)`,
 `m.items()`, `dict.fromkeys(ks, v)` <!-- not yet, waiting for a pair type -->. `xs.index(x)` counts from 0 as in Python; wap's own `xs.index_of(x)` is the position, from 1.
-Built-in types convert as calls: `hex(255)` is 0xff, `byte(65)` 0x41, `decimal(1/6)` 0.16̅.
 
 # Typed lists
 Lists of objects are denoted by semantic plural 's'.
 
 Equivalent syntax <!-- planned: `list of numbers`; dropped: `number[] x`, `x = number[]` -->:
-```text
+```wap
 numbers x  // Wap style
 x : [number]  // Swift style
 x: numbers
@@ -176,6 +175,18 @@ x: list of number
 x is list of number
 x is list of numbers
 ```
+
+# Counted lists
+Multiply a number with the type to get fixed-sized initialized arrays: 
+```
+my_data    = 10·byte
+my_vector = 10·float32
+```
+
+# Dependent types
+Wap uses [[dependent]] type [[theory]], Meaning subtypes can be defined with specific constraints:
+```type list_pair < list where it.count==2```
+<!-- todo? -->
 
 [[danger]] : 
 `numbers x,y,z` means x,y,z are each of type number (not each a list)!
