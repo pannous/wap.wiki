@@ -4,7 +4,7 @@ Timing and folding: [[charged]] · Related: [[pure]], [[evaluation]]
 
 ## Model
 A function's effects are what it may do beyond computing a value: **State**, **Allocation**, **IO**, **FFI**,
-**Async**, **Unsafe**, **Div** (may not end), **Eval**, **Fail** and **Device**. The compiler finds a function's effects itself, so
+**Async**, **Unsafe**, **Div** (may not end), **Eval** and **Fail**. The compiler finds a function's effects itself, so
 they never need writing; `! IO` after a function's body only limits them. FFI comes from the `use lib` or `import` that
 brings in the C functions. `effects of f` names them; a function with none is **Pure**.
 - **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, and `/`, `/!`, `÷`, `%`,
@@ -12,9 +12,6 @@ brings in the C functions. `effects of f` names them; a function with none is **
   removes it; folding ignores it, and a proof refuses it.
 - Host words carry their effects: `print` and file or network access are IO, `exec` runs a process (IO). Functions of
   a C library brought in with `use` are FFI, except the math library, which is Pure.
-- **Device**: the function opens a window or a sound device. A C function that does is marked on its line, the one
-  place the compiler cannot find it: `InitWindow(width: i32, height: i32, title: text): void from 'raylib' ! Device`.
-  A run with `--no-window` stops at the first call of one, naming it.
 - A function has the effects of everything it calls, recursion included. Top-level code counts as a function of its
   own, so defining an IO function is not IO; calling it is.
 - Seen in the body itself, beyond the calls:
