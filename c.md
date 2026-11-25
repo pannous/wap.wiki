@@ -23,6 +23,9 @@ sqlite3_finalize(stmt); sqlite3_close(db)
 - A number is no handle: `sqlite3_step(42)` is refused.
 - A struct C takes by value is its size in bytes, written last: `40⋅byte` gives C its own copy of the 40 bytes at a handle.
   `wgpuInstanceRequestAdapter(instance: handle, options: handle, info: 40⋅byte): i64 from 'wgpu_native'`
+- A C function that opens a window or a sound device is annotated `@Device`:
+  `@Device InitWindow(width: i32, height: i32, title: text): void from 'raylib'`. A run with `--no-window` stops at
+  the first call of one, naming it.
 
 A wap function passed to C: `c_callback(f, types)` gives a C function pointer that calls f. `types` names each
 argument, `"i32"`, `"i64"` or `"handle"`; floats are refused. f's number or yes/no result goes back to C:
