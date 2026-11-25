@@ -2,6 +2,8 @@
 
 `use` brings in a module: a library (`use math`), a wap file (`use "helpers.wap"`), or a compiled wasm module or
 component (`use "m.wasm"`). `import` and `require` are other spellings of `use`, with a note naming `use`.
+A module's operators, rules and aliases reach the files that use it, and the files that use those in turn; a file
+that does not use the module never sees them.
 
 ## Library folders
 

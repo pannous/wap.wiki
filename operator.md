@@ -143,7 +143,7 @@ infix operator divides(d:int, n:int) := n % d == 0
 ```
 `divides(3, 12)` is the call form. `operator divides(d:int, n:int) := …` without a kind is the same infix operator.
 Without parameters the operands are `left` and `right`: `infix operator times := left * right`. A declared operator
-binds like `+` and is known in the whole file. `infix divides(d, n) := …` works too, with a note naming
+binds like `+` from its declaration on, in its file and in the files that use it. `infix divides(d, n) := …` works too, with a note naming
 `infix operator divides`.
 
 A free Unicode symbol nothing defines is a name too, so a program can give it a meaning, here "if and only if":
