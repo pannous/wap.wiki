@@ -110,11 +110,19 @@ The standard library module collections <!-- notes/stdlib.md -->: `use collectio
 
 ## hash
 
-The standard library module hash <!-- notes/stdlib.md section 7 -->: `use hash`, of a text's UTF-8 bytes or a list of bytes: md5, sha1, sha256 and sha512 as lowercase hex, crc32 as a number (`crc32("hello")` is 907060870), and hmac(key, message, algorithm), its algorithm a case of HashAlgorithm, sha256 by default (`hmac("key", "message", algorithm: HashAlgorithm.sha1)` is "2088df74d5f2146b48146caf4965377e9d0be3a4")
+The standard library module hash <!-- notes/stdlib.md section 7 -->: `use hash`, of a text's UTF-8 bytes or a list of bytes: md5, sha1, sha224, sha256, sha384 and sha512 as lowercase hex, sha256_bytes and sha512_bytes as the digest's bytes, crc32 as a number (`crc32("hello")` is 907060870), and hmac(key, message, algorithm), its algorithm a case of HashAlgorithm, sha256 by default (`hmac("key", "message", algorithm: HashAlgorithm.sha1)` is "2088df74d5f2146b48146caf4965377e9d0be3a4")
 
-- `md5(subject)`, `sha1(subject)`, `sha256(subject)`, `sha512(subject)`
+- `md5(subject)`, `sha1(subject)`, `sha224(subject)`, `sha256(subject)`, `sha384(subject)`, `sha512(subject)`
+- `sha256_bytes(subject)`, `sha512_bytes(subject)`
 - `crc32(subject)`
 - `hmac(key, message, algorithm: HashAlgorithm = sha256)`
+
+## strsim
+
+The standard library module strsim: `use strsim`, how alike two texts are, by their characters. `levenshtein("kitten", "sitting")` is 3, the fewest single-character insertions, deletions and substitutions from one to the other; `jaro_winkler("martha", "marhta")` is about 0.961, from 0 (nothing alike) to 1 (equal), a shared beginning counting extra
+
+- `levenshtein(a, b)`
+- `jaro_winkler(a, b)`
 
 ## regex
 
