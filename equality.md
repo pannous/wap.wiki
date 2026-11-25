@@ -30,11 +30,11 @@ From loosest to strictest; each one that holds makes every looser one hold too.
 | `a == b` | equal/same | the class: its own `==`; without one, equal field by field, lists item by item |
 | `a === b` | strict | the compiler: field by field, no conversion, no class's own `==` |
 
-`==` is the soft comparison: it compares values, not types, so `3 == 3.0` and `0 == no` are yes, and a class decides
+`==` is the soft comparison: it compares values, not types, so `3 == 3.0` is yes, and a class decides
 what equal means for it. A class that defines only one of `similar` and `approximately` uses it for both `~` and `≈`.
 
 `===` is the strict test the compiler derives for a type, field by field: nothing is converted before it, so
-`3 === 3.0` and `0 === no` are no, and a class's own `==` takes no part in it. It compares values, never the identity of
+`3 === 3.0` is no, and a class's own `==` takes no part in it. It compares values, never the identity of
 two objects: `a = [1]; b = [1]; a === b` is yes. It is refused on a quotient and on functions.
 
 # is
@@ -56,8 +56,8 @@ yes
 class Point { x: int; y: int }
 Point(1, 2) == Point(1, 2)     // yes: field by field
 [1, 2] == [1, 2]               // yes: item by item
-0 == no                        // yes
-0 === no                       // no
+3 == 3.0                       // yes
+3 === 3.0                      // no
 ```
 <!-- DONE (user 2026-11-24: never the identity, a === b is yes) (wap-architect-review, 2026-11-18) what `===` asks is stated two ways:
      notes/decisions.md:136 (P207): same value and same kind of thing, `1 === 1.0` yes (both numbers), `≡` spells it,

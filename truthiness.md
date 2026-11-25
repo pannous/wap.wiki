@@ -15,7 +15,7 @@ empty set or byte list, and an object without fields like `cat{}` (an edge case:
 truthy, unless its class defines `empty`).
 [[Error]]s are falsy but should be tested differently. Everything else is truthy, including `{x:1}`, `[1]`, `{x:0}` and `[0]`.
 
-Falsy is not equal: only the number 0 equals `false` (the [[bool]] no is 0), so `0 == false` is true.
+Falsy is not equal: 0, `''` and `[]` are falsy, yet none of them is the [[bool]] `false`.
 <!-- TODO -->
 
 A "truthy" value will satisfy the check performed by if or while statements. We use "truthy" and "falsy" to
