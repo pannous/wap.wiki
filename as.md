@@ -12,8 +12,8 @@ is semantically equivalent to the familiar syntax
 `person: text = "Joe"`
 <!-- parked: the C-style typed variable `string person` -->
 
-The return type of a function is defined by the `as` keyword:  
-`fib(i) as int := if i<2 then 1 else fib(i-1) + fib(i-2)`
+The return type of a function follows a colon, or the `as` keyword:  
+`fib(i): int := if i<2 then 1 else fib(i-1) + fib(i-2)`, `fib(i) as int := …`
 
 this combines all meanings:
 ```
