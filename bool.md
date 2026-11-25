@@ -6,7 +6,7 @@ true == yes   // yes
 bool 0        // no
 ```
 
-0 and empty values such as `''`, `[]`, `{}` and ø are no bools, but they are falsy:
+0 and empty values such as `''`, `[]`, `{}` and ø are not bools, but they are falsy:
 an `if` or `while` treats them as no, see [[Truthiness]]. Arithmetic on ø stays an error: `() + 1` is "cannot extract a
 numeric value from ø".
 
@@ -23,7 +23,7 @@ bool "0"           // no
 
 A condition does not convert: `if` takes every non-empty text as yes, so `if "0" {1} else {2}` is 1.
 
-`type(yes)` is bool. JSON's true and false read as yes and no, and a bool slot takes 1 and 0 besides yes and no.
+`type(yes)` is bool. JSON's true and false read as yes and no.
 
 Predicates give bools, never 1 or 0: `is_even 4`, every `is_…` word, `starts_with`, `ends_with`, `contains` and `in`
 (`2 in [1, 2]` is yes, as `[1, 2].has(2)`; the position is `index_of`). A branch keeps its value's own kind, the bool
