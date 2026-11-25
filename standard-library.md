@@ -117,6 +117,15 @@ The standard library module hash <!-- notes/stdlib.md section 7 -->: `use hash`,
 - `crc32(subject)`
 - `hmac(key, message, algorithm: HashAlgorithm = sha256)`
 
+## storage
+
+The standard library module storage: `use storage`, values kept under names. `storage["score"] = 42` keeps a value in the program's database, beside the program, and `storage["score"]` reads it back in a later run; `database` and `local` are other names of storage. `session["page"]` keeps a value while the run lasts. `transaction { … }` lands every database write of its block or, when the block fails, none.
+
+- `storage[name]`, `storage[name] = value`, and the same of `database`, `local` and `session`
+- `keys(store)`, `delete(store, name)`
+- `stored_value(name, default)`: the kept value, the default kept the first time
+- `transaction { … }`
+
 ## strsim
 
 The standard library module strsim: `use strsim`, how alike two texts are, by their characters. `levenshtein("kitten", "sitting")` is 3, the fewest single-character insertions, deletions and substitutions from one to the other; `jaro_winkler("martha", "marhta")` is about 0.961, from 0 (nothing alike) to 1 (equal), a shared beginning counting extra
