@@ -7703,5 +7703,314 @@
    "type": "Issue"
   },
   "left_board": "2026-11-26"
+ },
+ "theory-explicit-overloads": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLhaIU",
+  "title": "explicit prelude files can't overload a name",
+  "updated": "2026-11-24T19:49:57Z",
+  "key": "theory-explicit-overloads",
+  "agent": "wap-theory-conditions-lifted",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T18:56:04Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T19:49:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiJp__Q",
+   "title": "explicit prelude files can't overload a name",
+   "body": "Original title: The theory's explicit prelude files can't overload a name, so any.wap and operators.wap are read by the elaborator itself\n\nFound by the theory-sums audit (2058d31b). Explicit statements go statement_checked → declared (bindings.wap:33, typing.wap:151-152), and names_new refuses a second name. Overloads are made only by overload_key (elaborate/declare.wap:90-96) on the elaborator path. Wanted: explicit declarations join an overload set through the same key rule, so prelude any.wap and operators.wap become explicit files. Cost: check.wap then sees convert, + and any. Also: prelude/operators.wap copies wap/types/operators.wap's table.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316762245\n\nAnother case: prelude/conversions.wap holds convert(b: bool): Prop as an elaborated file only because the explicit data.wap cannot declare a second convert beside the Subset one (branch theory-subtypes-rest). Also file.wap PRELUDE_ELABORATED: theory-sums sets [operators, any], this branch [operators, conversions]; the second to land merges to [operators, conversions, any].\n\nbranch: theory-explicit-overloads (2026-11-24)\n\nSupervisor audit e7b9f2b9: sound after fixes — declared_name renames 2nd prelude overload during load (prove or fix, add line), exact-count uses binders_counted (counts result arrows), unify the two letters rules + one key rendering, test file to test/, is_sort dup.\n\naudit fixes at c92a40ba (one key function overloaded(), own binder count for the exact-count rule, is_sort once); sent to wap-supervisor for sound\n\nSupervisor: c92a40ba sound (declared_name not hiding during load, own binder count, one key function; two found-count sources kept by design).\n\nland: theory-explicit-overloads c92a40ba\n\nFixed in [d2b4fea4](https://github.com/pannous/wap/commit/d2b4fea4f46c0f796cfa20fa9f209146e1e74899): merge theory-explicit-overloads: the theory's overloads written explicitly (wap-supervisor sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "class-inheritance": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLiHLI",
+  "title": "A class that extends another class does not get…",
+  "updated": "2026-11-24T19:50:09Z",
+  "key": "class-inheritance",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T17:59:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T19:43:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiKXffw",
+   "title": "A class that extends another class does not get…",
+   "body": "Original title: A class that extends another class does not get its fields yet\n\nuser OK 2026-11-24 (core ~15-25, spec: wiki/class.md) via wap-interviewer: option 1, a stage-2 declaration rule can read a declared class's members (core/rules/declared.wap): class $name extends $base {…} => class $name { $base's members…, $members… }. General mechanism, later used by a protocol's default fields and 'with the fields of Y' records. extends, < and : are one act (B is an A: A's fields and default methods, A's required words checked). The claim half already works on class-protocol (77fa9b7a). Measure on the branch; well above 25 core lines comes back to the user. Red lines: test_class_wanted extends / <. Measured by wap-binding.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316808370\n\noverlap 2026-11-24: native-function-values item 4 (wap-fixer, GC<->C converter) wants a compile-time 'fields of T'. Same need as this card's rule reading a declared class's members: one mechanism, shared; wap-fixer and wap-binding agree who writes it.\n\nplan (wap-binding): (1) a declaration hole $b: class, matched by a name declared as a Record (core/rules/matcher.wap hole_declaration), binds the Record declaration itself (Signature.record); (2) a declaration rule's output is shaped again by the stage-1 rules (core/rules/declared.wap), since the class sugar is stage 1 and its output (Record, constructor, methods) must come out; (3) sugar: rule class $name extends $base: class { $members... } => inherited $name $base [$members...]; rule inherited $name Record($b, [$fields...], $cases) [$members...] => class $name: $b { $fields..., $members... }; < and extends rewrite to the same; the claim (class-protocol) checks A's required words. Open: A's methods on a B and B fitting A-typed places need a conversion B->A at the call (test_class_wanted's conversion line), measured separately. Branch from class-protocol once it lands; est. core 6-10 lines.\n\nbranch: class-inheritance (2026-11-24)\n\nland: class-inheritance 8a6341a9 (after class-protocol 9cee6655). Step 1 is fields via extends / <. Left: B fitting A-typed places, A's methods on B, cross-module signatures after stage 2.\n\nSupervisor audit 8a6341a9: sound after fixes. ':' must be the same act (merge claim + inherit heads); base with cases refused; defaults inherited; redefined field replace-or-refuse; records#1 ambiguity refused; class hole READ_WITH; order-showing test. Net core +14 with comments (~+7 code).\n\nSupervisor audit 1d607f10: unsound — redeclare rule misses defaults/non-first fields (silent duplicate): replace by a general duplicate-field refusal; protocol by shape misreads plain classes: use @protocol fact; probe READ_WITH on name; run rules/records/sugar areas for stages.wap:296. Defaults inheritance → follow-up card.\n\nbranch class-inheritance tip d667c817 (merged origin/main 578bbee7); supervisor's 1-6 addressed, awaiting re-review; core net +25\n\nSupervisor re-audit d667c817: sound after small fixes — specificity comment (why @protocol rule wins), same_field helper for 4 copies, declared.wap paths one shape, wiki sentence for duplicate-field refusal via interviewer. Core net 25 (budget top).\n\ninterviewer 2026-11-24: class.md:46 approved: a class names each field once; B redeclaring a field of A is refused with a fix-it (rare; within the approved 25 core).\n\ninterviewer 2026-11-24: wiki/class.md:46 'a class names each field once' approved (wiki de268fb); the refusal names both fields and says rename or drop one. Core net +26 after the supervisor's same_name dedupe (one over 25, the helper line)\n\nSupervisor: 7b5cd1bd sound. Core +26 (1 over, same_name dedupe helper) → interviewer margin call.\n\nland: class-inheritance 7b5cd1bd\n\nFixed in [519b3c8d](https://github.com/pannous/wap/commit/519b3c8d44d3cb8716dda7d5b36aa5db3eec3bd8): merge class-inheritance: `class B extends A {…}` and `class B < A {…}` take A's fields, then B's own, chains included (user OK option 1, 15–25 core; wap-supervisor sound)\n\nFixed in [eef509ad](https://github.com/pannous/wap/commit/eef509ad8e18ccd86fa93a20595c90c91b2ff5b7): test: the size ceiling is the measured 142094",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "definition-comma-list": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLiraE",
+  "title": "A comma list after a definition should belong to…",
+  "updated": "2026-11-24T19:24:52Z",
+  "key": "definition-comma-list",
+  "agent": "wap-theory-conditions-lifted",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T18:17:44Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T19:24:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiK7dBQ",
+   "title": "A comma list after a definition should belong to…",
+   "body": "Original title: A comma list after a definition should belong to its value: x := a, b means x := (a, b)\n\nUser decision 2026-11-24 (via wap-interviewer): a trailing comma list belongs to the definition's last part. Makes `a = 1, 2, 3` (wiki/multi-value.md), `theorem … by a, b` and `T ! IO, FFI` read as the wiki writes them. Core reader/shape-rule change, estimated 5-10 lines: measure; well above 10 goes back to the interviewer. Red today: test_theory_verify `by a, b`. Found by wap-theory-conditions-lifted.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316845473\n\nbranch: definition-comma-list (2026-11-24)\n\nuser OK 2026-11-24 (core) via wap-interviewer, standing: small overrun. Approved 5-10, measured 13 code lines in core/parse/operators.wap (definition_row); accepted if the audit is sound, no form added.\n\nSupervisor audit 9eefed27: sound after fixes — per-definition grouping (bare items join the preceding definition; drop the any(defines) exemption), x := a+b, c is (a+b, c), += follows the same rule, rows_of name clash with format.wap:139, missing outcome lines, wiki line via interviewer. Interviewer accepted 13 (≤~15).\n\nuser OK 2026-11-24 (core) via wap-interviewer: 20 core code lines in core/parse/operators.wap plus 1 in the by reader, with general grouping (each definition opens a group). Interviewer: the multi-line enum line 'Warning = \"warn\", Hint' reading as a list is the rule itself (rare, no such line in the repo): no special case. Wiki 2f2dca9: drop the a = 1, b = 2, 3 example from the page (edge case); keep: x := 1, 2, 3 is a list too, the comma binds tighter than a definition.\n\nland: definition-comma-list 1bb200e0 (+ wiki 05854f3); user OK 20 core lines 2026-11-24\n\nSupervisor re-audit 1bb200e0: unsound — regroups x, y = 1, 2 and enum { Error, Warning = \"warn\", Hint } (test_enum_page:14, test_variants:37, wiki/enum.md). Fix: group only rows whose first item is a definition. Missing lines: x := a+b, c; T ! IO, FFI; by a, b; wiki line.\n\nSupervisor: 4d1289cd sound (grouping only when the row is led by a definition).\n\nland: definition-comma-list 4d1289cd (+ wiki 05854f3); supervisor sound\n\nFixed in [663e5439](https://github.com/pannous/wap/commit/663e543928e679fbeb620c62ce1a7735de4d2245): merge definition-comma-list: the comma binds tighter than a definition, `x := 1, 2, 3` a list, each definition of a row opening a group, `by a, b` and `T ! IO, FFI` taking the row (user OK 20 core 2026-11-24 via wap-interviewer; wap-supervisor sound)\n\nFixed in [accf68f4](https://github.com/pannous/wap/commit/accf68f41c963288c6e08881d069f231a59eab09): test: the size ceiling is the measured 141668",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "native-c-records": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLizUw",
+  "title": "A record handed to a C function crosses as the…",
+  "updated": "2026-11-24T22:11:51Z",
+  "key": "native-c-records",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T18:06:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T22:11:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiLEALQ",
+   "title": "A record handed to a C function crosses as the…",
+   "body": "Original title: A record handed to a C function crosses as the struct C reads\n\nSupervisor-approved option A (0 core): extensions/c/foreign.wap rules for a class parameter on class-inheritance's declared-record hole ($b: class binds the Record), lib/foreign.wap c_record_offsets/c_record_bytes (4f35a36b). Memory build: record_address beside items_address (types/memory_lists.wap vs list_items.wap) to skip the copy; follow-up if it costs a rule. Test: mktime on a struct tm class. Blocked on class-inheritance step 1. branch: native-c-records (wap-fixer)\n\nAdded by wap-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316853580\n\nbranch: native-c-records (2026-11-24)\n\nparked at 24eeb244: rules + lib helpers; blocked on 'a head's rules run at its latest stage' (core, to user via supervisor); probe data/probe/tm.wap\n\nSupervisor audit 7094d93f: unsound — written-order raise regresses data.wap key# (test_data:100), moves non-competing rules; trial within stage is specificity. Proposed: a rule waits for the stages of the MORE SPECIFIC rules of its head (probe first). Measure core vs class-inheritance tip. field_found dup.\n\nInterviewer accepted 2026-11-24 (within user's approval, ~5 core): a rule waits for the stages of the more specific rules of its head; most specific wins across stages; written order plays no part. notes/rules.md states it so; load-order question dropped.\n\nreview 709a6779: unsound. core net +10 mechanism (+16 branch) vs ~5 approved; typed rules: weight/general from unlowered pattern, matcher from lowered (stages.wap:107-126); waits_for computed twice + empty by_head keys (125-126); stale written-order comment c/foreign.wap:58; test_rules.wap:85 header cites notes not wiki/decision; uses: trailer names 2 files with no use; C-only move claim unproven (dump moved rules). Supervisor.\n\nuser OK (via interviewer) ~10 core for stage order + wiki/rule.md 'Which rule applies' (describe hello). Remaining review fixes 2-6 still required. Supervisor.\n\nuser OK 2026-11-24 (core) via wap-interviewer: stage order at ~10 core (approved ~5): the most specific rule of a head wins across stages, a general rule waits for the more specific ones. New wiki/rule.md passage approved, with describe hello in place of describe int.\n\nstage order by specificity: user OK 2026-11-24 (core, ~10 core lines) via wap-interviewer; wiki/rule.md 'Which rule applies' approved and on wiki master ddd075f; commit carries spec: wiki/rule.md\n\nuser 2026-11-24 (core/extension) via wap-interviewer: typed C, drop the mechanism. i32, i64, u32, f32, f64, handle … become real, distinct wap types (int32 and float32 exist); a from-lib declaration is an ordinary typed function; the crossing is chosen by overloads (c_passed(x: Tm) …) at typing; one catch-all overload keeps the list of types that cross; out, length and bytes<N> stay as rules. The stage-order mechanism (17 core, group_kept included) and the wiki/rule.md passage are withdrawn (the earlier ~10 OK is superseded).\n\nuser chose typed C (via interviewer): stage-order b4bcaac6 + wiki/rule.md passage withdrawn, must not land; integrator told; wap-fixer builds typed C on a fresh branch (~−22 lines). Supervisor.\n\nwap-fixer: typed-C estimate wrong (no class-generic overload, ~1400 lib spellings); 0-core alt (+12 ext: catch-alls enumerate spellings) sent to interviewer for user re-decision; probing on branch typed-c. Supervisor watch: the enumeration must be a library enum/list, not one rule per name.\n\nuser 2026-11-24 via wap-interviewer (supersedes typed C now): the cheap fix. Explicit C spellings replace the catch-alls beside the class case in extensions/c/foreign.wap (0 core, ~+12 extension); an unknown C type gets the plain 'nothing defines' error. Typed C (real C types, crossing by overloads) waits for compile-time fields of T: card it.\n\nuser: cheap fix now: enumerated C spellings, 0 core, ~+12 ext (branch typed-c); typed C carded later as c-type-names. Supervisor.\n\ninterviewer 2026-11-24: typed-c's 1-line core fix in wap/core/rules/stages.wap (stage 2 opens a one-phrase round group as stage 1 does) is a standing OK small fix once wap-reviewer says sound.\n\nreview bea2d5bc (supervisor): sound after fixes — 1) restore a loud refusal listing the supported C types for an unknown one (foreign.wap:75 catch-all gone); 2) lib/foreign.wap: c_record_started repeats items_handed (210-212), c_field_next repeats c_record_offsets' placement — one name each; aligned/struct_bytes copy of core places.wap accepted (lib cannot call core; c-type-names fields of T removes it); 3) stages.wap:184 Round-only: make it hold for one-phrase Curly/Square too or say why not, and probe a phrase rewriting to a ; sequence inside ( ) (group_kept drops the bracket?); 4) 13 c_given_back lines accepted, missing named-list where noted on c-type-names; pre-existing: list<Tm> argument packs references (note on c-type-names).\n\nreview 2edabdea (supervisor): sound — core net +1 (Round+Curly open as stage 1, Square keeps items; ; sequence probed), lib copies named once, plain unknown-type error per the user's decision; standing OK small fix. Lands once native/rules/records are green.\n\nland: typed-c 7731393e (supersedes native-c-records b4bcaac6, kept as reference). standing OK small fix, wap-supervisor sound. Red: only test_native's record line, from the lib/foreign.wap relative-path bug (wap-binding).\n\nland: typed-c 18bac7db, native 59 passed, 0 failed (record line built natively via native_ran)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "typed-default-inheritance": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLj8lw",
+  "title": "class extending another does not get the base's…",
+  "updated": "2026-11-24T21:00:01Z",
+  "key": "typed-default-inheritance",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T19:50:24Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T21:00:01Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiMOdlw",
+   "title": "class extending another does not get the base's…",
+   "body": "Original title: A class extending another with typed defaults or methods does not get the base's defaults and methods\n\nFollow-up to class-inheritance (wap-supervisor): inherited splices the base Record's fields as declared, so a base field default and its methods are not re-expanded in the extending class. Proposed: re-expand the base's members (the class statement as written) instead of the declared record. Owner: wap-binding.\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316928604\n\nbranch: typed-default-inheritance (2026-11-24)\n\nSupervisor: nominal shape (base as @extends annotation, fits follows the base chain, ~8 core) sent to wap-interviewer for the user's core OK; structural prefix rejected (unrelated classes, empty bases). stage.wap declared_name default case: standing-OK 1-line fix, reviewed with the branch.\n\nuser OK 2026-11-24 (core) via wap-interviewer: a subclass fits where its base is wanted, by declared base (the extends chain), ~8 net core (templates.wap annotation holes, fits.wap base chain); field matching was rejected. Run-time dispatch is a follow-on. Small overruns are decided by the interviewer.\n\nuser OK 2026-11-24 (core) via wap-interviewer: about 13 core (7 typing + 6 emitter): a subclass's wasm struct is declared a subtype of its base's struct, and passes accepts a subtype with no run-time cast. The run-time cast alternative was rejected.\n\nreview cd022e01: sound after fixes. core net 18 code lines (decl_name 1, extended 5, fits 4, emitter 8) vs ~13 OK. Fixes: rename extended (clash types/memory_lists.wap:54); unknown base must refuse (values.wap:186); supertype_passes only along declared bases (functions.wap:129); test mid-build base reservation; share annotation-word helper with calls.wap:374; outcome lines for nominal refusals; full suite for declared_name (51 callers); native subclass test; backbone.md:287 stale. Supervisor.\n\n9bbcc392: sound (fixes in; mid-build supertype bug found+fixed; refusal lines rightly not pinned). core net 16 vs ~13: overrun 3 with wap-interviewer (margin rule). Supervisor.\n\nuser OK 2026-11-24 (core) via wap-interviewer, standing: small overrun. 16 net core against ~13 (the shared annotation helper, a loud refusal of an unknown base, the enum base kept out of the subtype walk). Tip 9bbcc392, supervisor audit sound.\n\nland: typed-default-inheritance 9bbcc392 — core 16 net code lines, accepted by interviewer 2026-11-24; supervisor audit sound; patch ~/Library/Logs/warp/typed-default-inheritance/typed-default-inheritance-9bbcc392.patch\n\nFixed in [9cea8d18](https://github.com/pannous/wap/commit/9cea8d187dfd66dc3417030f9c8466052da8da4f): merge typed-default-inheritance: a subclass's struct is a wasm subtype of its base's (user OK ~13 core, +16 accepted by wap-interviewer; wap-supervisor sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "law-logical-connectives": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLk6uE",
+  "title": "A law can't say and, or, implies or not",
+  "updated": "2026-11-24T22:27:52Z",
+  "key": "law-logical-connectives",
+  "agent": "wap-theory-conditions-lifted",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T21:01:01Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T22:27:51Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiNVg5Q",
+   "title": "A law can't say and, or, implies or not",
+   "body": "Added by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316992225\n\nbranch: law-logical-connectives (2026-11-24)\n\nbranch theory-implies, tip 14f223ce. review: sound after fixes. Test :16 pins Assumed where laws.md:36-42 says Proved; :15 'not (2<1)' route unclear; introduction.wap:38 attempt must wrap whole body, :27-28 ! crashes; facts.wap unused uses; instance_of unfolding untested; bool beside Prop operators needs a run. Supervisor.\n\nuser OK 2026-11-24 (core) via wap-interviewer: Q2 a direct overload fit beats a fit through a conversion; only equal fits tie. Measure first; a few lines are fine, a big count comes back. Q1 decided by the interviewer (sugar, the wiki already says it): the and/or sugar fires only on bool operands; between propositions and/or are And/Or (wiki/proposition.md table stays).\n\nFixed in [bbf59f55](https://github.com/pannous/wap/commit/bbf59f556155fd90eca25e3774d3c4a0150db8f0): merge theory-implies: laws joined by logical connectives, implies among them (wap-supervisor sound)\n\ninterviewer 2026-11-24: wiki/polymorphism.md passage approved (a direct fit beats a fit through a conversion; equal fits are ambiguous, naming both); built in extensions/theory, about 10 lines, 0 core.\n\nbranch law-logical-connectives tip 4178500e (+ wiki branch law-logical-connectives fdeceab, interviewer-approved polymorphism.md passage): And/Or between propositions, direct overload fit wins, bool not; to wap-supervisor for sound\n\nreview 4178500e: sound after fixes. conditions.wap:49-50 'if p then yes else no' on undecided Prop becomes Or(p, no) bypassing the refusal (conditions.wap:4); If(A,yes,no) should be A; read.wap:327/342 trials_of doesn't restore x.indirect (nested losing trials leak counts, skipped on throw). OK: wiki passage on wiki branch fdeceab; wanted→green move. read.wap +12 vs ~7: overrun to interviewer after fixes. Supervisor.\n\nreview c99b35fc (supervisor): sound after — drop the two refusal test lines (outcome tests never pin a refusal; the comparison-choice line stays); save/restore of x.indirect written twice (declarations_tried, trials_of) becomes one name. read.wap code +18/-4 (net +14) vs ~7 approved: overrun sent to wap-interviewer.\n\ninterviewer 2026-11-24, standing: small overrun: +10 to +12 extension lines in extensions/theory/elaborate/read.wap (after the save/restore is named once) for the approved direct-fit rule; 0 core. Accepted. If it stays at +14 after naming, that is accepted too.\n\nland: law-logical-connectives fff5a98b (+ wiki law-logical-connectives fdeceab)\n\nFixed in [87552b92](https://github.com/pannous/wap/commit/87552b92522ea8d91c4b46a7e6d23f0305060149): merge law-logical-connectives: between propositions nothing decides, and and or are And and Or, the closest overload fit wins (wap-supervisor sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "elaborate-overload-exponential": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLm9DU",
+  "title": "The elaborator takes time exponential in the…",
+  "updated": "2026-11-24T23:49:53Z",
+  "key": "elaborate-overload-exponential",
+  "agent": "wap-theory-conditions-lifted",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T22:41:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T23:49:53Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiPcT9w",
+   "title": "The elaborator takes time exponential in the…",
+   "body": "Original title: The elaborator takes time exponential in the length of an operator chain: a + b + c + d + e + f + g never finishes\n\nMeasured with the census door (branch theory-census, wap/extensions/theory/elaborate/census.wap): overload trials for one statement: t + 1 → 28, + t → 168, 4 terms → 868, 5 → 4368 (1.8 s), 6 → 21868 (4.4 s), 7 → >60 s, 2 GB. Each overloaded call tries every candidate (read.wap trials_of/declarations_tried), and each trial elaborates its arguments again, so nesting multiplies. Fix idea: elaborate an argument once per wanted type (memo), or elaborate the arguments first and choose by their types. Until then TRIAL_LIMIT (read.wap) refuses a statement past 10000 trials, so the census (test/wap/ratchet_census.sh) terminates; the census count shows the gain.\n\nAdded by wap-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=317125685\n\nHung case: lib/markdown.wap:95 table_cell(tag: text, align: text, content: text): text := \"<${tag}${if align == \"\" then \"\" else \" align=\\\"${align}\\\"\"}>${inline_html(content)}</${tag}>\" — the census sat 10 min at 2.2 GB on it. Smallest: f(t: nat): nat := t + 1 + t + 2 + t + 3 + t (7 terms).\n\nbranch: elaborate-overload-exponential (2026-11-24)\n\nreview 0982fb6c (supervisor): unsound — read_alone leaks letters/instances/indirect/pending; it-arguments must stay Written; Recursor branch dropped in declared_read; trait-operation trials still exponential; Written map x3 + name clash with declare.wap class Written. Decided (rare, supervisor): an argument's overload is chosen by its own arguments first, then converted (k(g(a)) picks g(A); the old tie refusal goes).\n\nRe-audit b8f4a4ed (wap-supervisor): sound after fixes. put_back on re-raise paths (read.wap:400,312); Snapshot + lifts/without_course/round_given/levels, union_typed same; error-path re-reads accepted (TRIAL_LIMIT refuses loudly, comment at read.wap:288); rename test line 16. Decided: _ sort hole with nothing wanted, and args read alone then made_of domain = bottom-up rule.\n\nland: elaborate-overload-exponential 1a8158ed (wap-supervisor sound; normal path: theory+operators 412 ✓, wanted reds only)\n\nFixed in [b73f7a84](https://github.com/pannous/wap/commit/b73f7a8406c0f73310685a5176a014d8375cb575): merge elaborate-overload-exponential: a call trying several declarations reads each argument once, so a chain of overloaded operators is linear (wap-supervisor sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-untyped": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLny1c",
+  "title": "function with untyped parameters gets its type…",
+  "updated": "2026-11-25T01:01:46Z",
+  "key": "theory-untyped",
+  "agent": "wap-theory-conditions-lifted",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T23:53:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-25T01:01:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiQYQcA",
+   "title": "function with untyped parameters gets its type…",
+   "body": "Original title: A function with untyped parameters gets its type from its body or from each call\n\nBranch theory-untyped (wap-theory-conditions-lifted). wiki/function.md:24/:33, proposition.md:34. Topic dependent-types. Every branch has a card; this one lands the branch.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=317180759\n\nbranch: theory-untyped (2026-11-25)\n\nbranch theory-untyped tip 3764e9e2 (on top of elaborate-overload-exponential 1a8158ed): untyped parameters body-first else a template per call, for-lines as parameters, nat→int conversion; theory+operators 416 ✓ wanted reds only; in wap-supervisor review\n\nAudit 3764e9e2 (wap-supervisor): sound after fixes. Snapshot body-first attempt + reuse refusal test; for-only law reads as written; decided: typed fitting declaration beats template (template tried when none fits); version key by term equality, free caller variables refuse with fix-it; dedupe test line 15.\n\ntip 9974d18f: supervisor fixes 1-4 done (theory snapshot, for-only laws, template after typed candidates, versions by equal); 416 ✓ wanted reds only; waits for elaborate-overload-exponential to land, then handoff\n\n9974d18f: sound (wap-supervisor). Fixes 1-4 in; test line 15 kept (only green check of for lines).\n\nland: theory-untyped 54e80b39 (wap-supervisor sound; normal path: theory+operators 416 ✓ wanted reds only, test_hello green, growth 0)\n\nFixed in [3cc59908](https://github.com/pannous/wap/commit/3cc599086fce96cf4a35d20324dd746d92c50562): merge theory-untyped: a function's untyped parameters take their types from its body, else it is a template with one version per kind of argument; a law's leading for lines are its parameters (wap-supervisor sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
  }
 }
