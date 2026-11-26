@@ -104,8 +104,8 @@ itself is `h = square`.
 * **Loop variables need no declaration:** a function created inside a loop that reads the loop variable captures
   that iteration's value. `fs = []; for i in 0..3 { fs.add(x => x + i) }; fs#1(0), fs#2(0), fs#3(0)` gives 0, 1, 2,
   not Python's 2, 2, 2.
-* **Assigning an outer variable** inside a body needs `global x` (Python's `global`); without it the assignment is a
-  local and a hint names `global x`.
+* **Assigning an outer variable** inside a body needs `global x` (Python's `global`); without it the assignment is
+  refused, naming `global x` to change the outer one and `let x` for a new local.
 * **Default arguments are evaluated per call**, not once at definition (Python's shared mutable default is a
   footgun, [[Footguns]]).
 * **Call arguments are evaluated before the call** (strict), unless the parameter is declared `block` (section 5).
