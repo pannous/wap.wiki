@@ -5,7 +5,7 @@ same: `vector(int, 2 + 1)` and `vector(int, 3)` are one type.
 See [[class]] [[protocol]] for custom types and [[dependent]] types for subtypes like `type even = number where it%2==0`
 
 Types are never required. A script without a single type works, and precision is added a step at a time where it
-helps: plain types, then [[subtype]]s by a condition, types that depend on values, and [[laws]] with [[proof]]s.
+helps: plain types, then [[subtype]]s by a condition, types that depend on values, and [[law]] with [[proof]]s.
 
 # Writing a type
 
@@ -48,7 +48,7 @@ type Long = int
 3 is Long            // yes
 ```
 
-With `where` it names a [[subtype]], the values of a type that meet a condition:
+With `where` it names a [[depend]] [[subtype]], the values of a type that meet a condition:
 
 ```wap
 type char = text where #it == 1
@@ -75,7 +75,8 @@ A type can take other types: `list<int>`, `map<text, int>`. `list of int` and `i
 A list whose items differ holds their union: `[1, "a"]` is a `list<int or text>`. `any` holds every value, and only
 where it is written.
 
-# Types that depend on values
+# Dependent Types
+Types that depend on values
 
 A type can also take values. `vector(T, n)` is the type of the lists of `n` items of type `T`:
 
@@ -95,7 +96,7 @@ append(a: vector(T, m), b: vector(T, n)): vector(T, m + n) := a + b
 at(xs: list<T>, i: index(xs)): T := xs#i       // the type of i names the argument before it
 ```
 
-`char[3]` and `3 * char` are spellings of `vector(char, 3)`.
+`char[3]` `3·char` and `3 * char` are spellings of `vector(char, 3)`.
 
 A quantity's unit is an argument of its type in the same way, so `3m + 2s` is refused when the program is compiled.
 
@@ -196,5 +197,5 @@ one-letter reading: after `type T = int`, `f(x: T)` takes ints.
 `int[]` and `[int]` are other spellings of `list of int`, for any item type. A field marked `optional` is one
 marked `?`, and `required` marks a plain field: `phone optional` is `phone?`.
 
-See also: [[subtype]] · [[proposition]] · [[proof]] · [[quotient]] · [[universe]] · [[class]] · [[enum]] · [[alias]]
-
+See also: [[subtype]] · [[proposition]] · [[proof]] · [[quotient]] · [[universe]] · [[class]] · protocol [[trait]] · [[enum]] · [[alias]]
+See [[dependent]] types for subtypes like `type even = number where it%2==0`

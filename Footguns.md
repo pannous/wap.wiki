@@ -358,7 +358,7 @@ while `[.1 .2]` stays a two-element list. `2em`, `1e`, `1_` are not numbers.
 ### Proof model matches unbounded integers
 **Lean/Coq/Dafny exports over a mismatched numeric type** can prove statements the runtime violates or reject statements it satisfies.
 Wap exports its unbounded Int as Lean `Int`: `law square(x) >= 0` is both true at runtime for `3037000500` and proved universally.
-Explicit `as i64` values still wrap and are not exported yet. Details in [[laws]].
+Explicit `as i64` values still wrap and are not exported yet. Details in [[law]].
 (`test_proof_model_matches_unbounded_int`, `tests/test_law.rs`)
 
 ### Closures capturing loop variables

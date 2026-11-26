@@ -3,7 +3,7 @@ program that has the right type is a proof, and the compiler checks it like any 
 
 # Theorems, laws and axioms
 
-A [[law|laws]] states a proposition. It needs no proof: wap tests it where it can and proves it where it can, and a
+A [[law]] states a proposition. It needs no proof: wap tests it where it can and proves it where it can, and a
 law nobody proves is a hint that never stops the program:
 
 ```wap
@@ -119,4 +119,4 @@ proof is refused, naming that law.
 Every `match` and every recursion over an [[enum]] is made of the enum's recursor, `nat.recursor` for `nat`. A program
 rarely calls it; see [[enum]] "The recursor".
 
-See also: [[laws]] · [[proposition]] · [[type]] · [[quotient]] · [[universe]]
+See also: [[law]] · [[proposition]] · [[type]] · [[quotient]] · [[universe]]
