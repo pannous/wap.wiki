@@ -1,4 +1,4 @@
-<!-- open design questions, kept out of the wiki's pages
+<!-- open design questions, kept out of the wiki's pages -->
 # ❓ open questions?
 
 ## [[todo]]
@@ -44,7 +44,9 @@ the keyword `it` represents the argument to the setter of the property
 `hash[peter]=123` # [[reference]] peter 
 
 ### repeated symbol execution
-In which situations does a symbol get executed multiple times? Answered by [[charged]]<!-- P71 --): `square:=x*x` is a
+In which situations does a symbol get executed multiple times? Answered by [[charged]]
+<!-- P71 --): -->
+ `square:=x*x` is a
 getter, run at every use. The lines are alternatives, not one program:
 ```text
 square x:=x*x # only once: x is argument
@@ -69,3 +71,22 @@ square &random == random()*random()
 ### gap filling
 [[gap filling ]] is probably a [[bad]] idea
 What is the point of providing arguments, when unbound external symbols are resolved anyways?
+
+### as / to
+We have two English words and two operators in ASCII 
+{a:b} 'as'
+{x->x*x} 'to' ?   x => x*x   x ↦ x * x ?
+So far, so good? Not quite. In mathematical notation, one also often writes this for our mapping of types:
+f: int→int # but
+f(i:int):int # in our language
+And the return type notation makes both English words similar too:
+read text as int
+convert text to int
+
+Form	Role	Example
+value: Type	Declare or check a type	i: int
+Input → Output	Describe a function type	int → int
+pattern ↦ expression	Define a mapping	x ↦ x * x  also   x => x*x   ( also -> ? ok for parser? later?)
+value is Type	View or check a value as a type	value is string
+value as Type	Declare a value as a type	value as string <> value be string 
+value to Type	Convert a value to a type	text to int
