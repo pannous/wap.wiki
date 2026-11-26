@@ -2,6 +2,8 @@ A type says which values a place may hold. In wap a type is itself a value: `int
 are written, passed and computed like any other value, and two types are the same type when they compute to the
 same: `vector(int, 2 + 1)` and `vector(int, 3)` are one type.
 
+See [[class]] [[protocol]] for custom types and [[dependent]] types for subtypes like `type even = number where it%2==0`
+
 Types are never required. A script without a single type works, and precision is added a step at a time where it
 helps: plain types, then [[subtype]]s by a condition, types that depend on values, and [[laws]] with [[proof]]s.
 
@@ -12,7 +14,6 @@ A type follows a name after a colon, or comes before it:
 ```wap
 i: int = 7
 int j = 7
-k = 7 as int
 fib(n: int): int := if n < 2 then n else fib(n - 1) + fib(n - 2)
 ```
 
