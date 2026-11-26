@@ -32,7 +32,7 @@ Signals can also be received from outside the application and runtime context, v
 
 These Signal capturing keywords (`after`...) can also be used on variables to create (aspect oriented) implicit listeners:
 ```
-x=10
+x = signal(10)
 once x==5 {print "countdown halfway done"}
 while x-->0 : print x
 ```
@@ -40,7 +40,7 @@ while x-->0 : print x
 Other than conditionals, listeners can react on access: set, get and change
 <!-- a while without a body 👍 (card while-without) -->
 ```text
-x=10
+x = signal(10)
 on set x {print "x changed to " value}
 while x-->0
 ```
@@ -65,7 +65,7 @@ already holds does not run it again). The checks follow each later write, loops 
 
 What to write for the other behaviours (each checked with `wap eval`):
 
-| you want | write | with `x = 6; x = 7; x = 7; x = 3; x = 8` |
+| you want | write | with `x = signal(0); x = 6; x = 7; x = 7; x = 3; x = 8` |
 |---|---|---|
 | each time the condition becomes true | `whenever x > 5 {…}` | runs 2 times (6, 8) |
 | at every change while it holds | `on change x { if x > 5 {…} }` | 3 times (6, 7, 8) |
@@ -73,7 +73,7 @@ What to write for the other behaviours (each checked with `wap eval`):
 | repeatedly, as long as it holds | `on every 1 second { if x > 5 {…} }` (a timer), or a loop `while x > 5 {…}` | |
 
 ```wasp
-x = 0
+x = signal(0)
 n = 0
 whenever x > 5 { n += 1 }
 x = 6
@@ -86,7 +86,7 @@ n
 
 
 ```wasp
-x = 1
+x = signal(1)
 once x == 5 { print "halfway" }
 for i in 1..10 { x = i }
 x
@@ -98,8 +98,8 @@ A `:=` value ([[charged]]) is a derived signal: a listener on it watches the var
 `on change x {…}` runs after a write that changed the value of `x` (a variable or a `:=` value); `value` is the new value.
 
 ```wasp
-price = 3
-count = 2
+price = signal(3)
+count = signal(2)
 total := price * count
 whenever total > 10 { print "big order: " total }
 on change total { print "total is now " value }
@@ -113,7 +113,7 @@ stays a signal there (samples/signals/signal_fields.wap):
 
 ```wap
 watch(p) := on change p.age { print "age now " + value }
-birthday = 30
+birthday = signal(30)
 person = {name: "Alice", age: birthday}
 watch person
 birthday = 31        // age now 31
