@@ -113,11 +113,11 @@ never in the middle of a statement <!-- tests/control/test_system_signals.rs -->
 **Watchers that fire at every write while the condition holds** spam their handler, also for writes that changed
 nothing  
 Wap: `whenever cond {…}` runs each time the condition becomes true <!-- P156, decided 2026-10-06 -->:
-`x = 0; n = 0; whenever x > 5 { n += 1 }; x = 6; x = 7; x = 3; x = 8; n → 2`; also inside functions, as a named
+`x = signal(0); n = 0; whenever x > 5 { n += 1 }; x = 6; x = 7; x = 3; x = 8; n → 2`; also inside functions, as a named
 listener and on `shared` values (`test_event_footguns.rs`). The other behaviours have their own forms:
 What to write for the other behaviours (each checked with `wap eval`):
 
-| you want | write | with `x = 6; x = 7; x = 7; x = 3; x = 8` |
+| you want | write | with `x = signal(0); x = 6; x = 7; x = 7; x = 3; x = 8` |
 |---|---|---|
 | each time the condition becomes true | `whenever x > 5 {…}` | runs 2 times (6, 8) |
 | at every change while it holds | `on change x { if x > 5 {…} }` | 3 times (6, 7, 8) |
@@ -128,17 +128,18 @@ What to write for the other behaviours (each checked with `wap eval`):
 **Solid**: a read after an `if` or inside a helper is not tracked until it runs once; **Vue**: a destructured ref loses
 reactivity  
 Wap: dependencies are found at compile time, through `:=` values and called functions:
-`g() := x * 2; x = 1; n = 0; whenever g() > 5 { n += 1 }; x = 3; n → 1`;
-`d := if flag then x else y` follows flag, x and y. A plain copy `y = x` is a value and does not follow x; `y := x` does.
+`g() := x * 2; x = signal(1); n = 0; whenever g() > 5 { n += 1 }; x = 3; n → 1`;
+`d := if flag then x else y` follows flag, x and y. `y = x` shares the signal, so y follows x; `y: int = x` or `y = x.value` copies its value, which does not follow x;
+`y := x` derives a value that follows x.
 
 ### Signals: derived values and listeners in functions
-Wap: a `:=` value read in a method's argument is its value (`a = 1; b := a * 2; log = []; on change a { log.add([b, a]) }; a = 2; log → [[4 2]]`);
+Wap: a `:=` value read in a method's argument is its value (`a = signal(1); b := a * 2; log = []; on change a { log.add([b, a]) }; a = 2; log → [[4 2]]`);
 a listener made in a function changes the program's variables and subscribes at every call, loops included
-(`n = 0; watch(s) := on change s { n += 1 }; x = 1; for i in 1 to 3 { watch(x) }; x = 2; n → 3`).
+(`n = 0; watch(s) := on change s { n += 1 }; x = signal(1); for i in 1 to 3 { watch(x) }; x = 2; n → 3`).
 
 ### Signals: a new object with the same content
 **React, Vue**: a fresh object with equal fields counts as a change  
-Wap: `on change` compares by value: `p = {age: 1}; n = 0; on change p { n += 1 }; p = {age: 1}; n → 0`.
+Wap: `on change` compares by value: `p = signal({age: 1}); n = 0; on change p { n += 1 }; p = {age: 1}; n → 0`.
 
 ### Events emitting each other forever
 **Any emitter**: `a` handler emits `b`, `b` handler emits `a` → *stack overflow at run time*  
@@ -727,6 +728,13 @@ Wap: `bool` is a type of its own, never a number: `true + true` and `0 == false`
 number. `type yes → bool`, and a bool prints as `yes`/`no` (`3 > 2 → yes`); `true`/`false` stay accepted as input. A
 condition still reads 0 as no ([[Truthiness]]).  
 <!-- Decision (interviewer 2026-11-25, notes/audit/2026-11-25.md "Edge cases to drop"): bools as numbers dropped. -->
+
+### A formatter that rewrites what you wrote
+**Formatters** that join long expressions into one line, or pick one of two spellings by taste, leave diffs nobody asked for  
+Wap: `wap format` writes one canonical form and keeps your line breaks:
+- a result type is written with `:`: `twice(x: int): int := x * 2`; `twice(x: int) as int` is accepted and written as `:`;
+- a body on one line keeps spaces inside its braces: `class Point { x: int; y: int }`;
+- a line break after an operator stays, one tab deeper: `y = 1 +⏎	2 +⏎	3` is kept, and a line stays one line.
 
 <!-- NOT YET
 ...
