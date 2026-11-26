@@ -50,6 +50,8 @@ a = {}
 ```
 An untyped `{}` is a `map<any, any>`: it takes keys and values of any type, `a[3] = 4; a["b"] = "c"`. Write
 `a: map<text, int> = {}` for one kind of key and value. `xs: list = []` is a list its uses settle.
+Beside a map, as an if's other arm or after `??`, it is of that map's type: `m.get(k) ?? {}` of a
+`map<text, map<text, text>>` is a `map<text, text>`.
 
 ## map functor
 
