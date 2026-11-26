@@ -3968,5 +3968,1838 @@
    "type": "Issue"
   },
   "left_board": "2026-11-25"
+ },
+ "wap-message-display": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6drM",
+  "title": "wap's messages show internal form instead of code…",
+  "updated": "2026-11-24T09:15:16Z",
+  "key": "wap-message-display",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:01:33Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T09:15:15Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhNtLQ",
+   "title": "wap's messages show internal form instead of code…",
+   "body": "Original title: wap's messages show the compiler's internal form instead of the code as written. Body: every refusal ends with a kernel node like (Call radius x1) or (Set x \"ab\"); the fix is general and in one place: the message printer (errors.wap quoted) shows a node in source spelling, the warp format printer (warp-interviewer 2026-11-22).\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314209971\n\nexample 11-22: no twice takes (int): twice(b: (Call -> () int)) … define twice(a: int) to take them: (Call twice (Block 4)): the suffix and a function type both print as internal forms\n\nboard keeper 11-23: retyping-warning's slice landed (af432a7 merge retype-message); this card holds the general message printer\n\nExample (wap-reader 2026-11-24): n = 5; for x in n { print x } gives 'no # takes (int): …eight overloads… define #(a: int) to take them: (Call # held·1893)': the for rule's internals (#, held·1893) instead of 'for cannot walk an int'.\n\nbranch: wap-message-display (2026-11-24)\n\nBranch wap-message-display (pushed), +8 net core lines in errors.wap/pipeline.wap: source_of keeps each text the reader read (sources_read: file → text); quoted shows the trimmed line at the code's position, the compiler's form only for code read from no file. Probe: `for x in n { print x }` and `print(Q(\"abcd\").x)` instead of (Call # held·1893) / (Call Q \"abcd\"). Tests collections, matching_lists, functions*, cli_wanted, hello: no new reds (collections and functions_wanted as on main, cli_wanted's 7 wanted CLI features). Waits: user's core OK asked via wap-interviewer (A recommended; B a kernel-form printer ~40+ lines; C leave). Left on the card: the fix-it text itself still names rule internals (define #(a: int) for a for over an int).\n\nuser OK 2026-11-24 (core) via wap-interviewer: +8 errors.wap/pipeline.wap: refusals quote the source line (option A). Land.\n\nReleased 2026-11-24 by wap-enum-index-constant-time: owner session wap-enum-index-constant-time retired (restarted into native-maps 09:11); state: see earlier notes/branch wap-message-display\n\nFixed in [c2d84a75](https://github.com/pannous/wap/commit/c2d84a7554b997aaa59a7081f7d0516927622c84): merge wap-message-display: a refusal quotes the source line the reader read, the compiler's form only for code read from no file (user OK 2026-11-24, core +8)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "fleet-wap-names": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6jeA",
+  "title": "every session, script and role file uses wap",
+  "updated": "2026-11-24T07:06:55Z",
+  "key": "fleet-wap-names",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T07:06:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhUOzw",
+   "title": "every session, script and role file uses wap",
+   "body": "Original title: At the next fleet restart every session, script and role file uses wap names instead of warp.\n\nUser 11-22: 'in the next restart, when we spawn the fleet, we should call everyone wap'. Sessions wap-<role>/wap-<card>; notes/agents/start.sh, ~/dev/bin/urgent-card-watch (SUPERVISOR_TMUX, GATEKEEPER_TMUX, warp-urgent), integrator-watch, todo's <repo>-* agent naming; role files (notes/agents/*.md) move to the wap repo and sessions start in /Users/me/dev/angles/wap. Prepare before the restart, switch at it. Supervisor note: warp notes/agents/supervisor.md.\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314215904\n\ninterviewer.md and handbook.md name scripts/lib/sync-main.sh, which wap lacks (warp-only); replace with the plain fetch + rebase line or port the script\n\nboard keeper 11-23: the fleet restart named the sessions wap-*, role files are in wap's notes/agents/ and urgent-card-watch tells wap-supervisor; left: warp-gatekeeper and warp-urgent still carry warp names (urgent-card-watch lines 10, 23)\n\nChecked 11-24: left only warp-gatekeeper (live tmux session since 11-22, guards pannous/warp issues; named in ~/dev/bin/urgent-card-watch:10, gatekeeper-start:5,8, gate-ticket, claude-remote.sh comment) and warp-urgent (urgent-card-watch:23, comments). Renaming is the restart-time switch: gatekeeper-start, urgent-card-watch GATEKEEPER_TMUX/URGENT_CLOUD_AGENT and the live session together, and only if the gatekeeper is to guard wap at all (it scans the warp repo). Supervisor's call; nothing changed.\n\nwarp-gatekeeper and warp-urgent are warp's sessions, not wap's (wap-supervisor 11-24): left alone. Done for wap.\n\nFixed in [b77057ee](https://github.com/pannous/wap/commit/b77057ee2b7813a07f7d90e201670c74520cc025): fix: handbook and interviewer name the real sync command; scripts/lib/sync-main.sh never existed in wap",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "op-spelled-once": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK6544",
+  "title": "Each operator's spelling is written twice, in the…",
+  "updated": "2026-11-24T08:34:20Z",
+  "key": "op-spelled-once",
+  "agent": "wap-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:25:06Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:31:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhhqw3g",
+   "title": "Each operator's spelling is written twice, in the…",
+   "body": "Original title: Each operator's spelling is written twice, in the Op enum and in the operators table; it should be written once.\n\nFrom warp-simplifier 11-22 (DEBT in wap/nodes.wap, now payable: old warp no longer reads wap source). 63 cases / 216 nodes; code names only Colon x76, None x48, Assign x3, Add x2, Define x2. Options: (a) rename cases after the table rows (little gain); (b) Key.op becomes the text spelling (-216 nodes max, text compares on hot paths: measure first); (c, supervisor) one declaration: each enum case carries its spelling (Op { Colon \":\" … }) and types/operators.wap reads it, so cases stay ints on hot paths. Core change: user discussion first. Low priority.\n\nAdded by warp-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314238862\n\nUser 2026-11-23: OK for the reviewer's slim shape (Op keeps only structural cases : . := = -> None; every other operator rides as its spelling through Other and the table; ~-55 to -60 core) on two conditions: (1) no slowdown, so measure the self-build compile time before and after; (2) users can still define operators, and a user-defined operator is a table row like a built-in one. Check first that no old-warp script still reads nodes.wap.\n\nbranch: op-spelled-once (2026-11-23)\n\nstate (restart): branch op-spelled-once tip 46dc27dc, pushed; merge with main 2026-11-23 done. Shrink -222 nodes (nodes.wap 1769 → 1547). Self-build 19.9 → 19.3 s CPU, wap1 compiling wap/compiler.wap, 3 runs each. wap-reviewer agreed shape (b): Op keeps : . := = -> None Other. The 3 test lines (test_nodes 13 and 19, test_types 82) are in their own commit 9b65f8c3, for the interviewer's morning list. Before the merge, the area tests, test_self and the census were green (test_packed é red is main's, wap-binding has it). Next: data/careful.sh in the worktree (careful checks on the merge; output data/careful.txt), then set SIZE_NODES to the merged total (the provisional 133317 is main's), ask wap-reviewer for sound, hand off to wap-integrator. Also held: simplify-39 (worktree simplify-38, i64.load/store, -2 nodes, awaiting batch/review).\n\nuser OK 2026-11-23 (core): shrink Op to the structural cases (: . := = -> None), every other operator rides as its spelling plus its table row; Op.Add's 2 uses go through the table. Estimate -55 to -60 core lines, no enum-from-list rule. Check first that scripts/wap-census.warp still reads nodes.wap.\n\nsimplifier state: simplify-40 (tip 47ea0fe0, pushed, -223 nodes, reviewer sound) handed to wap-integrator [9a6a90] for landing; worktree /Volumes/Worktrees/simplify-40 to remove after it lands. Next: simplify-41 from the remaining candidates (equality opcode table, items_fitted layout helper, all_cases, parse/ and matching.wap sweep).\n\nreview a504663f (merged with main): sound. nodes.wap -11, nothing in the repo uses a removed Op case any more (PatchOp in json_tools is unrelated), size -222, self-build not slower. Landing waits on the user's grant for the 3 rewritten test lines (9b65f8c3). The user's comment at wap/nodes.wap:23 still cites Op.Add, which is gone; it stays untouched and goes to the user's list.\n\nstate: tip a504663f pushed, merged main a4fdd08a; -222 nodes (135084 → 134862); self-build 19.1 → 18.4 s CPU (6 runs each); careful green (hello, 298/298 area, test_self, census 2196/2196); wap-reviewer sound. Waiting on the user's grant of the 3 test lines 9b65f8c3 and the stale user comment nodes.wap:22 (both on the interviewer's list), then land: op-spelled-once a504663f\n\ntest edits 9b65f8c3 approved by the interviewer (user decision 'Shrink Op'); land: op-spelled-once a504663f, merge message names the decision\n\nFixed in [e5ed7091](https://github.com/pannous/wap/commit/e5ed7091ef1a1300da4e61ba092a442c3cde3b84): chore: open decisions: Op from the table and templates shaped as their text have the user's core OK (cards op-spelled-once, template-shape)\n\nlanded as fdbb3372 (the 'fixed in' hash was a premature close)\n\nFixed in [271c4f0a](https://github.com/pannous/wap/commit/271c4f0ad392dcd5aa802501cf36c67ee37e8158): test: the size ceiling is the measured 134830, keeping op-spelled-once's shrink",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "empty-map": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhK68oo",
+  "title": "empty map m = {} should take keys of any type",
+  "updated": "2026-11-24T09:00:12Z",
+  "key": "empty-map",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:48:42Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T07:58:28Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhht9QQ",
+   "title": "empty map m = {} should take keys of any type",
+   "body": "Original title: An empty map always takes text keys, so m = {}; m[3] = 4 fails under wap; an empty list or map should take its element type from its first use. Body: lists already do (local, global, generic). Maps: one token in wap/core/analyze/data.wap:140, key fallback unknown_type(s) instead of text; branch map-key-inference, 315 tests green incl self. A value read before its first write (unicode_full) still needs a written type.\n\nAdded by warp-wap-lang with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314241674\n\nhandover: user 11-22: an untyped {} is map<any, any> (mixed keys and values), replacing map-key-inference. WIP branch untyped-map-any 1ede5b3 (merged any-values): data.wap 2 tokens, letters.wap bound_as 1 changed line (a letter bound to a type then to any is any), 4 compiler-source map types written; text keys work; still traps: a one-letter (char) key read or printed (any char equality, card any-char-equality). Next: after the any-char-equality decision, rebase on main, finish char keys, measure, morning queue; then strip lib/unicode.warp int-keyed map types. Branch map-key-inference (first-use rule) is superseded.\n\nnumber keys in a map literal: lib/cron.wap wants Field's same as {7: 0} (day of week 7 is 0); core/analyze/data.wap refuses 'a map's keys are words or texts', so it is {\"7\": 0} with get(text(v))\n\nbranch: empty-map (2026-11-24)\n\nland: empty-map 1380c9bc — an untyped {} is map<any, any>; reviewer sound (standing OK small fix, +1 net core); hello, maps_page, map_helpers, dynamic, json_class, records, data green; census size ceiling raised +50 (2ff0e7b8). Pending with interviewer: wiki/map.md line 51 text, test_data line 75 check name.\n\nlanded 1380c9bc (integrator)\n\nuser OK 2026-11-24 (wiki) via wap-interviewer: wiki/map.md line 51 new text as proposed by wap-binding; test_data check renamed to 'an empty map takes entries of any type'.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhhXO6A",
+    "title": "Maps written without types should take their key and value types from their use"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "one-primitive-table": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEmsg",
+  "title": "emitter should keep its primitives in one table",
+  "updated": "2026-11-24T09:44:55Z",
+  "key": "one-primitive-table",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:40:34Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T07:10:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr9GGA",
+   "title": "emitter should keep its primitives in one table",
+   "body": "Original title: The emitter should keep its primitives in one table instead of seven\n\nBranch one-primitive-table: one primitive table, each operation a row of its kind, emitted by one match (review 2 item 2 step A). 2 commits unlanded, 2 days old.\n\nbranch: one-primitive-table (parked, found without a card by the board keeper 2026-11-23; tip e89094e)\n\nAdded by wap-board with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314874568\n\ndup?: emitter-primitives (same, 2026-11-23)\n\nboard keeper 11-23: the dup?: emitter-primitives above was a topic todo add made by mistake; dropped, no duplicate\n\nWIP handover (fleet restart): branch one-primitive-table-2 pushed, tip 3451ce87, worktree /Volumes/Worktrees/wap-build. test_hello green; careful path (run.sh, test_self, census) was mid-run at restart (logs data/opt-*.log in the worktree). Net +8 core: waits for the user's morning OK. Next: rerun careful path, hand to wap-integrator. Also mine: json-class (build on wap-binding's type-witness tip, ~+21 total, user OK needed via interviewer; old branch 9709b8f to delete after).\n\nState at restart: branch one-primitive-table-2 merged with origin/main and pushed, tip 0159d4f4, worktree /Volumes/Worktrees/wap-build. Careful path rerun was started (logs data/opt2-*.log there) and stops with this session: rerun it. Earlier run: test_self green, census red only on size 133494 (main's ceiling is now 134211), run.sh 125 failures, mostly *_wanted; to check against main: test_modules, test_numbers, test_collections, test_graphs, test_json_class, test_class_init, test_conditions_truthiness, test_signature_page, test_template, test_tasks. Net +8 core: waits for the user's OK, then hand to wap-integrator.\n\nCareful path on tip 0159d4f4 (logs /Volumes/Worktrees/wap-build/data/opt2-*.log): test_hello ✓, test_self ✓; census ✗ only on size: 134497 nodes > main's ceiling 134211 (+286, the branch must shrink or name its growth); run.sh 2095 ✓ 125 ✗, the same 125 files as before the merge, mostly *_wanted. Not wanted-files and red: test_class_init, test_collections, test_conditions_truthiness, test_graphs, test_json_class, test_numbers, test_signature_page, test_template, test_modules, test_tasks; not yet checked against main (test_modules is red in the integrator's batch too). Next: check those 10 on main, settle the size, then the user's OK for +8 core and hand to wap-integrator.\n\nwap-emitter 2026-11-24 night: careful path rerun on tip 26bf51c7 (main 638f143c merged): test_hello ✓, test_self ✓, run.sh 125 ✗ (all *_wanted, or on main's list already, or other cards: test_modules = module-alias-preload, test_tasks = ms unknown). Census ✗ on size only: 135604 > 135423, the branch adds 181 nodes (primitives.wap 2148 → 2312, emitter.wap +17): the table's closures cost more than the if-chain they replace. Not landable under the ratchet as is; morning decision: raise the ceiling for one mechanism (+181 nodes), or drop step A. Recommendation: drop it; the if-chain is smaller and already one function.\n\nOK 2026-11-24 night via wap-interviewer: drop step A (the table of closures) and keep the if-chain, which already sits in one function. Why: +181 nodes against the ceiling, and a smaller compiler beats a nicer dispatch. Branch one-primitive-table-2 26bf51c7 stays parked as evidence. Undo: land the branch and raise the ceiling by 181.\n\nReleased 2026-11-24 by wap-emitter: done: nothing landed; step A (one table) dropped by the night decision: +181 nodes for a nicer dispatch, the if-chain stays. left: nothing of step A; any later step of review 2 item 2 needs its own measured shrink. branch: one-primitive-table-2 26bf51c7 parked as evidence\n\nwap-lead 2026-11-24: already decided at night via wap-interviewer: step A dropped (+181 nodes), nothing to build; card can leave the board (no commit to close it with). Evidence branch one-primitive-table-2 26bf51c7.\n\nFixed in [e9c8d054](https://github.com/pannous/wap/commit/e9c8d0542a789db2f9b9aab7eaaaf63c7dd1f6f0): chore: open decisions: one-primitive-table night decision to present\n\nuser 2026-11-24 via wap-interviewer: keep the emitter's if-chain; branch one-primitive-table-2 is dropped (not landed).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "wap-export-dispatcher": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEnS8",
+  "title": "A module should export each word under its plain…",
+  "updated": "2026-11-24T11:48:54Z",
+  "key": "wap-export-dispatcher",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:03:25Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T11:48:54Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr9uXQ",
+   "title": "A module should export each word under its plain…",
+   "body": "Original title: A module should export each word under its plain name\n\nBranch wap-export-dispatcher: a module exports its one function or the dispatcher of its overloads under the plain name; WIP trimmed, parked for the user's review (2 days).\n\nbranch: wap-export-dispatcher (parked, found without a card by the board keeper 2026-11-23; tip 9e00345)\n\nAdded by wap-board with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314875183\n\nparked: branch export-dispatcher b18b38a0 (+29 core). Two test_modules checks red: the text overload's char→text read imports types' text(c: char), so the module links the types module. Waiting on wap-emitter/wap-lead for a general char-read helper (option 1).\n\nbranch export-dispatcher ecc50415: called_export preloads the types module (test/wap/scripted.wap). The 2 'a host calls …' reds stay until c-out-of-preload lands (types module imports c::memmove). Then rebase onto main and hold the handoff for the user's core OK. The third modules red (module alias) belongs to card module-alias-preload.\n\nuser OK 2026-11-24 (core) via wap-interviewer: +29 core: plain-name export dispatcher per wiki/wasm-representation.md (tip b18b38a0, branch export-dispatcher); the no-types-module trap DEBT accepted. Land.\n\nland: export-dispatcher 233816df (origin/main merged, handed to wap-integrator)\n\nmerge 2c2d776f with main 53a9f09e (user OK 2026-11-24, +29 core). Careful checks running; then handoff to integrator.\n\nFixed in [f7543df2](https://github.com/pannous/wap/commit/f7543df2f210c4d819daaa57a01be606cb0c978a): merge export-dispatcher: a module exports each word under its plain name, its overloads as their dispatcher (user OK 2026-11-24, core +29)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "wap-function-letter": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEniI",
+  "title": "A lambda should fit into a list of a function type",
+  "updated": "2026-11-24T11:03:24Z",
+  "key": "wap-function-letter",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:01:28Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T07:04:02Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr99rg",
+   "title": "A lambda should fit into a list of a function type",
+   "body": "Branch wap-function-letter: a letter bound to a function type takes each function value that fits it, as a typed parameter does. Fix + size ceiling bump, unlanded 29 h.\n\nbranch: wap-function-letter (parked, found without a card by the board keeper 2026-11-23; tip 8967710)\n\nAdded by wap-board with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314875426\n\nmain already types it (checked 2026-11-24); test line on branch function-letter-test 5f512a55, handed to integrator; old branch wap-function-letter to delete\n\nFixed in [3063a120](https://github.com/pannous/wap/commit/3063a12093e57a9aeaecd814420bc38e209b31b5): merge function-letter-test: a lambda added to a list of a function type is called back (test)\n\nhandover (wap-lead retired): the lambda fix f6ef175a and its test acdd02ef are on main; asked of wap-binding but not confirmed: print a fn<key> type as plain 'function' (~1 line). Related branch of the lead: module-functions-on-call f315b01a, with wap-integrator (main's theory reds block its census remeasure). Supervisor takes over.\n\nReleased 2026-11-24 by wap-lead: done: lambda fix f6ef175a + test acdd02ef on main; left: fn<key> printed as 'function' asked of wap-binding, unconfirmed; branch: module-functions-on-call f315b01a with wap-integrator (next: land, re-measure census ceiling after theory-out-of-self-census, then remove worktree and branches)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "wap-warm-lowered": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLEoDw",
+  "title": "warm state should carry the library already…",
+  "updated": "2026-11-24T10:39:44Z",
+  "key": "wap-warm-lowered",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:09:40Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T10:39:43Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhr-g2Q",
+   "title": "warm state should carry the library already…",
+   "body": "Original title: The warm state should carry the library already lowered, so each compile is faster\n\nBranch wap-warm-lowered: hello 0.17 s -> 0.12 s user; follow-up of compile-library-programs (wap#42, closed). Unlanded 28 h.\n\nbranch: wap-warm-lowered (parked, found without a card by the board keeper 2026-11-23; tip b413b06)\n\nAdded by wap-board with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314875964\n\nparked: branch wap-warm-lowered-2 tip ce3ea848 (pushed), census green, hello 0.165→0.14 s, core +2; waiting for the user's yes via wap-interviewer, then careful path and hand to wap-integrator\n\nparked at ce3ea848 (pushed, branch wap-warm-lowered-2); worktree removed to free the slot, recreate with cowtree from the branch on the user's yes\n\nuser OK 2026-11-24 (core) via wap-interviewer: warm-lowered +2 pipeline.wap, ~16 extensions/warm.wap (ce3ea848). Land.\n\npaused (user order: dependent types). branch wap-warm-lowered-3 012be406 pushed: ce3ea848 merged with main (compiler.wap format line + language.wap fields resolved, both sides kept). Hello green; careful checks (areas modules/format, test_self, census) queued, then handoff to wap-integrator.\n\nFixed in [495dd2e5](https://github.com/pannous/wap/commit/495dd2e5582b3f8b8e16960ccac26d9855867df8): merge wap-warm-lowered: the warm state keeps each module's lowered blocks (user OK 2026-11-24, core +2)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "unclosed-text": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGAV8",
+  "title": "Hide temporary file in Repl.",
+  "updated": "2026-11-24T08:52:29Z",
+  "key": "unclosed-text",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T00:24:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:52:29Z",
+  "content": {
+   "__typename": "DraftIssue",
+   "id": "DI_lAHOAAfgFs4BsfrazgL1KpM",
+   "title": "Hide temporary file in Repl.",
+   "body": "Original title: › \" /private/var/folders/x3/8vyvmvd936j2pzv4dc9yw68c0000gn/T/wap-console-mxs58M/1.wap line 1:1: this text is never closed: \"  Hide that in the repel.\n\nbranch: unclosed-text (2026-11-23)\n\nReleased 2026-11-23 by wap-a6: not started; supervisor reassigned wap-a6 to any-values\n\nbranch unclosed-text 638d01be pushed: green test_hello, test_native (45 ✓), compiler-growth. Core errors.wap +4 net (place_of omits '-'): waits for the user's 10:00 OK via wap-interviewer, plus the wiki/cli.md '-' line. Patch: /Volumes/Worktrees/unclosed-text/data/unclosed-text.patch\n\nwap-reviewer: sound (core part pending the user's OK); nits fixed at 62e35a5b; patch /Volumes/Worktrees/unclosed-text/data/unclosed-text.patch. land: unclosed-text 62e35a5b after the user's 10:00 core OK\n\nuser OK 2026-11-24 (core) via wap-interviewer: core +7 (errors.wap): inline code read from stdin (wap -), errors name only the line. Wiki line in wiki/cli.md 'Running' approved as proposed. Land (62e35a5b + the wiki line).\n\nFixed in [db7be777](https://github.com/pannous/wap/commit/db7be777160e6b24afd4e5af91a92410ba373765): merge unclosed-text: fix: the native driver names .wap for wap build, the console that held WAP_SUFFIX no longer writing source files",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "type": "DraftIssue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "any-truth-crash": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGcRI",
+  "title": "Testing the truth of an any read from a map…",
+  "updated": "2026-11-24T08:52:45Z",
+  "key": "any-truth-crash",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T06:59:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:52:45Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABht4Rtg",
+   "title": "Testing the truth of an any read from a map…",
+   "body": "Original title: Testing the truth of an any read from a map, or comparing it with a bool, crashes\n\nRepro: f(m: any): any := m[\"n\"]; v = f({n: \"NN\"}); print(v == no) (and if v, not v) is an out-of-bounds trap; v == ø and v is bool work. Also: is bool on a nested map held as any crashes (a = f({a: {b: \"deep\"}}); is_bool(a)). With wap-emitter. Workaround in lib/template.wap hides()/is_bool.\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314994962\n\nbranch: any-truth-crash (2026-11-24)\n\nbranch any-truth-crash c606c0cd: original crash gone on main; remaining: g(m: any) := m[\"ab\"] with two map value types → 'never placed' (re-typed dispatcher result int→any, callers stale). Fix: typing restarts with boxed types known (+12/-5 core). Waiting: wap-reviewer + user OK via wap-interviewer.\n\nland: any-truth-crash e64c0d15 (held for core OK; reviewer sound)\n\nuser OK 2026-11-24 (core) via wap-interviewer: +12/-5 analyze: typing restarts when a dispatcher's result changes with a new boxed type. Land (e64c0d15).\n\nFixed in [f4198c5e](https://github.com/pannous/wap/commit/f4198c5ef7843ed04b46d17c04b93f5c45d184e5): merge any-truth-crash: merge any-truth-crash: a function reading a map held as any is typed again when maps of another value type reach it later",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "indexing-method": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLGcdA",
+  "title": "Indexing a method call result is read as a field…",
+  "updated": "2026-11-24T06:59:20Z",
+  "key": "indexing-method",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T06:59:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T06:59:20Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABht4hdQ",
+   "title": "Indexing a method call result is read as a field…",
+   "body": "Original title: Indexing a method call result, line.split(\" \")[1], is read as a field name\n\nRepro: x = \"a b\"; print(x.split(\" \")[1]) gives: nothing defines split(\" \")[1] … (Get x \"split(\\\" \\\")[1]\"); .last after the call works. With wap-reader (wap-lead 2026-11-23). Workarounds: lib/diff.wap patched, lib/template.wap line_head.\n\nAdded by wap-wiki-lib with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=314995152\n\nbranch: indexing-method (2026-11-24)\n\nAlready fixed on main by eadf3f7d (one rule $x.$part[$key]); test_texts_words lines 39-40 pin it; native wap prints b for \"a b\".split(\" \")[1].",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "census-declaration-typing": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLH-WA",
+  "title": "census leaves typing stage untyped when…",
+  "updated": "2026-11-24T07:46:47Z",
+  "key": "census-declaration-typing",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:40:00Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T07:46:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhvmtBg",
+   "title": "census leaves typing stage untyped when…",
+   "body": "Original title: The census leaves most of the typing stage untyped when a declaration-stage file calls a typing function\n\nSeen in own-type-overloads (B): when wap/core/analyze/modules.wap (declaration stage) called unified() with a TypingState(), test/wap/ratchet_census.sh reported 141 functions untyped (FUNCTIONS_UNTYPED should stay 0), although the compiler built and ran fine. The census tool (scripts/wap-census.warp) seems to type a file's functions only through the stage that uses them, so a call across stages loses them. A tool limit, not a language one: the check now runs at the start of typing (types.wap typed_among), which sidesteps it, but a declaration-time check should be able to use typing's relation. Added by wap-binding with todo add.\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315095392\n\nbranch: census-declaration-typing (2026-11-24)\n\nwap-binding: not reproduced on main b0ae5087. A function in core/analyze/modules.wap (the declaration stage) calling unified(symbol(\"int\"), symbol(\"int\"), [], TypingState()) leaves the census at 2199 of 2199 functions typed, 0 untyped. So a call across stages does not lose functions in the census. The 141 of 8b1bb063 most likely came from the check running at declaration with an empty TypingState, which knows no records, rather than from the census tool. The check has run in typing (typed_among) since 6fb1b63f.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "one-list-of-type-words": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLK9jk",
+  "title": "compiler keeps type words in separate lists",
+  "updated": "2026-11-24T07:30:00Z",
+  "key": "one-list-of-type-words",
+  "agent": "wap-enum-index-constant-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:21:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T07:29:05Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABhyoucQ",
+   "title": "compiler keeps type words in separate lists",
+   "body": "Original title: The compiler keeps its type words in several separate lists; one list of type words would shrink it and let unknown type names be refused\n\nType positions meet words from TYPE_WORDS (core/analyze/types.wap), NEVER_RESULT, FUNCTION_VALUE_TYPE fn, EMPTY_TYPE ø, NODE_TYPE, SHAPES (Symbol, List, Key …), kernel form names (Call), Bracket, Separator and type letters. One list (types/ or kernel) read by all of them is a shrink; refusing an unknown type name (`class Person { addresses: numbers }` typo) then rides on it at ~2 lines in core/analyze/scope.wap. Found by wap-reader on class-member-fixes; wap-lead: card as shrink.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315291193\n\nbranch: one-list-of-type-words (2026-11-24)\n\nland: one-list-of-type-words b61dc84e (express: test_hello green, compiler-growth ok, related areas green but node/matching _wanted reds unrelated). Pure shrink: type words in one file. Unknown-type-name refusal asked of wap-interviewer (A: leave it, recommended).\n\nreview b61dc84e: sound. Pure shrink: type words in core/type_notation.wap, no leftover NEVER_RESULT/NEVER_WORD/ENUM_WORD/EMPTY_TYPE_WORD; TYPE_WORDS and ATOM_TYPES only used for membership, so the new order is harmless; conditions.wap keeps the one names_type.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "native-function-values": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLN3js",
+  "title": "native wap's driver can't use function values or…",
+  "updated": "2026-11-24T18:54:05Z",
+  "key": "native-function-values",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T17:02:23Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T18:34:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1lieg",
+   "title": "native wap's driver can't use function values or…",
+   "body": "Original title: The native wap's driver can't use function values or optionals, so it writes loops for contains and -1 for nothing\n\nA native build (wap/extensions/native via wasm2c, values in memory) has no layout for function values or optionals: core/emit/values.wap layout_of refuses them (card memory-layout-refusal gave the refusal). So the driver can't call list.contains(x) (types.wap passes a λ), can't hold list<text> in a class field (commands.wap Usage.words DEBT) and can't return int? (commands.wap option_values returns -1 for no option). Wanted: function values and optionals laid out in memory, then host_words.wap headless_checked uses device_openers().contains(name) and option_values gives int?. Raised by wap-reviewer on wap-headless.\n\nAdded by wap-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315481659\n\nbranch: native-function-values (2026-11-24)\n\nexplored: memory builds refuse fn layouts at core/emit/values.wap memory_kept; options A (lower fn values to memory records + call_indirect, ~60-90 core lines), B (keep refusing), C (drop wasm2c for the driver, remove memory builds) sent to wap-interviewer; waiting for the user's decision\n\nprobed (seed): native build fails on any library λ (print→show uses map), on text? and int?. Shapes to supervisor: A ~50-65 core (fn value = i32 record addr + call_indirect table; T? = addr/0 or boxed record), C drop memory builds (driver as GC wasm under embedded wasmtime: −25 core, −180 lib). Recommend C. Worktree /Volumes/Worktrees/native-function-values, no commits.\n\nparked 2026-11-24: waiting for the user's A/C choice (interviewer, C recommended). No branch commits; probes were field/contains/optional.wap built with wap/extensions/native/build.sh and the seed compiler.\n\n2026-11-24 via wap-interviewer: user asked before choosing A/C: how did warp do it, and check 64-bit smart pointers (warp wiki/smart-pointer.md) and i31 with one extra optionality bit. Warp: wasm2c only for primitive files (GC refused), GC programs under the wasmtime-embedding driver = C. Option D (i64 smart pointer in memory builds) sent to wap-supervisor/wap-fixer for measuring.\n\nuser OK 2026-11-24 (core +50-65, library +0-10) via wap-interviewer: option A, memory records. In memory builds a function value is an i32 record address + a call_indirect table; T? is the address or 0, a plain T? a boxed record. Native apps stay fully native without wasmtime. C and D (wasp-style i64 smart pointer, measured costlier) were shown and not chosen.\n\nuser's reason 2026-11-24: A because a native memory layout pays off for foreign function calls (C structs, callbacks) and may be reused for GPU buffers. Design consequence: memory records use the C ABI layout (field order, natural alignment, as a C struct), so a record can be handed to a C function or copied into a GPU buffer as is; a function value's record should be able to serve as a C callback (function pointer + context) where the FFI needs one.\n\nuser OK 2026-11-24 via wap-interviewer: extra budget for automatic conversion between the GC format and the C-layout memory format, so programs never convert by hand: a GC value passed to a C function or a GPU buffer is copied into the C layout, and results come back as GC values. Size to be measured on the branch and reported to the user with the A total (no fixed cap given).\n\nmeasured 2026-11-24 (wap-fixer): items 1-3 core +56 net (+35 code only), wap/ tree +31, within the approved 65. Branch native-function-values. Open: the automatic GC<->C conversion the user budgeted separately, to be reported to the user with its size.\n\nSupervisor audit of steps 1-3: sound after fixes (core net +35 code / +56 with comments). Fix first: enum optional tag 0 reads as ø; zero-field record at address 0; memory_taken unaligned; signature variable passed as its own captures (probe); lists not on field_offset; two repeated branches; tests for the three cases.\n\nNative build fails on main too, not this branch: (1) an enum declared beside a class, e.g. 'enum Color { Red, Green }' + 'class Wide { x: float }', refuses with 'no layout for any: show(any)'; (2) a class of no fields, 'class Flag {}', fails because the class rule writes join([], \", \") and the empty [] stays list<any> natively. Both need an empty list literal / overload typed by its expected type in memory builds.\n\nSupervisor: 8f1760a8 sound (core +62 with comments, within 65). Items 1-3 + C callbacks hand off now; item 4 (converter) on a new branch, counts first.\n\nSupervisor: item 4 converter = option A (0 core: extensions/c/foreign.wap rules + lib/foreign.wap over class-inheritance step 1's declared-record hole), branch native-c-records, waits on class-inheritance step 1.\n\nland: native-function-values ac625671\n\nSupervisor: matching-boxed-test 97b195b0 sound (standing OK small fix, dispatch.wap +1). native-c-records: no 'struct Tm' spelling; try moving foreign.wap catch-alls into stage 2 beside the class rule (0 core) before a stages.wap mechanism.\n\nnative-c-records parked: stage-1 catch-all beats stage-2 class case. Proposed core (~5, stages.wap): within a head a rule waits for the stages of the rules written before it. Asked to the user via interviewer (supervisor rec: yes).\n\nUser OK 2026-11-24 (core, via interviewer): rule order across stages, ~5 core in wap/core/rules/stages.wap: within a head rules tried in written order, each waits for the stage the earlier ones need. Probe existing rules unchanged. Small overrun: interviewer decides; well above 5 back to interviewer. Commit body line: uses: extensions/c/foreign.wap, sugar/types.wap, sugar/records.wap\n\nFixed in [28f389a1](https://github.com/pannous/wap/commit/28f389a1579514e18ab117119121e6ea044a2f05): merge native-function-values: a native program's records are C structs, its function values live in memory and C calls them back, its optionals an address or 0 (user OK via wap-interviewer, core +62 within 65; wap-supervisor sound)\n\nFixed in [566c8cf4](https://github.com/pannous/wap/commit/566c8cf4f98a7d2e49ab4849e90868f4910a79c5): test: the size ceiling is the measured 141317",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "format-keeps-literals": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLOOx0",
+  "title": "wap's format writes hex numbers as decimal",
+  "updated": "2026-11-24T07:23:55Z",
+  "key": "format-keeps-literals",
+  "agent": "wap-worker",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T06:59:14Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T07:23:55Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh1-f2Q",
+   "title": "wap's format writes hex numbers as decimal",
+   "body": "Original title: wap's format writes hex numbers as decimal (0xFF00FF00 becomes 4278255360) and moves C declarations, so it can't be run on ported library files\n\nFound by wap-host-port-gpu on lib/host/native_host/gpu.wap. format must keep a number's spelling (hex, binary, underscores) and the order of C declarations; until then the landed lib files go unformatted. Reader/format owner; sibling of format-keeps-comments.\n\nAdded by wap-supervisor with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315505437\n\nbranch format-keeps-literals f5605f8: numbers keep their spelling (atoms.wap number_token, WRITTEN), texts show \\n and \\t escaped (types/texts.wap escaped); C declarations part dropped (host-port-gpu can't reproduce). hello, operators, interpolation, texts, self green; test_reader's 3 value-printing lines red, waiting for the decision via wap-lead to rewrite them as identity checks.\n\nbranch: format-keeps-literals (2026-11-24)\n\nwap-worker took over from wap-reader: merged main (776ea2c3); test_reader's 3 value-through-format lines rewritten as a format identity line + check() of values (c1e4ac80), green; careful checks running; review asked of wap-reviewer\n\nland: format-keeps-literals 45132d87 — handed to wap-integrator with patch ~/Library/Logs/warp/format-keeps-literals/format-keeps-literals.patch; careful checks green, census at 135151 (+79), wap-reviewer sound. next: todo done once landed\n\nFixed in [c538b3c2](https://github.com/pannous/wap/commit/c538b3c2f3567d765ea9b6742be715fb1e969c35): merge format-keeps-literals: format writes a number as the program wrote it (0xFF00FF00, 1_000, 1e3) and a text's line breaks and tabs as \\n and \\t; test_reader pins spellings by format, values by check (standing OK small fix atoms.wap +2, wap-reviewer sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABh1-U3Q",
+    "title": "format preserves source spelling"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "module-alias-preload": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLOj6w",
+  "title": "module's alias sin => sine loses to the preload's…",
+  "updated": "2026-11-24T08:52:23Z",
+  "key": "module-alias-preload",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T19:34:57Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:52:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh2VORg",
+   "title": "module's alias sin => sine loses to the preload's…",
+   "body": "Original title: A module's alias sin => sine loses to the preload's sin, so the file using the module gets the math sine\n\ntest/wap/test_modules.sh \"a module's alias reads in the module and the file using it\" (from 0c924c7) never ran until test-modules-exit-last (0b1b4da) moved the exit to the end; it gives 0.1411200080598671 (math sin 3) instead of sine(3) = 6. Likely since lambda-words brought sin into the preload: the preload's word wins over the used module's alias line. Red on main since 0b1b4da. Added by wap-integrator with todo add.\n\nAdded by wap-integrator with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315527084\n\nbranch: module-alias-preload (2026-11-23)\n\nCause: a file's alias line becomes a word alias (operator_table.wap alias_row → word_aliases.add), and a word alias only applies to a name nothing defines (analyze/calls.wap:151), so the preload's sin wins. Two questions are bundled: (1) should an alias a file writes beat a library word? I recommend yes: it's an explicit line, ~3 lines (Alias gets written: yes, and calls.wap/scope.wap apply written aliases even where only the library defines the name). (2) word_aliases is one global list, so a module's alias line also reaches files that never use the module. Scoping it per file is a bigger change. Asked wap-lead.\n\nlib/fast_math.wap (library-port-rest) is alias sin => fast_sin … and waits for this; with it today, `use fast_math` then sin(1.0) is refused: 'sin is defined in types.wasm, which this file does not use'.\n\nbranch module-alias-preload tip bc3c9938 (worktree /Volumes/Worktrees/alias-heads), pushed. Aliases scoped per file (Language.reading/aliases_of); modules, alias_page, reader, operators green (182 ✓). Careful run (self, census, growth) was stopped by the restart: rerun it, raise ceiling in own commit, merge origin/main (raw-block may conflict in pipeline.wap/language.wap; fold onto raw's per-file table), patch, hand off to wap-integrator (user already decided: alias wins, scoped to module and its users).\n\nmain 7436bc9b: test_modules.wap 'a module's alias reads in the module and the file using it' red on main (got sin values, expected 6/4/4); found by integrator while landing module-global-2, red before it\n\nland: module-alias-preload b739f052 — merged origin/main (raw words and alias rows share one helper, handed), careful path green: 301 ✓ (modules alias_page reader operators dsl_page rules self), census green, growth OK, ceiling 134349 measured. Patch ~/Library/Logs/warp/wap-reader/module-alias-preload.patch. Handed to wap-integrator.\n\nintegrator state at restart: not landed yet; core +13 (language, operator_table, operators, pipeline): next integrator checks for the user's OK on record, then merges b739f052 in /Volumes/Worktrees/wap-land (clean, at 3f261d12) and pushes. Held for morning OK: foreign-globals-first 88f7063c, valueless-argument 3e46a738, is-equal 3b44e172 (notes/open_decisions.md), wap-build e7ebfcb7.\n\ntest_modules line 'a module's alias reads in the module and the file using it' turns red with exact-numbers-literals 82756128 (module functions typed only when called). On main already order-dependent: trig.wap sine(x: int) := x*2 + alias sin => sine, program print(sin(3)) prints 0.1411 (library float sin) alone, 6 once twice_sin(x: int) := sin(x)*2 sits in trig.wap. Reading question with wap-interviewer (A own alias wins / B library wins / C refused).\n\nuser OK 2026-11-24 (core) via wap-interviewer: core +13: a file's alias beats the library's word in that file and the files using it (sin(3) gives 6). This also answers the order-dependence question: reading A. Land.\n\nland: module-alias-preload 903c3c53 (main merged in, re-handed to the integrator)\n\nFixed in [1b45e592](https://github.com/pannous/wap/commit/1b45e592bcdd74b56c567e8033f8f71ffbfcd7d9): merge module-alias-preload: a module's alias beats the library's word in the module and the files using it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "c-callback-overwrite": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLOo_0",
+  "title": "A C call inside a C callback overwrites the outer…",
+  "updated": "2026-11-24T08:31:34Z",
+  "key": "c-callback-overwrite",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T08:03:12Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:31:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh2aJoA",
+   "title": "A C call inside a C callback overwrites the outer…",
+   "body": "Original title: A C call made inside a C callback overwrites the outer call's copies of its texts and lists\n\ntypes/c.wap: c_call_started resets c_texts_end, and list_items.wap's handed_at is one FIFO, so a foreign call from a callback during an outer call (wgpu callbacks, qsort's comparator) reuses the outer call's scratch and reads back the wrong list copy. Fix both together: a per-call frame of scratch and copies. Found by wap-reviewer on item-widths.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315532285\n\nbranch: c-callback-overwrite (2026-11-24)\n\nland: c-callback-overwrite 04645f5a — express+normal: test_hello ✓, compiler-growth ✓, c+native 62 ✓ 0 ✗ (test_c was red on main, now green). Census: +113 nodes (main already 135084 > ceiling 135072), the ceiling needs raising for this fix. Also 44df4dfe: run.sh counted a compiler that fails to build as 0 ✓ 0 ✗ (compile.sh exits the per-test shell); now a ✗. Patches: /Volumes/Worktrees/c-callback-overwrite/data/patch/. types/ part (c.wap, list_items.wap) for wap-reader's review.\n\nFixed in [1e945bb5](https://github.com/pannous/wap/commit/1e945bb5483657032b0241f7fa051236e0c5f7d1): fix: a C call made while another runs (from its C's callback) overwrites none of the outer call's texts, out-pointers or list copies\n\nwap-reader (types/ owner) on f8cf9b73: sound. (1) The outermost reset is right, and the count travelling in CCall restores cleanly. One limit, not blocking: a raise inside a callback skips c_called_back's decrement, so c_callbacks_running stays ≥1 and later outermost calls never reset again. Whether a raise can cross C frames at all is the open question; if it can, run the decrement on every exit. (2) and (3) are fine. Merge note: c-out-of-preload moves wap/types/c.wap to lib/foreign.wap and items_handed/items_returned/handed_at into it. Whoever lands second moves these hunks there.\n\nwap-reader: f8cf9b73 sound (types/). Known limit: a raise inside a callback that crosses C frames skips c_called_back's decrement, so outermost calls stop resetting. Matters only if a raise can cross C frames. Merge: wap-reader's c-out-of-preload moves wap/types/c.wap to lib/foreign.wap; whoever lands second moves the CCall/c_called_back hunks. Duplicate emitter fix reverted (9fdeeba4): nested_c_calls goes green with foreign-globals-first.\n\nreview foreign.wap (4 lines, net 0, tip 8e942d3d): sound. Each C call keeps its CCall in a local and c_call_ended restores it, so nested calls through callbacks are correct. Heads-up: c-out-of-preload (wap-reader) moves wap/types/c.wap to lib/foreign.wap. This branch changes types/c.wap by +56/-19, so whichever lands second has to move these edits over.\n\nland: c-callback-overwrite 8e942d3d, after foreign-globals-first (nested_c_calls red until it lands). Reviews: wap-reader sound (types/), wap-reviewer sound (foreign.wap, standing OK small fix). Patch /Volumes/Worktrees/c-callback-overwrite/data/patch/c-callback-overwrite.patch\n\nintegrator: held at 8e942d3d, both reviews sound; lands right after foreign-globals-first (88f7063c, user OK at 10:00); SIZE_NODES 135151 -> 135341 to remeasure on that merge\n\nintegrator: c-out-of-preload landed (13a0cf0a): types/c.wap is now lib/foreign.wap; move this branch's c.wap hunks there on re-merge\n\nland: c-callback-overwrite 45f83e5e, the hunks moved to lib/foreign.wap after c-out-of-preload; test_c all green, no longer waits on foreign-globals-first\n\nFixed in [7fd0141f](https://github.com/pannous/wap/commit/7fd0141f18aab455123932415219dd4b99cc6049): merge c-callback-overwrite: a C call inside a C callback leaves the outer call's state and handed lists intact (standing OK small fix; wap-reviewer sound for extensions/c/foreign.wap, wap-reader sound for the library part)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "any-layout-missing": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLOpcM",
+  "title": "memory build's missing layout for any can still…",
+  "updated": "2026-11-24T08:31:36Z",
+  "key": "any-layout-missing",
+  "agent": "wap-enum-index-constant-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T08:01:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:10:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh2agmQ",
+   "title": "memory build's missing layout for any can still…",
+   "body": "Original title: A memory build's missing layout for any can still say no place\n\nAfter memory-layout-place, a native build of a program that sends texts through C bindings (a list parameter rule draft whose no-op body was `{}`, an empty map) said only 'a build keeping values in the memory has no layout for any: any'. Some layout path (field, closure or map layout) still passes the type itself as the place. Repro: a library function `f() := {}` reached from extensions/native's driver build.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315532739\n\nbranch: any-layout-missing (2026-11-24)\n\nland: any-layout-missing 7d9261e0 — standing OK small fix (+2, wap-reviewer sound): a memory build refuses a compound type whole at its code; native/guarded/c 65 ✓, hello + growth green\n\nFixed in [5a9e3395](https://github.com/pannous/wap/commit/5a9e339505cca0c3c70ec87c2f41388ef108cb96): fix: a memory build refuses a compound type it lays out none of whole, at the code that has it, before its parts, which have no place: {} names map<any, any> and its line, not a placeless any\n\nFixed in [4e07458b](https://github.com/pannous/wap/commit/4e07458b0ee3040fad80900dde0ce8df3c5fb3be): merge any-layout-missing: a memory build refuses a compound type it has no layout for as a whole, at the code using it (standing OK small fix, core +2, wap-reviewer sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "fn-type-empty-result": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLO6Qg",
+  "title": "function type with no result does not match a…",
+  "updated": "2026-11-24T08:52:39Z",
+  "key": "fn-type-empty-result",
+  "agent": "wap-enum-index-constant-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:07:53Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:52:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh2r95A",
+   "title": "function type with no result does not match a…",
+   "body": "Original title: A function type with no result, () -> ø, does not match a function that returns nothing\n\nFrom wap-emitter: back: () -> ø = () => print(\"x\") is refused 'this gives fn<…>, the name holds () -> ø'; () -> ø reads as (Call -> ø ø), ø the Empty node, so the result type is Empty. () -> int works (test_functions_returns.wap:62). Reader/type_notation owner wap-reader.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315549960\n\nwap-reader: the reading is right. (Call -> ø ø) is Call(->, [Empty for (), Symbol ø]), and the result type is EMPTY_SYMBOL, as typing uses it. The refusal comes from the fit: () => print(\"x\") has print's result type, and analyze/fits.wap doesn't let a function type whose result is ø take a function with any result (its value dropped). That's wap-binding's (fits.wap); no reader change.\n\nwap-binding: branch fn-type-empty-result (pushed, wip): adapted_name uses typed.result ?? EMPTY_SYMBOL, so back: () -> ø = () => print(x) and a closure into list<() -> ø> work. Open: taken_once(h: (int) -> T) with T bound to ø by resultless-letter then refuses at the emitter, 'the typing stage typed no function for this value: quiet' (the adapted instance key is not among the placed functions), while h: (int) -> ø = quiet works. Base: valueless-argument.\n\nbranch: fn-type-empty-result (2026-11-24)\n\nwap-enum-index-constant-time: fixed at 08b4db9e (origin/fn-type-empty-result, main merged). The generic case: adapted_name named an instance for (int) -> α? while T's unknown was still open; α settled to any and the adapter found no function. adapted_name now waits while the wanted type has unknowns (as a valued result already did), and result_given names the 'no result is ø once typing is done' rule letters.wap used. All 10 probe cases run; functions_calls/returns green. Base valueless-argument still waits for the user's core OK, so landing waits with it.\n\nland: fn-type-empty-result 08b4db9e, after valueless-argument (its base, waiting for the user's core OK). Express checks green: test_hello, compiler-growth; functions_calls/returns green, related areas show only main's own _wanted reds. On main alone the fix would refuse each(2, i => xs.add(i)) for (int) -> any: it needs valueless-argument. Aside: format prints () -> ø as ø -> ø and () => as ø =>; it reads back the same.\n\nFixed in [e7fb166d](https://github.com/pannous/wap/commit/e7fb166df7fc3dc74da9c6ebf0470166dbfa6048): merge fn-type-empty-result: fix: a function that gives nothing fits a function type giving ø, held by a name or in a list; an instance is named only for a settled signature, so -> T still waits for its letter",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "callback-export": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLPGuI",
+  "title": "C cannot call a wap function back: no…",
+  "updated": "2026-11-24T07:07:40Z",
+  "key": "callback-export",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T07:07:40Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh25Fww",
+   "title": "C cannot call a wap function back: no…",
+   "body": "Original title: C cannot call a wap function back: the program exports no c_callback_fired\n\ntest/wap/test_c.sh 'a function that gives nothing is called back through c_callback' (branch valueless-argument c2fad32) fails: 'C called a function back, but the module calling C exports no c_callback_fired'. lib/callbacks.wap defines c_callback_fired, but it is likely never emitted, since library functions are bound only when typing reaches them. The qsort line meets it too, past its set_field_i64 red. Owner: host-port / wap-emitter (not typing). Reported by wap-binding.\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315562722\n\nFixed in [e20212cf](https://github.com/pannous/wap/commit/e20212cfb7dfd875bd5b96492fdfe55716c41e33): fix: the module callbacks exports c_callback_fired, the word C calling back reaches, so a program calling c_callback has it",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "code-rule": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLPb4I",
+  "title": "Code a rule builds has no line, so later errors…",
+  "updated": "2026-11-24T07:01:04Z",
+  "key": "code-rule",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T19:54:35Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T07:01:04Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh3OlGg",
+   "title": "Code a rule builds has no line, so later errors…",
+   "body": "Original title: Code a rule builds has no line, so later errors in it name none\n\ncore/rules: built() leaves the nodes a template writes without a place; only a rule's own refusal got one (rule-refusal-place, written_of + placed_like). Typing and emit errors on rule-built code still name no line. Fix in built(): each node written from the template takes the matched node's place, holes keep their own; then written_of and that placed_like can go. Owner wap-reader; idea by wap-reviewer.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315584386\n\nbranch: code-rule (2026-11-23)\n\nReleased 2026-11-23 by wap-reader: explored, parked until rule-refusal-place lands. Finding: placing the template's nodes in built() (rule_applied: placed_like(built(…), n)) and an origin fallback to its first placed part in stage.wap placed_like don't name the line in the ct.wap case: the refused phrase c_type int is a List the walker rebuilds after building (its parts carry line 1, the List none). So rule-refusal-place's written_of at the refusal is the right fix there. Left: once it lands, move written_of to core/stage.wap and let placed_like use it for an unplaced origin (a Key statement), if a test shows a typing error on rule-built code that gains a line; experiment patch ~/Library/Logs/warp/wap-reader/code-rule-experiment.patch; branch: none kept\n\nwap-reader 2026-11-24: rule-refusal-place landed (05c3bc40). Probe: a typing error inside code a rule built (for x in n, n an int) names line 3:1 — the walker's placed_like already gives built nodes the matched node's place. Nothing left that a test shows; the refactor (written_of into stage.wap) has no failing case to justify it. Closed.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "as-narrows": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLP3SQ",
+  "title": "Converting a value held as any to a class with as…",
+  "updated": "2026-11-24T13:19:28Z",
+  "key": "as-narrows",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T12:58:02Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T13:19:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh3sGUg",
+   "title": "Converting a value held as any to a class with as…",
+   "body": "Original title: Converting a value held as any to a class with as fails: t as Tint says no Tint takes (Tint)\n\nsugar/types.wap:6 rewrites `$value as $type` to `$type($value)`. For an any or Node holding an instance, no T(x) takes it: `class Tint { c: int }; t: any = Tint(4); t as Tint` gives \"no Tint takes (Tint)\". It should fall back to the typed conversion (as_read in core/analyze/calls.wap) when no T(x) takes the value. Found by wap-binding and wap-reviewer on branch as-optional, where `as T?` now follows plain as.\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315612452\n\nbranch: as-narrows (2026-11-24)\n\nbranch as-narrows tip 42006fd8: class rule writes identity $name(self: $name); probes t as Tint (Tint and any) pass; waiting wap-reviewer. json_class still red: run-time dispatch of an any holding a map to a class does not reach instance_from_map\n\nparked: identity overload collides with class Chain { next: Chain? } (Chain(c) returned c). Question to warp-interviewer: as fits first (core ~5 lines) vs per-class identity\n\nuser OK 2026-11-24 (core) via wap-interviewer: reading A: x as T is x when x is a T, an any holding a T is narrowed (checked), otherwise T(x); ~5 core lines calls.wap + one sentence wiki/conversion.md §3 (text to approve). Build.\n\npaused for dependent types (user order 2026-11-24). Branch as-narrows-a 0e27a666 (/Volumes/Worktrees/as-narrows): the sugar 'as' narrows an any holding T to T, else T(x); if_typed folds tests known while typing. test_hello green; the probe and test_json_class green. One new red: test_conversion.wap:38 'hi() as int' (several results) reads as a call of each. Waiting on wap-interviewer: A drop that spelling for 't: int = hi()', or B narrow in core call typing (+15-20 lines).\n\nReleased 2026-11-24 by wap-binding: done: branch as-narrows-a 0e27a666, see note; left: interviewer decision A/B, then test + wiki conversion.md §3, handoff\n\nuser OK 2026-11-24 (core) via wap-interviewer: B — hi() as int keeps working: call typing picks the overload whose result is T when as T follows (+15-20 core, calls.wap); conversion.md:156 and test_conversion.wap:38 stay.\n\nuser decision 2026-11-24 via wap-interviewer: B, when as T follows a call the call typing picks the overload whose result is T (+15-20 core, calls.wap); conversion.md:156 and test_conversion.wap:38 stay. Build after K1 (dependent types pause).\n\ntaken again by wap-binding 2026-11-24: worktree /Volumes/Worktrees/as-narrows, branch as-narrows-a merged with main (e84d7fa8); any-narrowing probe green; building B (hi() as int) next\n\nland: as-narrows-a 8cc00bd1 — careful path: hello ✓, area tests ✓ (2 reds not mine: conversion_wanted as! unbuilt, types:19 fixed on main), test_self ✓, census ✓ with the size ceiling raised to the measured 137674 (+213) in its own commit. Supersedes branch as-narrows (42006fd8). Patch: /Volumes/Worktrees/as-narrows/data/as-narrows-a.patch. Pending separately: the wiki/conversion.md §3 sentence, waiting for the interviewer.\n\nuser OK 2026-11-24 (wiki) via wap-interviewer: conversion.md §3 NEW text approved: '`x as T` is the same call, written after the value, except that a value that is a T already stays itself: an `any` holding a T is that T, checked when the program runs.'\n\nwiki: conversion.md §3 sentence on wiki master 0197ad9 (user-approved via interviewer); handoff complete, branch as-narrows-a 8cc00bd1\n\nFixed in [67c56ece](https://github.com/pannous/wap/commit/67c56ece39127863dd1c9fe4456394e6733d56a2): merge as-narrows: x as T keeps a value already a T, an any holding a T is narrowed to it (checked at run time), and a word with several results gives the one as T, is T or a typed binding wants (user OK 2026-11-24, option B, core +12; spec: wiki/conversion.md)\n\nreverted on main 2405c796: value as int for a number refused ('this gives number, the name holds int'), so elaborate/read.wap:76 numeral(value as int) no longer compiles (wap-wiki-tidy). wiki/conversion.md: 2.7 as int → 2. Fix forward and re-hand.\n\nFixed in [ed841478](https://github.com/pannous/wap/commit/ed8414785d0446d2c63c8d896a92c6eaff985889): revert the revert: as-narrows comes back, with red-theory's fix on top",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "list-pattern-seed": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLQaSU",
+  "title": "list pattern [first, ..] breaks \"is\" type tests…",
+  "updated": "2026-11-24T07:00:59Z",
+  "key": "list-pattern-seed",
+  "agent": "wap-enum-index-constant-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T06:58:58Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T07:00:59Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh4TwgA",
+   "title": "list pattern [first, ..] breaks \"is\" type tests…",
+   "body": "Original title: A list pattern [first, ..] in the compiler's own source breaks type tests of shapes, x is Empty, in the compiler built from the seed\n\nRepro (wap-binding, branch is-equal-lines before 9175d8c): in wap/core/analyze/scope.wap write\nnames_case(name: Node, scope: Scope) as bool := match definitions_meant(text(name), scope) { [meant, ..] => meant.kind == DefinitionKind.Case; _ => no }\nThe wap1 built by the seed then refuses every `x is Empty` in the source: \"is: Empty names no type and no test\" (core/parse/lexemes.wap:72, core/stage.wap:42). The block form with meant#1 builds. Either the list pattern miscompiles or the seed lacks the form (list-pattern-rest landed after the seed?).\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315648293\n\nbranch: list-pattern-seed (2026-11-24)\n\nStale: the seed lacked the form. Both seeds since 5ecbbd00 (built from 79588683, c4b04ade) contain list-pattern-rest (ad7367e3). Checked on origin/main acb55b73: with names_case written as the card's [meant, ..] match, wap1 from seed wap-seed-2026-11-24-881efb6e builds and test_hello is green. No code change; main keeps its .take(1).any form.\n\nFixed in [1cd2981b](https://github.com/pannous/wap/commit/1cd2981ba6e880b8f1de9b3e837e8621ce30a5d4): chore: wap-seed.lock names wap-seed-2026-11-24-881efb6e, built from c4b04adef7",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "wap-build": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLQz8E",
+  "title": "wap build should make a native executable",
+  "updated": "2026-11-24T08:11:33Z",
+  "key": "wap-build",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:17:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:10:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh4s4lg",
+   "title": "wap build should make a native executable",
+   "body": "Original title: wap build should make a program a native executable\n\ncli.md: `wap build app.wap` makes app, by wap/extensions/native/build.sh in wap's folder (as `wap test` runs run.sh). User OK via wap-lead (~5 lines, GC programs refused by build.sh). Branch wap-build, tip e7ebfcb7; test_native 42 ✓.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315674561\n\nbranch: wap-build (2026-11-23)\n\nland: wap-build e7ebfcb7 (patch /Volumes/Worktrees/wap-build/data/wap-build.patch; express: test_hello ✓, compiler-growth ✓; test_native 42 ✓)\n\nnight 2026-11-23 (wap-emitter): fully built and measured, waits for the morning: +12 lines in extensions/native (driver.wap 9: BUILD_RUN, built() with the .wap refusal so a source is never overwritten, script_ran shared with tested; commands.wap 3: Action.Build and its help row), 1 test_native line; test_native 42 ✓, test_hello ✓, growth ✓. Without the .wap refusal it is 9 lines. Tip e7ebfcb7.\n\nState at restart: tip e7ebfcb7 pushed, 12 lines (9 without the .wap refusal); waits for the user's morning OK, then hand off.\n\nuser OK 2026-11-24 (extension) via wap-interviewer: +12 lines in extensions/native WITH the .wap output refusal. Land (tip e7ebfcb7).\n\nFixed in [6b7a3be6](https://github.com/pannous/wap/commit/6b7a3be6eda44c6c49fda47583c8d1d0e565cb06): merge wap-build: wap build app.wap makes a native executable app; a .wap output name is refused so the source is never overwritten (user OK 2026-11-24 via wap-interviewer)\n\nlanded as bb3f9188 on main (rebased onto the user's note commit; the hash in 'fixed in' predates the rebase)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "foreign-globals-first": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRP58",
+  "title": "A program that uses a library global beside a…",
+  "updated": "2026-11-24T08:11:39Z",
+  "key": "foreign-globals-first",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:45:47Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:10:46Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5IISg",
+   "title": "A program that uses a library global beside a…",
+   "body": "Original title: A program that uses a library global beside a closure or a C binding compiles to invalid wasm\n\nA library global imported lazily renumbers the program's own globals. Fix: core/emit/host.wap imports every library global first (+8 core, wap-reviewer sound, waits on the user's OK via interviewer). Cases: test_modules kept_global, lib/web.wap (use yaml + bytes binding), gpu port put(data: text, size: length) with a closure. Branch foreign-globals-first 47cd298a, patch data/foreign-globals-first.patch.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315703199\n\nbranch: foreign-globals-first (2026-11-23)\n\nState at restart: tip 88f7063c in wap-integrator's batch ccd22407. After it lands: remove worktree, delete branches foreign-globals-first + valueless-argument-emit (local+remote), todo done.\n\nnight 2026-11-24: queued in notes/open_decisions.md for the user's 10:00 OK (core growth waits for the morning); no OK on record yet.\n\nuser OK 2026-11-24 (core) via wap-interviewer: core +8: library globals numbered before the program's own. Land (tip 88f7063c).\n\nFixed in [53a604ca](https://github.com/pannous/wap/commit/53a604ca826ee15b030a637299810c22ffc43916): merge foreign-globals-first: every library global is imported before the program's own, so a global imported late no longer renumbers the program's globals (user OK 2026-11-24 via wap-interviewer)\n\nlanded as fd03b599 on main (rebased onto the user's note commit; the hash in 'fixed in' predates the rebase)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "glued-block-head": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRahw",
+  "title": "A class written with its brace glued to its name…",
+  "updated": "2026-11-24T08:11:37Z",
+  "key": "glued-block-head",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T21:56:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:10:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5SPDw",
+   "title": "A class written with its brace glued to its name…",
+   "body": "Original title: A class written with its brace glued to its name, class Point{x: int}, is not declared.\n\nWiki writes class Point{x:int; y:int} (pattern-matching.md, type.md class Tree{left: Tree?; v:int}); the reader makes Point{…} one glue key, and class/enum/trait/match rule heads write the block apart. Fix in core/rules/matcher.wap: a list whose parts don't fit retries with glued curly blocks spread into head and block. Turns test_type_wanted's 'typed classes nest' line green. Branch glued-block-head.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315714076\n\nbranch: glued-block-head (2026-11-23)\n\ntip 342e6405 (merged with main, ceiling 133497 measured): hello, struct_page, type_page, self, rules, records, matching, pattern_matching_page green, growth OK; struct_wanted fully green and moved. Core +6 in matcher.wap: waits for the user's OK via wap-interviewer, then wap-reviewer. Patch ~/Library/Logs/warp/wap-reader/glued-block-head.patch\n\ntip e85e5478 (pushed, worktree /Volumes/Worktrees/glued-block-head): wap-reviewer's verdict built — matcher.wap back to main; rule_applied tries all rules on the phrase as written, then once with its end's glued block taken apart (lines.wap apart, beside unglued); forgot_since gone. Core: matcher 0, stages +2, lines +6. Merged origin/main; hello struct_page type_page rules records matching pattern_matching_page self green (type_wanted, matching_wanted red on unrelated forms as on main), growth OK, census green at ceiling 134412 measured. Patch ~/Library/Logs/warp/wap-reader/glued-block-head.patch. Waits for the user's OK (queued 10:00).\n\nuser OK 2026-11-24 (core) via wap-interviewer: core +8 (stages +2, lines +6): rule_applied retries with the end's glued block taken apart. Land.\n\nFixed in [1f1f709e](https://github.com/pannous/wap/commit/1f1f709ed71f591b36b44fac09cd9fd445216082): merge glued-block-head: class Point{x: int} with the brace glued declares the class; every rule is tried as written, then once with a glued block split off its end (user OK 2026-11-24 via wap-interviewer)\n\nlanded as 66d47708 on main (rebased onto the user's note commit; the hash in 'fixed in' predates the rebase)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "is-list-kernel-forms": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRcY8",
+  "title": "test that a value is a List also holds for calls…",
+  "updated": "2026-11-24T07:48:26Z",
+  "key": "is-list-kernel-forms",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:47:00Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T07:48:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5UPRQ",
+   "title": "test that a value is a List also holds for calls…",
+   "body": "Original title: A test that a value is a List also holds for code like calls and assignments, so sites that mean a written list can take the wrong branch\n\nKernel forms (Call, Set, If …) are lists underneath, so `n is List` holds for every one of them. A site that means a written list should match the bracket, `List(items, Bracket.Square, separator)` (fixed so in core/analyze/calls.wap as_read, branch char-list-constant). Sites still testing `is List`, each to check: wap/core/rules/matcher.wap:124 (`\"List\" => n is List`: a hole typed List matches a Call too), wap/core/rules/patterns.wap:242 (`not (items#1 is List)`), wap/core/parse/operator_table.wap:66 (`head is List`). Found by wap-binding and wap-reviewer.\n\nAdded by wap-binding with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315715983\n\nbranch: is-list-kernel-forms (2026-11-24)\n\nwap-binding: checked all 3 sites on main b0ae5087, and none meets a kernel form. matcher.wap's \"List\" hole type is used by no rule: sugar, types and lib write only Braces, Symbol and Text holes. patterns.wap's grouped_item and operator_table.wap's untyped read rule and declaration source as the reader gives it, before lowering makes kernel forms. A wrong branch cannot happen, and an outcome test cannot show it. Nothing to fix.\n\nReleased 2026-11-24 by wap-binding: done: checked, nothing to fix (see note); left: archive; branch: none\n\nNothing to change on main 7e34ec83: no rule uses the List hole type, and grouped_item and untyped read reader output before lowering (wap-binding).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "struct-by-value-everywhere": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLRzik",
+  "title": "C struct given by value should cross right on…",
+  "updated": "2026-11-24T07:34:19Z",
+  "key": "struct-by-value-everywhere",
+  "agent": "wap-enum-index-constant-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:31:48Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T07:34:19Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5tGBA",
+   "title": "C struct given by value should cross right on…",
+   "body": "Original title: A C struct given by value should cross right on every machine, not only on ARM64\n\nlib/native/foreign.c's native_call_struct has no caller. It passes a struct of 17–128 bytes by value through the C compiler, so it is right on both x86-64 SysV (stack) and AAPCS64 (pointer to copy). types/c.wap c_struct instead hands a pointer to its own copy, which is ARM64's convention only (its DEBT; the on_arm64 check went in seed-on-arm64 because no host but the native wap answered it). Either c_struct's call goes through native_call_struct, which pays the DEBT and needs no architecture question, or native_call_struct goes.\n\nAdded by wap-emitter with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315739689\n\nplan (wap-emitter, night): three hosts answer a C call and none sees a struct: the native wap (extensions/native/host_words.wap host_word_answered → native_call, integers and floats only), warp's host (lib/native/foreign.c), and the wasm2c build (glue.awk's C prototypes). The import must say which argument is a struct of N bytes: the wasm signature cannot (an i32 pointer). Then native_call_struct in each host, or for wasm2c a prototype with a struct type, so C's compiler places it. Spans warp's host: needs warp-side work; not a night card.\n\nbranch: struct-by-value-everywhere (2026-11-24)\n\nland: struct-by-value-everywhere cf4e3023 — the unused native_call_struct goes; the x86-64 struct-by-value gap is native-other-platforms (2), named by c_struct's TODO",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhyojhg",
+    "title": "one list of type words"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "map-pair-loop": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLR2zg",
+  "title": "for loop over a map cannot name both key and value",
+  "updated": "2026-11-24T08:11:35Z",
+  "key": "map-pair-loop",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T22:28:16Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:10:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh5wgdA",
+   "title": "for loop over a map cannot name both key and value",
+   "body": "Original title: A for loop over a map cannot name both the key and the value: for key, value in scores.\n\nwiki/inventions.md 'Typed iteration' and test_maps_wanted.wap: for key, value in m walks the keys with each value. Plain sugar rule in wap/sugar/loops.wap. Branch map-pair-loop.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315743032\n\nbranch: map-pair-loop (2026-11-23)\n\nbranch map-pair-loop tip 018c3404 (worktree /Volumes/Worktrees/destructuring), pushed. Careful pre-merge green: 242 ✓ incl. self, growth ok; measured 133583 committed as bd546f05. Merged origin/main (ceiling conflict resolved to main's 134211). Next: on the merge run hello + inventions_page maps_page loops rules + census, raise SIZE_NODES to measured value in its own commit, patch to ~/Library/Logs/warp/wap-reader/, hand off; core +7 waits for user OK.\n\ntip b4af8ab8: merge checks green (hello inventions_page maps_page loops rules 80 ✓), growth OK, census green with ceiling 134477 measured. Patch ~/Library/Logs/warp/wap-reader/map-pair-loop.patch. Ready to land once the user OKs core +7 (stages, operators, keys) via wap-interviewer; then wap-reviewer.\n\ntip ad1794e9 (pushed): wap-reviewer's verdict built — the rule walks pairs($map), a library overload (map: keys with values; list: places from 1 with items). hello inventions_page maps_page loops rules green + a list check, growth OK, census green at ceiling 134544 measured. Patch ~/Library/Logs/warp/wap-reader/map-pair-loop.patch. Waits for the user's OK on core +7 (queued 10:00 by wap-interviewer).\n\nuser OK 2026-11-24 (core) via wap-interviewer: core +7 (stages, operators, keys); the for-rule walks pairs(m). Land.\n\nFixed in [d2bc7396](https://github.com/pannous/wap/commit/d2bc73969de27618acb82289453252cf33feb6ca): merge map-pair-loop: for key, value in scores walks a map's keys with their values, for i, x in xs a list's places from 1 with its items (wiki/inventions.md) (user OK 2026-11-24 via wap-interviewer)\n\nlanded as 70266c00 on main (rebased onto the user's note commit; the hash in 'fixed in' predates the rebase)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhvmgew",
+    "title": "census typing misses functions called across…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "valueless-argument": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLSeS0",
+  "title": "Code that gives no value should give ø where a…",
+  "updated": "2026-11-24T08:11:31Z",
+  "key": "valueless-argument",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T23:20:14Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T08:10:25Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh6e-GQ",
+   "title": "Code that gives no value should give ø where a…",
+   "body": "Original title: Code that gives no value should give ø where a value is wanted, and a function that gives nothing should answer 0 as a C callback\n\nBranch origin/valueless-argument tip 3e46a738 (wap-binding), about +5 core, held by wap-integrator for the user's core OK (queued for 10:00 in notes/open_decisions.md). Related: callback-export, whose test it meets.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315783469\n\nuser OK 2026-11-24 (core) via wap-interviewer: core change as queued (tip 3e46a738). Land.\n\nFixed in [c00dd364](https://github.com/pannous/wap/commit/c00dd364ecd6b1073cb8b15a4aeb1c51d97f41f0): merge valueless-argument: an argument, name or result that gives no value gives ø; a function giving nothing, used as a C callback, answers 0 (user OK 2026-11-24 via wap-interviewer)\n\nlanded as 7b515548 on main (rebased onto the user's note commit; the hash in 'fixed in' predates the rebase)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "is-equal": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLSeeQ",
+  "title": "x is y with a variable on the right should…",
+  "updated": "2026-11-24T08:11:29Z",
+  "key": "is-equal",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-23T23:20:29Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T08:10:21Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh6fKFQ",
+   "title": "x is y with a variable on the right should…",
+   "body": "Original title: x is y with a variable on the right should compare the two values, as wiki/equality.md says\n\nBranch origin/is-equal tip 3b44e172, +3 core in analyze/names.wap, held by wap-integrator for the user's core OK (queued for 10:00 in notes/open_decisions.md).\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315783652\n\nuser OK 2026-11-24 (core) via wap-interviewer: core change as queued in open_decisions.md (tip 3b44e172). Land.\n\nFixed in [7ca384bf](https://github.com/pannous/wap/commit/7ca384bf898e588f17aa5988e9637b4be17003a7): merge is-equal: x is y with two variables compares their values (wiki/equality.md) (user OK 2026-11-24 via wap-interviewer)\n\nlanded as 19cf807b on main (rebased onto the user's note commit; the hash in 'fixed in' predates the rebase)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "absolute-links": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLTIUw",
+  "title": "A program cannot read or write a file through an…",
+  "updated": "2026-11-24T14:28:17Z",
+  "key": "absolute-links",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T13:38:39Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T14:28:16Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh7NTAw",
+   "title": "A program cannot read or write a file through an…",
+   "body": "Original title: A program cannot read or write a file through an absolute symlink (data/, /tmp, /var) when wasmtime runs it\n\nwasmtime's WASI (cap-std) never follows an absolute symlink, even with / preopened; relative ones work. Fix (supervisor, standing OK small fix): wap/types/host.wap opened_at resolves links with WASI path_readlink when an open is refused; lib/native/wasi.c answers path_readlink; console.wap:17's realpath workaround removed. Test: a read through an absolute link the test makes under its data/. Found by wap-interviewer: a program under data/ (-> /Volumes/Junk/warp/data) said 'cannot read'.\n\nAdded by wap-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=315826508\n\nbranch: absolute-links (2026-11-24)\n\nparked: branch absolute-links 3ce2800e. Option B (guest follows links) cannot work under wasmtime: path_readlink itself refuses a link whose target starts at / (WASI errno 63, perm; probe: a 6-line WAT calling path_readlink with --dir /: relative link 0, absolute link 63). The guest never learns the target. Remaining ways: A (make data/ a relative link), or the native host resolving real paths for the guest (a host import, not WASI).\n\nUsers' own absolute links (/tmp, /var, /etc on macOS) stay unreadable for wap programs under wasmtime; option C (a host import giving a real path) covers them if the user wants it. Plan: once data/ is a relative link (A, user with sudo), the branch's test line lands alone, the rest is dropped.\n\nHost-side option (design only, not built): shadow WASI path_open in run.wap / driver.warp (wasmtime C API: wasmtime_linker_allow_shadowing + define_func, keep the original from wasmtime_linker_get); on failure realpath() the guest's path and call the original again. Catch: the real path must sit in guest memory, possibly longer than the guest's buffer, and no host-safe spare space exists in an arbitrary module (wap's scratch past BYTES_AT would do, tying the host to wap's layout). About 40-60 lines per host. Also found: a relative link climbing out of the preopen (../../…/Volumes/Junk/warp/data) fails under warp too; only the installed native wap follows both. The fleet's scripts avoid the link (compile.sh), so only manual checks hit it.\n\nseen by wap-fixer: `cd data/probe; wap ../wap-tests/<wap1>/wap1.wasm - out.wasm` fails 'write: cannot open ../wap-tests/<wap1>/types-<hash>.wasm' — the compiler's types-module cache path climbs out of the preopen '.'; the same compiler by its absolute path works. Same root as this card (a path leaving the preopen): the driver could realpath the compiler path it passes.\n\ncovered by running-type 17b743f9 (on wap's native host: the types module's real_path follows links itself, and the host answers path_readlink with POSIX readlink, so links to absolute paths and .. out of the current folder read; test_files has both checks). A plain wasmtime CLI run still refuses absolute links, which is WASI's own limit. Close this card with running-type's landed commit; branch absolute-links 3ce2800e is dropped then.\n\nFixed in [94f57169](https://github.com/pannous/wap/commit/94f5716952699f21fb4e1061c8d4eb055aac18f3): chore: open decisions: data link question withdrawn (a relative link does not help either; host-side fix on card absolute-links)\n\nclosed by mistake with 94f57169 (an unrelated chore): reopened; closes with running-type's landed commit\n\nFixed in [f896b0c9](https://github.com/pannous/wap/commit/f896b0c901171fc95daae3810d693123809095b8): merge running-type: run.wap back under 300 lines (pure shrink)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "format-keeps-lines": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLXnWE",
+  "title": "wap format joins a list or map onto a single line",
+  "updated": "2026-11-24T09:15:12Z",
+  "key": "format-keeps-lines",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:03:56Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T09:15:11Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABh_1-8A",
+   "title": "wap format joins a list or map onto a single line",
+   "body": "Original title: wap format joins a list or map written one item per line onto a single line\n\ncore/format.wap written(): a bracket with OWN_LINES prints all its comma items as one row (lib/scene.wap's things table becomes one ~1500-char line). Wanted: each item on its own line, as written.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316120417\n\nbranch: format-keeps-lines (2026-11-24)\n\nbranch format-keeps-lines tip 4865ff67: format.wap +9 (rows_of), stages.wap groupings_written refitted (positions kept); reader+rules green, census 135197. Waits for the user's core OK (asked wap-interviewer).\n\nuser OK 2026-11-24 (core) via wap-interviewer: +9 format.wap + stages.wap refitted: a bracket's written lines kept. Land (4865ff67).\n\nland: format-keeps-lines b56f99df — handed to wap-integrator with patch\n\nFixed in [d6cbbdca](https://github.com/pannous/wap/commit/d6cbbdca8b8abc7f7346aa90d377cdcd36f5f233): merge format-keeps-lines: test: the size ceiling is the measured 135197: format keeps a bracket's lines",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABh1-U3Q",
+    "title": "format preserves source spelling"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "c-out-of-preload": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLYCgM",
+  "title": "program that calls no C function still imports…",
+  "updated": "2026-11-24T08:03:10Z",
+  "key": "c-out-of-preload",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:37:36Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:03:10Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiASffA",
+   "title": "program that calls no C function still imports…",
+   "body": "Original title: A program that calls no C function still imports C's memmove, free, strnlen and memcpy, so it cannot run under wasmtime.\n\ntypes/c.wap moves to lib/foreign.wap (use foreign); pipeline.wap: a module the types module uses is bound to, never prepared again (standing OK small fix, wap-lead). Branch c-out-of-preload (wap-reader). Unblocks export-dispatcher.\n\nAdded by wap-reader with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316148227\n\nreview d6ae5c3c (pipeline.wap +3): sound, standing OK small fix. Nits: typed_modules and library_code_of both compute used_modules(types.code), which is cached and so cheap, but could be computed once. Check: a used file compiled alone as the program (e.g. a types file the types module uses) is now filtered out of program_modules too; confirm it compiles to the library's copy rather than an empty program, and update the DEBT comment if this pays it off.\n\nbranch: c-out-of-preload (2026-11-24)\n\nreview 30af0f8b (pipeline.wap standard_brought, +2): sound, standing OK. Nit: the DEBT at core/rules/templates.wap:28 says only a definition's name reads DERIVED (analyze/calls.wap ranked). standard_brought now reads it too, so add it to that comment.\n\nland: c-out-of-preload 62c4c41c. standing OK small fix (language.wap: one module per file per compile): d6ae5c3c +3; also 30af0f8b +2 (a word a rule wrote comes in without a hint); both sound per wap-reviewer. Proved against b18b38a0 on a throwaway merge: the types module imports only WASI, and wasmtime --preload of it runs the export (42). called_export lacks that --preload, which is export-dispatcher's to add.\n\nFixed in [13a0cf0a](https://github.com/pannous/wap/commit/13a0cf0ae1241a5e3eb05d52d4beb3c3432522d2): merge c-out-of-preload: C's side (types/c.wap) moves out of the preload into the standard module foreign, so a program calling no C imports no C and runs under wasmtime; a module the types module uses is prepared once per compile (+3), a word a rule wrote is brought in without a hint (+2) (standing OK small fixes, wap-reviewer sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "ordering-from-less": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLYPhU",
+  "title": "Every ordered library type writes all six…",
+  "updated": "2026-11-24T09:00:13Z",
+  "key": "ordering-from-less",
+  "agent": "wap-enum-index-constant-time",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T07:54:11Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T08:01:30Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiAfx-A",
+   "title": "Every ordered library type writes all six…",
+   "body": "Original title: Every ordered library type writes all six comparison operators by hand; > <= >= could follow from < once, as != follows from ==\n\nwap/types/prelude.wap already has the generic `!=(a: T, b: T) := not(a == b)`. Generic `>(a: T, b: T) := b < a`, `<=` := not(b < a) and `>=` := not(a < b) beside it would let lib/exact.wap, units.wap, semver.wap, time.wap, reals.wap and hyperreal.wap drop their four spelled-out lines each (a shrink). lib/version.wap (library-port-version) defines only compare, == and <, waiting for it. Open: whether a generic operator over T resolves the inner < at the call's type, and its build cost. Found by wap-fixer.\n\nAdded by wap-fixer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316161557\n\nbranch: ordering-from-less (2026-11-24)\n\nland: ordering-from-less 5b3e288a — >, <= and >= once in wap/types/prelude.wap from <, copies gone from 7 files (net -13, 0 core). express path: hello + growth green; areas units exact reals hyperreal uncertain time_patterns texts operators 191 ✓, only red test_units_wanted (wanted, red before). Wiki sentence + test line pending interviewer.\n\nFixed in [a6f299d6](https://github.com/pannous/wap/commit/a6f299d6ec708ed83c00f99e91b76dc80c7c5fd1): refactor: >, <= and >= are written once in the types module, derived from a type's < as != follows from ==; the copies in exact, units, time, reals, hyperreal, uncertain and texts go\n\nuser OK 2026-11-24 (wiki) via wap-interviewer: wiki/operator.md sentence as proposed (a type defining < gets >, <=, >=); its test line goes into test/test_operators.wap; land 5b3e288a.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABhF4XjQ",
+    "title": "wap's architecture changes, in the order the…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "format-remove-unused": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLZLbs",
+  "title": "wap optimize removes the functions, constants and uses a program never reaches",
+  "updated": "2026-11-24T14:12:26Z",
+  "key": "format-remove-unused",
+  "agent": "wap-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T13:36:52Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T14:12:26Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiBcqtA",
+   "title": "wap optimize removes the functions, constants and uses a program never reaches",
+   "body": "Original title: wap format --fix removes the words and uses a program never calls\n\nUser 2026-11-24 (via wap-interviewer, card exact-numbers note): use the called-or-not detection of module-functions-on-call (2310158e, TYPED_WHEN_CALLED) mainly to remove unused things with the format fix command: functions, constants and use lines nothing calls. Format is wap-reader's; the detection is in core/pipeline.wap. Lead routes it.\n\nAdded by wap-lead with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316222907\n\nbranch: format-remove-unused (2026-11-24)\n\nphase 1 (functions) OK from wap-lead: 'wap format fix <file>', check lists 'file:N: unused: word', fix prints each removed word. Phase 2: use lines (needs a 'module reached' fact, sugar modules are used without calls, ~+5 core). Phase 3: constants (Set is not a Define, needs binding reach). Ask wap-lead before phases 2/3.\n\nbased on 2310158e (exact-numbers-literals: TYPED_WHEN_CALLED written by called_only); lands only after exact-numbers-literals\n\nbranch format-remove-unused tip 926f89b6 on 2310158e: format fix built + test/wap/test_format.wap (3 ✓); +317 nodes; wiki/cli.md line at the interviewer; review: wap-reader\n\nbase changes: wap-lead merges 2310158e with main (pipeline.wap is theirs); format fix gets rebased onto their new tip when they send it\n\ntip 670353db: wap-reader's two must-points fixed (drop by definition place, not line; uncalled moved to compiler.wap, core +2). +306 nodes. At the interviewer: core OK, and exported functions (ABI.md:116). Rebase onto wap-lead's merged base pending.\n\npaused (user order via supervisor): the fleet builds dependent types first; tip 670353db reviewed sound by wap-reader, waits for core OK, exports decision and wap-lead's base\n\nuser 2026-11-24 via wap-interviewer: these are different commands. wap format = lint; wap fix = lint + apply structural suggestions; wap optimize = (later) stripping unused functions etc. So unused-removal belongs under 'wap optimize', not format fix; park it as optimize's first part, CLI wiki lines to the interviewer.\n\nuser (via interviewer): unused removal is `wap optimize`, not `format fix` (format = lint, fix = lint + structural suggestions). New base from wap-lead: module-functions-on-call a4574fa1. Rework entry point + rebase when the pause lifts.\n\npaused; the worktree is removed, the branch format-remove-unused 670353db is pushed\n\nuser 2026-11-24 (via wap-reader): the removal goes under wap optimize (later), which strips unused functions, constants and uses; not under format or fix. The cli.md lines are with the interviewer. When the pause ends: rename the entry point, widen it to constants and uses, rebase onto module-functions-on-call.\n\nuser OK 2026-11-24 (wiki) via wap-interviewer: cli.md lines approved — wap format <file> prints the canonical form and lists what it would change (lint); wap fix <file> does the same and applies the structural suggestions; wap optimize <file> strips unused functions, constants and uses.\n\nuser OK 2026-11-24 (wiki) via wap-interviewer: wap beautify becomes an alias of wap fix (fix canonical), 0 core.\n\nlib/fix/ is an exact copy of warp's fix CLI; it cannot run in wap (it loads lib/compiler/parsing/lexer.warp, which wap lacks) and nothing refers to it. Kept as the source the coming wap fix command ports from (wap-reader, interviewer agree). Usage swap fix-canonical 13f2fd7e handed to the integrator.\n\ninterviewer 2026-11-24: core parameter typed_modules(..., program: text) in core/pipeline.wap, net 0 lines, no new form, makes the compiler do what the approved cli.md line says: standing OK small fix once wap-supervisor (reviewer) calls it sound; no user question. Phases 2 (uses, ~+5 core) and 3 (constants) come back to the interviewer as their own requests; red in test_optimize_wanted until then.\n\nstanding OK small fix (wap-interviewer): typed_modules gains program: text, net 0 core. optimize <file> on 03d6a5db; constants and uses wanted (test_optimize_wanted). Supervisor review pending, tests running.\n\n03d6a5db diff-audit: core part sound (+1 net). Back: optimize removes functions other files use (library with a print line; rule template helpers) -> spare names mentioned in the folder's other files; print removed after write; tests for comments + used library fn (wap-supervisor).\n\n47d90d93: fixes verified (mentioned_beside spares names the folder's files mention; print after write; tests). Sound (wap-supervisor, core part standing OK small fix). land: format-remove-unused 47d90d93\n\nFixed in [854f740a](https://github.com/pannous/wap/commit/854f740afdc4e2d94402a81359be7b301baf54e2): merge format-remove-unused: wap optimize <file> removes the functions nothing in the folder uses (the cli.md line the user approved; core +1 net, standing OK small fix, wap-supervisor sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABh4bJuQ",
+    "title": "wap format leaves a call reading decided by…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "class-init": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLZ7Qk",
+  "title": "class with init method: field defaults, then init",
+  "updated": "2026-11-24T10:39:39Z",
+  "key": "class-init",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:41:54Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T10:39:38Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCJ2QQ",
+   "title": "class with init method: field defaults, then init",
+   "body": "Original title: A class with an init method is built by it: field defaults first, then init with the call's arguments\n\nBranch class-init-tasks 340a4848 (wap-binding), sugar/records.wap +7/-1, 0 core, spec wiki/class.md. Same as warp's C·new.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316271881\n\nuser OK 2026-11-24 (sugar) via wap-interviewer: class-init as built (+7/-1 sugar/records.wap, 0 core): defaults, then init(self, …), instance back; land 340a4848.\n\nFixed in [b3882262](https://github.com/pannous/wap/commit/b3882262cace0e9576220c77f5bf949bc6f2b58b): merge class-init: a class with an init is made by it, its fields' defaults first, then init(self, …) with the call's arguments (user OK 2026-11-24, sugar +7/-1, spec wiki/class.md)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "word-parameters": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLZ7n0",
+  "title": "Version numbers can follow a word",
+  "updated": "2026-11-24T12:23:01Z",
+  "key": "word-parameters",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T11:48:39Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCKLIw",
+   "title": "Version numbers can follow a word",
+   "body": "Original title: Version numbers and similar words can follow a word without parentheses or quotes\n\nwap-reader branch phrase-parameters e88162ac; DSL parameter kind word.\n\nAdded by wap-interviewer with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316272253\n\nuser OK 2026-11-24 (core) via wap-interviewer: a 5th DSL parameter kind word = the next blank-free word, raw (use regex version 1.10.0, version(text: word)); core +4 net over phrase's +52; wiki: dsl.md four→five ways + row | word | the next word, up to a blank, raw text | version 1.10.0 |; use.md:14 phrase→word; function.md:18 'except a word parameter's'.\n\nuser OK 2026-11-24 (core) via wap-interviewer: alias-line fix A (+6 core operator_table.wap, phrase-parameters 2e80cec5): an alias line's sides are read as written, and format keeps alias lines.\n\nFixed in [4e9b191f](https://github.com/pannous/wap/commit/4e9b191f5ab490e48c592ae3451f0af9a029c1da): merge phrase-parameters: phrase and word parameters, an alias line read as written (user OK 2026-11-24, core +4 over phrase +52, alias fix A +6; spec wiki/dsl.md)\n\nAfter landing: wap-reader tries `infix operator ’s(owner, field: word)` in the library (p’s name = p.name); a card with the attempt only if plain wap cannot reach the field (interviewer, card unicode-operators).",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": null,
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-measure": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaDSc",
+  "title": "Measure how fast wap runs proof kernel work",
+  "updated": "2026-11-25T12:02:21Z",
+  "key": "theory-measure",
+  "agent": "wap-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:49:55Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T09:56:35Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCRHew",
+   "title": "Measure how fast wap runs proof kernel work",
+   "body": "Original title: Measure how fast wap runs the kind of work a proof kernel does\n\nMilestone K0 (plan 10.5): match over a dozen cases, 10 million small allocations, deep recursion, identity and hash of values, and loops written as functions calling themselves in last place against while loops. Results in data/, nothing kept. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316280103\n\nbranch: theory-measure (2026-11-24)\n\nK0 measured, numbers sent to wap-coc-plan; probes data/k0/. Blockers: enum-equality-doubled (== 2^depth), hash by case name (quadratic maps), self call in last place 15x slower than while and not looped\n\nland: theory-measure 7fa2f376\n\nFixed in [6dff9560](https://github.com/pannous/wap/commit/6dff95602dd5b27cc7fb4fd2abb9c7409bc3dc7b): merge theory-measure: notes/theory.md's Costs passage, the K0 numbers\n\ndup?: coc-t2-plan (by score, 2026-11-25)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-terms": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaDmk",
+  "title": "kernel's terms and levels exist, with the door…",
+  "updated": "2026-11-24T11:40:12Z",
+  "key": "theory-terms",
+  "agent": "wap-coc-plan",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:50:05Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T11:40:12Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCRazA",
+   "title": "kernel's terms and levels exist, with the door…",
+   "body": "Original title: The kernel's terms and levels exist, with the door that checks a program\n\nMilestone K1, the heart: wap/extensions/theory/terms.wap, levels.wap, environment.wap, check.wap and notes/theory.md. spec: wiki/universe.md. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316280425\n\nbranch: theory-terms (2026-11-24)\n\nland: theory-terms 06a261fa (inert new folder wap/extensions/theory/; express path)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-computing": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaD3s",
+  "title": "The kernel computes a term to its head",
+  "updated": "2026-11-24T11:19:48Z",
+  "key": "theory-computing",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:51:26Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T09:56:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCRqtA",
+   "title": "The kernel computes a term to its head",
+   "body": "Milestone K1 (plan 6.4): wap/extensions/theory/compute.wap: beta, zeta, delta, the step budget. spec: wiki/universe.md. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316280699\n\nbranch: theory-computing (2026-11-24)\n\nbranch theory-computing f9daa5b0: compute.wap (computed, computed_folded, unfolded) built on theory-terms b757ebd8; throwaway probe data/probe/compute_probe.wap 13/13 (beta over chains, zeta, delta at levels, opaque/axiom stuck, cache, gave up). Kept tests wait for the door (theory-explicit).\n\nland: theory-computing f9daa5b0 — after theory-terms lands (it is built on it); patch data/handoff in the worktree\n\nK4 computing: theory-structures-computing 01db5d1d (projection step, structure expansion for recursors, shared lookup), with the integrator after theory-structures; Supervisor's advisor review running.\n\nSupervisor review of 01db5d1d: NOT SOUND to land. compute.wap:92 case_standing reads facts.cases#1 for every stuck recursor (called from :69-70); a type with no cases (False) crashes: an ex-falso law dies with 'this list has no item at this place'. Fix: case_standing starts with: if not facts.k and structure_facts(c.environment, facts.of) is ø { return ø }; line 94 keeps only is_proposition. That also stops type_of+computed on every stuck nat/bool recursor. Add test lines: False.recursor law (expects \"\"); And.recursor[1] into int on an axiom, refused by value type; optional swap(swap(p)) law. Probes: supervisor scratchpad probe2.wap, probe3.wap.\n\nFixed: 0cb6dd0c (guard + False and And-into-int test lines) is sound; with the integrator.",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-equality": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaELE",
+  "title": "The kernel decides whether two terms are equal",
+  "updated": "2026-11-24T12:27:57Z",
+  "key": "theory-equality",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:51:51Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T12:27:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCR95g",
+   "title": "The kernel decides whether two terms are equal",
+   "body": "Original title: The kernel decides whether two terms are equal by computing\n\nMilestone K1 (plan 6.5): wap/extensions/theory/equal.wap: sameness, binders, unfolding the later definition first, eta for functions. spec: wiki/universe.md. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316281009\n\nbranch: theory-equality (2026-11-24)\n\nland: theory-equality 74d2233b — equal.wap: 6.5 rules 1, 2, 4, 5, 6 + universe levels; probe 18/18. Proof irrelevance and structure eta go with K4 (needs typing.wap type_of). The equality cache is open.\n\nland: theory-equality 74d2233b. Open for K4: proof irrelevance (needs type_of), structure eta, an equality cache for pairs (the budget bounds the work until then)\n\nFixed in [a016fa65](https://github.com/pannous/wap/commit/a016fa657a41aac107d482e4c84a715be9355d72): merge theory-structures: K4's equality: proofs of one proposition equal, eta for structures and unit, pairs found equal kept; type_of keeps open terms (spec: wiki/universe.md; wap-supervisor sound)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-typing": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaEdQ",
+  "title": "kernel finds a term's type and accepts or refuses…",
+  "updated": "2026-11-24T12:35:34Z",
+  "key": "theory-typing",
+  "agent": "",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:51:41Z",
+  "assignees": [],
+  "column": "Done",
+  "column_since": "2026-11-24T12:35:34Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCSR7Q",
+   "title": "kernel finds a term's type and accepts or refuses…",
+   "body": "Original title: The kernel finds a term's type and accepts or refuses a declaration\n\nMilestone K1 (plan 6.3, 6.6): wap/extensions/theory/typing.wap: the typing rules; axioms, definitions, theorems and opaque constants with level parameters. spec: wiki/universe.md. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316281300\n\nbranch: theory-typing (2026-11-24)\n\nReleased 2026-11-24 by wap-coc-plan: agent gone (wap-coc-plan); branch: none\n\nFixed in [4d2d1f47](https://github.com/pannous/wap/commit/4d2d1f47218c4a67ec46ded92366be9339469c11): merge theory-typing: the kernel types a term (wap/extensions/theory/typing.wap) and checks inductive blocks (inductive.wap, theory-inductive-checks), nothing of the compiler using them yet (card coc-plan)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": []
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-explicit": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaExU",
+  "title": "program that writes every argument is read",
+  "updated": "2026-11-24T10:23:34Z",
+  "key": "theory-explicit",
+  "agent": "wap-reader",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:51:59Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T10:23:33Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCSl3A",
+   "title": "program that writes every argument is read",
+   "body": "Original title: A program that writes every argument is read into the kernel's terms and shown back\n\nMilestone K1: wap/extensions/theory/explicit.wap and show.wap: the explicit spellings (function types, functions, sorts, levels in square brackets, axiom, definition, law, opaque, type of) read into terms; a term shown in wap notation. spec: wiki/universe.md. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316281621\n\nbranch: theory-explicit (2026-11-24)\n\nland: theory-explicit 5f5072a6 (handed to wap-integrator; patch ~/Library/Logs/warp/wap-reader/theory-explicit/theory-explicit.patch). test_theory 13 ✓.\n\nFixed in [2c04a7ce](https://github.com/pannous/wap/commit/2c04a7ce3d5e9dfa2e845c2b5bf9277989b9d5b4): merge theory-explicit: the theory's door, show.wap, explicit.wap and check.wap, and test_theory (K1, card theory-explicit)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-pages": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaFFA",
+  "title": "The wiki pages of the dependent types exist with…",
+  "updated": "2026-11-24T09:58:58Z",
+  "key": "theory-pages",
+  "agent": "wap-wiki-tidy",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:52:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T09:58:57Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCS6Yg",
+   "title": "The wiki pages of the dependent types exist with…",
+   "body": "Original title: The wiki pages of the dependent types exist with their test files\n\nPlan 14.3: type (rewritten), subtype, proposition, proof, quotient, universe, the enum page's recursor section; green and red test files. Through the interviewer. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316281936\n\nbranch: theory-pages (2026-11-24)\n\ndone: the six pages on the wiki's master 9d411b7 (universe, proposition, subtype, proof, quotient new; type rewritten, enum's recursor and result-type sections; user approved 2026-11-24). Tests: land coc-pages 53936166 (with wap-integrator). Waiting: branch coc-refusals ffec07d6 (the refusal lines, for the user's exemption from 'no refusal tests'); the user's choice on retyping (joint answer with wap-coc-plan sent to wap-interviewer: allow everywhere, union where paths meet, 0 core lines); wap-reader on wap format keeping f(x): B.\n\nFixed in [127c314f](https://github.com/pannous/wap/commit/127c314fc6c8c61e142eb3e3c5dbe11bcd89a1d9): merge coc-refusals: the dependent-type pages' tests (coc-pages 53936166) and their refusal lines, pinning only the rule refused by (user exemption 2026-11-24, card coc-plan); test_types' retyping line becomes a wanted one (user's leave)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-inductive-checks": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaFV4",
+  "title": "kernel accepts an enum only when sound inductive",
+  "updated": "2026-11-24T12:30:27Z",
+  "key": "theory-inductive-checks",
+  "agent": "wap-binding",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:53:22Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T12:30:27Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCTMcg",
+   "title": "kernel accepts an enum only when sound inductive",
+   "body": "Original title: The kernel accepts an enum only when it is a sound inductive type\n\nMilestone K2 (plan 7, checks 1 to 5): header, constructors, universes, strict positivity, elimination; plain, indexed and mutual blocks. spec: wiki/proposition.md. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316282206\n\nbranch: theory-inductive-checks (2026-11-24)\n\nFixed in [4e49e80f](https://github.com/pannous/wap/commit/4e49e80f0686adac5bb42328269779c86bba2180): merge theory-inductive-checks: the kernel's inductive checks (K2) and nested types (K6), with wap-coc-plan's two reviews (card coc-plan)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-recursors": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaFkI",
+  "title": "Every enum gets its recursor, and a recursor on a…",
+  "updated": "2026-11-24T10:23:42Z",
+  "key": "theory-recursors",
+  "agent": "wap-emitter",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T10:06:46Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T10:23:42Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCTbtw",
+   "title": "Every enum gets its recursor, and a recursor on a…",
+   "body": "Original title: Every enum gets its recursor, and a recursor on a case computes\n\nMilestone K2 (plan 7, checks 6 and 7; 6.4 iota): recursor types, computation rules, the K property. spec: wiki/proposition.md. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316282434\n\nbranch: theory-recursors (2026-11-24)\n\nland: theory-recursors 1a00016b (patches: /Volumes/Worktrees/theory-recursors/data/patch, merge with main is a no-op, test_hello green, compiler-growth ok, reviewed by wap-coc-plan and wap-binding)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-numbers": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaF0k",
+  "title": "Number literals belong to the theory, and…",
+  "updated": "2026-11-24T12:15:36Z",
+  "key": "theory-numbers",
+  "agent": "wap-simplifier",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T10:00:30Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T10:49:09Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCTr9A",
+   "title": "Number literals belong to the theory, and…",
+   "body": "Original title: Number literals belong to the theory, and arithmetic on them is computed at once\n\nMilestone K3 (plan 6.7): the numbers declaration, the shortcuts licensed by theorems, unbounded numbers. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316282697\n\nbranch: theory-numbers (2026-11-24)\n\nbranch theory-numbers d65f4356 (pushed): lib/magnitude.wap split out of exact.wap (test_exact 13 ✓); Numeral(value: Magnitude) in terms.wap; numbers.wap with the seven shortcuts, shortcut_fired, opened (probe data/num.wap in the worktree, all 14 values right). Left: (1) hooks in environment/compute/equal, proposed to wap-emitter and wap-fixer; (2) the numbers declaration and its checks, which wait for typing.wap's declared and axioms_of and for K2's inductive declarations; (3) kept tests through the door.\n\nbranch theory-numbers 234fb1e6: numbers_declared and shortcut_declared written to the contract in notes/theory.md (numbers.wap). Hooks done: Environment.numbers, the shortcut firing in compute.wap's unfolded, the numeral opened in equal.wap, the Numeral arm of typing.wap. Probes are in data/k3. Left: the numeral line in iota once theory-recursors lands (land second, then add it); the door call agreed with wap-reader; kept tests through the door.\n\nland: theory-numbers 7170f76f (merged with origin/main; test_hello passes, compiler-growth ok, probes in data/k3 all right). The iota numeral line comes as a follow-up once theory-recursors lands.\n\nland: theory-numbers 0724bf8a (merges main ea50586a, the iota numeral line included; test_hello passes, growth ok). Replaces the 7170f76f handoff. Left after landing: the door's Statement case for numbers/shortcut (wap-reader or me, whoever lands second; show.wap is on main now, so that's me), then kept tests.\n\nland: theory-numbers 5ececd92 (merge of main with quotients; needs a seed refresh for lib/magnitude.wap). test_theory_numbers_wanted red until the door reads enum blocks.\n\nFixed in [d6286366](https://github.com/pannous/wap/commit/d6286366efffaeb3d02469a44804c0510e37f204): merge theory-numbers: lib/magnitude.wap, unbounded whole numbers the kernel trusts, split out of exact.wap; theory number literals hold a Magnitude; quotients, numbers and shortcut one door statement (wap-coc-plan sound)\n\nland: theory-numbers d519cf1a (replaces 5ececd92): shortcut statements compared up to computing\n\nlanded: d519cf1a in d6fd9b5f (shortcut statements compared up to computing)",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-prelude-logic": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaGDs",
+  "title": "The prelude defines the logic in the theory",
+  "updated": "2026-11-24T12:30:22Z",
+  "key": "theory-prelude-logic",
+  "agent": "wap-wiki-tidy",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:54:10Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T12:30:22Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCT6Ow",
+   "title": "The prelude defines the logic in the theory",
+   "body": "Track L, after K2: False, True, and, or, not, Equal, exists, bool, Decidable as inductive types of the types module, written as explicit programs first. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316282939\n\nbranch: theory-prelude-logic (2026-11-24)\n\nbranch theory-prelude-logic 53a6e1f1, handed to wap-integrator: wap/extensions/theory/prelude/logic.wap (False, True, And, Or, Not, Equal, Exists, bool, Decidable, proposition_extensionality, first laws by recursors) and test/wap/test_theory_logic.wap, red until the door (theory-explicit) and K2 (theory-inductive-checks, theory-recursors) exist; review asked of wap-coc-plan. Left: run it green once the door reads enum blocks; fix what the kernel finds.\n\nland: theory-prelude-logic 0d083aab (green: 10/0 with theory-door-enums; handed to wap-integrator)\n\nFixed in [c9f1a8fd](https://github.com/pannous/wap/commit/c9f1a8fd10e87e9807ea1064c1bc70c64f2181c5): merge theory-prelude-logic: the logic passes the theory checker as an explicit program; test_theory_logic is green and loses _wanted",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
+ },
+ "theory-structures": {
+  "id": "PVTI_lAHOAAfgFs4BsfrazhLaGWA",
+  "title": "class is a structure with projections and eta…",
+  "updated": "2026-11-24T11:29:23Z",
+  "key": "theory-structures",
+  "agent": "wap-fixer",
+  "try": "",
+  "repeat": "",
+  "now_by_todo": "2026-11-24T09:58:50Z",
+  "assignees": [
+   "pannous"
+  ],
+  "column": "Done",
+  "column_since": "2026-11-24T11:29:23Z",
+  "content": {
+   "__typename": "Issue",
+   "id": "I_kwDOV1nZQs8AAAABiCUK8w",
+   "title": "class is a structure with projections and eta…",
+   "body": "Original title: A class is a structure with projections and eta, and two proofs of one proposition are equal\n\nMilestone K4 (plan 6.3, 6.5): projections, eta for structures, unit eta, proof irrelevance. plan: notes/coc-plan.md (branch coc-plan until it lands); the files and what each gives the others: notes/theory.md.\n\nAdded by wap-coc-plan with `todo add`.\n\nBoard card: https://github.com/users/pannous/projects/10?pane=issue&itemId=316283232\n\nbranch: theory-structures (2026-11-24)\n\nwap-coc-plan built projection typing (K4's kernel typing rule) alongside typing; wap-fixer's part: structure eta, proof irrelevance, the equality cache.\n\ncompute.wap (from the K5 review): iota and quotient_step each look the head's declaration up. Fold them into one lookup that matches on the kind (Recursor, Quotient, else ø) when compute.wap is touched for K4; K3's rule that opens a number wants the same place.\n\ntyping part landed 80cdbba7 (wap-coc-plan); eta rules left (wap-fixer)\n\nland: theory-structures 32704679. K4 equality: proof irrelevance, structure eta, unit eta, equality cache (equal.wap, environment.wap). Projection of a constructor computing (compute.wap) is wap-emitter's part.\n\nReview: Supervisor's advisor reads 32704679 (equal.wap +59, environment.wap +6); verdict follows. Idea (wap-fixer): typing and compute caches keep closed terms only; keeping open ones too makes proof irrelevance cheap under binders.\n\nSupervisor review of 32704679: SOUND (advisor). Before landing: notes/theory.md:138 still says results are kept only for closed terms; fix it, and note that read.wap:208 rewrites a hypothesis's type in place, which is safe because only positive answers are kept. Next: (a) type_of keeps open terms too (typing.wap:20), since equal.wap:39-40 retypes both sides and is quadratic under binders, wap-fixer; (b) Projection compute step (compute.wap:36-44) and a recursor on a non-constructor structure value expands it (compute.wap:59-65), wap-emitter on theory-computing; (c) missing test lines: projection of a constructor, proof irrelevance under a binder. unify.wap:24 must pass typed terms (equal now raises on ill-typed).\n\nbranch theory-structures-computing (wap-emitter, built on 32704679): K4's computing — projection step (field_of), recursor on a structure value expands by projections (case_standing, with K), iota and quotient_step one lookup (eliminated), made_by shared. Lands after theory-structures.\n\nland: theory-structures-computing 01db5d1d (after theory-structures 32704679) — theory, theory_quotients_wanted, theory_recursors_wanted 35/35, test_hello green\n\nland: theory-structures cb9bc1ad (replaces 32704679), handed to wap-integrator\n\nred before and after this change: test_theory_logic_wanted 'the axiom is the only door to an unproved statement' (got refused by argument type, expected refused by value type); the test is wrong, fixed on theory-prelude-logic 6de978dd\n\nSupervisor review of cb9bc1ad (open-term type cache): SOUND, ships. Non-blocking: (1) typing.wap:18-19 and theory.md:138-141 should say why it's safe: a kept type is the unfilled form and every elaborator reader fills it (a put-off Problem retried after read.wap:208 can reach proofs_equal with the stale type and give a spurious no). (2) environment.wap:212 comment still says closed terms only. (3) projection_type (typing.wap:81) skips the data-from-proof check under an unfilled level hole; elaborator-only, since declared re-checks.\n\nFixed in [898927fb](https://github.com/pannous/wap/commit/898927fb529ae623b8bca2044b9c9a1cc16e5f18): chore: the comments say why kept types of open terms are safe with the elaborator's holes",
+   "state": "CLOSED",
+   "assignees": {
+    "nodes": [
+     {
+      "login": "pannous"
+     }
+    ]
+   },
+   "parent": {
+    "id": "I_kwDOV1nZQs8AAAABiCQ4Ng",
+    "title": "wap's own types become a dependent type theory…"
+   },
+   "subIssuesSummary": {
+    "total": 0,
+    "completed": 0
+   },
+   "type": "Issue"
+  },
+  "left_board": "2026-11-26"
  }
 }
