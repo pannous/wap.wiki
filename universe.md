@@ -26,9 +26,12 @@ A function type lives in the larger universe of its parts:
 type of ((n: int) -> text)          // Type
 type of ((A: Type) -> A)            // Type(1): it speaks of every type
 type of ((A: Prop) -> A)            // Prop: a statement about all propositions is a proposition
+type of ((n: int) -> Type)          // Type(1): it returns a type
+class Spot { x: int }
+type of ((p: Spot) -> int)          // Type: a record in, data out
 ```
 
-The last line is what makes propositions special: a proposition may speak of all propositions and still be one.
+The third line is what makes propositions special: a proposition may speak of all propositions and still be one.
 
 # Levels do not include each other
 

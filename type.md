@@ -68,6 +68,13 @@ type of "a"          // text
 
 A type is a value, so it has a type too: `type of int` is `Type`. See [[universe]].
 
+A type word in a value position is that type: it is shown, compared and passed like any value.
+
+```wap
+show(int)        // int
+int == int       // yes
+```
+
 # Lists, maps and other types with arguments
 
 A type can take other types: `list<int>`, `map<text, int>`. `list of int` and `ints` say the same as `list<int>`.

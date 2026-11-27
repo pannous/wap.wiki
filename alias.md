@@ -27,7 +27,8 @@ internal keywords can have aliases too, similar to c's `#define`, but they need 
 
 # type aliases
 
-`type Long = int` names a type, the same type under another name; `is` tests the type it names, enums too:
+`type Long = int` names a type, the same type under another name; as a value it is the type it names (`Long == int`),
+and `is` tests it, enums too:
 
 ```wap
 type Long = int
