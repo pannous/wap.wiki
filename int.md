@@ -2,7 +2,8 @@
 
 
 `int` is a whole number, exact: it grows past 64 bits instead of overflowing ([[bignum]]). `wap fast` builds with
-ints wrapping at 64 bits ([[fast]]). [[number]] is the general type, and an int is a number.
+ints wrapping at 64 bits ([[fast]]). [[number]] is the general type, and an int is a number. `whole` is another
+word for it: `half(n: whole): whole := n ÷ 2`.
 
 <!-- internals:
 Short for integer, slightly different to natural [[number]]s and ints of other languages:
