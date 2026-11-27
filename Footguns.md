@@ -457,13 +457,10 @@ instead of being a recoverable `Result` ([DESIGN.md → Effects](DESIGN.md#effec
 
 ### Aliasing
 **Python, JS, Java**: `a=[1]; b=a; b[0]=9; a` → *[9]*  
-<!-- Wap before: `a=(1 2);b=a;b#1=9;a#1 → 9`, and even strings: `x="ab";y=x;y#1="z";x → 'zb'`; worse, equal literals
-share one string-table entry, so `x="ab";y="ab";y#1="z";x → 'zb'` without any alias. -->
-Wap: value semantics <!-- [DESIGN.md → Ownership](DESIGN.md#ownership-and-resource-inference) -->: `y#i=v` stores an updated copy
-in `y` (`node_with_at`: a list copies the cells up to `i` and shares the tail, a text gets fresh bytes), nothing is mutated in
-place, so all three examples leave `x`/`a` unchanged. <!-- Not yet: no uniqueness analysis, so every index assignment copies
-(O(i) for lists, O(length) for texts, runtime texts are bump-allocated and never freed). -->
-(`test_mutation_through_alias_is_not_visible`, `test_equal_literals_are_not_shared`)
+Wap: the same, as in Python: lists, maps and instances are shared ([[list]]). After `ws = zs; ws#2 = 8`, zs has 8 at
+#2; after `q = p; q.x = 5`, p.x is 5; a function that adds to its list parameter changes the caller's list.
+`x.copy()` copies. A function that changes its argument may say so with a name ending in `!` (`sort!(xs)`, `add!(xs, 3)`);
+the compiler checks that claim ([[function]]).
 
 ### String + number
 **JavaScript**: `"5" + 3` → *"53"*, `"5" * 3` → *15*  
@@ -506,8 +503,8 @@ parameter of the same name is not reassigned, so no false positives, but no shad
 ### Methods that should update a list
 <!-- Wap before: `pixel=(1 2);pixel.add(5);pixel → (1 2)` (the call was evaluated and dropped), `a=();a.add(1);a` → compiler panic
 `Cannot extract numeric value from ø`, `[4]#1` → trap (a one-element `[…]` was emitted as its element). -->
-Wap: `x.add(v)` (also `append`, `push`) on a variable is sugar for `x = x + [v]`, so `pixel → (1 2 5)` and an alias keeps
-its value; `[4]` stays a list, and `a=();a.add(1)` gives `[1]`.
+Wap: `x.add(v)` (also `append`, `push`) adds to the list itself, so `pixel → (1 2 5)` and every name for that list sees
+the new item; `[4]` stays a list, and `a=();a.add(1)` gives `[1]`.
 (`test_append_method_rebinds_the_list`)
 
 ### Data races
