@@ -73,8 +73,7 @@ Using a value that does not conform is a compile error naming the trait and the 
 # fails on purpose: the error it shows
 class dot{x:int}
 sort [dot(2) dot(1)]
-// dot is not Comparable: sort needs compare(a:dot, b:dot)
-// fix: define compare(a:dot, b:dot) := … (negative, 0 or positive)
+// dot is not Comparable: sorted needs compare(a: dot, b: dot); define compare(a: dot, b: dot) := …
 ```
 
 A class may claim a trait; the claim is checked:
