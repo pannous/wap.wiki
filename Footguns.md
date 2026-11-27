@@ -253,6 +253,11 @@ A local variable or parameter named like a library word hides it only in its own
 A local named like a type word hides the type too: after `symbol = "+"`, `x is symbol` compares with the text "+" instead of
 testing the type. Binding a local to a type word will warn, with the hint "name it e.g. op" <!-- card binding-local -->.
 
+### A variable named it
+`it` is the parameter a block names without declaring it ([[it]]): `square := it * it`, `map [1 2 3] {it*it}`. A
+variable named `it` would turn the code around it into such a block, so wap refuses `it = 1` with the fix-it "it is
+a block's parameter; name the variable otherwise".
+
 ### "0" is falsy
 **PHP, Perl**: `if ("0")` → *false*  
 Wap: `if "0" {1} else {2} → 1`; only the number `0` is falsy: `if 0 {1} else {2} → 2`. (`test_zero_string_is_truthy`)

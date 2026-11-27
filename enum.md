@@ -130,10 +130,10 @@ double(3)                                     // 6
 Any function with an inverse can be a pattern:
 
 ```wap
-even(k: int): int := 2 * k
-even⁻¹(n: int): int? := if n % 2 == 0 then n ÷ 2
+twice(k: int): int := 2 * k
+twice⁻¹(n: int): int? := if n % 2 == 0 then n ÷ 2
 
-half(n: int): int := match n { even(k) => k; _ => 0 }
+half(n: int): int := match n { twice(k) => k; _ => 0 }
 half(10)                                      // 5
 half(7)                                       // 0
 ```
