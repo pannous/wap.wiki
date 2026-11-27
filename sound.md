@@ -163,5 +163,5 @@ wap keeps its own small vocabulary on top (units like `440Hz` and `-6dB`, notes 
 phrases, `|>` pipes) over Web Audio's model underneath: one clock, a graph of sound nodes, parameters that ramp. One
 engine computes the same samples in the browser and natively, so rendering offline (tests) takes the same path as
 playing; only the last step, moving samples to the speaker, is the platform's. When heard, a voice queues at most
-half a second ahead of the speaker; muted (`wap --mute`, or `WARP_SOUND=0`, one of wap's two environment
-variables; a CI machine) nothing sounds and nothing waits.
+half a second ahead of the speaker; muted (`wap --mute`; a CI machine) nothing sounds and nothing
+waits.
