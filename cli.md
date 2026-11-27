@@ -108,4 +108,3 @@ write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the s
 `wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]). `wap check file.wap` lists the conditions
 left to be checked when the program runs; `wap check --strict` refuses each one not proved.
 
-<!-- The first run builds the model, which takes minutes. -->
