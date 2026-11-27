@@ -113,6 +113,34 @@ double(3)                                     // 6
 This is the same function as `match n { zero => 0; successor(k) => double(k) + 2 }`. A program rarely calls a recursor
 itself, but it can; a [[proof]] by induction is a call of one.
 
+## Patterns by inverse
+
+A function may have an inverse, a plain function named with `⁻¹` after it that gives ø where the value is no result of
+the function. A pattern that names the function fits where its inverse gives a value, and its names hold what the
+inverse gives. `nat`'s `zero` and `successor` are such functions:
+
+```wap
+successor(k: nat): nat := k + 1
+successor⁻¹(n: nat): nat? := if n > 0 then n - 1
+
+double(n: nat): nat := match n { zero => 0; successor(k) => double(k) + 2 }
+double(3)                                     // 6
+```
+
+Any function with an inverse can be a pattern:
+
+```wap
+even(k: int): int := 2 * k
+even⁻¹(n: int): int? := if n % 2 == 0 then n ÷ 2
+
+half(n: int): int := match n { even(k) => k; _ => 0 }
+half(10)                                      // 5
+half(7)                                       // 0
+```
+
+A bare name in a pattern that is also a value of the subject's type, like `zero`, is that value; a name that could be
+either that value or a new name is refused, naming both readings.
+
 <!-- hidden, an interop note that contradicts numbered cases above:
 On hold: written values, C's `enum Coin { Penny = 1, Dime = 10 }`. WebAssembly's WIT enums carry no values,
 so a case is known by its name and its place only; an FFI that needs C's numbers works around it.
