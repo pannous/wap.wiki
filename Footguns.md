@@ -358,9 +358,9 @@ while `[.1 .2]` stays a two-element list. `2em`, `1e`, `1_` are not numbers.
 (`test_scientific_notation`, `test_scientific_notation_forms`, `test_digit_separators`, `test_leading_dot_literal`)
 
 ### Proof model matches unbounded integers
-**Lean/Coq/Dafny exports over a mismatched numeric type** can prove statements the runtime violates or reject statements it satisfies.
-Wap exports its unbounded Int as Lean `Int`: `law square(x) >= 0` is both true at runtime for `3037000500` and proved universally.
-Explicit `as i64` values still wrap and are not exported yet. Details in [[law]].
+**A prover over a mismatched numeric type** can prove statements the runtime violates or reject statements it satisfies.
+Wap proves a law over the unbounded `int` the program runs: `law square(x) >= 0` is both true at runtime for `3037000500` and proved universally.
+Explicit `as i64` values still wrap. Details in [[law]].
 (`test_proof_model_matches_unbounded_int`, `tests/test_law.rs`)
 
 ### Closures capturing loop variables
@@ -718,7 +718,6 @@ Wap: `%` follows mathematics, Euclidean division `a == b*q + r` with `0 ≤ r < 
 `mod` is the same operator as %  (`-7 mod 3 → 2`); 
 `rem` is the truncated remainder ⦼ under its own name (`-7 rem 3 → -1`, `7 rem -3 → 1`).
 `x %= y` is Euclidean and an integer `x /= y` is the matching quotient `(x - x % y) / y` (`x=-7; x /= 3 → -3`).
-Lean exports `%` as `Int.emod` (Euclidean) and `rem` as `Int.tmod`.
 A `%` with a negative literal or negated operand is linted: "`-7 % 3` is 2: % is Euclidean as in mathematics; C/Java/JS give -1; use `rem` for the truncated remainder".  
 
 ### Booleans count as 1/0
@@ -857,7 +856,7 @@ Wap: laws state the properties that matter and are tested or proved per function
   `f(x):=(x+1)^2; g(x):=x^2+2*x+1; f==g` → true, `x*x` vs `x+x` → false; (3) enumeration of finite (bool) domains:
   De Morgan holds; different arity or parameter types → false. (4) Otherwise an error
   `undecidable: f == g …`, with `they differ: counterexample x=2` when a quick property test finds one
-  (`f(x):=x%2; g(x):=x%3`). For more, state a `law` or prove it in Lean.
+  (`f(x):=x%2; g(x):=x%3`). For more, state a `law` or prove it with a `theorem`.
 <!-- Tests: test_function_equality_up_to_renaming, test_polynomial_function_equality,
   test_finite_domain_function_equality, test_undecidable_function_equality_is_an_error (tests/probe_footguns.rs). -->
 
@@ -880,9 +879,9 @@ Still impossible: knowing tomorrow's politics. Wap only notices when the rules c
 test_zoned_time_records_its_rules_version, test_rule_change_is_not_silent, test_calendar_day_is_not_24_hours. -->
 
 ### Proofs about a model
-A proof is only as good as its model of the runtime: a Lean proof over ℤ says nothing about wrapping i64, and nothing can prove the
+A proof is only as good as its model of the runtime: a proof over ℤ says nothing about wrapping i64, and nothing can prove the
 compiler, the WASM engine and the hardware themselves correct from inside the program ("Reflections on Trusting Trust").  
-Wap: the Lean export models Wap's actual unbounded integers as Lean `Int` (see Solved); property tests and runtime assertions check the compiled program, not the model.
+Wap: its proofs model Wap's actual unbounded integers (see Solved); property tests and runtime assertions check the compiled program, not the model.
 
 ### Timing side channels
 No high-level language can guarantee constant-time execution on arbitrary hardware (Spectre, cache timing); WASM engines JIT differently.  
