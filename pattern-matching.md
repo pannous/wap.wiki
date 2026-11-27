@@ -80,6 +80,15 @@ p = Point(3, 4)
 match p { Point{x, ..} => x }  // 3
 ```
 
+A declared class's name before braces matches an instance of it and names its fields; the same braces after the name
+build one. A capitalised word that names no class stays a tag:
+
+```wap
+class Circle{r: int}
+area(s) := match s { Circle{r} => r * r; _ => 0 }
+area(Circle(3))   // 9
+```
+
 An [[enum]] case with values gives them to its names:
 
 ```wap

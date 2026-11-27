@@ -174,6 +174,7 @@ x: numbers
 x: list of number
 x is list of number
 x is list of numbers
+x: number list  // English order, as [number]
 ```
 
 # Counted lists
@@ -219,7 +220,8 @@ enum Type {
   `.+` adds element-wise.
 - Spaced values are a list: `xs = 1 2 3` has three items.
 - `xs where it > 1` filters; `xs.pop()` gives the last item.
-- Lists and maps are shared like instances: after `n = m; n.a = 2`, m.a is 2; `x.copy()` copies.
+- Lists and maps are shared like instances: after `n = m; n.a = 2`, m.a is 2; `x.copy()` and `clone(x)` copy deeply,
+  the lists and maps inside included: after `b = copy(a)` for `a = [[1]]`, `b[0][0] = 9` leaves a as [[1]].
 - A list of numbers' Euclidean length is `norm(v)`; `length` stays the count.
 - A range holds only its ends; `1 to 4`
   includes 4, `1..4` does not (see [[range]]).

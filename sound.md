@@ -26,7 +26,8 @@ plays it as recorded, `play(kick, 2)` twice as fast and an octave up, `sample_sl
 
 Notes are frequencies: `A4` is 440, `transpose(C4, 12) == C5`, `midi(A4)` is 69, `note_name(Eb4)` is "D#4",
 `chord(C4, major)` and scales by kind word. `tempo = 90` sets the beat; durations take `beat` and `bar`
-(`each: 1/2 beat`, `for: 1 bar`).
+(`each: 1/2 beat`, `for: 1 bar`). `pause` alone is a rest: `play(pause, 1s)` is a second of silence, while
+`pause job` holds a task ([[async]]).
 
 ## Shaping the sound
 

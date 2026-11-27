@@ -15,6 +15,7 @@ html=await job
 (`url` must be a string with a scheme; a bare identifier is not a URI.)
 
 Here `await` makes sure the task is started (if it was paused) and waits for its value.
+A plain `fetch url` waits for the answer, on a page too; `go fetch(url)` runs it as a task, awaited later.
 (`!` after a method mutates in place and `x!` unwraps an optional, so `job!` is not await; a block runs by a call,
 `x()`.) <!-- decision blocks-run-by-call -->
 

@@ -7,6 +7,9 @@ d = date 2024-01-31
 d + 1day              # 2024-02-01
 ```
 
+`15:00` is a local time wherever it stands, never a map entry: `{start: 15:00}` has one entry, `(15:00).hour`
+is 15.
+
 `now` is the clock when the program runs. A date, a local time (`10:30`), an instant (`date 2024-06-01T12:00Z`) and a
 zoned time (`date 2024-01-31T10:00[Europe/Berlin]`) are kinds of time; fields read them: `d.year`, `d.weekday`,
 `now.hour`. A field a kind lacks is an error: `date has no hour`. An instant's fields are the local wall clock of the

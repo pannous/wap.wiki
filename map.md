@@ -105,6 +105,8 @@ A key named like no map word is the map's field: `f(m) := m.name; f({name: 9})` 
 `m = {count: 5, b: 2}; m.count` is 5, while `count(m)` is 2. Only the methods of the map's own class come before its
 entries.
 
+The setter reads as a sentence: `set "a" of: m to: 1` is `m["a"] = 1`.
+
 A map is written with braces; its text is "{a: 1, b: 2}" in `text`, `print` and interpolation:
 
 ```wasp

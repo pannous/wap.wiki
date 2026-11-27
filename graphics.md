@@ -16,7 +16,7 @@ system's appearance natively): `paper` is its blank color, light or dark, and `i
 so `clear(paper)` and `label(10, 20, "hi", ink)` read well in both. A named color like `white` stays that color.
 
 Shapes: `dot`, `rect`, `circle`, `line`, `label(x, y, words, color, size)`; colors `red`, `rgb(…)`, `hsv(…)`,
-`with_alpha`. Without `canvas(…)`, `show()` takes a default size. Under `wap --no-window` the picture is written as a
+`with_alpha`, and `color(0xFF8000)` from a hex code. Without `canvas(…)`, `show()` takes a default size. Under `wap --no-window` the picture is written as a
 PNG instead of a window.
 
 `label` sets its words in the system's sans-serif font: Helvetica on a Mac, DejaVu Sans or Liberation Sans on Linux.

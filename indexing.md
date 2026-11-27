@@ -4,6 +4,9 @@ Wap offers
 * zero based indexing (a b c)[1] == b
 * one based indexing {a b c}#2 == b
 
+`#` with a blank before it and none after counts: `letters = "abc"; n = #letters` is 3. Glued on both sides it
+indexes: `letters#1` is "a".
+
 An index (from 0) and a position (from 1) are both ints, and wap tracks which one a value is. `xs.index_of(x)`
 gives a position. `argmax(xs)` and `argmin(xs)` give an index. `xs.insert(v, at: i)` takes an index. A variable
 can be declared either one: `p: position`, `i: index`. When one meets the other's brackets it is converted, so

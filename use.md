@@ -39,6 +39,11 @@ play(x) := print "mine"   // refused: sound has play(tone); rename yours, or tak
 A definition with another number of arguments adds to the module's word (`clamp(x)` beside math's `clamp(x, low, high)`), and modules the program needs without a `use`
 (`beep` brings sound) never warn.
 
+## the order statements run in
+
+A program's statements run in the order written, file by file as the uses bring them in. A top-level read of a global
+that another file sets only later is refused, naming both places; the reading file then uses the setting one.
+
 ## which word a name means
 
 A name means the nearest definition: a local, then a parameter, then the program's own, then a used module's, then the
