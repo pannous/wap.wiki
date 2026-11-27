@@ -722,12 +722,12 @@ Wap: `%` follows mathematics, Euclidean division `a == b*q + r` with `0 ≤ r < 
 Lean exports `%` as `Int.emod` (Euclidean) and `rem` as `Int.tmod`.
 A `%` with a negative literal or negated operand is linted: "`-7 % 3` is 2: % is Euclidean as in mathematics; C/Java/JS give -1; use `rem` for the truncated remainder".  
 
-### Booleans are no numbers
+### Booleans count as 1/0
 **Python, C, JS**: `True + True` → *2*  
-Wap: `bool` is a type of its own, never a number: `true + true` and `0 == false` find no operator taking a bool and a
-number. `type yes → bool`, and a bool prints as `yes`/`no` (`3 > 2 → yes`); `true`/`false` stay accepted as input. A
-condition still reads 0 as no ([[Truthiness]]).  
-<!-- Decision (interviewer 2026-11-25, notes/audit/2026-11-25.md "Edge cases to drop"): bools as numbers dropped. -->
+Wap: `true + true → 2`, `false * 3 → 0`, `(1<2) + 1 → 2`: in arithmetic a bool counts as 1 or 0, a literal like a
+variable. `bool` is a type of its own: `type yes → bool`, and a bool prints as `yes`/`no` (`3 > 2 → yes`);
+`true`/`false` stay accepted as input. `==` stays loose, `===` compares the type too: `0 == false → yes`,
+`0 === false → no`. A bool is no int where one is declared: `n: int = true` is refused, fix: `true as int`.  
 
 ### A formatter that rewrites what you wrote
 **Formatters** that join long expressions into one line, or pick one of two spellings by taste, leave diffs nobody asked for  
