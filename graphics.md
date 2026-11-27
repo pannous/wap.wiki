@@ -101,7 +101,8 @@ save canvas as: ./painting.png      // also: canvas.save(./painting.png), save(c
 ## On the GPU
 
 Natively `use draw` draws on the GPU when a window is open. Heavy maps of float lists move to the GPU on their own, in
-f32 with a one-time notice; `@cpu` on a map, block, function or program keeps them exact in f64.
+f32 with a one-time notice; `@cpu` on a map, block, function or program keeps them exact in f64, and the option
+`--no-gpu` keeps a whole run on the CPU.
 samples/acceleration/gpu_map.wap.
 
 The graphics libraries are GPU-first: every list a `lib/` graphics module builds for paint, a compute shader or a

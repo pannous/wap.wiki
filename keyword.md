@@ -99,7 +99,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 | end | | closes `do` / `then` (Ruby, Lua) | |
 | loop | | loop forever | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |
 | times | | repeat n times | `3 times { print 'hi' }` |
-| switch | match | pick a branch by value | `x = 2; switch x { 1: 'one' 2: 'two' default: 'many' }` → `"two"` |
+| switch | match, when | pick a branch by value (`when x { 1 -> … }`, Kotlin's) | `x = 2; switch x { 1: 'one' 2: 'two' default: 'many' }` → `"two"` |
 | case | | a variant of an enum (Swift) | `enum Shape { case circle(radius: int); case square(side: int) }; s = Shape.square(4); s.side` → `4` |
 | default | `_`, other, else | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |
 | try | | catch an error; a bare `try` keeps it as the value | `try { 1 /! 0 } catch { 'caught' }` → `"caught"`, `r = try 10 /! 0; r failed` → `yes` |

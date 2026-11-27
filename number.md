@@ -24,10 +24,11 @@ If developers interact with different types, the integration (casting) should be
 
 # Decimals and fractions
 
-Decimals and divisions are exact: `0.1 + 0.2 == 0.3` is true, `1/3 + 1/3` is `2/3`. A [[float]] (f64, fast but rounded)
-comes only from a float source: `sin` and the other transcendental functions, `sqrt` of a non-square, fractional powers,
-host values (mouse, time, audio), `as float`, the suffix `f` (`1.0f`) and e-notation (`1.5e-7`). An exact number meeting a
-float gives a float (`0.1f + 0.2` is 0.30000000000000004); compare floats with `≈`, `==` on them warns.
+A decimal literal is a [[float]] (f64, fast but rounded): `0.1 + 0.2` is 0.30000000000000004; compare floats with `≈`,
+`==` on them warns. Divisions of integers stay exact: `1/3 + 1/3` is `2/3`, `1/10 + 2/10 == 3/10` is true. `exact x = 0.1`
+or the suffix `l` (`0.1l`) keeps a decimal exact. Other floats come from `sin` and the other transcendental functions,
+`sqrt` of a non-square, fractional powers, host values (mouse, time, audio), `as float` and e-notation (`1.5e-7`). An
+exact number meeting a float gives a float.
 
 
 A repeating decimal is written with an overline on its period (U+0305 after each repeating digit) and is the exact

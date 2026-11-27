@@ -198,12 +198,12 @@ Wap: `1/4+1/4 → 0.5`: type inference knows `/` never yields an Int (`analyzer:
 
 ### Decimal fractions
 **Python, JS, Java, C, …**: `0.1 + 0.2 == 0.3` → *false* (`0.30000000000000004`), `1/3*3 == 1` → *false* in some cases  
-Wap: decimals and divisions are exact <!-- decision exact-decimals, 2026-10-10 -->: `0.1+0.2 → 0.3`, `0.1+0.2 == 0.3 → yes`,
-`1/3 + 1/3 → 2/3`, `1/3*3==1 → yes`, `2^-2 → 0.25`.
-Floats come only from float sources: `sin` and other transcendental functions, `sqrt` of a non-square, fractional powers,
-host values (`mouse_x`, time, audio samples), `as float`, the suffix `f` (`1.0f`) and e-notation (`1.5e-7`). A float spreads
-to what it meets, only where it meets it: `0.1f+0.2 → 0.30000000000000004`, `mouse_x + 0.5` is a float; `==` warns only
-when a float is involved, fix: use `≈`.
+Wap: a decimal literal is a float, divisions of integers are exact <!-- decision exact-default, 2026-10-10 -->:
+`0.1+0.2 == 0.3 → no` with the warning "use ≈", `1/10 + 2/10 == 3/10 → yes`, `1/3 + 1/3 → 2/3`, `1/3*3==1 → yes`,
+`2^-2 → 1/4`. `exact x = 0.1` or `0.1l` keeps a decimal exact.
+Other floats: `sin` and other transcendental functions, `sqrt` of a non-square, fractional powers, host values
+(`mouse_x`, time, audio samples), `as float` and e-notation (`1.5e-7`). A float spreads to what it meets, only where it
+meets it: `mouse_x + 1/2` is a float; `==` warns only when a float is involved, fix: use `≈`.
 Footgun kept small: exact math is slower than f64 in a hot loop, so a host value or `as float` puts a pixel or sample loop on
 floats (a finger-paint stroke 3.3 → 0.3 ms).
 An Int handle may point at a `$Ratio` next to the `$BigInt`s, so integers keep the i64 fast path and only the slow paths
@@ -328,6 +328,8 @@ the comparison as last argument. -->
 **Every mainstream language**: a helper deep in the call tree prints, logs or phones home and nothing says so.  
 Wap: `log(x) := puts x⏎square(x) := log(x)⏎effects of square` → `IO`, found along the call chain without a word
 written, and a proof about `square` is refused: `square is not pure: IO via square → log → puts`.
+Writing `! Pure` after the body states the claim, and the compiler checks it: `square(x) := log(x) ! Pure` is refused,
+"square is declared ! Pure but has IO via square → log → puts".
 Effects are inferred along the call chain and a module without IO calls has no WASI import at all, so it *cannot* do IO
 <!-- [DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities) -->. (`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
 
@@ -694,7 +696,7 @@ rules, no southern-hemisphere DST): unknown zones are errors, the full IANA data
 `test_date_and_time_types_are_distinct`, `test_date_literal_needs_strict_form`) -->
 
 ### Exact results at the Node boundary
-`7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the exact 5.14 (decimals are exact), `3.14f+2` the float 5.14.
+`7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the float 5.14, `3.14l+2` the exact 5.14.
 <!-- Decision (user, 2026-09-28) --> Exact results stay exact at the API.
 
 ### Variance

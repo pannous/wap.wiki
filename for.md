@@ -25,18 +25,17 @@ Same with `of` `from`
 
 Ruby's form works too, with a hint naming the braces: `for x in 0..3; print x; end` is `for x in 0..3 { print x }`.
 
-<!-- hidden, speculative loop filters by type, condition or pattern:
 # for [[TYPE]] in …
 
-Interesting: structurally [[type]]-[[matching]] for [[condition]]
+A loop variable named like a [[type]] takes only the items of that type, with a note saying so:
 
+```wap
+class friend{name:text}
+class foe{name:text}
+for friend in [foe("Ann"), friend("Bob"), foe("Cy"), friend("Di")]: print it.name   // Bob, Di
 ```
-for friend in [foe1, friend1, foe2, friend2]: print it 
-```
 
-ONLY iterates over those elements of specified type (here:friend)!
-
-This idea can be extended:
+<!-- hidden, speculative loop filters by condition or pattern:
 
 # for [[LAMBDA]] [[CONDITION]] in …
 

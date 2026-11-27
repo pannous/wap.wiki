@@ -54,9 +54,9 @@ retroactively for a type written elsewhere):
 ```wasp
 class person{name:text; age:int}
 compare(a:person, b:person) := a.age - b.age    // negative, 0 or positive ≈ < == >
-people = [person("Ann" 40) person("Bob" 30)]
+people = [person("Ann", 40), person("Bob", 30)]
 youngest = (sort people)#1                      // Bob
-person("Ann" 40) > person("Bob" 30)             // yes
+person("Ann", 40) > person("Bob", 30)             // yes
 ```
 
 Equality is field by field unless the type defines `equals`:

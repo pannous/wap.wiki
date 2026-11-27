@@ -8,6 +8,7 @@ switch color { green: "woods!"; red: "fire!" }   // fire!
 ```
 
 A case is written `key: value` or `key => value`, as in Rust.
+Kotlin's `when x { 1 -> "one"; else -> "many" }` is a match as well, with a note naming `match`.
 The word `case` may stand before any case, as in C and Swift:
 
 ```wap

@@ -14,10 +14,11 @@ The parser should differentiate between [[variable]]s and functions via these he
 The difference to `square=it*it` is that variables get evaluated instantly and only once, whereas
 The function `square:=it*it` is a dangling [[closure]]
 
-An argument reaches right while it still fits the parameter: `sqrt 4 + 5` is `sqrt(9)`. `neg 1 > 3` is `neg(1 > 3)`
-and `count xs > 3` is `count(xs > 3)`, the parameter's type never regroups a phrase, except a `word`
-parameter's, which ends at the next blank ([[dsl]]); the count compared is
-`count(xs) > 3`.
+An argument reaches right while it still fits the parameter's type: `sqrt 4 + 5` is `sqrt(9)`, while `count xs > 3` is
+`count(xs) > 3`, as a comparison's yes or no is no list. A `word` parameter's argument ends at the next blank ([[dsl]]).
+`wap format` writes out a grouping the type decided: `count(xs) > 3`. With an untyped parameter both readings can fit;
+such a call is refused, naming them: `sq(x) := x * x; sq 2 == 4` → "sq 2 == 4 reads two ways: sq(2) == 4 or
+sq(2 == 4)".
 
 ## Untyped and `any` parameters
 Two ways to leave a parameter open, with different meanings:

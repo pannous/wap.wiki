@@ -5,7 +5,7 @@ Timing and folding: [[charged]] · Related: [[pure]], [[evaluation]]
 ## Model
 A function's effects are what it may do beyond computing a value: **State**, **Allocation**, **IO**, **FFI**,
 **Async**, **Unsafe**, **Div** (may not end), **Eval** and **Fail**. The compiler finds a function's effects itself, so
-they never need writing; `! IO` after a function's body only limits them. FFI comes from the `use lib` or `import` that
+they never need writing; `! Pure` or `! IO` after a function's body is a claim about them, which the compiler checks. FFI comes from the `use lib` or `import` that
 brings in the C functions. `effects of f` names them; a function with none is **Pure**.
 - **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, and `/`, `/!`, `÷`, `%`,
   `rem`, `/=`, `%=` by a divisor that is not a nonzero literal, and library calls that answer with an Error. `try`
@@ -74,8 +74,10 @@ A parameter that shadows a global does not count as a State read (`global y=1; f
   of a reassigned or `global` variable) runs at every call, in order.
 
 ## Limits
-`f(x) := … ! IO` or `! IO, FFI` limits what f may do; purity itself is never written, it is found.
-A function past its limit is an error naming the chain: "f is declared ! IO but has FFI via f → load → dlopen".
+`f(x) := … ! IO` or `! IO, FFI` limits what f may do, and `! Pure` claims it does nothing but compute its value:
+`double(x) := x * 2 ! Pure`. The effects are found either way; a claim is only checked.
+A function past its claim is an error naming the chain: "f is declared ! IO but has FFI via f → load → dlopen",
+"log_twice is declared ! Pure but has IO via log_twice → print".
 A proof (`refl`, `wap check --strict`) refuses a function that is not pure, naming the chain the same way.
 `! IO` on a value that is no function (e.g. `answer := 42 ! IO`) is a loud "misplaced effect constraint" error.
 
