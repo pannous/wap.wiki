@@ -23,15 +23,15 @@ twice 4    // 8
 
 ## Checking a law
 
-`wap verify file.wap` tests each law, then proves it with Lean. It prints a verdict per law and exits 1 when a law
-fails:
+`wap verify file.wap` tests each law, then proves it. It prints a verdict per law and exits 1 when a law fails:
 
-- `Proved`: Lean proved the law for every whole number.
+- `Proved`: the law holds for every value; wap checked its proof.
 - `FAILED … counterexample x=1`: a tested value breaks the law.
-- `Tested`: every tested value holds, but the law is outside what Lean proves.
+- `Tested`: every tested value holds, but no proof was found.
 
-Lean proves laws over whole numbers with `+ - * %`, powers, `if then else` and comparisons; a recursive function is
-proved by induction over its own recursion. Floats and `/` stay at Tested.
+wap proves a law by computing it, by earlier laws, and by its provers: sums and comparisons of whole numbers, and
+induction over a recursive function's own recursion. Floats and `/` stay at Tested. All the verdicts, and proofs
+written by hand, are on [[proof]].
 
 A law proved before is a lemma of the laws after it. `fact(n) > 0` stays Tested alone; with a helper law first, both
 are Proved:

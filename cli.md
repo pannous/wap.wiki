@@ -105,13 +105,7 @@ write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the s
 
 ## Proofs
 
-`wap verify file.wap` tests and proves the file's [[law]] with Lean. `wap types file.wap` shows the program in [[W0]],
-wap's type model proved in Lean, and compares the model's verdict and value with wap's own:
-
-```text
-W0: [.bind "x" .var none (.int (3)) false, …]
-model: Accepted("int")
-wap: Accepted
-```
+`wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]). `wap check file.wap` lists the conditions
+left to be checked when the program runs; `wap check --strict` refuses each one not proved.
 
 <!-- The first run builds the model, which takes minutes. -->
