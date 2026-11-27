@@ -22,6 +22,12 @@ theorem zero_right(n: nat): n + 0 == n    // refused: a theorem must be proved
 `theorem name(parameters): statement := proof` is a function: for each `n` it gives a proof of `Even(double(n))`. A
 law may carry a proof the same way, and is then proved like a theorem.
 
+A parameter whose type is a statement is a hypothesis: `h: a <= b` is a proof of `a <= b` the law may use.
+
+```wap
+law widened(a: nat, b: nat, h: a <= b): a <= b + 1
+```
+
 An `axiom` is assumed: see "What a proof rests on" below.
 
 # Ways to prove
