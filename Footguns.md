@@ -554,8 +554,8 @@ Python 3 and Wap before, wrong for `👍🏽` and flags; (b) `size` counts bytes
 [wiki/string.md](https://github.com/pannous/wasp/wiki/string) specifies "size defaults to byte length, length defaults to
 codepoint (todo: graphemes)", wiki/char.md asks for `count graphemes` and wiki/ABI.md calls "UTF-8 + iterator of grapheme
 clusters" ideal; Footguns' intent "`#` by grapheme" keeps `x#(#x)` the last visible character. -->
-A character is a `char`, a code point, and no number: `int(c)` and `c as int` are refused, since they could mean either
-`ord(c)`, its code point (`ord('a') → 97`), or `int(text(c))`, the digit it writes (`int(text('7')) → 7`).
+A character is a one-character text, and no number: `int('7')` is 7, the number it writes, as for any text; its code
+point is `ord(c)` (`ord('a') → 97`).
 <!-- Not yet: `[]` is still `#` shifted by one, not the byte access
 wiki/indexing.md describes; typed iteration (`for byte in text`) and the wiki's `count bytes of x` phrasing; Hangul jamo,
 Indic conjuncts and Prepend marks beyond the table. -->
