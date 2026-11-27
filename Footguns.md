@@ -198,7 +198,7 @@ Wap: `1/4+1/4 → 0.5`: type inference knows `/` never yields an Int (`analyzer:
 
 ### Decimal fractions
 **Python, JS, Java, C, …**: `0.1 + 0.2 == 0.3` → *false* (`0.30000000000000004`), `1/3*3 == 1` → *false* in some cases  
-Wap: a decimal literal is a float, divisions of integers are exact <!-- decision exact-default, 2026-10-10 -->:
+Wap: a decimal literal is a float, divisions of integers are exact:
 `0.1+0.2 == 0.3 → no` with the warning "use ≈", `1/10 + 2/10 == 3/10 → yes`, `1/3 + 1/3 → 2/3`, `1/3*3==1 → yes`,
 `2^-2 → 1/4`. `exact x = 0.1` or `0.1l` keeps a decimal exact.
 Other floats: `sin` and other transcendental functions, `sqrt` of a non-square, fractional powers, host values

@@ -59,7 +59,7 @@ In `for x in xs` the variable is also `it`; a block or lambda inside the body ke
 Each item prints with `for name in text: print it` <!-- decision rust-cleanup-drops: the shorter `print name in text` was dropped -->:
 
 ```wasp
-for word in ["a", "b"]: print it
+for letter in ["a", "b"]: print it
 ```
 
 ```wasp
