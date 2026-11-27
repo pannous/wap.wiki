@@ -122,7 +122,7 @@ Compile-time `!` of a constant block is inlined (no Eval). Run-time `!` / `inter
 - Source query: last statement `effects of f` evaluates to `Pure`, `IO`, `Eval`, `State`, or `(IO FFI)`.
 
 ## Constraints
-`f(x) := … ! IO` / `! IO, FFI` (the comma form parses as `[(def ! IO), FFI]` and is re-joined).
+`f(x) := … ! IO` / `! IO, FFI`.
 Violation → `Error("effect violation at L:C: f is declared ! IO but performs FFI via f → load → dlopen")`.
 `! Effects` on a non-function (e.g. `answer := 42 ! IO`) is a loud "misplaced effect constraint" error.
 `without_constraints` strips them before emission.
