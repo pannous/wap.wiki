@@ -144,13 +144,14 @@ The standard library module regex <!-- notes/stdlib.md section 7 -->: `use regex
 
 ## file
 
-The standard library module file <!-- notes/stdlib.md section 7 -->: `use file`, or a file URL in the program <!-- P183 -->. read, write, exists, write_bytes and read_bytes are prelude words <!-- P171 -->, the rest needs the module; append is written file.append(path, text). They call the adapter std_io: the file system natively, the page's in-memory files in the browser
+The standard library module file <!-- notes/stdlib.md section 7 -->: `use file`, or a file URL in the program <!-- P183 -->. read, write, exists, write_bytes, read_bytes and absolute_path are prelude words <!-- P171 -->, the rest needs the module; append is written file.append(path, text). They call the adapter std_io: the file system natively, the page's in-memory files in the browser
 
 - `write(path:any, text:any)`
 - `write_bytes(path:any, bytes:any)`: a file's bytes as a list of ints 0 to 255 (a .wasm a wap-written emitter writes)
 - `read_bytes(path:any)`
 - `append_file(path:any, text:any)`
 - `exists(path:any)`
+- `absolute_path(path)`: the path from the root, a relative one read in the current folder: `absolute_path("notes.txt")` ends with `/notes.txt`
 - `delete(path)`: the file removed; a missing file is refused, naming the path
 - `list_files(folder:any)`
 - `lines(path)`
