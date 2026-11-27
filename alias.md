@@ -38,13 +38,14 @@ x is Long       // yes
 ```
 
 `type Color < int` declares a subtype: a Color is an int (every int word, operator and int parameter takes it), an
-int fills a Color place, and Color may add or override words, its own printing:
+int becomes a Color by `as` or where a Color is declared, and Color may add or override words. Its own text is the
+one a Color prints by only where that text is called directly, as a template calls it:
 
 <!-- planned: `3 years is Age` (card age-type-duration) -->
 ```wap
 type Color < int
 text(c: Color): text := "color " + (c as int)
-"" + (5 as Color)   // "color 5"
+"${5 as Color}"     // "color 5"
 (5 as Color) + 1    // 6, a plain int
 3 is Color          // yes
 type Age < duration
