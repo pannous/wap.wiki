@@ -30,13 +30,13 @@ Explicit, in the wap section, because neither wasm nor the export names carry it
 
 - Enum cases and class field defaults.
 - Rules, operators and aliases the module declares. A use brings in syntax too, and none of that is in the compiled code.
-- Generic or inlinable functions as source. A function over any list can’t be precompiled for every element type, so its body goes along as wap text and the importer compiles a copy for its own types. The same goes for 
+- Generic or inlinable functions, their bodies read. A function over any list can’t be precompiled for every element type, so its body goes along and the importer compiles a copy for its own types. The same goes for 
 - Constants the importer folds in at compile time.
 - Facts that change how callers type, such as “never returns”.
 - A version wap.build stamp section: the compiler hash, the layout version of values in memory, and the source hash, so a stale module is refused loudly. 
 - Doc comments of exported functions, a separate section that a release build can strip.
 
-Format: The wap section is a header file in wap format, plain wap text: the module's rules, enums and the bodies that travel as source. Its exports' declarations need no lines there, since each export's name is its header line, `add(a: int, b: int = 1) → int`. The reader then runs the normal reader and declare stages on it. That needs no new binary format and no second schema, and reading a .wasm reuses about 90% of reading a .wap
+Format: the wap section holds the module's code as the compiler read it: its rules, enums, records, declarations and the bodies that travel along, already read and declared, in wap's packed notation. A use reads no source and parses nothing, so a module needs no source beside it. Each export's name stays its header line, `add(a: int, b: int = 1) → int`, for other languages and the dispatcher.
 TODO: All modules must declare the header in exactly the correct format so that we can just copy it into the module.
 
 A declaration is `export` and a signature without a body: the body is in the module's code. Without the word, `add(a: int, b: int = 1) → int` would read as an expression, so the word keeps the header plain wap that reads one way. `export` is the existing word for what a module shows <!-- decision library-word-visibility -->; what a module does not export is private, so a header needs no `private`. `import` is kept for the other direction: a function a program declares that some module without a header supplies (a foreign call).
