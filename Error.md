@@ -1,23 +1,23 @@
 Wap has two ways for something to go wrong: an error *value* that a function hands back, and a *raised* error that
-stops the program unless a `try` catches it. Both carry the same Error value, so the same `failed` test works on both.
+stops the program unless a `try` catches it. Both carry the same Error value, so the same `is failed` test works on both.
 
 ## Errors are values
 
 `error "text"` makes an Error value. A function returns it like any other value; the caller holds it in a variable
-of optional type and asks `failed`: no try, no catch. Any other variable holds no Error: assigning one stops the
+of failable type, `int??`, and asks `is failed`: no try, no catch. Any other variable holds no Error: assigning one stops the
 program with it, as a raised error does.
 ```wasp
 f(x) := if x < 0 then error "neg" else x
-r: int? = f -1
-if r failed then 1 else 2   # 1
+r: int?? = f -1
+if r is failed then 1 else 2   # 1
 ```
-`f(3) failed` is false. `r is failed` is the same test.
+`f(3) is failed` is no.
 An error value nothing uses warns: `if x < 0 { error "neg" }` drops it, `fail "neg"` raises it.
 
 The Error knows its text:
 ```wasp
 f(x) := if x < 0 then error "neg" else x
-r: int? = f -1
+r: int?? = f -1
 r.message   # "neg"
 ```
 
@@ -26,8 +26,8 @@ can still test it:
 ```wasp
 f(x) := if x < 0 then error "neg" else x
 g(x) := f(x) + 1
-r: int? = g -1
-r failed    # yes
+r: int?? = g -1
+r is failed    # yes
 ```
 
 `or` gives a fallback, `!` insists on the value and stops the program with the error:
@@ -59,10 +59,10 @@ f(x) := 10 ÷ x; f(0)
 
 ### `try`: back to a value
 
-A bare `try` catches a raised error and keeps it as its value, so `failed` tests it as above:
+A bare `try` catches a raised error and keeps it as its value, so `is failed` tests it as above:
 ```wasp
 r = try 10 ÷ 0
-if r failed then r.message else 2   # "divide by zero"
+if r is failed then r.message else 2   # "divide by zero"
 ```
 `try` catches the error however deep inside the call it was raised.
 
@@ -121,12 +121,12 @@ g(x) := try f(x) else 0
 effects of f   # Fail
 effects of g   # Allocation
 ```
-The type of a function that can fail is `T or error`, a union like `int or text`; wap never shows a `Result` type.
-`T?` is a T, ø or an Error:
+The type of a function that can fail is `T??`, a T, ø or an Error; wap never shows a `Result` type. `T or Error` is
+its precise form, a union like `int or text`: a T or an Error, never ø. `T?` is a T or ø:
 ```wap
-def check(x) as int or error := if x < 0 then error("negative") else x
-r: int or error = check -1
-r failed       # yes
+def check(x) as int or Error := if x < 0 then error("negative") else x
+r: int?? = check -1
+r is failed       # yes
 int? n = ø
 ```
 
@@ -157,11 +157,11 @@ fun do_dirty_stuff(){
 }
 ```
 
-Decided, not built yet (card error-gaps): `int?` means an int, nothing (ø) or an Error, `int or error` stays the
+Decided, not built yet (card error-gaps): `int??` means an int, nothing (ø) or an Error, `int or Error` stays the
 precise form. An Error never lands in data: writing one into a field or a list element raises ("a field holds no error:
-handle it or declare `or error`"). `x is ø` asks for missing only, `x failed` for failed only, `if no x` and `x or 0`
-cover both. `parse string as int?` would return an int or an Error, `int? i = try parse(s)` would need no catch, and `parse string as int may fail` would mean the same as
-`int?`. A function without `?` that calls a failing one would itself be marked as failing (the `Fail` effect above),
+handle it or declare `or error`"). `x is ø` asks for missing only, `x is failed` for failed only, `if no x` and `x or 0`
+cover both. `parse string as int??` would return an int or an Error, `int?? i = try parse(s)` would need no catch, and `parse string as int may fail` would mean the same as
+`int??`. A function without `??` that calls a failing one would itself be marked as failing (the `Fail` effect above),
 so errors never color functions by hand. `no result` would be true for both missing and failed values
 ([[optional]]).
 -->

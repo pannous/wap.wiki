@@ -50,19 +50,19 @@ Related: Nullable Types and Typed [[Null]].
 
 [[Error]]s and exceptions in Wap are tightly linked with the concept of optionality in variables:
 
-The function `parse string as int?` either returns an int or a type "missing int" / typed error `!int`.
+The function `parse string as int??` either returns an int or a type "missing int" / typed error `!int`.
 All missing / error types/value have an associated (?todo) type format error or number to large etc
 
 The result can be handled positively:  
 ` if result { print "we have a number ${result}" }`  
 ` if no result { print "parse did not return a number" }`  
-` if result failed { print "we have an error ${result}" }`  or   
-` if result failed { print "we have an error ${result.error}" }`  
+` if result is failed { print "we have an error ${result}" }`  or   
+` if result is failed { print "we have an error ${result.error}" }`  
 ` on error { print "we have an error ${error}" }`  
 
 Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. A [[block]] is not run by `!` but by a call, `x()` ([[charged]]).
 
-Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result failed`
+Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result is failed`
 
 See [[monad]] for abstract extension and [[pipe]] for simple syntax.
 
