@@ -90,6 +90,10 @@ enum Equal(a: T): T -> Prop { refl: Equal(a, a) }                        // a is
 
 `Even` and `Equal` are [[proposition]]s. An enum of equality's shape, one case saying a value equals itself, is wap's equality, whatever its name: its laws are equations, proved by the rules of [[proposition]] equality.
 
+A value of an enum shows as its case and its fields, `text(Stack.item(4, Stack.empty))` is `item(4, empty)`, and two
+values are equal when their cases and fields are. A case is also named through its type: `nat.zero`,
+`nat.successor(nat.zero)`.
+
 ## The recursor
 
 Every enum, and every type with cases like `nat`'s `zero` and `successor`, has a recursor: `nat.recursor` for `nat`, the one function that every `match` and every recursion over the

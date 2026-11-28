@@ -29,6 +29,10 @@ twice 4    // 8
 - `FAILED … counterexample x=1`: a tested value breaks the law.
 - `Tested`: every tested value holds, but no proof was found.
 
+A parameter whose type is a statement, a hypothesis like `h: b != 0`, limits the tried values to those where it holds:
+`law guarded(b: int, h: b != 0): b / b == 1` is Tested, and `law low(a: int, h: a <= 1): a < 1` is
+`FAILED, counterexample a = 1`.
+
 wap proves a law by computing it, by earlier laws, and by its provers: sums and comparisons of whole numbers, and
 induction over a recursive function's own recursion. Floats and `/` stay at Tested. All the verdicts, and proofs
 written by hand, are on [[proof]].

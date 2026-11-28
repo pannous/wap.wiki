@@ -47,6 +47,9 @@ statement for `k`, used to prove it for `successor(k)`.
 **By other laws.** A proved law is used by calling it, like a function: `add_commutes(a, b)` is a proof of
 `a + b == b + a`.
 
+**By a library law.** The prelude names the facts about `÷` and `%` for `by`: `euclidean_identity` (`a == (a ÷ b) * b + a % b`),
+`remainder_below` (`a % b < abs(b)`) and `remainder_nonnegative` (`0 <= a % b`), each for a `b` that is not 0.
+
 **By the provers.** `by` hands the rest to wap's provers, with the laws they may use:
 
 ```wap
@@ -106,6 +109,10 @@ axiom twin_primes:
 	exists p: nat where p > n and prime(p) and prime(p + 2)
 ```
 
+A function computed inside a proof gives the value it gives when the program runs: `fold` combines the items left to
+right and `map` gives the same list in a law as in a run, so `law folded: [1, 2, 3].fold(0, (total, x) => total * 10 + x) == 123 := refl`
+holds and so does `print(…)` of it.
+
 # A proof computes and ends
 
 A proof must be a value: a function that may run forever, raise an error or act on the world proves nothing, and is
@@ -116,6 +123,10 @@ loop(): False := loop()        // fine as a program: it runs, and has the effect
 theorem oops: False := loop()      // refused: loop may not end, and a proof must
 theorem oops2: False := raise "no" // refused: a proof cannot raise
 ```
+
+A `match` and a recursion over an enum that holds a list of itself, like `enum Tree { leaf(value: int), branch(children: list<Tree>) }`, compute in
+a proof as over any enum, and so do function values written in a law: `law t: twice(inc, 3) == 5 := refl`, or
+`twice(y => y + 1, 3)`.
 
 Only what is proved proves: a proof may use theorems, laws with a proof and axioms; one that uses a law without a
 proof is refused, naming that law.

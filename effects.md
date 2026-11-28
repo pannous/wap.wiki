@@ -12,14 +12,22 @@ brings in the C functions. `effects of f` names them; a function with none is **
   removes it; folding ignores it, and a proof refuses it.
 - Host words carry their effects: `print` and file or network access are IO, `exec` runs a process (IO). Functions of
   a C library brought in with `use` are FFI, except the math library, which is Pure.
-- A function has the effects of everything it calls, recursion included. Top-level code counts as a function of its
+- A function has the effects of everything it calls, recursion included; so do the function values written in it or given to it:
+  `xs.map(x => { print(x); x })` is IO, and `twice(loud, x)` has the effects of `loud`. Top-level code counts as a function of its
   own, so defining an IO function is not IO; calling it is.
 - Seen in the body itself, beyond the calls:
   - **State**: the `global` keyword, reading a main-level `global` that is not a parameter ([[charged]] §3), or a
     write into a value the function did not make: `c.n += 1`, `xs#1 = 0` or `xs.add(1)` on what it is given is State,
     while changing a list it made itself stays pure, `doubled(xs) := xs.map(x => x * 2)`
+    The write counts however the function reaches what it was given: through another name (`ys = xs; ys.add(1)`),
+    through a list or record it stored it in, through a function that gives it back, from a function value written in
+    the body (`xs.each(x => acc.add(x))`), or by handing it to a function that changes its argument. A list the
+    program made, like a `global` list, is the caller's too: giving it to such a function is State.
   - **Div**: a `while` that may run, self-recursion that does not shrink toward a guarded base case, or mutual recursion.
     A loop that counts toward a bound it does not change ends: no Div, `count_to(n) := { k = 0; while k < n { k = k + 1 }; k }` is Pure
+    A call shrinks when its argument is a part of the given value (a field, a field of a field, an item of a list it holds reached through `map` or a lambda:
+    `1 + sum(map(t.children, size))`) or a natural divided by 2 or more under a guard (`bits(n ÷ 2)`); arguments that may
+    grow, as in `g(b, b ÷ 2)`, may not end
   - **Eval**: running code given at run time (`interpret`)
   - **Allocation**: a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by
     `effects of f`, but construction is [[pure]], so proofs, folding and memoization ignore it
@@ -78,7 +86,8 @@ A parameter that shadows a global does not count as a State read (`global y=1; f
 
 ## Limits
 `f(x): int ! IO := …` or `! IO, FFI` limits what f may do, and `! Pure` claims it does nothing but compute its value:
-`double(x): int ! Pure := x * 2`. The limit stands in the signature, beside the result type and before `:=`; a head
+`double(x): int ! Pure := x * 2`. A function without types, or with a type letter like `T`, is checked for every type it is called with: `smaller(a: T, b: T): T := … ! Pure`.
+The limit stands in the signature, beside the result type and before `:=`; a head
 with no result type takes it alone, `greet(name) ! IO := print(name)`. The effects are found either way; a claim is only checked.
 A function past its claim is an error naming the chain: "f is declared ! IO but has FFI via f → load → dlopen",
 "log_twice is declared ! Pure but has IO via log_twice → print".

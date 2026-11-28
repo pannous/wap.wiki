@@ -55,4 +55,7 @@ law same: add_one == one_more := function_extensionality(n => add_commutes(n, 1)
 axioms of function_extensionality     // [quotient_sound]
 ```
 
+`quotient_sound` is the one axiom of quotients: values the relation joins give equal quotient values, so
+`law joined(a: fraction, b: fraction, h: same_value(a, b)): quotient.of(a) == quotient.of(b)` rests on `[quotient_sound]`.
+
 See also: [[type]] · [[proof]] · [[equality]] · [[subtype]]

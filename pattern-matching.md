@@ -178,6 +178,9 @@ match parse("g := 1") { Definition(h, b) => b } // 1
 
 A pattern with an open part (`_`, a rest `..`) builds nothing.
 
+An enum's case may stand inside another's: with `enum Tree { leaf, node(left: Tree, right: Tree) }`,
+`match t { node(leaf, r) => 1; node(l, r) => 2; leaf => 0 }` takes the first arm where the left child is a leaf.
+
 ## Conditions inside
 
 Inside a pattern, a comparison, a range, a type or alternatives with `|` stand for a part:

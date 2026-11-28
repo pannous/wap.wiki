@@ -24,6 +24,10 @@ if #line == 1 { e: char = line }   // fine: inside the if, the condition is know
 f = line as char                   // checked when the program runs
 ```
 
+A parameter that is a proof of the condition fills it too: `f(n: nat, h: n == 1) := only_one(n)` (see [[proof]]).
+A definition whose condition does not hold of the argument is passed over: of `pick(n: nat where it == 1)` and
+`pick(n: nat)`, `pick(2)` is the second.
+
 A parameter may carry the condition itself, and then it is known inside the function:
 
 ```wap
@@ -55,7 +59,9 @@ c + "b"              // "ab", a text
 Two chars are equal exactly when their texts are.
 
 A type can say what its failure means: `type age = int where it >= 0 else "an age is never negative"`. A value that
-fails raises an error that starts with that text, then names the condition: `an age is never negative: it >= 0 fails`.
+fails raises an error that starts with that text, then names the condition and where the value was wanted: `an age is
+never negative: it >= 0 fails, wanted at …`. Each type reports its own text, also when another type has the same
+condition.
 
 # A subtype that takes a value
 
@@ -66,6 +72,19 @@ indexes xs.
 first(xs: list, i: position(xs)) := xs#i
 first([5, 6, 7], 2)  // 6
 ```
+
+A type's condition reads the names where the type is declared, and a parameter's condition reads the arguments before
+it in the call, never a name where the call sits:
+
+```wap
+LIMIT = 100
+type Big = int where it > LIMIT
+kept(LIMIT: int, x: Big): int := x       // Big still means it > 100
+kept(1000, 500)                           // 500: a Big, since 500 > 100 (not 500 > 1000)
+below(n: int, m: int where it < n): int := m    // n is the argument given first
+```
+
+An argument that types after it read is evaluated once.
 
 # Lists of a subtype
 

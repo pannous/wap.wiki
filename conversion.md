@@ -55,6 +55,7 @@ is wanted, and one implementation is repacked into another where a particular on
 size(xs: list) := #xs
 size [1, 2, 3]         // a list<int> where a list is wanted
 size 1 to 3            // a range is a list of its numbers
+r: any = 1 to 3        // an any holding a range holds that list: r is list<int> is yes, r as list<int> is [1, 2, 3]
 bytes: list<byte> = [1, 2, 3]   // the same items, held as bytes
 ```
 

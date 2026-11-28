@@ -73,6 +73,7 @@ A level can also be written, in square brackets glued to the name, with the foun
 ```wap
 identity[1](int, 3)                 // 3: int is a Sort(1)
 identity[2](Type, int)              // int: Type is a Sort(2)
+type of identity[1]                 // (T: Type) -> T -> T
 ```
 
 A definition's level names are the ones its own signature uses, in the order they first appear.
