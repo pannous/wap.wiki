@@ -107,4 +107,6 @@ write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the s
 
 `wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]). `wap check file.wap` lists the conditions
 left to be checked when the program runs; `wap check --strict` refuses each one not proved.
+`wap trust` lists what a proof's verdict rests on: the kernel's files, which check every proof; `wap trust file.wap`
+adds the axioms the file's laws rest on.
 
