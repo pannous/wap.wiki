@@ -1,14 +1,22 @@
 # indexing
 
 Wap offers 
-* zero based indexing (a b c)[1] == b
-* one based indexing {a b c}#2 == b
+* zero based indexing (a b c)[1] == b, type index 
+* one based indexing {a b c}#2 == b, type position
 
 `#` with a blank before it and none after counts: `letters = "abc"; n = #letters` is 3. Glued on both sides it
 indexes: `letters#1` is "a".
 
+# index or position?
+
+wap has [[polymorphism]] for its [[return]] type, so what we want/need can decide what we give/get:
+position p = find "b" in: "abc"  // 2
+index i = find "b" in: "abc"  // 1
+
+If we don't specify the type here, we get an ambiguity error 
+
 An index (from 0) and a position (from 1) are both ints, and wap tracks which one a value is. `xs.index_of(x)`
-gives a position. `argmax(xs)` and `argmin(xs)` give an index. `xs.insert(v, at: i)` takes an index. A variable
+gives an index. `argmax(xs)` and `argmin(xs)` give an . `xs.insert(v, at: i)` takes an index. A variable
 can be declared either one: `p: position`, `i: index`. When one meets the other's brackets it is converted, so
 `xs = [10 20 30]; xs[xs.index_of(20)]` is 20. Arithmetic keeps the kind: `xs[xs.index_of(10) + 1]` is 20, the
 next item. The difference of two positions is a plain count. Adding two positions, or two indexes, is an error.
