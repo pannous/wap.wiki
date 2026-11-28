@@ -160,3 +160,5 @@ This is a convention, not enforced.
   type comes only from a declared variable, a typed parameter, a declared result or `as`; arithmetic gives none.
 - A program overloads a library word only for a type it defines: `round(x) := 0` or `round(x: float) := 0` is refused
   where it is declared, naming the library's round; `round(s: Ship) := …` adds a method. `round_to(2.345, 2)` is 2.35.
+- A program may not replace a word the language already has: `refl(): int := 3` and `True := 0` are refused, naming
+  the word; choose another name. A new overload for the program's own type is fine: `show(p: Point) := …`.
