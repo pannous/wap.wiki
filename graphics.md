@@ -24,12 +24,12 @@ PNG instead of a window.
 
 ## Sizes
 
-Sizes are properties; writing one resizes it:
+A size is read as a property and changed by a call:
 
 ```wap
-canvas.width = 320      // the picture's pixels (a new, blank canvas)
-window.width = 800      // the window showing it, in points; in the playground the frame of its paintings
-print display.width     // the screen's, read only
+canvas.resize(320, 200)   // the picture's pixels (a new, blank canvas)
+window.resize(800, 600)   // the window showing it, in points; in the playground the frame of its paintings
+print display.width       // the screen's, read only
 ```
 
 A bare `width` or `height` is `canvas.width` (with a hint naming the three); a variable of that name stays yours.
