@@ -77,9 +77,11 @@ A word before the program picks the build mode, as C's `-O` levels do: `wap rele
 | `release` | no | exact | optimized |
 | `fast` | no | ints wrap at 64 bits, no runtime checks | optimized |
 | `small` | no | exact | smallest (`wasm-opt -Oz`) |
+| `proved` | yes | exact | optimized, built only once every condition its types leave is proved |
 
 `wap fails.wap` says `index out of range … at fails.wap:5:2`; `wap release fails.wap` says the same without the
-place. `--fast` is an older spelling of `wap fast`.
+place. `wap proved app.wap` refuses a program whose types leave a condition to be checked when it runs,
+naming the first, as `wap check --strict` does. `--fast` is an older spelling of `wap fast`.
 
 ## Exit status
 
