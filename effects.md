@@ -23,7 +23,8 @@ brings in the C functions. `effects of f` names them; a function with none is **
     through a list or record it stored it in, through a function that gives it back, from a function value written in
     the body (`xs.each(x => acc.add(x))`), or by handing it to a function that changes its argument. A list the
     program made, like a `global` list, is the caller's too: giving it to such a function is State.
-  - **Div**: a `while` that may run, self-recursion that does not shrink toward a guarded base case, or mutual recursion.
+  - **Div**: a `while` that may run, self-recursion that shrinks neither toward a guarded base case nor in a measure, or
+    mutual recursion.
     A loop that counts toward a bound it does not change ends: no Div, `count_to(n) := { k = 0; while k < n { k = k + 1 }; k }` is Pure
     A call shrinks when its argument is a part of the given value (a field, a field of a field, an item of a list it holds reached through `map` or a lambda:
     `1 + sum(map(t.children, size))`) or a natural divided by 2 or more under a guard (`bits(n ÷ 2)`); arguments that may
@@ -34,6 +35,13 @@ brings in the C functions. `effects of f` names them; a function with none is **
   - **Async**: starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
 - A function that returns nothing is never pure, even where none of these is found: it is called for what it does, so
   its calls are never folded, memoized or dropped, and a proof refuses it.
+- A recursion ends where a measure falls at every call: by default the sum of the parameters' sizes (a number's own
+  value, a tree's nodes). `@decreasing(m)` before the function names another, any whole-number expression of the
+  parameters; where the measure is not seen to fall, the function is Div:
+  ```wap
+  @decreasing(b)
+  gcd(a: nat, b: nat): nat := if b == 0 then a else gcd(b, a % b)
+  ```
 - A function that may not end (Div) still runs, by its body as written; it proves nothing.
 
 ## Effect handlers: `emit` and `on`
