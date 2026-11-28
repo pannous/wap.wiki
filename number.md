@@ -104,7 +104,7 @@ this would be hard to achieve and currently the easiest workaround is to drop th
 
 # Whole numbers, rounding and division
 
-A whole numeral is an `int`: `type(3)` is int. An `int` is a whole number, unbounded and exact, and never overflows:
+A whole numeral is an `int` of any size: `type(3)` is int, and so is `type(18446744073709551616)`. An `int` is a whole number, unbounded and exact, and never overflows:
 `xs = [2^62]; xs#1 * 4` is 18446744073709551616. `nat` is `int where it >= 0`, and a numeral is a nat only where a nat
 is wanted. A difference is an int: `0 - 3` is -3, and `#xs - 1` is -1 for an empty list. `i32` and `i64` are the
 machine words, written where wrapping is wanted: they wrap as the machine does, `(9223372036854775807 as i64) + 1` is
