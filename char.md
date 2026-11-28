@@ -4,7 +4,7 @@ character is a [[protocol]], an abstract thing which can have different default 
 
 character is a grapheme, a codepoint or a 32-bit number,
 
-In Wap a `char` is a unicode character represented as char32_t ≈ uint32.
+In Wap a `char` is a text of one unicode character; its number is its `codepoint`, a 32-bit number: `ord('a')` is 97.
 This is different to c, where char is an ascii [[byte]].
 
 See [[string]] for character sequences
