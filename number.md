@@ -1,10 +1,16 @@
-`number` is a protocol with several implementations: `int`, the whole numbers, unbounded and exact; `exact`, the
-precise one for fractions and decimals too, unbounded; `float` (float64); and the machine words `i32` and `i64`, which
-wrap. A parameter typed `number` takes any of them.
+# number
 
-It encapsulates [[integer]] [[float]] ([[real]]) [[bignum]] [[natural]] [[rational]] and [[complex]] numbers
+`number` is a protocol with several implementations: 
+`int`: the whole numbers, unbounded and exact; 
+`exact/real`, the precise compromise for 'computable reals', fractions and decimals , unbounded; pragmatic real ≠ Real = ℝ !
+`float` (float64); 
+and the machine words `i32` and `i64`, which wrap. 
 
-as well as primitive types [[bool]], [[byte]] (unsigned int8), int32 and i64 (always signed)
+A parameter typed `number` takes any of them.
+
+It encapsulates [[integer]] = [[bignum]] ≈ [[natural]] (int where it>=0)  [[float]]  [[real]] [[rational]] and [[complex]] numbers
+
+as well as primitive types [[bool]], [[byte]] (unsigned int8), int32 and i64 (always signed), [[hex]] [[binary]] (views of int)
 <!-- internal: [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]] -->
 
 The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting,
@@ -13,16 +19,27 @@ unknowingly accept an int8 and return a bignum pointer if their calculation grow
 all they need is number as parameter or variable type. Or no type at all if they rely on [[type inference]]
 
 Number is usually the only type users should care about:
-`to fibonacci number: if number < 2 then 0 else fibonacci(number - 1) + fibonacci(number - 2)`
+`fibonacci number n := if n < 2 then 0 else fibonacci(n - 1) + fibonacci n - 2`
 
-They can even omit the number type if they want to let the [[auto-type]] compiler figure the signatures out
+One can even omit the number type if one wants to let the auto-[[type]] compiler figure the signatures out
 `fib := if it<2 : 0 else fib(it-1) + fib it - 2`
 
-Only in specific situations, when accessing other APIs or system calls should specific types become relevant.
+Only in specific situations, when accessing other APIs or system calls, should specific types become relevant.
 
 If developers interact with different types, the integration (casting) should be made seamless by the compiler.
 
 # Decimals and fractions
+Reals are uncomputable. Therefore, we need to have workarounds:
+ℚ(π,e) is now a proved, executable Field in Lean /Users/me/dev/script/lean4/hyper/Hyper/ 
+
+Historically, we tried different things:
+rational(nominator:int,denominator:int) fractional quotient divisions
+decimal(digits:int,shift:int)  // 0.301 == (301, shift:1)
+lib/exact.wap: exact fractions with no bounds or rounding.
+lib/reals.wap: (not really) exact sums of terms like c·√r·πᵖ. It has π but no e, and it can't divide by a sum, so it isn't a field.
+lib/hyperreal.wap: the hyperreals ε and ω, built on top of reals.wap later
+
+<!-- q1-kernel's quotient work: it is turning rational into a proved quotient of fraction in the types module. It also holds the card for making a running program's int exact. -->
 
 A decimal literal is a [[float]] (f64, fast but rounded): `0.1 + 0.2` is 0.30000000000000004; compare floats with `≈`,
 `==` on them warns. Divisions of integers stay exact: `1/3 + 1/3` is `2/3`, `1/10 + 2/10 == 3/10` is true. `exact x = 0.1`
