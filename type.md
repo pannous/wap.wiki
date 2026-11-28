@@ -170,6 +170,11 @@ A function has a type too: `(int) -> text` takes an int and gives a text. The re
 `(n: nat) -> vector(int, n)` gives a list of exactly `n` ints. The [[effects]] a function may have are part of its
 type: `(text) -> unit ! IO`.
 
+```wap
+apply(g: (n: nat) -> vector(int, n), m: nat): vector(int, m) := g(m)
+#apply(g, 3)           // 3, for every such g
+```
+
 An instance with a `call` method is called like a function:
 
 ```wap
