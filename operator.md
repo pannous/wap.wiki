@@ -32,7 +32,7 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * and && ⋀ ∧
 * or || ⋁ ∨ 
 * xor ^| ⊻
-* not ! ¬
+* not ! ¬  // !x only bound!  todo ! IO Effects in Lean don't need exclamation points. Why do we? 
 * add +
 * plus +
 * minus subtract sub -
@@ -40,22 +40,27 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * divide / divided by
 * floor-divide /! ÷ div
 * mod modulo %
-* equal equals ≟ == ≡ ﹦ 
 * be :=  // definitional
-* is ⋸   // equal-or-subtype  
 * has ∋
 * has no ∌
 * in ∈
 * not in ∉
-* approximately circa ≈ ⋍ : numbers within 1e-9 relative (`tolerance`) or 1e-12 absolute near zero (`sin(π) ≈ 0`), texts ignoring case and accents
-  A bool is ≈ anything of the same truthiness (`yes ≈ 2`, `no ≈ ""`). Lists, `{…}` objects and instances are ≈ when
+* is ⋸   // "can-be / could-be / similar-or-subtype  3 is 3.0     3 is int   3 is float  3 is real ... 'a' is char   'a' is text
+* similar ~ ~~ : looser
+* approximately circa ≈ ⋍ 
+* equal equals ≟ == ≡ ﹦ 
+* identic identical  === ≡   // ≢ ⧥  ⚠️ \equiv 
+* equivalent congruent ⩧
+<!-- : numbers within 1e-9 relative (`tolerance`) or 1e-12 absolute near zero (`sin(π) ≈ 0`), texts ignoring case and accents -->
+<!-- A bool is ≈ anything of the same truthiness (`yes ≈ 2`, `no ≈ ""`). Lists, `{…}` objects and instances are ≈ when
   they have the same shape and their entries are ≈ one by one, nested too, objects in any order:
-  `{x:1 y:2} ≈ {y:2.0000000001 x:1}`. Any other two values compare with `==`.
-* similar ~ ~~ : looser, numbers within 1% (`rough_tolerance`), texts also ignoring surrounding whitespace and punctuation: `"Hello!" ~ "hello"`.
-  A class's `approximately` or `similar` method, if it defines only one, serves both
-* more bigger >
+  `{x:1 y:2} ≈ {y:2.0000000001 x:1}`. Any other two values compare with `==`. -->
+<!-- , numbers within 1% (`rough_tolerance`), texts also ignoring surrounding whitespace and punctuation: `"Hello!" ~ "hello"`. -->
+<!-- A class's `approximately` or `similar` method, if it defines only one, serves both -->
+* more > bigger higher greater
 * less smaller <
-* exp / to the power ^ ↑ : `2↑3` is 8; ↑ takes a whole exponent (`2↑0.5` is refused, naming ^)
+* exp / to the power ^ ↑ : `9^½ is 3;  2↑3 is 8`; 
+<!-- ↑ takes a whole exponent (`2↑0.5` is refused, naming ^) todo why? just overload?? -->
 * log to a base ↓ ⌟ : `8↓2` is 3, log base 2 of 8; `b⌞x` puts the base first.
   `log(1000, 10)` is exactly 3 (bases 10 and 2 use log10 and log2); `log([1 100], 10)` is `[0 2]`
   ↑ and ↓ are typed infix operators of numbers (lib/prelude.wap); another type overloads them beside the numbers:

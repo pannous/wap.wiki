@@ -27,8 +27,7 @@ internal keywords can have aliases too, similar to c's `#define`, but they need 
 
 # type aliases
 
-`type Long = int` names a type, the same type under another name; as a value it is the type it names (`Long == int`),
-and `is` tests it, enums too:
+`type Long = int` names a type, the same type under another name;  `is` tests types:
 
 ```wap
 type Long = int
@@ -38,9 +37,13 @@ x is Long       // yes
 30 is Long      // yes
 ```
 
-`type Color < int` declares a subtype: a Color is an int (every int word, operator and int parameter takes it), an
-int becomes a Color by `as` or where a Color is declared, and Color may add or override words. Its own text is the
-one a Color prints by only where that text is called directly, as a template calls it:
+# subtypes
+`type Color < int` declares a subtype: 
+
+a Color is an int (every int word, operator and int parameter takes it), an
+int becomes a Color by `as`: `0xFF0000 as Color ≈ red`
+or where a Color is declared: `a:Color = 0xFF0000`
+and Color may add or override words. Its own text is the one a Color prints by only where that text is called directly, as a template calls it:
 
 <!-- planned: `3 years is Age` (card age-type-duration) -->
 ```wap
@@ -57,8 +60,8 @@ A list type too, a plural type word or a type phrase:
 
 ```wap
 type Bytes = list of byte
-f(b: Bytes) := #b
-f [0x00, 0x61, 0x73, 0x6D]        // 4
+len(b: Bytes) := #b
+len [0x00, 0x61, 0x73, 0x6D]        // 4
 ```
 
 An alias is only another name. When the values are something of their own, say wasm code that prints and checks
