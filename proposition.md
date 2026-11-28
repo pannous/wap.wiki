@@ -3,8 +3,8 @@ proposition is a type, and a [[proof]] of it is a value of that type. A true pro
 none.
 
 ```wap
-type of (2 + 2 == 4)       // Prop
-type of (2 + 2 == 5)       // Prop: a statement, though a false one
+type of (2 + 2 == 4)       // bool; where a proposition is wanted it is one
+type of (2 + 2 == 5)       // bool; where a proposition is wanted it is one, though a false one
 ```
 
 `Prop` is the [[universe]] of propositions.
