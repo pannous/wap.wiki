@@ -1,6 +1,6 @@
 # overflow
 
-A number is exact and never overflows: it grows as needed ([[number]]). A number declared `int` is the fast path: it wraps at 64 bits as the machine does, with no checks.
+A number is exact and never overflows: it grows as needed ([[number]]). The machine words `i32` and `i64` are the fast path: they wrap at their bits as the machine does, with no checks.
 
 <!-- old text:
 # overflow
