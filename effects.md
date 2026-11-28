@@ -18,13 +18,18 @@ brings in the C functions. `effects of f` names them; a function with none is **
   - **State**: the `global` keyword, reading a main-level `global` that is not a parameter ([[charged]] §3), or a
     write into a value the function did not make: `c.n += 1`, `xs#1 = 0` or `xs.add(1)` on what it is given is State,
     while changing a list it made itself stays pure, `doubled(xs) := xs.map(x => x * 2)`
-  - **Div**: a `while` that may run, self-recursion that does not shrink toward a guarded base case, or mutual recursion
+  - **Div**: a `while` that may run, self-recursion that shrinks neither toward a guarded base case nor in a measure,
+    or mutual recursion
   - **Eval**: running code given at run time (`interpret`)
   - **Allocation**: a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by
     `effects of f`, but construction is [[pure]], so proofs, folding and memoization ignore it
   - **Async**: starting, awaiting or controlling a task (`go`, `await`, `stop`, …), signals and channels ([[async]]): not pure
 - A function that returns nothing is never pure, even where none of these is found: it is called for what it does, so
   its calls are never folded, memoized or dropped, and a proof refuses it.
+- A recursion ends where a measure falls at every call: by default the sum of the parameters' sizes (a number's own
+  value, a tree's nodes). `decreasing m` after the body names another, any whole-number expression of the
+  parameters: `gcd(a: nat, b: nat): nat := if b == 0 then a else gcd(b, a % b) decreasing b`. Where the measure is
+  not seen to fall, the function is Div.
 - A function that may not end (Div) still runs, by its body as written; it proves nothing.
 
 ## Effect handlers: `emit` and `on`
