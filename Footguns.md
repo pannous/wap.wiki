@@ -190,7 +190,7 @@ and a character is a text too (`'A' is codepoint → yes`, `'A' is text → yes`
 ### Integer division
 **C, Java, Go, Python 2**: `7/2` → *3*  
 Wap: `7/2 → 3.5`. `/` is always division; truncation must be asked for. (`test_division_is_not_truncating`)
-Floor division is `/!`: `7 /! 2 → 3`, `x /!= 2` divides in place. Julia's `÷` and `÷=` are beautiful synonyms and give a newcomer note that `/` is plain division. `//` is always a comment: a `7//2` meant as Python's floor division warns naming `/!`, and `wap fix` rewrites it. (`test_int_division`)
+Integer division is `/!`, Euclidean like `%`: `7 /! 2 → 3`, `-7 /! 2 → -4`, `7 /! -2 → -3`, `x /!= 2` divides in place. Julia's `÷` and `÷=` are beautiful synonyms and give a newcomer note that `/` is plain division. `//` is always a comment: a `7//2` meant as Python's floor division warns naming `/!`, and `wap fix` rewrites it. (`test_int_division`)
 
 ### Sum of quotients truncated
 Wap's own bug, fixed: `1/4+1/4 → 0` while `1/4+1/4 == 0.5 → 1`; the sum's result type was inferred as Int and truncated on return.  

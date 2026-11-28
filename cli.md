@@ -51,7 +51,7 @@ program means: whitespace can be meaning in wap (`f it-1`, `1 -1`), so every cha
 and after, and one that would change the program is left out. A file that does not parse is reported and kept.
 
 Soft hints come with every run but never fail it: abbreviations (`cnt` → count) and `//` comments (`#` reads better; `//` is a
-comment, floor division is `/!` or `÷`); a hint that `wap fix` resolves names that command with the file. Only wap files are changed: `.wap` and `.wasp` files and scripts whose
+comment, integer division is `/!` or `÷`); a hint that `wap fix` resolves names that command with the file. Only wap files are changed: `.wap` and `.wasp` files and scripts whose
 first line is a `#!` line running wap. Folders named `golf/` are skipped (code golf counts bytes).
 
 The options are words, not `--flags`: see the [[style guide|style-guide]].
