@@ -213,7 +213,6 @@ tie; an LRUCache of a capacity forgets its least recently used key when a new on
 of a capacity drops its oldest item and gives it. Python's and Java's method
 names work as aliases (append, offer, poll, appendleft, popleft, put). OrderedMap(): wap maps keep insertion order, an
 ordered map is of protocol [[map]].
-TODO (card any-char-equality) `xs.contains(x)` in place of holds once contains of an any item stops recursing
 
 ### color
 
@@ -340,8 +339,6 @@ They call the adapter std_io: the file system natively, the page's in-memory fil
 program also works.
 - write(path, text), read_bytes(path), append_file(path, text), exists(path), list_files(folder)
 - write_bytes(path, bytes): a file's bytes as a list of ints 0 to 255 (a .wasm a wap-written emitter writes)
-- absolute_path(path): the path from the root, a relative one read in the current folder: `absolute_path("notes.txt")`
-  ends with `/notes.txt`
 - delete(path): the file removed; a missing file is refused, naming the path
 
 ### foreign
@@ -542,8 +539,8 @@ none
 ### list
 
 The standard module list (wiki/standard-library.md "list"): words over lists every program gets without a `use`,
-`zip(a, b)` or `a.zip(b)`. The types module's own list words (unique, take, drop, flat_map, product, index_where,
-extend, index_of, index, sorted, sum, min, max, last) are not repeated here.
+`zip(a, b)` or `a.zip(b)`. The types module's own list words (index_of, sorted, sum, min, max, last) are not
+repeated here.
 `use list` is needed only for the qualified `list.zip(a, b)`; `unique(xs)` or `xs.unique()` needs no `use`.
 - unique(xs), zip(a, b), enumerate(xs), product(xs), take(xs, n), drop(xs, n), flatten(xs), chunk(xs, n),
   window(xs, n), median(xs), flat_map(xs, f), max_by(xs, f), min_by(xs, f), zip_with(a, b, f), sum_by(xs, f),
@@ -588,9 +585,8 @@ pick(m, wanted) (only the entries of the given keys that m has), omit(m, unwante
 keys), from_pairs(pairs) ([["a", 1] ["b", 2]] → {a:1 b:2}), entries(m) (the opposite of from_pairs), filter_values(m, f)
 (the entries whose value f holds for), get_or(m, key, fallback) (the value of key, or fallback when m has none),
 find_key(m, f) (the first key whose value f holds for, ø when none). These are standard functions of every program, no
-`use` needed; `use map` only for the qualified map.merge(a, b). Python's dict methods: update(m, other) merges in,
-items(m) are the entries, setdefault(m, key, fallback) keeps the default for a missing key and gives the key's value,
-popitem(m) is the last entry as [key value], removed from m in place (Python's dict.popitem).
+`use` needed; `use map` only for the qualified map.merge(a, b). Python's dict methods: items(m) are the entries,
+setdefault(m, key, fallback) keeps the default for a missing key and gives the key's value, popitem(m) is the last entry as [key value], removed from m in place (Python's dict.popitem).
 
 ### markdown
 
@@ -697,7 +693,7 @@ command line through sh.
 It goes through the adapter std_io; the browser has no environment (env gives ø) and no command line (args gives []).
 - env(name)
 - args: the command line arguments after the program file: `wap run prog.wap a b` gives ["a" "b"]
-- exec(command): `exec sh "crontab -l"`: the command (a sh template, its argument vector) run without a shell, what
+- exec(words): `exec sh "crontab -l"`: the command (a sh template, its argument vector) run without a shell, what
   it printed; natively only, the browser runs no processes
 
 ### path
@@ -1055,6 +1051,8 @@ qualified `text.repeat(t, 2)`).
 - between(t, opening, closing): the text between the first opening and the next closing after it, "" when either is
   missing
 - wrap(t, width): the words in lines of at most width characters
+- class Scan { source, at, c_comments }: a reading position in a text; rest_of(s) is the text from `at` on, next_of(s)
+  the character at the scan, "" at the end
 
 ### time
 
