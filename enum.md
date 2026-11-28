@@ -99,13 +99,11 @@ enum Equal(a: T): T -> Prop { refl: Equal(a, a) }                        // a is
 
 ## The recursor
 
-Every enum has a recursor, `nat.recursor` for `nat`: the one function that every `match` and every recursion over the
+Every enum, and every type with cases like `nat`'s `zero` and `successor`, has a recursor: `nat.recursor` for `nat`, the one function that every `match` and every recursion over the
 enum is made of. It takes what to give for each case, and the value. For a case that holds a value of the enum
 itself, it also hands over the result for that value:
 
 ```wap
-enum nat { zero, successor(n: nat) }          // the prelude's natural numbers
-
 double(n: nat): nat := nat.recursor(0, (k, double_k) => double_k + 2, n)
 double(3)                                     // 6
 ```
