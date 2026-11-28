@@ -6,14 +6,9 @@ to [[matching]] -->
 An enum, short for enumeration, is a list of similar concepts, which can then just be used as symbols (Instead of text, which is prone to typos):
 ```wap
 enum Weekday { Monday, Tuesday, Wednesday, Thursday, Friday }
-meeting = Tuesday
-meeting == Tuesday    // yes
-meeting = Tusday      // error: unknown name Tusday
-note = "Tusday"       // a text: the typo goes unnoticed
 ```
 
 An enum names its cases. Each case is its own value, of the enum's type:
-
 ```wap
 enum Coin { Penny, Nickel, Dime }
 Coin.Dime      // Dime
@@ -22,17 +17,6 @@ Dime is Coin   // yes
 
 `Coin::Dime` and Swift's `.dime` name the case too.
 
-A bare case name means the case where nothing else of that name is around, or where its enum is expected. Beside a
-class of the same name, the bare name is the class:
-
-```wap
-class Box { n: int }
-enum Kind { Box, Other }
-Box(3)          // the class
-k: Kind = Box   // the case: a Kind is expected
-Kind.Box        // the case
-Other           // the case: nothing else is named Other
-```
 
 ## Cases and numbers
 
@@ -159,3 +143,16 @@ so a case is known by its name and its place only; an FFI that needs C's numbers
 A plain case is its own value: `Coin.Dime as int` is its position (2), `2 as Coin` is Dime. A spelled case
 `enum W { A = "a·b", B }` reads `W.A as text` "a·b"; an unspelled case is spelled by its name (`W.B as text` "B").
 -->
+
+<!-- A bare case name means the case where nothing else of that name is around, or where its enum is expected. Beside a
+class of the same name, the bare name is the class:
+
+```wap
+class Box { n: int }
+enum Kind { Box, Other }
+Box(3)          // the class
+k: Kind = Box   // the case: a Kind is expected
+Kind.Box        // the case
+Other           // the case: nothing else is named Other
+```
+ -->
