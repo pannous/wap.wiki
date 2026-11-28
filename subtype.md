@@ -67,12 +67,11 @@ total(ps)            // 3
 ys: list<int> = ps   // shares ps, as a call's argument does
 ```
 
-A function that changes the list it receives refuses a list of a subtype, because it could put a 0 into it; the same
-holds for a name given the list, `ys.add(0)` above. A list that cannot be followed, one stored away or handed to a
+A function that changes the list it receives refuses a list of a subtype, because it could put an illegal item into it (in example above: -1 for positive); the same holds for a name given the list, `ys.add(-1)` above. A list that cannot be followed, one stored away or handed to a
 function value, counts as changed. Write `ps as list<int>`, which copies the list, and the copy may change freely.
-`ys as list<positive>` checks every item and copies. A list written out in place fits either way: `[1, 2]` is a
-list<positive> or a list<int>, as the place wants. The same holds for every subtype and every class: a list<Cat> fits
-where a list<Animal> is read, and `cats as list<Animal>` copies it for a function that changes it.
+`ys as list<positive>` checks every item and copies. 
+<!-- TODO can as list also CAST? e.g. ys as list<float> ?? -->
+A list written out in place fits either way: `[1, 2]` is a list<positive> or a list<int>, as the place wants. The same holds for every subtype and every class: a list<Cat> fits where a list<Animal> is read, and `cats as list<Animal>` copies it for a function that changes it. You can't put a dog into a cat list in some general animal modification function.
 
 # A new type from an old one
 

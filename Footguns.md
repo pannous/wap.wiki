@@ -2,6 +2,7 @@
 
 <!-- TODO Get rid of all historic clutter in this file, like 
 Wap before: ...
+Rid of all internal clutter like tests, files, Decisions, card names, and so on 
 Only write how it should be. Check how it's currently implemented.
 If the implementation differs, write small todo, or give it to the interviewer  
  -->
@@ -133,7 +134,7 @@ Wap: dependencies are found at compile time, through `:=` values and called func
 `y := x` derives a value that follows x.
 
 ### Signals: derived values and listeners in functions
-Wap: a `:=` value read in a method's argument is its value (`a = signal(1); b := a * 2; log = []; on change a { log.add([b, a]) }; a = 2; log → [[4 2]]`);
+Wap: a `:=` value read in a method's argument is its value (`a = signal(1); b := a * 2; xs = []; on change a { xs.add([b, a]) }; a = 2; xs → [[4 2]]`);
 a listener made in a function changes the program's variables and subscribes at every call, loops included
 (`n = 0; watch(s) := on change s { n += 1 }; x = signal(1); for i in 1 to 3 { watch(x) }; x = 2; n → 3`).
 
@@ -333,14 +334,20 @@ after a braceless argument (rejects the solved `f 3-1`); whitespace-sensitive ex
 against significant whitespace)). Not yet: multi-parameter functions at statement level keep the list form, `add 3 4 > 5` passes
 the comparison as last argument. -->
 
+### log vs print
+log is logarithm, use print or puts to display text 
+log(x:text) := puts x⏎  Possible thanks to overload, but don't do it! 
+
 ### Hidden side effects / "pure" functions that are not
 **Every mainstream language**: a helper deep in the call tree prints, logs or phones home and nothing says so.  
-Wap: `log(x) := puts x⏎square(x) := log(x)⏎effects of square` → `IO`, found along the call chain without a word
+Wap: `square(x) := print(x)⏎effects of square` → `IO`, found along the call chain without a word
 written, and a proof about `square` is refused: `square is not pure: IO via square → log → puts`.
-Writing `! Pure` beside the result type states the claim, and the compiler checks it: `square(x) ! Pure := log(x)` is refused,
-"square is declared ! Pure but has IO via square → log → puts".
-Effects are inferred along the call chain and a module without IO calls has no WASI import at all, so it *cannot* do IO
-<!-- [DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities) -->. (`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
+Writing `! Pure` beside the result type states the claim, and the compiler checks it: `square(x) ! Pure := print(x)` is refused,
+"square is declared ! Pure but has IO via square → print".
+Effects are inferred along the call chain 
+A module without IO calls has no WASI import at all (maybe indirect, through modules) and *cannot* do IO
+<!-- [DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities) -->. 
+(`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
 
 ### Integer overflow
 **C, Java, Go, Rust --release**: `INT64_MAX + 1` → *INT64_MIN*; `x*x` for `x = 3037000500` → *-9223372036709301616*; **Java**: `Math.abs(Long.MIN_VALUE)` → *negative*  

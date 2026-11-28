@@ -1,3 +1,4 @@
+<!--  TODO predicate ?  -->
 A proposition is a statement that may be true: `2 + 2 == 4`, `x > 0`, `every item of xs is positive`. In wap a
 proposition is a type, and a [[proof]] of it is a value of that type. A true proposition has proofs; a false one has
 none.
