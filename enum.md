@@ -95,7 +95,7 @@ enum Even: nat -> Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }  // the 
 enum Equal(a: T): T -> Prop { refl: Equal(a, a) }                        // a is the same, the second place differs
 ```
 
-`Even` and `Equal` are [[proposition]]s.
+`Even` and `Equal` are [[proposition]]s. An enum of equality's shape, one case saying a value equals itself, is wap's equality, whatever its name: its laws are equations, proved by the rules of [[proposition]] equality.
 
 ## The recursor
 
