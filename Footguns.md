@@ -333,7 +333,7 @@ the comparison as last argument. -->
 **Every mainstream language**: a helper deep in the call tree prints, logs or phones home and nothing says so.  
 Wap: `log(x) := puts x⏎square(x) := log(x)⏎effects of square` → `IO`, found along the call chain without a word
 written, and a proof about `square` is refused: `square is not pure: IO via square → log → puts`.
-Writing `! Pure` after the body states the claim, and the compiler checks it: `square(x) := log(x) ! Pure` is refused,
+Writing `! Pure` beside the result type states the claim, and the compiler checks it: `square(x): ø ! Pure := log(x)` is refused,
 "square is declared ! Pure but has IO via square → log → puts".
 Effects are inferred along the call chain and a module without IO calls has no WASI import at all, so it *cannot* do IO
 <!-- [DESIGN.md → Effects as enforced capabilities](DESIGN.md#effects-as-enforced-capabilities) -->. (`test_hidden_side_effect_is_rejected`, <!-- tests/test_effects.rs -->)
