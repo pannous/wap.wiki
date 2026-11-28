@@ -18,7 +18,8 @@ brings in the C functions. `effects of f` names them; a function with none is **
   - **State**: the `global` keyword, reading a main-level `global` that is not a parameter ([[charged]] §3), or a
     write into a value the function did not make: `c.n += 1`, `xs#1 = 0` or `xs.add(1)` on what it is given is State,
     while changing a list it made itself stays pure, `doubled(xs) := xs.map(x => x * 2)`
-  - **Div**: a `while` that may run, self-recursion that does not shrink toward a guarded base case, or mutual recursion
+  - **Div**: a `while` that may run, self-recursion that does not shrink toward a guarded base case, or mutual recursion.
+    A loop that counts toward a bound it does not change ends: no Div, `count_to(n) := { k = 0; while k < n { k = k + 1 }; k }` is Pure
   - **Eval**: running code given at run time (`interpret`)
   - **Allocation**: a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by
     `effects of f`, but construction is [[pure]], so proofs, folding and memoization ignore it

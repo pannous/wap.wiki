@@ -108,7 +108,7 @@ A whole numeral is an `int` of any size: `type(3)` is int, and so is `type(18446
 `xs = [2^62]; xs#1 * 4` is 18446744073709551616. `nat` is `int where it >= 0`, and a numeral is a nat only where a nat
 is wanted. A difference is an int: `0 - 3` is -3, and `#xs - 1` is -1 for an empty list. `i32` and `i64` are the
 machine words, written where wrapping is wanted: they wrap as the machine does, `(9223372036854775807 as i64) + 1` is
--9223372036854775808. A machine word stays one wherever it goes, through a local, a field, a result or a loop, and a numeral beside it is that word's: `through_local(n: i64) := { x = n; x * 4 }` gives 0 for 2^62. A machine word with a plain int gives an exact int: `mixed(a: i64, b: int) := a * b` gives 18446744073709551616 for `mixed(2^62, 4)`. `x: float` rounds as the machine does. A literal that does not fit its declared type is refused
+-9223372036854775808. `÷` and `%` are Euclidean on every whole-number type: the remainder is never negative, `-7 as i64 % 3 == 2`. A machine word stays one wherever it goes, through a local, a field, a result or a loop, and a numeral beside it is that word's: `through_local(n: i64) := { x = n; x * 4 }` gives 0 for 2^62. A machine word with a plain int gives an exact int: `mixed(a: i64, b: int) := a * b` gives 18446744073709551616 for `mixed(2^62, 4)`. `x: float` rounds as the machine does. A literal that does not fit its declared type is refused
 while compiling: `x: i64 = 2^70`. A power of exact numbers stays exact; the
 float power runs only for floats. `number` keeps an exact value, only `float` converts. An element-wise operator
 applies to a plain number too (`3 .* 3` is 9).
