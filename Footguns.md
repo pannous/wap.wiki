@@ -182,8 +182,12 @@ The table of names is lib/entities.tsv.
 (test/parser/test_entity_table.pairs.wap)
 
 ### Tiny surprises
-Harmless, but newcomers notice them: `.0` is an exact number, not a float (`.0 is float → no`, `type(.0)` → nat),
-and a character is a text too (`'A' is codepoint → yes`, `'A' is text → yes`).
+Harmless, but newcomers notice them: `.0` is an exact number, not a float (`type(.0)` → nat), and a character is a
+text too (`'A' is codepoint → yes`, `'A' is text → yes`).
+
+`x is T` asks whether x can be a T without loss, not what its type is: `.0 is float`, `3 is float` and `3 is i32` are
+yes; `2.5 is int` and `3_000_000_000 is i32` are no, and so is an int past 2^53, which no float holds exactly. Where
+`is` holds, the branch reads x as that T. `type(x)` stays exact.
 
 <!-- NOT YET. -->
 
