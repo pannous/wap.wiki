@@ -60,7 +60,7 @@ line = read_line()
 if #line == 1 { c: char = line }   // fine: inside the if, #line == 1 is known
 ```
 
-An `if` on a proposition that cannot be decided is refused, naming it:
+An `if` or a `while` on a proposition that cannot be decided is refused, naming it:
 
 ```wap
 if exists n: nat where n * n == 2 { … }     // refused: wap cannot decide whether some n has n * n == 2
