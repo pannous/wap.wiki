@@ -54,6 +54,16 @@ c + "b"              // "ab", a text
 
 Two chars are equal exactly when their texts are.
 
+# A subtype that takes a value
+
+A type can take a value: `type position(of) = int where 1 <= it and it <= #of`; `i: position(xs)` is a number that
+indexes xs.
+
+```wap
+first(xs: list, i: position(xs)) := xs#i
+first([5, 6, 7], 2)  // 6
+```
+
 # Lists of a subtype
 
 A list of a subtype fits where a list of its type is wanted, as long as the function that receives it only reads it.
