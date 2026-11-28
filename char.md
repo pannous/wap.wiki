@@ -15,7 +15,7 @@ Use `byte_size` for the byte count: `byte_size("aβc")` is 4.
 
 # the characters of a text
 
-`"abc".chars` is the list of its characters, `["a", "b", "c"]`; its type is `list of codepoint`.
+`"abc".chars` is the list of its characters, `["a", "b", "c"]`; its type is `list of char`.
 A one-character text is a character (`'a' == "a"`). Texts print in double quotes whatever their length: `["a" "bc"]` → `["a", "bc"]`.
 
 # counting characters

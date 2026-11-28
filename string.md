@@ -14,7 +14,7 @@ print count codepoints in text
 `size`, `length`, `count` and `#` are identical and count code points (`size "👍🏽"` → 2, a thumb and its skin tone);
 bytes are named: `text.bytes`, `byte_size(text)` <!-- decision P40; `byte count of text` was dropped, rust-cleanup-drops -->.
 
-A [[char]] is a code point; `t.graphemes` lists the graphemes, the characters as a reader sees them, a letter with its marks:
+A [[char]] is a text of one code point; `t.graphemes` lists the graphemes, the characters as a reader sees them, a letter with its marks:
 ```wap
 s = "שָלוֹם"
 count s            // 6 code points: each letter's vowel point is one more

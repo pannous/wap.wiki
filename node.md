@@ -33,7 +33,6 @@ enum Node {
   False
   Empty
   Number(value: number)
-  Char(value: codepoint)
   Text(value: text)
   Symbol(name: text)
   Error(node: Node)

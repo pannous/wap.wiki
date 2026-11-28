@@ -15,7 +15,7 @@ dijkstra_path(graph_of([["home", "a", 4], ["home", "b", 1], ["b", "a", 2], ["a",
 ```
 → `["home", 'b', 'a', "work"]`
 
-The cheapest path, ø when there is none; `path_cost(g, path)` gives its cost, 4. A one-character text is a character and prints in single quotes ([[char]]).
+The cheapest path, ø when there is none; `path_cost(g, path)` gives its cost, 4. A one-character text is a character and prints in double quotes like any text ([[char]]).
 
 ```wap
 topological_sort(graph_of([["fetch", "build"], ["build", "test"], ["build", "docs"], ["test", "release"]], yes))

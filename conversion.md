@@ -62,7 +62,7 @@ bytes: list<byte> = [1, 2, 3]   // the same items, held as bytes
 **Atoms as code.** A plain atom given where a [[node]] is wanted is its case: the same value, held as code.
 
 ```wap
-n: Node = 'a'          // Char('a')
+n: Node = 'a'          // Text("a")
 x: Node = if c then "a" else Symbol("b")   // Text("a") or Symbol("b")
 ```
 

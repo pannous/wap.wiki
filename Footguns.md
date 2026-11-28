@@ -184,7 +184,7 @@ The table of names is lib/entities.tsv.
 
 ### Tiny surprises
 Harmless, but newcomers notice them: `.0` is an exact number, not a float (`type(.0)` → nat), and a character is a
-text too (`'A' is codepoint → yes`, `'A' is text → yes`).
+text too (`'A' is char → yes`, `'A' is text → yes`; its number `ord('A')` is a codepoint).
 
 `x is T` asks whether x can be a T without loss, not what its type is: `.0 is float`, `3 is float` and `3 is i32` are
 yes; `2.5 is int` and `3_000_000_000 is i32` are no, and so is an int past 2^53, which no float holds exactly. Where
@@ -777,7 +777,7 @@ e.g. `number of graphemes in text`
 the same unit `t#i` indexes by. Explicit units: `number of bytes in t` / `#(byte in t)` / `#(t as bytes)` /
 `t.bytes`; `number of chars in t` = `number of codepoints in t` = `t.codepoints` (`t.chars` is the list); `number of graphemes in t` = `t.graphemes`.
 `number of chars in "héllo"` → 5, `number of bytes in "héllo"` → 6, `number of codepoints in "👍🏽"` → 2,
-`number of graphemes in "👍🏽"` → 1. A `char` is a code point; a user-perceived character is a grapheme.
+`number of graphemes in "👍🏽"` → 1. A `char` is a text of one code point, its number a `codepoint`; a user-perceived character is a grapheme.
 <!-- Tests: probe_footguns.rs test_number_of_{chars,graphemes,bytes,codepoints}_in_text, test_count_of_text_without_unit. -->
 Case mapping: `"i".toUpperCase()` in a Turkish locale is "İ" in Java (default locale), breaking identifiers and keyword matching.
 **Wap (decided):** case mapping is locale-independent Unicode default mapping, as JS `toUpperCase` and Rust

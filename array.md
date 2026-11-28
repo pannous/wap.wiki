@@ -6,7 +6,7 @@ Vectors are (numerical) lists of fixed type and fixed length.
 xs = int[10]   // ten zeros
 ```
 
-Note that in Wap, [[char]] is shorthand for utf-8 character ( [[codepoint]] )
+Note that in Wap, a [[char]] is a text of one unicode character; its number is its [[codepoint]]
 
 <!-- internal: Wap arrays are allocated in wasm linear memory, thus on 'heap' so to speak. -->
 
