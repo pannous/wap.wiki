@@ -32,6 +32,15 @@ initial("Ada")                                        // "A"
 initial("")                                           // refused: #"" > 0 does not hold
 ```
 
+A subtype may name the failure a value that does not meet it raises when the program runs, after `else`:
+
+```wap
+type age = int where it >= 0 else "an age is never negative"
+a: age = read_number()   // checked when the program runs: -1 raises Error: an age is never negative
+xs = [1, 2]
+xs#5                     // Error: index out of range, the failure of a list's place
+```
+
 `is` asks whether a value meets the condition:
 
 ```wap
