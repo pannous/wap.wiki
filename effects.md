@@ -77,7 +77,8 @@ A parameter that shadows a global does not count as a State read (`global y=1; f
 
 ## Limits
 `f(x): int ! IO := …` or `! IO, FFI` limits what f may do, and `! Pure` claims it does nothing but compute its value:
-`double(x): int ! Pure := x * 2`. The limit stands in the signature, beside the result type and before `:=`. The effects are found either way; a claim is only checked.
+`double(x): int ! Pure := x * 2`. The limit stands in the signature, beside the result type and before `:=`; a head
+with no result type takes it alone, `greet(name) ! IO := print(name)`. The effects are found either way; a claim is only checked.
 A function past its claim is an error naming the chain: "f is declared ! IO but has FFI via f → load → dlopen",
 "log_twice is declared ! Pure but has IO via log_twice → print".
 A proof (`refl`, `wap check --strict`) refuses a function that is not pure, naming the chain the same way.
@@ -124,7 +125,7 @@ Compile-time `!` of a constant block is inlined (no Eval). Run-time `!` / `inter
 - Source query: last statement `effects of f` evaluates to `Pure`, `IO`, `Eval`, `State`, or `(IO FFI)`.
 
 ## Constraints
-`f(x) := … ! IO` / `! IO, FFI`.
+`f(x): int ! IO := …` / `f(x) ! IO, FFI := …`.
 Violation → `Error("effect violation at L:C: f is declared ! IO but performs FFI via f → load → dlopen")`.
 `! Effects` on a non-function (e.g. `answer := 42 ! IO`) is a loud "misplaced effect constraint" error.
 `without_constraints` strips them before emission.
