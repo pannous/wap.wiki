@@ -5,6 +5,11 @@ to [[matching]] -->
 
 An enum, short for enumeration, is a list of similar concepts, which can then just be used as symbols (Instead of text, which is prone to typos):
 ```wap
+enum Weekday { Monday, Tuesday, Wednesday, Thursday, Friday }
+meeting = Tuesday
+meeting == Tuesday    // yes
+meeting = Tusday      // error: unknown name Tusday
+note = "Tusday"       // a text: the typo goes unnoticed
 ```
 
 An enum names its cases. Each case is its own value, of the enum's type:
