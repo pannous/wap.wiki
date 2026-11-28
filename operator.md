@@ -38,9 +38,15 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * minus subtract sub -
 * times mul * × ⋅ multiply
 * divide / divided by
-* floor divide /! ÷ div; assignment /!= ÷=
+* floor-divide /! ÷ div
 * mod modulo %
 * equal equals ≟ == ≡ ﹦ 
+* be :=  // definitional
+* is ⋸   // equal-or-subtype  
+* has ∋
+* has no ∌
+* in ∈
+* not in ∉
 * approximately circa ≈ ⋍ : numbers within 1e-9 relative (`tolerance`) or 1e-12 absolute near zero (`sin(π) ≈ 0`), texts ignoring case and accents
   A bool is ≈ anything of the same truthiness (`yes ≈ 2`, `no ≈ ""`). Lists, `{…}` objects and instances are ≈ when
   they have the same shape and their entries are ≈ one by one, nested too, objects in any order:
@@ -64,6 +70,8 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * to-the ^
 * be :=
 * is := or == or instance
+* as colon :      // in type pair statements, parameters, return type
+* then colon :      // in if statements
 * then pipe |
 * of in @
 * that / with / which / filter []

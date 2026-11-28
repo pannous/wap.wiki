@@ -52,6 +52,8 @@ A name means the nearest definition: a local, then a parameter, then the program
 standard language's. Two used modules defining one word with the same parameter types are refused, naming both places,
 unless both definitions are identical; `a.twice(3)` picks module a's word. A variable named like a module hides it.
 
+# [[scope]]
+
 ## folder, package and project scope
 
 Other files are visible only on request:
@@ -61,6 +63,9 @@ use folder    // every .wasp / .wap file in the folder of this file
 use package   // every file below the package folder: the nearest folder holding <folder name>.wasp
 use project   // every file below the project root: the nearest folder holding .git
 ```
+
+<!-- todo open scope like in lean: -->
+<!-- namespace -->
 
 A name comes from the scope only when the file binds it nowhere itself (the file wins), together with the definitions
 that one needs and that file's own `use`s; files are read lazily, by name. Two files defining a used name differently

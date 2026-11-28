@@ -211,3 +211,9 @@ marked `?`, and `required` marks a plain field: `phone optional` is `phone?`.
 
 See also: [[subtype]] · [[proposition]] · [[proof]] · [[quotient]] · [[universe]] · [[class]] · protocol [[trait]] · [[enum]] · [[alias]]
 See [[dependent]] types for subtypes like `type even = number where it%2==0`
+
+
+<!-- todo: multi-type
+def replaceAll (s old new_ : String) : String :=
+  s.replace old new_
+ -->
