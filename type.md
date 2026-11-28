@@ -205,14 +205,8 @@ A loop's bounds are facts too: in `for i in 1 to #xs { … xs#i … }` and in `f
 in range, and in `for i in 1 to #xs - 1` so is `xs#(i + 1)`, so no check is left. A fact about a list ends when the
 list changes: after `n = #xs; xs.pop()`, `xs#n` is checked when the program runs again.
 
-A parameter may ask for its proof by default: `divided(a: int, b: int, nonzero: b != 0 = by): int := a ÷ b`. A call
-leaves the proof to the provers, with the arguments given before it: `divided(7, 2)` is proved. Where they cannot
-prove it, as for `divided(7, b)` with a `b` nothing is known of, the condition is checked when the program runs.
-Several conditions may be joined: `positive: b > 0 and a > 0 = by`. It works in generic functions too:
-`first_of(xs: list<T>, nonempty: #xs > 0 = by): T := xs#1`.
-
-`wap check` lists the obligations left to the run, each with its line and its code, so a program's assurance rises
-without touching its source:
+The obligations left to the run are printed only in debug mode, each with its line and its code, so a program's
+assurance rises without touching its source:
 
 ```text
 line 2:5: #line == 1 is checked when the program runs: line as char
