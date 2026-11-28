@@ -3,6 +3,10 @@ to [[matching]] -->
 
 # enum
 
+An enum, short for enumeration, is a list of similar concepts, which can then just be used as symbols (Instead of text, which is prone to typos):
+```wap
+```
+
 An enum names its cases. Each case is its own value, of the enum's type:
 
 ```wap
@@ -113,6 +117,8 @@ itself, but it can; a [[proof]] by induction is a call of one.
 
 ## Patterns by inverse
 
+Any function with an inverse can act like an enum case in a pattern.
+
 A function may have an inverse, a plain function named with `⁻¹` after it that gives ø where the value is no result of
 the function. A pattern that names the function fits where its inverse gives a value, and its names hold what the
 inverse gives. `nat`'s `zero` and `successor` are such functions:
@@ -124,6 +130,8 @@ successor⁻¹(n: nat): nat? := if n > 0 then n - 1
 double(n: nat): nat := match n { zero => 0; successor(k) => double(k) + 2 }
 double(3)                                     // 6
 ```
+
+💡 For an ordinary enum the inverse comes for free, because the value stores which case it is and its fields, so "undoing" the constructor just means reading them back.
 
 Any function with an inverse can be a pattern:
 

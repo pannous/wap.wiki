@@ -69,7 +69,8 @@ itself, declare a subtype: `type Code < list of byte` <!-- planned: card subtype
 
 # aliases.wasp
 
-#operator alias are important for unicode :
+# [[operator]]s
+operator alias are important for unicode :
 The following shall be mapped early to minus early in parsing (done: `5 – 3` is 2):
 ```text
 0x2010  8208    HYPHEN  ‐
@@ -79,10 +80,11 @@ The following shall be mapped early to minus early in parsing (done: `5 – 3` i
 0x2014  8212    EM DASH —
 0x2015  8213    HORIZONTAL BAR  ―
 ```
-
 etc
-
 range
+
+The whole [[Uniscript]] table is quite large, but can be loaded once per compile, also for other automatic aliases of English words and Unicode 
+<!-- TODO ^^ -->
 
 # aliases in wasm
 
@@ -97,9 +99,9 @@ To express aliases inside wast/wasm use the `_alias_` naming convention prefix:
 
 Wap takes care of the semantics.
 
-⚠️ Todo: does wasp have access to the (func $log10) name? otherwise this convention is dependent on previous declaration of `(export "log10" (func $log10))`.
+<!-- ⚠️ Todo: does wasp have access to the (func $log10) name? otherwise this convention is dependent on previous declaration of `(export "log10" (func $log10))`.
 
 Ugly workaround: `(export "_alias_log₁₀__log10")`
-
-# Todo how to norm?
+ -->
+<!-- # Todo how to norm? -->
 
