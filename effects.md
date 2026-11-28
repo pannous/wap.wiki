@@ -15,7 +15,9 @@ brings in the C functions. `effects of f` names them; a function with none is **
 - A function has the effects of everything it calls, recursion included. Top-level code counts as a function of its
   own, so defining an IO function is not IO; calling it is.
 - Seen in the body itself, beyond the calls:
-  - **State**: the `global` keyword, or reading a main-level `global` that is not a parameter ([[charged]] §3)
+  - **State**: the `global` keyword, reading a main-level `global` that is not a parameter ([[charged]] §3), or a
+    write into a value the function did not make: `c.n += 1`, `xs#1 = 0` or `xs.add(1)` on what it is given is State,
+    while changing a list it made itself stays pure, `doubled(xs) := xs.map(x => x * 2)`
   - **Div**: a `while` that may run, self-recursion that does not shrink toward a guarded base case, or mutual recursion
   - **Eval**: running code given at run time (`interpret`)
   - **Allocation**: a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by
@@ -95,7 +97,7 @@ A proof (`refl`, `wap check --strict`) refuses a function that is not pure, nami
   pseudo-function `main`, so defining an IO function is not IO; calling it is.
 - Effects = union over callees, iterated to a fixpoint (recursion safe).
 - Inferred on the body itself (`own`), beyond callees:
-  - **State** — the `global` keyword, or reading a main-level `global` that is not a parameter (State-from-global, [[charged]] §3)
+  - **State** — the `global` keyword, reading a main-level `global` that is not a parameter (State-from-global, [[charged]] §3), or a write into a value the function did not make: a write into a parameter's value passes the State to the caller that gives it what the caller holds, a write into a local bound to a literal or a new record stays inside
   - **Div** — a `while` that may run, self-recursion that does not shrink a measure toward a guarded base case, or mutual recursion
   - **Eval** — only via the `run_block` call (below)
   - **Allocation** — a list `[a b]`, record `{name: a}` or text join `"hi " + n` written in the function: reported by `effects of f`, but construction is [[pure]], so proofs, folding and memoization ignore it
