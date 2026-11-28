@@ -89,6 +89,12 @@ changes a program's meaning.
 | `s.count()` | `#s` | 
 | `s.size()` | `#s` | 
 
+### Proofs
+When using assumptions or proofs inside of laws and theorems, and they don't need a name, prefer to write them as implications and with unicode:
+law widened(a: nat, b: nat, h: a < b): a < b + 1
+law widened(a∈ℕ, b∈ℕ): a < b  ⇒ a < b + 1
+
+
 ## Hint Modes
 
 `--no-hints` turns the hints off (see [[cli]]).

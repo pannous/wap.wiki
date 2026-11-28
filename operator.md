@@ -74,13 +74,18 @@ multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-a
 * to … / … be :=  
 * to-the ^
 * be :=
-* is := or == or instance
+* is := or == or instance isA
+* glue colon :    // pairing operator for maps and types {a:1} x:int=7
+* then colon :   // in if statements  `if x>0: print x`  todo: general block opener! if just takes pair
 * as colon :      // in type pair statements, parameters, return type
-* then colon :      // in if statements
+* element colon : ∈   // a:nat == a∈ℕ   in type statements ^^
+* in ∈   //  "a" in "abc"   "a" ∈ "abc"
 * then pipe |
-* of in @
-* that / with / which / filter []
-* index nr 1st 2nd 3rd 4th nth _th #
+* of in @ ∋
+* dot . ‘s ’s  // property/field access x.y get(x,y) and x.y=z set(x,y,z) 
+* that / with / which / filter / index []  # todo allow Prop as pattern in ·[·] !
+* position nr 1st 2nd 3rd 4th nth _th ·#·
+* count length size #·
 * xor ⊻ ^|
 * nand ¬& ⊼ : not (a and b)
 * is not : not (a is b), `3 is not 4` is true
