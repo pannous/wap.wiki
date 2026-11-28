@@ -54,6 +54,9 @@ c + "b"              // "ab", a text
 
 Two chars are equal exactly when their texts are.
 
+A type can say what its failure means: `type age = int where it >= 0 else "an age is never negative"`. A value that
+fails raises an error that starts with that text, then names the condition: `an age is never negative: it >= 0 fails`.
+
 # A subtype that takes a value
 
 A type can take a value: `type position(of) = int where 1 <= it and it <= #of`; `i: position(xs)` is a number that

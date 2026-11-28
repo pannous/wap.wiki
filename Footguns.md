@@ -458,7 +458,7 @@ arithmetic; the WASM sandbox traps any access outside linear memory, and indexin
 ### Index out of range / negative index
 **C**: `a[3]` on 3 elements → *undefined behaviour*; **JS**: *undefined*; **Python**: `a[-1]` wraps silently  
 <!-- Wap before: `x=[1 2 3]; x[3]` → the unevaluated program text `x=[1 2 3]; x#4`; `x#0 → 1`, `x[-1] → 1`, `"ab"#5 → ''`. -->
-Wap: `x=[1 2 3]; x[3]`, `x#0`, `x[-1]`, `"ab"#3` and `x#4=0 → Error('index out of range')`. Every list and text
+Wap: `x=[1 2 3]; x[3]`, `x#0`, `x[-1]`, `"ab"#3` and `x#4=0` → an error starting with 'index out of range', followed by the failed condition. Every list and text
 index is checked at runtime; the trap becomes an error value instead of the program text. <!-- Not yet: the error carries no
 source span, and `#-1` (last element, only if spelled so) is not implemented, so it is an error too. -->
 (`test_index_out_of_bounds_is_an_error`, `test_negative_index_is_an_error`)
@@ -555,7 +555,7 @@ Wap: `{a:1 a:2} → Error('duplicate key 'a'')` at parse time. Code blocks witho
 ### Character indexing
 **C, Go**: `"héllo"[1]` → *a byte, half of `é`*  
 <!-- Wap before: `'héllo'#2 → 'Ã'`. -->
-Wap: `'héllo'#2 → 'é'`, `'a👍c'#3 → 'c'`, `'héllo'#6 → Error('index out of range')`. `#` on text decodes UTF-8 and
+Wap: `'héllo'#2 → 'é'`, `'a👍c'#3 → 'c'`, `'héllo'#6` → an error starting with 'index out of range', followed by the failed condition. `#` on text decodes UTF-8 and
 counts code points (see Bytes vs graphemes below). (`test_character_indexing_is_unicode_safe`)
 
 ### Bytes vs graphemes
