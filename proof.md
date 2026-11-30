@@ -51,11 +51,20 @@ statement for `k`, used to prove it for `successor(k)`.
 **By a library law.** The prelude names the facts about `÷` and `%` for `by`: `euclidean_identity` (`a == (a ÷ b) * b + a % b`),
 `remainder_below` (`a % b < abs(b)`) and `remainder_nonnegative` (`0 <= a % b`), each for a `b` that is not 0.
 
-**By the provers.** `by` hands the rest to wap's provers, with the laws they may use:
+**By steps.** `by` runs the steps it names, one after the other, each on what the steps before it left to prove. A
+law's name is a step: it proves the statement where the law states it, and where both are equations it rewrites the
+statement's parts that match the law's left side into its right side. `auto` tries every step wap has until the
+statement is proved; `grind` is another name of it. A `by` alone names no step and is refused; the fix-it writes
+`by auto`.
 
 ```wap
 theorem swap(a: int, b: int): a + b + 0 == b + a := by add_zero, add_commutes
+theorem again(a: int): a + 0 + 0 == a := by auto
 ```
+
+wap's own steps are named like laws: `computing` proves an equation whose two sides compute to the same,
+`induction` proves a statement for each case of its first parameter, and `arithmetic` proves sums and comparisons of
+numbers from the facts at hand. `wap verify` tries `auto` on a law written with no proof.
 
 **By a chain of steps.** `chain` writes equal steps, each with its reason:
 
