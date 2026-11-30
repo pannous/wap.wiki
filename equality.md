@@ -6,8 +6,8 @@ children and is value focussed: `{x: {y: 3.0}} == {x: {y: 3}}` is yes, since an 
 ## Types and functions
 
 `==` between types is exact, `is` is the subtype test: `type(2) == type(3)` and `type(0) is number` are true,
-`type(0) == number` is false. A value never equals a type: `3 == int` is false, with a hint toward `is`. Nor
-is a type a text: `type(x) == "int"` is false, with a hint toward the type word `type(x) == int`.
+`type(0) == number` is false. A value never equals a type: `3 == int` is refused; `is` asks whether a value is of a type. Nor is a type a
+text: `type(x) == "int"` is refused; compare with the type word, `type(x) == int`.
 
 `f == g` between two functions says they give equal results for every argument. The compiler decides it: with a
 proof it is yes, with a counterexample no, and where it finds neither the comparison is refused. So are function

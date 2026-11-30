@@ -20,7 +20,7 @@ type of (2 + 2 == 5)       // bool; where a proposition is wanted it is one, tho
 | `A implies B` (also `A ⇒ B`) | B holds whenever A does | a function from proofs of A to proofs of B |
 | `not A` | A does not hold | a function from proofs of A to a proof of `False` |
 | `for x: T` on a line before `P(x)` | P holds of every x | a function giving a proof for each x |
-| `exists x: T where P(x)` | P holds of some x | an x and a proof of P for it |
+| `exists x: T where P(x)` | P holds of some x | an x and a proof of P for it: `Exists.witness(2, refl)` proves `exists n: nat where n + n == 4` |
 | `True` | nothing | `True.intro` |
 | `False` | everything | none: there is no proof of False |
 

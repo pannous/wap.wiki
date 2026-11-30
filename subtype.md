@@ -84,6 +84,14 @@ kept(1000, 500)                           // 500: a Big, since 500 > 100 (not 50
 below(n: int, m: int where it < n): int := m    // n is the argument given first
 ```
 
+A block parameter's condition reads the arguments before it too, so a block is given only items its list holds, and
+inside it each item is known to be in that list:
+
+```wap
+each(xs: list<T>, f: (x: T where x in xs) -> U): list<U> := xs.map(f)
+each([1, 2, 3], x => x * 2)  // inside the block, x in [1, 2, 3] holds
+```
+
 An argument that types after it read is evaluated once.
 
 # Lists of a subtype
