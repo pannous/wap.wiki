@@ -71,8 +71,11 @@ if r failed then r.message else 2   # "divide by zero"
 try 1/0 else 0   # 0
 ```
 
-`try { … } catch { … }` is the same with blocks, and `catch e` names the Error:
+`try { … } catch { … }` is the same with blocks, and `catch e` names the raised value: `raise` carries any value, and
+`e.message` reads it as text:
 ```wasp
+try { raise "boom" } catch e { e }   # "boom"
+try { raise 42 } catch e { e + 1 }   # 43
 try { raise "boom" } catch e { e.message }   # "boom"
 ```
 Python's `try: … except: …` works too.

@@ -104,7 +104,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 | default | `_`, other, else | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |
 | try | | catch an error; a bare `try` keeps it as the value | `try { 1 /! 0 } catch { 'caught' }` → `"caught"`, `r = try 10 /! 0; r failed` → `yes` |
 | default | otherwise, failing, except, rescue | `x default y`: y when x raises or is ø (`??` replaces only ø) | `m = {}; m["a"] default 0` → `0` |
-| catch | except | handle the error of `try` | `try { raise 'oops' } catch e { e }` → `Error("oops")` |
+| catch | except | handle the error of `try`; `catch e` names the raised value | `try { raise 'oops' } catch e { e }` → `"oops"` |
 | finally | | runs after try either way | |
 | raise | throw, fail, panic | make an error | `throw 'bad'` → `Error("bad")` |
 | warning | warn | report a problem and continue (an error under `use strict`; levels: [[warning]]) | `warn "careful"; 1` → `warning: careful`, then `1` |
