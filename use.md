@@ -16,6 +16,13 @@ by their words. After its `use`, a module's qualified words may be called bare: 
 no program uses them, and their words (`width`, `held`) never bring them in, so a program's free `width` opens no
 window. Why, and how to add a module to each folder: [[standard library|standard-library]] "Library folders".
 
+## folders written with dots
+
+`use wap.kernel.terms` names a module by its folders: the words before the last are folders, the last is the module,
+`wap/kernel/terms.wap`. The first word is found in the nearest folder that holds it: the using file's own folder,
+then each folder above it. So one line names the same module from every file of a project, however deep the file
+sits, where `use "../../kernel/terms.wap"` changes with each file's place.
+
 ## standard modules
 
 A standard module (math, ...) is compiled together with the program, and only the definitions the program reaches come along;
