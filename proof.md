@@ -91,6 +91,11 @@ and the one it should:
 theorem wrong(n: nat): Even(double(n)) := Even.zero    // refused: Even.zero proves Even(0), not Even(double(n))
 ```
 
+**A second opinion.** `wap verify --lean out.lean file.wap` also writes everything wap's kernel accepted for the file,
+the library's words and the file's laws with their proofs, as a [Lean](https://lean-lang.org) file, every term written
+out in full and wap's whole numbers as Lean's `Nat`. `lean out.lean` checks it all again with nothing of wap; where it
+refuses, the line it names is the declaration the two kernels disagree on.
+
 # What a proof rests on
 
 `axioms of` lists every axiom a law or a function rests on:

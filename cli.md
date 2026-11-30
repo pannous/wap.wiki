@@ -124,7 +124,7 @@ write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the s
 
 ## Proofs
 
-`wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]). `wap check file.wap` lists the conditions
+`wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]). `wap verify --lean out.lean file.wap` also writes what the kernel accepted as a Lean file, for a second check by Lean. `wap check file.wap` lists the conditions
 left to be checked when the program runs; `wap check --strict` refuses each one not proved. `wap check file.wap
 out.wasm` also compiles the program to out.wasm without the checks of the conditions it proved.
 `wap trust` lists what a proof's verdict rests on: the kernel's files, which check every proof; `wap trust file.wap`
