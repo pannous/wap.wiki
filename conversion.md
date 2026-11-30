@@ -95,7 +95,7 @@ is cut toward zero.
 A value that does not fit the wanted type fails with an error that can be caught. `x as! T` forces it, by the one
 lossy rule the wanted type declares: an int or byte wraps, a colour channel or sound sample stops at its limit, a map
 made into a class drops the fields it does not know. A type without such a rule (an enum, a value read from a text)
-refuses `as!`. The compiler warns where it already knows a value will not fit.
+refuses `as!`. The compiler refuses a conversion it already knows will not fit.
 
 ```wap
 int 2.7                // 2
