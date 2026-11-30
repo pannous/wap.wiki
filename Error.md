@@ -80,6 +80,13 @@ try { raise "boom" } catch e { e.message }   # "boom"
 ```
 Python's `try: … except: …` works too.
 
+A catch may name the type it catches: `catch (e: text)` takes only a raised text, and any other raised value goes on
+to the next `try` around it, as Python's `except ValueError:` does:
+```wasp
+try { raise 5 } catch (e: int) { e + 1 }                                # 6
+try { try { raise 5 } catch (e: text) { "text" } } catch e { "outer" }   # "outer"
+```
+
 <!-- not yet --> `X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. `otherwise`, `failing`,
 `except` and `rescue` spell it too, and so does `try X except Y`. `X ?? Y` replaces only ø, as in C#, JavaScript and
 Swift: a raise in X stays a raise. `X or Y` replaces every falsy X.
