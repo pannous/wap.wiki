@@ -131,6 +131,25 @@ a proof as over any enum, and so do function values written in a law: `law t: tw
 Only what is proved proves: a proof may use theorems, laws with a proof and axioms; one that uses a law without a
 proof is refused, naming that law.
 
+# What a proof may not do
+
+A proof that holds is accepted whatever its shape; a few shapes would let it prove anything, and wap refuses each,
+naming the rule that stops it:
+
+```wap
+enum Bad { bad(f: Bad -> False) }        // refused by strict positivity: a type made of its own negation
+enum Box: Type { box(A: Type) }          // refused by field universe: a field larger than its type
+w(p: exists n: nat where n > 0): nat := p.first   // refused by elimination: the witness stays in the proof
+law same: yes == no := refl              // refused by value type: two proofs are equal, two bools are not
+law five: 2 + 2 == 5 := assert(2 + 2 == 5) // refused by effect: an assert runs, and may fail
+nat.recursor(n: nat): nat := 0           // refused by name taken: the made words of a type are its own
+law big: 2 ^ (2 ^ 64) == 2 ^ (2 ^ 64) + 1 := refl  // refused by gave up: too large to compute
+```
+
+A function type into data over a `Type(1)` is a `Type(2)`: only propositions may speak of every type at once. A
+type mentions no reading of the world (`Vector(int, read_number())` is refused by effect), a host operation such as
+`print` does not unfold in a proof, and nothing taken out of an `any` is a proof.
+
 # The recursor of an enum
 
 Every `match` and every recursion over an [[enum]] is made of the enum's recursor, `nat.recursor` for `nat`. A program
