@@ -21,6 +21,11 @@ law twice_doubles:
 twice 4    // 8
 ```
 
+A proof can live apart from its law. `law k: 2 + 2 == 4` states it, and `proof k: reflexivity`, anywhere in the
+program or in a module it uses, proves it by the law's name. A law has at most one proof, and a `proof` that names no
+law is refused, naming the law it looks for. A build that leaves the proof module out still runs: each law is then
+checked as a law without a proof, and `wap verify` lists the laws whose proof is not loaded.
+
 ## Checking a law
 
 `wap verify file.wap` tests each law, then proves it. It prints a verdict per law and exits 1 when a law fails:

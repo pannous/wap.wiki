@@ -20,7 +20,8 @@ theorem zero_right(n: nat): n + 0 == n    // refused: a theorem must be proved
 ```
 
 `theorem name(parameters): statement := proof` is a function: for each `n` it gives a proof of `Even(double(n))`. A
-law may carry a proof the same way, and is then proved like a theorem.
+law may carry a proof the same way, and is then proved like a theorem. Its proof may also stand apart, `proof k: reflexivity`, even in
+another module ([[law]]).
 
 A parameter whose type is a statement is a hypothesis: `h: a <= b` is a proof of `a <= b` the law may use.
 
@@ -32,7 +33,7 @@ An `axiom` is assumed: see "What a proof rests on" below.
 
 # Ways to prove
 
-**By computing.** `refl` proves an equation whose two sides compute to the same:
+**By computing.** `refl`, also written `reflexivity`, proves an equation whose two sides compute to the same:
 
 ```wap
 theorem four: 2 + 2 == 4 := refl
