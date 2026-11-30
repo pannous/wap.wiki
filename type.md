@@ -110,6 +110,9 @@ A quantity's unit is an argument of its type in the same way, so `3m + 2s` is re
 
 A type may depend only on values the program computes without acting: `vector(int, read_number())` is refused.
 
+A type's condition has no effects. A function may keep a private cache: a global that only this function reads and
+writes counts as no effect, because no one else can see it.
+
 A function may compute a type too: after `sized(T: Type, n: nat): Type := list<T> where #it == n`, `sized(nat, 2)` is a
 type.
 
