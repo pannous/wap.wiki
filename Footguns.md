@@ -405,6 +405,16 @@ footgun stays closed. Default arguments stay evaluated per call (see Mutable def
 (alternatives: silent late binding like Python — the loop footgun returns; snapshotting free variables with no
 `global` path — hides dependency on later state; no capture at all.) -->
 
+### A rule capturing the program's names
+**C macros, Lisp `defmacro`**: `#define SWAP(a, b) { int t = a; a = b; b = t; }` then `SWAP(t, x)` → *the macro's `t`
+is the caller's `t`*; a macro calling `list` breaks where the caller named a variable `list`  
+Wap: a rule is hygienic. The names its template assigns are its own, and the words it calls are the library's,
+whatever the program names its variables and parameters:
+`f(first: int) := { total = 0; for x in 1 to 3 { total += x }; total + first }; f(10) → 16`, though the `for … to`
+rule counts with a name `first` of its own, and `f(map: int) := [x * 2 for x in [1, 2]]; f(3) → [2, 4]`, though the
+comprehension calls `map`. A program's function taking a type the program declares extends the word the rule calls:
+`class Bag { items: list<int> }; walked(b: Bag) := b.items; for x in Bag([4, 5]) { print x }` prints 4 and 5.
+
 ### Mutable default arguments
 **Python**: `def f(a=[]): a.append(1); return a` → second call returns *[1, 1]*  
 Wap: a default is an expression evaluated at every call that omits the argument, so each call gets a fresh value:
