@@ -56,6 +56,23 @@ first line is a `#!` line running wap. Folders named `golf/` are skipped (code g
 
 The options are words, not `--flags`: see the [[style guide|style-guide]].
 
+## Uses and renames
+
+`wap usage word [file|folder]` lists every place the word is defined or used, as `file:line:col` with `definition` or
+`use`; the place is the current folder by default. The compiler's own binding decides what a name means, so overloads
+and a local of the same name are told apart: each definition and its uses are a group, the groups divided by a blank
+line. `--at file:line:col` keeps only the group written at that place.
+`wap rename word new [file|folder]` writes the new word at exactly those places and touches nothing else: comments and
+layout stay. It renames every group of the word unless `--at` names one.
+
+```sh
+wap usage area app.wap                 # app.wap:2:1: definition, app.wap:8:10: use, …
+wap usage --at app.wap:3:1 area src   # only the overload written at line 3
+wap rename area size                   # in every .wap file below the current folder
+```
+
+A word written nowhere is said and fails; a file that does not compile is named, and then nothing is renamed.
+
 ## Warnings
 
 `--no-hints`, `--warnings=<level>` and `--strict[=<level>]` choose which warnings show and which fail: [[warning]].
