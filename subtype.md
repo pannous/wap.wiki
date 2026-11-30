@@ -6,7 +6,9 @@ type positive = int where it > 0
 type adult = person where it.age >= 18
 ```
 
-The sized whole numbers are subtypes of `int` the same way: `i32` is an `int where` the value fits in 32 bits.
+The sized whole numbers are subtypes of `int` the same way: `i32` is an `int where` the value fits in 32 bits. The kinds of
+functions are subtypes of a function type: `nat ↣ nat` holds the functions from nat to nat that are injective
+([[function-kinds]]).
 
 A char is a text of length 1: every char is a text, and a text is a char when its length is 1. `it` is the value the
 condition speaks of.
