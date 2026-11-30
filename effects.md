@@ -94,7 +94,7 @@ A parameter that shadows a global does not count as a State read (`global y=1; f
 
 ## Limits
 `f(x): int ! IO := …` or `! IO, FFI` limits what f may do, and `! Pure` claims it does nothing but compute its value:
-`double(x): int ! Pure := x * 2`. A function without types, or with a type letter like `T`, is checked for every type it is called with: `smaller(a: T, b: T): T := … ! Pure`.
+`double(x): int ! Pure := x * 2`. A function without types, or with a type letter like `T`, is checked for every type it is called with: `smaller(a: T, b: T): T ! Pure := …`.
 The limit stands in the signature, beside the result type and before `:=`; a head
 with no result type takes it alone, `greet(name) ! IO := print(name)`. The effects are found either way; a claim is only checked.
 A function past its claim is an error naming the chain: "f is declared ! IO but has FFI via f → load → dlopen",
