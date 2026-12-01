@@ -35,6 +35,13 @@ keeps in the module, and loads the library where it runs.
 `wap format app.wap` writes the one canonical layout of wap code in place; give it files or folders.
 `wap lint` is the same command.
 `wap fix app.wap` is like format, and applies the structural suggestions to the file; `wap beautify` is the same command.
+Its suggestions are wap's default rules: each other spelling of a word written as the canonical one (`import` as
+`use`, `×` as `*`), and a module used by its path named by its dotted name (`use "../kernel/terms.wap"` as `use
+kernel.terms`).
+`wap apply style.wap app.wap` applies only a rule file's rules, in place, comments and layout kept: each `rule old =>
+new` rewrites what the compiler reads, never mere text, and `canonical words` or `canonical uses` names one of the
+default rules. Without a file or folder it writes nothing and lists what it would change in the project; name `.` to
+write it. `wap fix rules` and `wap format rules` are other words for it.
 `wap optimize app.wap` strips unused functions, constants and uses.
 
 ```sh
@@ -42,6 +49,9 @@ wap format samples            # rewrite every .wap file below samples/
 wap format check app.wap     # only list what would change: app.wap:3: layout: <rule>, exit 1 if anything would
 wap format hash-comments a.wap   # also turn // comments into # comments
 wap fix app.wap              # the layout plus the best-practice rewrites (// comments become #)
+wap fix check app.wap        # only list what fix would change: app.wap:2: fix: x = 2 * 3
+wap apply style.wap          # list what style.wap's rules would change in the project, writing nothing
+wap apply style.wap .        # write it
 wap format help               # the usage
 ```
 
@@ -72,18 +82,6 @@ wap rename area size                   # in every .wap file below the current fo
 ```
 
 A word written nowhere is said and fails; a file that does not compile is named, and then nothing is renamed.
-
-## Fixes
-
-`wap fix [file|folder]` writes each word spelled another way as `wap format` prints it, `import` as `use` and `×` as
-`*`, in place: comments and layout stay. `--rules file` adds a project's own preferred spellings, written as rewrite
-rules, `rule old => new`; the compiler reads them as it reads any rule, so a rule matches what the compiler reads, never
-mere text. `wap fix check` lists each line a fix would change, `file:line: fix: …`, and fails if any would.
-
-```sh
-wap fix check app.wap                  # app.wap:2: fix: x = 2 * 3
-wap fix --rules style.wap             # every .wap file below the current folder
-```
 
 ## Warnings
 
