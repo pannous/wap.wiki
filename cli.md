@@ -41,7 +41,7 @@ kernel.terms`).
 `wap apply style.wap app.wap` applies only a rule file's rules, in place, comments and layout kept: each `rule old =>
 new` rewrites what the compiler reads, never mere text, and `canonical words` or `canonical uses` names one of the
 default rules. Without a file or folder it writes nothing and lists what it would change in the project; name `.` to
-write it. `wap fix rules` and `wap format rules` are other words for it.
+write it. `wap fix rules` is another word for it; `wap format rules style.wap app.wap` also lays the file out.
 `wap optimize app.wap` strips unused functions, constants and uses.
 
 ```sh
