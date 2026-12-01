@@ -28,7 +28,7 @@ checked as a law without a proof, and `wap verify` lists the laws whose proof is
 
 ## Checking a law
 
-`wap verify file.wap` tests each law, then proves it. It prints a verdict per law and exits 1 when a law fails:
+`wap verify file.wap` tests each law, then proves it. It prints a verdict per law and exits 1 when a law fails, or with `--strict` when one is not proved:
 
 - `Proved`: the law holds for every value; wap checked its proof.
 - `FAILED … counterexample x=1`: a tested value breaks the law.

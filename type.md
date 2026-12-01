@@ -215,7 +215,7 @@ assurance rises without touching its source:
 line 2:5: #line == 1 is checked when the program runs: line as char
 ```
 
-A proof, and `wap check --strict` for a whole program, refuse every obligation that is not proved.
+A proof, and `wap verify --strict` for a whole program, refuse every obligation that is not proved.
 
 # Foreign type names and generic letters
 

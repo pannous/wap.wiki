@@ -84,7 +84,8 @@ theorem hard(n: nat): n * n >= n := assume
 
 # Checking proofs: `wap verify`
 
-`wap verify file.wap` prints one verdict per theorem, law and axiom:
+`wap verify file.wap` prints one verdict per theorem, law and axiom, then the conditions left to the run, and last a
+line of what the verdicts rest on, `rests on: choice, …`:
 
 - `Proved`: it holds for every value; its proof was checked, or the provers found one. A proof that uses an axiom
   stays Proved and names the axioms it rests on: `uses_choice: Proved, rests on choice`.

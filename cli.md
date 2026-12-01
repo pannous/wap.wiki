@@ -98,7 +98,7 @@ A word before the program picks the build mode, as C's `-O` levels do: `wap rele
 
 `wap fails.wap` says `index out of range … at fails.wap:5:2`; `wap release fails.wap` says the same without the
 place. `wap proved app.wap` refuses a program whose types leave a condition to be checked when it runs,
-naming the first, as `wap check --strict` does. `--fast` is an older spelling of `wap fast`.
+naming the first, as `wap verify --strict` does. `--fast` is an older spelling of `wap fast`.
 
 ## Exit status
 
@@ -124,9 +124,10 @@ write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the s
 
 ## Proofs
 
-`wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]). `wap verify --lean out.lean file.wap` also writes what the kernel accepted as a Lean file, for a second check by Lean. `wap check file.wap` lists the conditions
-left to be checked when the program runs; `wap check --strict` refuses each one not proved. `wap check file.wap
-out.wasm` also compiles the program to out.wasm without the checks of the conditions it proved.
-`wap trust` lists what a proof's verdict rests on: the kernel's files, which check every proof; `wap trust file.wap`
-adds the axioms the file's laws rest on.
+`wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]). It prints each law's verdict, then the
+conditions left to be checked when the program runs, then one line of what the verdicts rest on: the axioms the laws
+rest on, the kernel's claims, and the kernel's files, which check every proof. `wap verify --strict` exits 1 on anything
+not proved. `wap verify file.wap out.wasm` also compiles the program to out.wasm without the checks of the conditions
+it proved. `wap verify --lean out.lean file.wap` also writes what the kernel accepted as a Lean file, for a second
+check by Lean. `wap check` and `wap trust` are other words for `wap verify`.
 

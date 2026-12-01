@@ -99,7 +99,7 @@ The limit stands in the signature, beside the result type and before `:=`; a hea
 with no result type takes it alone, `greet(name) ! IO := print(name)`. The effects are found either way; a claim is only checked.
 A function past its claim is an error naming the chain: "f is declared ! IO but has FFI via f → load → dlopen",
 "log_twice is declared ! Pure but has IO via log_twice → print".
-A proof (`refl`, `wap check --strict`) refuses a function that is not pure, naming the chain the same way.
+A proof (`refl`, `wap verify --strict`) refuses a function that is not pure, naming the chain the same way.
 `! IO` on a value that is no function (e.g. `answer := 42 ! IO`) is a loud "misplaced effect constraint" error.
 
 <!-- internals:
