@@ -95,6 +95,16 @@ speak(d:Dog) := d.name + " barks"
 for pet in [Animal("Kitty"), Dog("Rex")] { print speak(pet) }   # decided at run time
 ```
 
+A refinement is no run-time choice: an `int` argument takes the `int` definition whatever its value, and a refinement's
+definition is called where the argument already has that type. A class, above, is still decided at run time.
+```wap
+type digit = int where it < 10
+kind(n: int) := "int"
+kind(n: digit) := "digit"
+int_kind(n: int) := kind(n)
+[int_kind(3), kind(3 as digit)]   # ["int", "digit"]
+```
+
 Every typed argument takes part, not only the first (multiple dispatch, as in Julia):
 ```wap
 class Ship{}; class Rock{}
