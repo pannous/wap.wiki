@@ -73,6 +73,18 @@ wap rename area size                   # in every .wap file below the current fo
 
 A word written nowhere is said and fails; a file that does not compile is named, and then nothing is renamed.
 
+## Fixes
+
+`wap fix [file|folder]` writes each word spelled another way as `wap format` prints it, `import` as `use` and `×` as
+`*`, in place: comments and layout stay. `--rules file` adds a project's own preferred spellings, written as rewrite
+rules, `rule old => new`; the compiler reads them as it reads any rule, so a rule matches what the compiler reads, never
+mere text. `wap fix check` lists each line a fix would change, `file:line: fix: …`, and fails if any would.
+
+```sh
+wap fix check app.wap                  # app.wap:2: fix: x = 2 * 3
+wap fix --rules style.wap             # every .wap file below the current folder
+```
+
 ## Warnings
 
 `--no-hints`, `--warnings=<level>` and `--strict[=<level>]` choose which warnings show and which fail: [[warning]].
