@@ -104,6 +104,8 @@ append(a: vector(T, m), b: vector(T, n)): vector(T, m + n) := a + b
 at(xs: list<T>, i: index(xs)): T := xs#i       // the type of i names the argument before it
 ```
 
+A longer name that nothing defines is refused where it stands as a type, as it is where it stands as a value: `k: foo := 3` and the `optional` of `k: optional(int) := 3` say that nothing defines them.
+
 `char[3]` `3·char` and `3 * char` are spellings of `vector(char, 3)`.
 
 A quantity's unit is an argument of its type in the same way, so `3m + 2s` is refused when the program is compiled.
