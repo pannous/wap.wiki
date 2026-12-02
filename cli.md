@@ -47,6 +47,7 @@ write it. `wap fix rules` is another word for it; `wap format rules style.wap ap
 ```sh
 wap format samples            # rewrite every .wap file below samples/
 wap format check app.wap     # only list what would change: app.wap:3: layout: <rule>, exit 1 if anything would
+wap format check --since origin/main app.wap   # only the lines changed since origin/main: a branch's own
 wap format hash-comments a.wap   # also turn // comments into # comments
 wap fix app.wap              # the layout plus the best-practice rewrites (// comments become #)
 wap fix check app.wap        # only list what fix would change: app.wap:2: fix: x = 2 * 3
