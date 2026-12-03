@@ -1,3 +1,14 @@
+# Debugging
+
+`-g` builds a program with the wap file and line each statement's code comes from, written as DWARF, the debug
+information native debuggers read:
+
+    wap build --wasm -g app.wap          # app.mod.wasm carries the lines
+
+A debugger running the module then names wap lines and stops at them: lldb or gdb through `wasmtime run -D debug-info`
+break at `b app.wap:12` and step from statement to statement, a trap's backtrace says `at app.wap:12`, and browser
+devtools with a DWARF extension show the source. A debug build runs exactly as a plain one.
+
 <!-- internal notes, not part of the language:
 # in theory wasp could be debuggable inside chrome https://developer.chrome.com/blog/wasm-debugging-2020/
 
