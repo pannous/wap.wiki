@@ -148,7 +148,7 @@ A plain case is its own value: `Coin.Dime as int` is its position (2), `2 as Coi
 `enum W { A = "a·b", B }` reads `W.A as text` "a·b"; an unspelled case is spelled by its name (`W.B as text` "B").
 -->
 
-<!-- A bare case name means the case where nothing else of that name is around, or where its enum is expected. Beside a
+A bare case name means the case where nothing else of that name is around, or where its enum is expected. Beside a
 class of the same name, the bare name is the class:
 
 ```wap
@@ -159,4 +159,3 @@ k: Kind = Box   // the case: a Kind is expected
 Kind.Box        // the case
 Other           // the case: nothing else is named Other
 ```
- -->
