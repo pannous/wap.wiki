@@ -191,6 +191,13 @@ class Adder { k: int; call(x) := x + k }
 a = Adder(1)
 a(2)                   // 3
 ```
+# Return Types
+```
+automatic():=7    # inferred: int
+given() : float := 7     # also coerced into float
+nada() := print "ø"     # inferred `empty` or `ø` can be ommited
+endless() : never := loop{}    # for one that never returns (used mostly internally)
+```
 
 # Proved or checked
 

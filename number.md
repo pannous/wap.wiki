@@ -3,7 +3,7 @@
 `number` is a protocol with several implementations: 
 `int`: the whole numbers, unbounded and exact; 
 `exact/real`, the precise compromise for 'computable reals', fractions and decimals , unbounded; pragmatic real ≠ Real = ℝ !
-`float` (float64); 
+`float` exact float 𝔽, float64 or float32 (GPU) automatic. 
 and the machine words `i32` and `i64`, which wrap. 
 
 A parameter typed `number` takes any of them.

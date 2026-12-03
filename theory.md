@@ -1,3 +1,14 @@
+also see notes/theory.md
+
+a∈A  a in A
+A⊂B  A < B, a extends b
+a is A <> 
+f A→B {it∈A} domain A, codomain B
+f a∈A→B {}
+f a:A as B {} 
+f(a:A) as B {} 
+
+
 a = 3
 b = 4
 ask(q: Prop) := print q  # reads a <= b as the proposition.

@@ -719,7 +719,7 @@ rules, no southern-hemisphere DST): unknown zones are errors, the full IANA data
 
 ### Exact results at the Node boundary
 `7/2+2` returns the exact `Number::Quotient(11, 2)` (prints `5.5`), `3.14+2` the float 5.14, `3.14l+2` the exact 5.14.
-<!-- Decision (user, 2026-09-28) --> Exact results stay exact at the API.
+Exact results stay exact at the API.
 
 ### Variance
 **Java**: `Object[] a = new String[1]; a[0] = 1;` → *ArrayStoreException at runtime*  
