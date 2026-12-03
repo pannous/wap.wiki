@@ -83,7 +83,7 @@ What is written after an enum's name is the same in every case; what differs fro
 type, after a colon, and each case says its own:
 
 ```wap
-enum list<T> { empty, item(first: T, rest: list<T>) }                    // T is the same in every case
+enum Stack<T> { empty, item(first: T, rest: Stack<T>) }                  // T is the same in every case
 enum Even: nat -> Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }  // the number differs by case
 enum Equal(a: T): T -> Prop { refl: Equal(a, a) }                        // a is the same, the second place differs
 ```
