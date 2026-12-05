@@ -64,7 +64,8 @@ theorem again(a: int): a + 0 + 0 == a := by auto
 
 wap's own steps are named like laws: `computing` proves an equation whose two sides compute to the same,
 `induction` proves a statement for each case of its first parameter, and `arithmetic` proves sums and comparisons of
-numbers from the facts at hand. `wap verify` tries `auto` on a law written with no proof.
+numbers from the facts at hand. Facts that no number meets prove any statement. A statement about a function defined
+by `match` is proved at each of its arms. `wap verify` tries `auto` on a law written with no proof.
 
 **By a chain of steps.** `chain` writes equal steps, each with its reason:
 
