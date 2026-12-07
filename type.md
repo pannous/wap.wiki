@@ -90,7 +90,8 @@ A type can also take values. `vector(T, n)` is the type of the lists of `n` item
 
 ```wap
 type vector(T, n: nat) = list<T> where #it == n
-type index(xs: list<T>) = nat where 1 <= it and it <= #xs
+type position(xs: list<T>) = nat where 1 <= it and it <= #xs
+type index(xs: list<T>) = nat where it < #xs
 type matrix(m: nat, n: nat) = vector(vector(number, n), m)
 ```
 
@@ -101,7 +102,7 @@ dot(a: vector(number, n), b: vector(number, n)): number := sum(a .* b)
 dot([1, 2, 3], [4, 5, 6])          // 32
 dot([1, 2, 3], [4, 5])             // refused: dot takes two vectors of one length
 append(a: vector(T, m), b: vector(T, n)): vector(T, m + n) := a + b
-at(xs: list<T>, i: index(xs)): T := xs#i       // the type of i names the argument before it
+at(xs: list<T>, p: position(xs)): T := xs#p    // the type of p names the argument before it
 ```
 
 A longer name that nothing defines is refused where it stands as a type, as it is where it stands as a value: `k: foo := 3` and the `optional` of `k: optional(int) := 3` say that nothing defines them.

@@ -143,10 +143,11 @@ A subtype may depend on values, which makes types like these:
 
 ```wap
 type vector(T, n: nat) = list<T> where #it == n
-type index(xs: list<T>) = nat where 1 <= it and it <= #xs
+type position(xs: list<T>) = nat where 1 <= it and it <= #xs
+type index(xs: list<T>) = nat where it < #xs
 ```
 
-`[1, 2, 3]` is a `vector(int, 3)`, and `xs#i` with an `i` of type `index(xs)` needs no check when the program runs.
+`[1, 2, 3]` is a `vector(int, 3)`, and neither `xs#p` with a `p` of type `position(xs)` nor `xs[i]` with an `i` of type `index(xs)` needs a check when the program runs.
 See [[type]] "Types that depend on values".
 
 A type may hold a subtype of itself, a sized list of its own values:
