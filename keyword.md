@@ -179,7 +179,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | word | aliases | meaning | example |
 |---|---|---|---|
 | and | ∧ | both | `true and false` → `no` |
-| or | ∨ | either; `and=` and `or=` assign | `x = no; x or= yes; x` → `yes` |
+| or | ∨, ?? | either; on an optional, its value unless missing ([[optional]]); `and=` and `or=` assign | `x = no; x or= yes; x` → `yes`, `x: int? = ø; x or 5` → `5` |
 | xor | ⊻ | exactly one | `1 xor 0` → `1` |
 | not | ¬ | negation | `not true` → `no` |
 | nand | ⊼ | not both | `true nand true` → `no` |

@@ -64,6 +64,21 @@ Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws 
 
 Note that `no result` is [[true]] both for missing and erroneous objects, which might be sufficient for most control flow, otherwise one can distinguish  with `result == 0` == `result null` `result missing` `result empty` and  `result failed`
 
+## A value unless missing
+
+`a or b` is `a` when it holds a value, else `b`, and `b` runs only then:
+
+```wap
+name = given or "anonymous"
+file = opened(path) or return ø
+n = parsed(t) or raise "not a number: ${t}"
+```
+
+Only a missing value takes the right side: `0`, `""` and `[]` are values. On `bool`s, `or` is the logical or. On a
+`bool?` both readings fit, so it is refused, naming them: `flag ?? no` or `(flag ?? no) or other`. `??` is another
+word for it, which `wap format` writes as `or` wherever `or` reads only one way; `default` also replaces an
+error ([[keyword]]).
+
 See [[monad]] for abstract extension and [[pipe]] for simple syntax.
 
 ## Optional results
