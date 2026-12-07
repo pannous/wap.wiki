@@ -3,6 +3,10 @@
 Pattern matching goes beyond [[matching]] by type name: a case key describes the shape of the data, and the names in
 it take the parts. For keys made of values, ranges and types see [[switch]].
 
+A name in a pattern that nothing around defines takes the part; a constant (`MAP := "map"`) or an enum case compares.
+A name that is a variable around the match reads two ways, compare or take, so it is refused, naming both:
+`match n { pace => … }` with `pace = 5` asks for `x if x == pace` or another name.
+
 ## Lists
 
 A list pattern fits a list of that length; a name takes the item at its place, a value must be equal:
