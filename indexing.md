@@ -24,6 +24,15 @@ next item. The difference of two positions is a plain count. Adding two position
 A negative index or position counts from the end, as in Python: `xs#-1` and `xs[-1]` are both the last item, `xs#-2`
 and `xs[-2]` the one before it. 0 is the one number that is no position: `xs#0` is an error.
 
+For `xs = [10 20 30]`:
+
+| | index `xs[i]` | position `xs#p` |
+|---|---|---|
+| counts from | 0 | 1 |
+| first item | `xs[0]` is 10 | `xs#1` is 10 |
+| last item | `xs[2]`, `xs[-1]`: 30 | `xs#3`, `xs#-1`: 30 |
+| 0 | the first item | an error, no position |
+
 A text says what it counts: `t.find(part)` is a position in characters (from 1, like `t#p`),
 `t.byte_index_of(part)` an offset in bytes (from 0). A bare `t.index_of(part)` counts as find does, with a warning.
 A declared count holds the value counted its way: for `t = "abc"`, `i: index = t.find("b")` is 1. The unit is part of
