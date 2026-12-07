@@ -41,11 +41,12 @@ Other than conditionals, listeners can react on access: set, get and change
 <!-- a while without a body 👍 (card while-without) -->
 ```text
 x = signal(10)
-on set x {print "x changed to " value}
+on set x {print "x changed to " it}
 while x-->0
 ```
 
-The signal event can be accessed within listeners with the `signal`/`event` keyword
+Inside a listener `it` is the event, the new value in a change listener; `value` and `event` say the same, with a note
+naming `it`.
 
 These Signal capturing keywords can also be used on function names to create (aspect oriented) implicit listeners:
 ```
@@ -95,14 +96,14 @@ x
 ### Derived signals and change listeners
 
 A `:=` value ([[charged]]) is a derived signal: a listener on it watches the variables its definition reads.
-`on change x {…}` runs after a write that changed the value of `x` (a variable or a `:=` value); `value` is the new value.
+`on change x {…}` runs after a write that changed the value of `x` (a variable or a `:=` value); `it` is the new value.
 
 ```wasp
 price = signal(3)
 count = signal(2)
 total := price * count
 whenever total > 10 { print "big order: " total }
-on change total { print "total is now " value }
+on change total { print "total is now " it }
 count = 5
 ```
 
@@ -112,7 +113,7 @@ A listener on a field of a parameter listens to that field of the object it is g
 stays a signal there (samples/signals/signal_fields.wap):
 
 ```wap
-watch(p) := on change p.age { print "age now " + value }
+watch(p) := on change p.age { print "age now " + it }
 birthday = signal(30)
 person = {name: "Alice", age: birthday}
 watch person

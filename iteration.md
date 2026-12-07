@@ -33,7 +33,7 @@ Other Iteration see [[for]] keyword:
 ```
 for 1..10 : print it 
 for chars in text: print it
-for friend in [foe1, friend1, foe2, friend2]: print it 
+for x in [foe1, friend1, foe2, friend2] where it is friend: print it 
 ```
 
 Interesting: [[string]] Iteration Interesting: (structurally) [[matching]] for [[condition]]

@@ -167,12 +167,12 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 
 | word | aliases | meaning | example |
 |---|---|---|---|
-| it | | the one parameter of a function or block | `square := it*it; square(3)` → `9` |
+| it | | the one parameter of a function or block, a handler's event, a change handler's new value | `square := it*it; square(3)` → `9`, `level=0; on alarm {level=it.level}; emit alarm{level:3}; level` → `3` |
 | self | this | the instance in its methods | `class C { n: int = 1; double() := self.n * 2 }; C().double()` → `2` |
 | super | | the parent class | |
 | result | | the value of the statement before | `f(x) := x*x; f(3); result` → `9` |
-| event | | the event inside its handler | `level=0; on alarm {level=event.level}; emit alarm{level:3}; level` → `3` |
-| value, old | previous, was | the new and the old value in a change handler | |
+| event, value | | `it` inside a handler, with a note naming `it` | `level=0; on alarm {level=event.level}; emit alarm{level:3}; level` → `3` |
+| old | previous, was | the old value in a change handler | |
 
 ### Operators as words
 

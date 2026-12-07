@@ -25,14 +25,15 @@ Same with `of` `from`
 
 Ruby's form works too, with a hint naming the braces: `for x in 0..3; print x; end` is `for x in 0..3 { print x }`.
 
-# for [[TYPE]] in …
+# for … in … where
 
-A loop variable named like a [[type]] takes only the items of that type, with a note saying so:
+`where` after the list takes only the items its condition holds for, `it` the item; a loop variable named like a
+[[type]] is a name like any other and takes every item:
 
 ```wap
 class friend{name:text}
 class foe{name:text}
-for friend in [foe("Ann"), friend("Bob"), foe("Cy"), friend("Di")]: print it.name   // Bob, Di
+for x in [foe("Ann"), friend("Bob"), foe("Cy"), friend("Di")] where it is friend: print x.name   // Bob, Di
 ```
 
 <!-- hidden, speculative loop filters by condition or pattern:

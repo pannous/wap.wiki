@@ -101,8 +101,18 @@ save canvas as: ./painting.png      // also: canvas.save(./painting.png), save(c
 ## On the GPU
 
 Natively `use draw` draws on the GPU when a window is open. Heavy maps of float lists move to the GPU on their own, in
-f32 with a one-time notice; `@cpu` on a map, block, function or program keeps them exact in f64, and the option
-`--no-gpu` keeps a whole run on the CPU.
+f32 with a one-time notice. `gpu { … }` and `cpu { … }` are functions of a block that say where its heavy maps run:
+`cpu { … }` keeps them exact in f64, and the option `--no-gpu` keeps a whole run on the CPU. `@cpu` written before a
+definition or a statement, as a decorator in Python, is the same call around it:
+
+```wap
+xs = [1.0, 2.0, 3.0]
+exact = cpu { sum(xs.map(x => x * x)) }     // 14
+fast = gpu { sum(xs.map(x => x * x)) }      // 14, in f32
+@cpu
+squares(ys: list<float>) := ys.map(y => y * y)
+```
+
 samples/acceleration/gpu_map.wap.
 
 The graphics libraries are GPU-first: every list a `lib/` graphics module builds for paint, a compute shader or a

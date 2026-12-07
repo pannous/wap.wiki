@@ -152,6 +152,14 @@ get "/teapot" {
 }
 ```
 
+A `:name` part of the path is a parameter: the block reads its text as `it.name` or as `name`, and `:name:int` gives
+it as an int:
+
+```wap
+get "/hello/:who" { "hello ${it.who}" }
+get "/square/:n:int" { n * n }
+```
+
 `wap serve` serves the routes, `wap deploy` makes them a Cloudflare Worker.
 
 A handler inside a tag may follow a comma: `button{ "+1", on click { count += 1 } }`.
