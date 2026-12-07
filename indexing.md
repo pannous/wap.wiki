@@ -16,10 +16,13 @@ index i = find "b" in: "abc"  // 1
 If we don't specify the type here, we get an ambiguity error 
 
 An index (from 0) and a position (from 1) are both ints, and wap tracks which one a value is. `xs.index_of(x)`
-gives an index. `argmax(xs)` and `argmin(xs)` give an . `xs.insert(v, at: i)` takes an index. A variable
+gives an index. `argmax(xs)` and `argmin(xs)` give an index. `xs.insert(v, at: i)` takes an index. A variable
 can be declared either one: `p: position`, `i: index`. When one meets the other's brackets it is converted, so
 `xs = [10 20 30]; xs[xs.index_of(20)]` is 20. Arithmetic keeps the kind: `xs[xs.index_of(10) + 1]` is 20, the
 next item. The difference of two positions is a plain count. Adding two positions, or two indexes, is an error.
+
+A negative index or position counts from the end, as in Python: `xs#-1` and `xs[-1]` are both the last item, `xs#-2`
+and `xs[-2]` the one before it. 0 is the one number that is no position: `xs#0` is an error.
 
 A text says what it counts: `t.find(part)` is a position in characters (from 1, like `t#p`),
 `t.byte_index_of(part)` an offset in bytes (from 0). A bare `t.index_of(part)` counts as find does, with a warning.
