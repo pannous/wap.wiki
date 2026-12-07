@@ -59,6 +59,15 @@ youngest = (sort people)#1                      // Bob
 person("Ann", 40) > person("Bob", 30)             // yes
 ```
 
+A type's own operator comes before the one its trait gives: a type that defines `<` itself is compared by its `<`,
+whatever its `compare` says, and whole numbers keep their own `<`.
+```wap
+class reversed{n:int}
+compare(a:reversed, b:reversed) := a.n - b.n
+<(a:reversed, b:reversed) := a.n > b.n
+reversed(2) < reversed(1)          // yes
+```
+
 Equality is field by field unless the type defines `equals`:
 
 ```wasp

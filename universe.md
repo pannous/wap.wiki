@@ -76,6 +76,9 @@ identity[2](Type, int)              // int: Type is a Sort(2)
 type of identity[1]                 // (T: Type) -> T -> T
 ```
 
+On a definition with levels the brackets give the level. Brackets glued to a list's name read its item, so
+`fs[1](3)` calls that item ([[lambda]]).
+
 A definition's level names are the ones its own signature uses, in the order they first appear.
 
 `list`, `map`, `Pair` and every class or enum with type arguments are defined once for every level in the same way.

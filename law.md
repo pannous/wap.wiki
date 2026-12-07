@@ -34,9 +34,13 @@ checked as a law without a proof, and `wap verify` lists the laws whose proof is
 - `FAILED … counterexample x=1`: a tested value breaks the law.
 - `Tested`: every tested value holds, but no proof was found.
 
+A plain run prints no verdict and runs no law; only `wap verify` gives them.
+
 A parameter whose type is a statement, a hypothesis like `h: b != 0`, limits the tried values to those where it holds:
 `law guarded(b: int, h: b != 0): b / b == 1` is Tested, and `law low(a: int, h: a <= 1): a < 1` is
 `FAILED, counterexample a = 1`.
+A parameter of a subtype is tried only on its parent's values that meet its condition: `law broken(n: nat): n * n > n`
+is `FAILED, counterexample n = 0`, and no negative number is tried.
 
 wap proves a law by computing it, by earlier laws, and by its provers: sums and comparisons of whole numbers, and
 induction over a recursive function's own recursion. Floats and `/` stay at Tested. All the verdicts, and proofs

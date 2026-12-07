@@ -88,6 +88,24 @@ enum Even: nat -> Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }  // the 
 enum Equal(a: T): T -> Prop { refl: Equal(a, a) }                        // a is the same, the second place differs
 ```
 
+A case without fields, like `Stack.empty`, says nothing of T by itself: like an empty list `[]`, it is a `Stack` of
+the T its use gives.
+```wap
+bottom = Stack.empty
+top(Stack.item(5, bottom))       // 5: bottom is a Stack<int>
+```
+
+A case's result may name a letter no field gives, as `here: Anywhere(n)` does. The letter is found where the case is
+used: from its arguments, else from the type wanted there. Where neither says, the use is refused, never the enum:
+```wap
+enum Anywhere: nat -> Prop { here: Anywhere(n) }
+r: Anywhere(0) := Anywhere.here       // n is 0, from the type wanted
+s = Anywhere.here                     // error: here cannot tell which n it means
+```
+
+A letter a case uses at two places has one type: in `enum Twice: nat -> Prop { both(e: Even(n), f: n -> n): Twice(n) }`
+n is a number in `Even(n)` and a type in `n -> n`, so the enum is refused, naming the case `both`.
+
 `Even` and `Equal` are [[proposition]]s. An enum of equality's shape, one case saying a value equals itself, is wap's equality, whatever its name: its laws are equations, proved by the rules of [[proposition]] equality.
 
 A value of an enum shows as its case and its fields, `text(Stack.item(4, Stack.empty))` is `item(4, empty)`, and two
