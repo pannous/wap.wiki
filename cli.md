@@ -57,7 +57,9 @@ wap format help               # the usage
 ```
 
 The layout: tabs, `name: value` (a parameter's type too: `area(width: int, height: int)`), every binary operator
-spaced (`x = a + b * 2`), one space after a comma, list separators as written. Formatting never changes what a
+spaced (`x = a + b * 2`), one space after a comma, list separators as written. A line wider than 120 columns is laid out on
+several: each block on it, `{ … }` of a `try`, `catch`, `if` or function, is written one statement per line,
+innermost last, until the line fits. Formatting never changes what a
 program means: whitespace can be meaning in wap (`f it-1`, `1 -1`), so every change is checked by parsing before
 and after, and one that would change the program is left out. A file that does not parse is reported and kept.
 
