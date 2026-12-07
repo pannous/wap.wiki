@@ -104,7 +104,7 @@ A proof (`refl`, `wap verify --strict`) refuses a function that is not pure, nam
 
 <!-- internals:
 (Code: `src/analyzer/effects.rs` · Tests: `tests/functions/test_effects.rs`, `tests/functions/test_precomputed.rs`, `tests/control/test_run_time_blocks.rs` · Design: DESIGN.md "Effects", "Effects as enforced capabilities")
-- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `EffectSet` is a u16 bitset, `Pure` = empty set.
+- Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `Pure` = empty set.
 - **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, `/`, `%`, `rem`, `/=`, `%=`, `//` and `div`
   by a divisor that is not a nonzero literal, and library or crate calls that answer with an Error (std adapters,
   `foreign_call`). `try` removes it; a proof refuses it; folding ignores it. (not tracked yet: indexing, fields and casts (card fail-effect-indexing))
