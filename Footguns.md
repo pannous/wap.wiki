@@ -755,7 +755,8 @@ variable. `bool` is a type of its own: `type yes → bool`, and a bool prints as
 ### A formatter that rewrites what you wrote
 **Formatters** that join long expressions into one line, or pick one of two spellings by taste, leave diffs nobody asked for  
 Wap: `wap format` writes one canonical form and keeps your line breaks:
-- a result type is written with `:`: `twice(x: int): int := x * 2`; `twice(x: int) as int` is accepted and written as `:`;
+- a result type is written with `as`: `twice(x: int) as int := x * 2`; `twice(x: int): int` and `-> int` are accepted and
+  written as `as`;
 - a body on one line keeps spaces inside its braces: `class Point { x: int; y: int }`;
 - a line break after an operator stays, one tab deeper: `y = 1 +⏎	2 +⏎	3` is kept, and a line stays one line.
 
