@@ -116,6 +116,13 @@ one identifier and a description is a field or filter, and `(a of b) of c` group
 `length of characters in "hello"` is 5. Elsewhere `x in xs` stays membership.
 A plural field reads the field of every item of a list: `names of people` and `people.names` give each person's name.
 
+### Operators in no order
+
+Two operators that stand in no order with each other take the one reading whose types fit, without a warning:
+`type of 7 ÷ 2` is `type of (7 ÷ 2)`, since no `÷` takes a type. Only where both readings fit is the mix refused,
+naming both: `square of 3 + 1` asks for `(square of 3) + 1` or `square of (3 + 1)`. `wap format` writes the brackets of
+the reading it took, as for `or` on a `bool?` ([[optional]]).
+
 ### & and |
 
 Of two whole numbers, `&` and `|` combine the bits; of truth values they are the logical and and or:
