@@ -46,10 +46,9 @@ square [1:a 2:b 3:c] == ?
 square [1:1 2:2 3:3] == ?
 -->
 
-Operators broadcast too, `[1, 2, 3] ÷ 2` is `[0.5 1 1.5]`, except where an operator has a meaning of its own for lists
-([[operator]]): `[1,2,3] + 4` appends, `[1, 2, 3, 4]`.
+Operators don't broadcast: `[1,2,3] + 4` appends, `[1, 2, 3, 4]`.
 
-For those one uses `.+`, the keywords [[map]] or [[each]] or wrap the operator into it a [[closure]]:
+In these cases one does have to use the keywords [[map]] or [[each]] or wrap the operator into it a [[closure]]:
 ```wap
 map [1,2,3] {it+1}         // [2 3 4]
 for x in [1,2,3] { print x+1 }
