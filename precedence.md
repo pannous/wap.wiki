@@ -6,5 +6,5 @@ language. It makes many [[macros]] unnecessary and instead allows building elega
 A function written with its arguments after a blank takes the whole expression after it, up to `=`, `:=` or `->`
 ([[operator]]: functions group externally): `square 3 * 3` is `square(9)`, `x = square 3 * 3` is `x = square(9)`.
 Write `(square 3) * 3` or `square(3) * 3` for the other reading. Where only the shorter reading fits the types, it is
-taken, as for operators in no order ([[operator]]): `sum xs ÷ 2` is `sum(xs) ÷ 2`, since no `÷` takes a list.
+taken, as for operators in no order ([[operator]]): with `area(s: Shape)`, `area circle * 2` is `area(circle) * 2`, since no `*` takes a shape.
 

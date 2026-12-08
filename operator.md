@@ -124,7 +124,7 @@ naming both: `square of 3 + 1` asks for `(square of 3) + 1` or `square of (3 + 1
 the reading it took.
 
 A function written with its arguments after a blank is an operator by another name, and the same holds for it
-([[precedence]]): `sum xs ÷ 2` is `sum(xs) ÷ 2`, since no `÷` takes a list, and `square 3 + square 3`, where both fit,
+([[precedence]]): with `area(s: Shape)`, `area circle * 2` is `area(circle) * 2`, since no `*` takes a shape, and `square 3 + square 3`, where both fit,
 is refused, naming `square(3) + square(3)` and `square(3 + square(3))`.
 
 ### & and |
