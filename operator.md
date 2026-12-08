@@ -116,6 +116,14 @@ one identifier and a description is a field or filter, and `(a of b) of c` group
 `length of characters in "hello"` is 5. Elsewhere `x in xs` stays membership.
 A plural field reads the field of every item of a list: `names of people` and `people.names` give each person's name.
 
+### Broadcasting
+
+Every function and every operator takes a list where it takes an item, and gives the list of its results
+([[broadcasting]]): `square [1 2 3]` is `[1 4 9]`, `[1, 2, 3] ÷ 2` is `[0.5 1 1.5]`, `[1, 2] * 2` is `[2 4]`. An operator
+with a meaning of its own for lists keeps it: `+` appends an item and concatenates a list, `[1 2 3] + 4` is
+`[1 2 3 4]` ([[list]]), `==` compares whole lists, and `.+` adds item by item. A map broadcasts over its values:
+`square {a: 1, b: 2}` is `{a: 1, b: 4}`. So wherever an item fits, a list of such items fits too.
+
 ### Operators in no order
 
 Two operators that stand in no order with each other take the one reading whose types fit, without a warning:
