@@ -168,6 +168,10 @@ This is a convention, not enforced.
 - Variants told apart only by result type need a place that tells: `half(x) := x /! 2; half(x) as float := x / 2`, then
   `y: float = half 7` is 3.5, while a bare `half 7` is refused, naming the variants and the explicit form. An expected
   type comes only from a declared variable, a typed parameter, a declared result or `as`; arithmetic gives none.
+- A call no definition takes is refused naming its arguments' types and the definitions nearest them, one on a line,
+  at most three: those of the call's count first, then those taking the most of its arguments. Beside
+  `fit(t: text, n: int)` and `fit(n: int, m: int)`, `fit("a", "b")` says `no fit takes (text, text)` and names
+  `fit(t: text, n: int)` first.
 - A program overloads a library word only for a type it defines: `round(x) := 0` or `round(x: float) := 0` is refused
   where it is declared, naming the library's round; `round(s: Ship) := …` adds a method. `round_to(2.345, 2)` is 2.35.
 - A program may not replace a word the language already has: `refl(): int := 3` and `True := 0` are refused, naming
