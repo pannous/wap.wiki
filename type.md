@@ -245,32 +245,38 @@ def replaceAll (s old new_ : String) : String :=
   s.replace old new_
  -->
 
-### Dependent types
-Under the Curry–Howard correspondence, universal quantification and dependent function types are the same construction.
-```lean
-∀ x : A, P x     # Proposition
-(x : A) → B x  # "Π-binder"
-Σ x : A, B x    #  Dependent pair
-example:
-def zeros : (n : Nat) → Vector Nat n := n times []
-def example : Σ n : Nat, Vector Nat n := ⟨3, Vector.replicate 3 0⟩
-```
+### Dependent types beside Lean
+Under the Curry–Howard correspondence, universal quantification and dependent function types are the same
+construction: a parameter whose type or condition the result names. A statement as the result makes the function a
+proof of "for every x"; a data type makes it a function whose result type depends on its argument.
+
+| Lean | wap |
+|---|---|
+| `{ x : Int // x > 0 }` | `type positive = int where it > 0`, or the parameter `n: int where it > 0` |
+| `∀ x : A, P x` | `law name(x: A): P(x)`, or `for x: A` on the line before `P(x)` |
+| `(x : A) → B x` | `f(x: A): B(x)`, a result type that names a parameter |
+| `∃ x : A, P x` | `exists x: A where P(x)` |
+| `Σ x : A, B x` | a class whose field's type names an earlier field |
+
 ```wap
-subtype in lean: `{ x : Int // x > 0 }`
-x : A where P x = ... # as type
-y = x : A where P x  # as Construction
-as parameter
-f(x : A where P x) := ...
+zeros(n: nat): vector(int, n) := int[n]
+law doubled(n: nat): n + n == 2 * n
+law some_sum: exists n: nat where n + n == 4 := Exists.witness(2, refl)
+class Sized { n: nat; items: vector(int, n) }
+Sized(3, int[3])
 ```
+
 ### Subtypes carry no proof part
-```lean
-def five : Positive := ⟨5, by decide⟩  
-```
+A value of a subtype is the value alone. Lean pairs it with its proof, `⟨5, by decide⟩`; wap proves the condition where
+the value is given, by computing it or by what it knows there; `x as positive` checks it when the program runs
+([[subtype]] "Filling a subtype"):
 ```wap
-def five : Positive := 5  # compiler gives proof by decide or error if no proof found
+type positive = int where it > 0
+five: positive = 5          // 5 > 0 computes to yes
 ```
-To hand it a proof yourself, take the proof as a parameter
+To hand it a proof yourself, take the proof as a parameter:
 ```wap
-f(n: nat, h: n > 0) := n
-f(5/5, int_quotients_and_decide)
+f(n: nat, h: n > 0): nat := n
+law one_positive: 1 > 0
+f(1, one_positive)          // 1
 ```
