@@ -143,5 +143,10 @@ conditions left to be checked when the program runs, then one line of what the v
 rest on, the kernel's claims, and the kernel's files, which check every proof. `wap verify --strict` exits 1 on anything
 not proved. `wap verify file.wap out.wasm` also compiles the program to out.wasm without the checks of the conditions
 it proved. `wap verify --lean out.lean file.wap` also writes what the kernel accepted as a Lean file, for a second
-check by Lean. `wap check` and `wap trust` are other words for `wap verify`.
+check by Lean. `wap verify --certify out.certs file.wap` also writes a certificate of each proof it found. `wap verify
+--certificates in.certs file.wap` takes a law's proof from its certificate without searching, as long as the law and
+everything it rests on are unchanged. wap comes with the certificates of its types module, signed by wap's key. A
+certificate file that is missing, or not signed by that key, is named in one line, and those proofs are searched.
+Every verdict is the same with certificates as without them. `wap check` and `wap trust` are other words for `wap
+verify`.
 
