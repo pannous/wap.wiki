@@ -53,7 +53,7 @@ With `where` it names a [[depend]] [[subtype]], the values of a type that meet a
 
 ```wap
 type char = text where #it == 1
-type positives = int where it > 0
+type positive = int where it > 0
 ```
 
 # The type of a value
@@ -252,7 +252,7 @@ proof of "for every x"; a data type makes it a function whose result type depend
 
 | Lean | wap |
 |---|---|
-| `{ x : Int // x > 0 }` | `type positives = int where it > 0`, or the parameter `n: int where it > 0` |
+| `{ x : Int // x > 0 }` | `type positive = int where it > 0`, or the parameter `n: int where it > 0` |
 | `∀ x : A, P x` | `law name(x: A): P(x)`, or `for x: A` on the line before `P(x)` |
 | `(x : A) → B x` | `f(x: A): B(x)`, a result type that names a parameter |
 | `∃ x : A, P x` | `exists x: A where P(x)` |
@@ -268,11 +268,11 @@ Sized(3, int[3])
 
 ### Subtypes carry no proof part
 A value of a subtype is the value alone. Lean pairs it with its proof, `⟨5, by decide⟩`; wap proves the condition where
-the value is given, by computing it or by what it knows there; `x as positives` checks it when the program runs
+the value is given, by computing it or by what it knows there; `x as positive` checks it when the program runs
 ([[subtype]] "Filling a subtype"):
 ```wap
-type positives = int where it > 0
-five: positives = 5          // 5 > 0 computes to yes
+type positive = int where it > 0
+five: positive = 5          // 5 > 0 computes to yes
 ```
 To hand it a proof yourself, take the proof as a parameter:
 ```wap
