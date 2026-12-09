@@ -95,7 +95,7 @@ A word written nowhere is said and fails; a file that does not compile is named,
 
 `wap help options` lists them, each before the command or file: `--no-window` (no window: a painting is written as a
 PNG), `--mute` (no sound), `--heap-mb <n>` (the heap in MB, one size that never grows, 2048 by default; a program
-collects from its own code: [[library-collector]]), `--no-hints`, `--lib <folder>` (compile with that
+collects from its own code: [[library-collector]]), `--no-gc` (no collector: a run stops once it has allocated the heap), `--no-hints`, `--lib <folder>` (compile with that
 lib/), `--backtrace`, `--profile`; `wap fuel <steps> app.wap` counts steps. A CI machine runs with `--no-window
 --mute`. Everything else a program chooses is written in the program, never in an environment variable.
 
