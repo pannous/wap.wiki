@@ -42,6 +42,7 @@ kernel.terms`).
 new` rewrites what the compiler reads, never mere text, and `canonical words` or `canonical uses` names one of the
 default rules. Without a file or folder it writes nothing and lists what it would change in the project; name `.` to
 write it. `wap fix rules` is another word for it; `wap format rules style.wap app.wap` also lays the file out.
+A rule whose hole names a type, `rule $x: int * 2 => $x + $x`, changes only the sites of that type.
 `wap optimize app.wap` strips unused functions, constants and uses.
 
 ```sh
