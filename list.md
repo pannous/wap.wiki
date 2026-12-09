@@ -61,6 +61,17 @@ x + x = (1 2 1 2)  // list concatenation
 x .+ x = (2 4)  // element wise addition
 ```
 
+### Slices
+
+`xs[1 .. 4]` is the list of `xs`'s items from 1 up to 4, sharing them with `xs`: a slice costs no copy, however long the
+list. A write to either one shows in that one alone: setting, adding or popping an item of a slice leaves the list it
+is cut from as it was, and a write to that list leaves its slices.
+```wap
+items = [1, 2, 3, 4, 5]
+middle = items[1 .. 4]   # [2, 3, 4]
+middle#1 = 20            # middle is [20, 3, 4], items stays [1, 2, 3, 4, 5]
+```
+
 ### Appending
 `+` and `+=` append an item that is no list; a list is concatenated. `t = []` starts a list:
 ```wap

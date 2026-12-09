@@ -1,6 +1,12 @@
 The exposed string type is near identical to the internal string type:
 Both are a lightweight classes pointing to utf8 arrays, together with some meta information such as length.
 
+### Slices
+
+`line[7 .. 11]` is the text of `line`'s characters from 7 up to 11, a view of `line` that shares its bytes: a slice,
+a part split from a text and a trimmed text cost no copy, however long the text. A slice is a text like any other: it
+compares, joins, prints and keys a map as a copy would, and the text it is cut from stays unchanged.
+
 ### different aspects of Unicode
 
 Strings can be queried for their length in bytes, chars, graphemes and codepoints:
