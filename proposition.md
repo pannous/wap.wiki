@@ -24,6 +24,10 @@ type of (2 + 2 == 5)       // bool; where a proposition is wanted it is one, tho
 | `True` | nothing | `True.intro` |
 | `False` | everything | none: there is no proof of False |
 
+`for` can be substituted with `∀` everywhere, including declarative statements `∀ i in 10: print i`
+`exists` can always be written as `∃`, canonical depending on `wap format` taste. (see --help for own [[style-guide]] rules)
+<!-- todo ∃ in normal code ∃ friend {it.age>34} ? -->
+
 ```wap
 law both: 1 < 2 and 2 < 3
 law some_sum: exists n: nat where n + n == 4
@@ -106,4 +110,4 @@ For the same reason, the x of an `exists` stays inside proofs; a program that ne
 wap's logic proves what it can show. "A or not A" for every A, and choosing an x from an `exists`, come with `use
 classical`; every proof that uses them names them in its report ([[proof]] "What a proof rests on").
 
-See also: [[proof]] · [[law|laws]] · [[type]] · [[universe]] · [[subtype]]
+See also: [[proof]] · [[law|laws]] · [[type]] · [[universe]] · [[subtype]] · dependent [[type]]
