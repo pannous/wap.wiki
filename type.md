@@ -53,7 +53,7 @@ With `where` it names a [[depend]] [[subtype]], the values of a type that meet a
 
 ```wap
 type char = text where #it == 1
-type positive = int where it > 0
+type positives = int where it > 0
 ```
 
 # The type of a value
@@ -244,3 +244,33 @@ See [[dependent]] types for subtypes like `type even = number where it%2==0`
 def replaceAll (s old new_ : String) : String :=
   s.replace old new_
  -->
+
+### Dependent types
+Under the Curry–Howard correspondence, universal quantification and dependent function types are the same construction.
+```lean
+∀ x : A, P x     # Proposition
+(x : A) → B x  # "Π-binder"
+Σ x : A, B x    #  Dependent pair
+example:
+def zeros : (n : Nat) → Vector Nat n := n times []
+def example : Σ n : Nat, Vector Nat n := ⟨3, Vector.replicate 3 0⟩
+```
+```wap
+subtype in lean: `{ x : Int // x > 0 }`
+x : A where P x = ... # as type
+y = x : A where P x  # as Construction
+as parameter
+f(x : A where P x) := ...
+```
+### Subtypes carry no proof part
+```lean
+def five : Positive := ⟨5, by decide⟩  
+```
+```wap
+def five : Positive := 5  # compiler gives proof by decide or error if no proof found
+```
+To hand it a proof yourself, take the proof as a parameter
+```wap
+f(n: nat, h: n > 0) := n
+f(5/5, int_quotients_and_decide)
+```
