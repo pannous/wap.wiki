@@ -247,21 +247,35 @@ def replaceAll (s old new_ : String) : String :=
 
 # Dependent types
 
+[[Dependent]] types are similar to subtypes, with a criterion. 
+
+type positive = number where it > 0
+
+It's like a compile-time guarantee, an assertion, or, in mathematical language, a [[proof]].
+
+Dependent types can be declared as a type 
+```
+type positive = number where it > 0
+def root(n: positive) := √n
+```
+Or ad hoc, as parameter:
+```
+def root(n: number where it > 0) := √n
+```
+<!-- todo: also as type value?
+positive : type = number where it > 0
+-->
+
+<!-- todo: overload some (all?) operators to act on types similar to broadcasting?? -->
+<!-- type positive = number > 0 -->
+
 ## Propositions
 A [[proposition]] __is__ a type, and a proof of it is a value of that type. A true proposition is a type that has values, and a false one is a type with none.
 
-Under the Curry–Howard correspondence, universal quantification and dependent function types are the same
-construction: a parameter whose type or condition the result names. A statement as the result makes the function a
-proof of "for every x"; a data type makes it a function whose result type depends on its argument.
+This is why it > 0 acts both as a proposition "filter" and a type constructor 
+type positive = number where it > 0
 
-| Lean | wap |
-|---|---|
-| `{ x : Int // x > 0 }` | `type positive = int where it > 0`, or the parameter `n: int where it > 0` |
-| `∀ x : A, P x` | `law name(x: A): P(x)`, or `for x: A` on the line before `P(x)` |
-| `(x : A) → B x` | `f(x: A): B(x)`, a result type that names a parameter | Π-binder implicit 
-| `∃ x : A, P x` | `exists x: A where P(x)` |
-| `Σ x : A, B x` | a class whose field's type names an earlier field |
-
+## Value Types
 ```wap
 zeros(n: nat): vector(int, n) := int[n]
 law doubled(n: nat): n + n == 2 * n
@@ -270,82 +284,9 @@ class Sized { n: nat; items: vector(int, n) }
 Sized(3, int[3])
 ```
 
-### Subtypes carry no proof part
-A value of a subtype is the value alone. Lean pairs it with its proof, `⟨5, by decide⟩`; wap proves the condition where
-the value is given, by computing it or by what it knows there; `x as positive` checks it when the program runs
-([[subtype]] "Filling a subtype"):
-```wap
-type positive = int where it > 0
-five: positive = 5          // 5 > 0 computes to yes
-```
-To hand it a proof yourself, take the proof as a parameter:
-```wap
-f(n: nat, h: n > 0): nat := n
-law one_positive: 1 > 0
-f(1, one_positive)          // 1
-```
-
-## Letters
-Elegant templates without the template keyword.
-A one-letter name that nothing defines, like T, n or m, is the template parameter, and the compiler works out its value from the arguments at each call:
-```
-first(xs: list<T>): T := xs#1
-append(a: vector(T, m), b: vector(T, n)): vector(T, m + n) := a + b
-```
-T is called a `letter`: a type the compiler works out at each call from the arguments. first([1, 2]) gives T = int, so the result is an int.
-
-Unlike c++ templates, if the body is wrong for some T, the definition itself is refused, not some call far away.
-Letters can be values as well as types.
-
-<!-- The goal. A generic function's type becomes an ordinary kernel Π type, the same (x : A) → B x construction: 
-first : Π (T: Type) → list<T> → T
-   -->
-
-### Values
-Letters can be values as well as types
-```
-type vector(T, n: nat) = list<T> where #it == n
-
-dot(a: vector(number, n), b: vector(number, n)): number := sum(a .* b)
-dot([1, 2, 3], [4, 5, 6])     // OK n is 3, from both arguments
-dot([1, 2, 3], [4, 5])        // refused when compiling: n can't be 3 and 2
-```
-
-Result types that compute. append(a: vector(T, m), b: vector(T, n)): vector(T, m + n)
-
-Indexes that need no check. 
-`at(xs: list<T>, p: position(xs)): T := xs#p` 
-The letter isn't a number but a whole list, xs. position(xs) means "a number from 1 to #xs", so xs#p can't go out of range and needs no run-time check.
+For Letters ≈ template types, see [[dependent]] types 
 
 ### Units
 [[Unit]]s A quantity's unit is an argument of its type in the same way, so 3m + 2s is refused when compiling (wiki/type.md).
-<!-- 
-Π is essentially the type-level counterpart of λ
 
-λ(x:A). t(x)    Function construction
-Π(x:A). B(x)  Function type construction
-
-```
-fun (x : A) => t x     -- value, untyped return
-     (x : A) →  B x     -- type, return type depends on argument value/type x: A !
-
-(fun (x : A) => t x) : ((x : A) → B x) # Legal but unconventional lean 
-```
-Usually, these are combined in one statement 
-def f (x : A) : B x := t x
-
-
-def duplicate (α : Type) (x : α) : α × α := (x, x)  LEAN
-def duplicate(x : α) : α × α := (x, x)  WAP: use Letters!
-
-duplicate Nat 3
-duplicate Bool true
-
-def duplicate {α : Type} (x : α) : α × α :=
-  (x, x)
-
-duplicate 3
-duplicate true
-
- -->
 See core/bindings.wap

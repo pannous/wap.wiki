@@ -136,6 +136,10 @@ f(x); f(y)                   // both fine: implementations convert transparently
 Other capitalized names are concrete classes (NodeMap, ListMap, DenseMatrix). The same holds for `matrix`/`Matrix`
 and every built-in protocol. A default class has to be well optimized, since everyone gets it without asking.
 
+### default example
+Every finite group can be represented as a matrix group.
+```type group default = MatrixGroup  # < matrix``
+
 ### Automatic conversion between subtypes.
 For the default mechanism to work, every implementation needs to provide a mechanism for automatic conversion to at least one type, so that all types are reachable.
 
