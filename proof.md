@@ -42,6 +42,14 @@ theorem double_three: double(3) == 6 := refl
 
 **By cases.** A `match` proves a statement for each case of a value; it must cover every case.
 
+**By an equation.** A proof matches a proof of `a == b` by its one case, `refl`: in that arm b is a, so what is
+left to prove is the statement with a in b's place.
+
+```wap
+theorem turned(T: Type, a: T, b: T, h: Equal(T, a, b)): Equal(T, b, a) := match h { refl => Equal.refl(T, a) }
+theorem chained(T: Type, a: T, b: T, c: T, ab: Equal(T, a, b), bc: Equal(T, b, c)): Equal(T, a, c) := match bc { refl => ab }
+```
+
 **By induction.** Inside its own proof, a theorem may call itself on a smaller value: `double_even(k)` above is the
 statement for `k`, used to prove it for `successor(k)`.
 

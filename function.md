@@ -147,15 +147,14 @@ This is a convention, not enforced.
 <!-- - (`2.0 | square | sqrt` is 2; *not yet* from an int, `2 | square | sqrt`),  -->
 - Named arguments may come in any order, `f(b: 1, a: 5)` 
 <!-- - (*not yet* spaced, `f b: 1 a: 5`);  -->
-- a preposition labelling an argument takes a colon,
-  `move 1 from: 2 to: 3`.
-- A declared scalar parameter broadcasts over a list: `f(x: float)` applied to `[1, 2]` gives a list.
+- a preposition kewyord labelling an argument takes a colon `move 1 from: 2 to: 3`.
 - `infix operator ⊕ := left + right` declares an operator (see [[operator]]).
-- After `to` at the start of a line a definition head needs no parentheses: `to square x := x*x`, `to add a b := a + b`.
+### (Internal) Specifics
 - Minus binds weaker than a call: `-f x` is `-(f x)`, so `1 + -floor(2.5)` is -1.
 - A phrase is a function called with named arguments: `give(v, to) := v + to; give 2 to: 40` is 42.
+<!-- wdym Is phrase an internal word for that?  -->
 - Arguments need no commas, `f 1 2`; a list written alone where no definition takes one argument gives its items as
-  the arguments: `no_comma(a, b) := a + b; no_comma (1, 2)` is 3, as `no_comma [1, 2]` is.
+  the arguments: `no_comma(a, b) := a + b; no_comma (1, 2)` is 3, `no_comma [1, 2]` is 3
 - `f() as int := 3` reports its result as int (`f(): int := 3` and `f() -> int := 3` read the same; `wap format` writes `as`).
   <!-- parked: a C-style typed parameter `f(double x)`, with the result form `f(type x) as type := …` -->
 - A name with several definitions used as a value is its overload set: `[1, 2].map(quoted)` dispatches each call. A

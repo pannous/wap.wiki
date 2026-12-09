@@ -121,20 +121,23 @@ smallest([dot(3) dot(1)])   // compile error: dot is not Comparable: … needs c
 
 A trait may give an operation a default body: `trait shape{area(); describe(s) := area(s) * 2}`.
 
-## Protocol and default class
+## default implementation
 
 The lowercase name is the protocol; the capitalized name is its default class, which can switch under the hood:
 
 ```text
 f(m: map) := m.keys          // map: the protocol, any implementation fits
 x = Map{a: 1}                // Map: the default class (today the hashed map)
-map default ListMap          // from here on Map{…} and map{…} build a ListMap
+type map default = ListMap          // from here on Map{…} and map{…} build a ListMap
 y = {a: 1}                   // a bare literal stays the hashed map
 f(x); f(y)                   // both fine: implementations convert transparently
 ```
 
 Other capitalized names are concrete classes (NodeMap, ListMap, DenseMatrix). The same holds for `matrix`/`Matrix`
 and every built-in protocol. A default class has to be well optimized, since everyone gets it without asking.
+
+### Automatic conversion between subtypes.
+For the default mechanism to work, every implementation needs to provide a mechanism for automatic conversion to at least one type, so that all types are reachable.
 
 ## Printable
 

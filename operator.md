@@ -116,14 +116,24 @@ one identifier and a description is a field or filter, and `(a of b) of c` group
 `length of characters in "hello"` is 5. Elsewhere `x in xs` stays membership.
 A plural field reads the field of every item of a list: `names of people` and `people.names` give each person's name.
 
-### Broadcasting
+## Broadcasting
 
 Every function and every operator takes a list where it takes an item, and gives the list of its results
 ([[broadcasting]]): `square [1 2 3]` is `[1 4 9]`, `[1, 2, 3] ÷ 2` is `[0.5 1 1.5]`. An operator with a meaning of
 its own for lists keeps it: `+` appends an item and concatenates a list, `[1 2 3] + 4` is `[1 2 3 4]` ([[list]]), and
 `==` compares whole lists. `*` on a list reads two ways, multiply each item or repeat the list, so `[1, 2] * 2` is
-refused, naming both. The dotted operators `.+ .- .* ./ .^` work item by item. A map broadcasts over its values:
-`square {a: 1, b: 2}` is `{a: 1, b: 4}`. So wherever an item fits, a list of such items fits too.
+refused, naming both. 
+
+A map broadcasts over its values: `square {a: 1, b: 2}` is `{a: 1, b: 4}`. 
+
+So wherever an item fits, a list of such items fits too.
+
+### Dotted Operators
+The dotted operators `.+ .- .* ./ .^` work item by item. 
+The dot syntax is available automatically for all existing and new operators 
+
+### [[each]]
+`each` keyword `a .÷ b = a each it ÷ b`
 
 ### Operators in no order
 
