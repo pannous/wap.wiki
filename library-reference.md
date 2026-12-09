@@ -32,6 +32,7 @@ Guides to library modules, each with its `use` line and example calls; every res
 - [[XML|library-xml]]: `use xml`
 - [[Regular expressions and capture groups|library-regex]]: `use regex`
 - [[Command line options and commands|library-cli]]: `use cli`
+- [[The collector|library-collector]]: `use collector`
 - [[Dogfood apps|library-dogfood-apps]]: recipe_scaler, meeting_planner, name_matcher, comment_board (fractions, intervals, unicode, html)
 - Encodings: `use encoding` has base64, hex, base32, base58, ascii85 and z85: `base64_encode("foo")` is "Zm9v".
 
