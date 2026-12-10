@@ -112,7 +112,7 @@ line of what the verdicts rest on, `rests on: choice, …`:
 - `Tested`: a law every tested value holds; nobody has proved it yet.
 - `FAILED, counterexample n = 1`: a tested value breaks a law.
 - `Untested`: a law no value could be tried on.
-- `Unproven` (also shown as Pending): it rests on an `unproven`; only an `unproven` makes a law Unproven.
+- `Unproven`: it rests on an `unproven`; only an `unproven` makes a law Unproven.
 - `Axiom`: taken as true.
 
 It exits 1 when a law fails. A wrong proof is refused when the program is compiled, showing the statement it proves
