@@ -47,6 +47,20 @@ or the suffix `l` (`0.1l`) keeps a decimal exact. Other floats come from `sin` a
 `sqrt` of a non-square, fractional powers, host values (mouse, time, audio), `as float` and e-notation (`1.5e-7`). An
 exact number meeting a float gives a float.
 
+`use exact` (also `use reals`) switches the whole program to exact numbers, everywhere, inside functions and loops
+too. A decimal literal is then exact, π, ℯ and roots of non-squares are exact [[real]]s that print as written, and
+only host values, `as float` and e-notation give floats:
+
+```wap
+use exact
+.1 + .2 == .3        // yes
+type(π)              // real
+π + ℯ                // π + ℯ
+1 / (3 + π)          // 1/(3 + π)
+```
+
+Whether exact is the default is one switch in the preload; programs never change for it.
+
 
 A repeating decimal is written with an overline on its period (U+0305 after each repeating digit) and is the exact
 ratio: `0.3̅ * 3` is 1, and `1/3 as decimal` writes `0.3̅`. `0.(3)` is no repeating decimal.
