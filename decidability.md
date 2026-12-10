@@ -1,10 +1,21 @@
 A program runs only what an algorithm computes in finite steps. A proof may say more: it may speak of every number,
 and reason that every statement is true or false. This page is where the two meet.
 
-# A proposition is a bool that may not compute
+# A proposition is an expression of type bool
 
-A condition is one `bool`. Run, it computes yes or no; where a [[proposition]] is wanted, it is the proposition that it
-is yes, and computing it proves it.
+A [[proposition]] is an expression of type `bool`: it means yes or no. Where it computes, running it finds which; where
+it doesn't (the effect `! Noncomputable`), only a proof can show it is yes. A function to `bool` is a predicate: a
+proposition with parameters.
+
+"Is a bool" says what an expression means, as `2 + 1` is an `int`: its value is 3, found by running it. `x > 0` is a
+bool the same way: it means yes or no for each x, and running it finds which.
+
+```wap
+type of (2 + 1)        // int: the expression means 3
+type of (x > 0)        // bool: the expression means yes or no
+```
+
+`positive` below is a predicate; `positive(5)` is a proposition. Computing it gives yes, and that proves it:
 
 ```wap
 positive(n: int): bool := n > 0
