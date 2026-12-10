@@ -106,9 +106,10 @@ To know which side holds, test it as a condition, or prove it as data with a val
 For the same reason, the x of an `exists` stays inside proofs; a program that needs the x computes it. Where data may
 come from a proof, and how a condition is both a bool and a proposition: [[decidability]].
 
-# Logic without and with excluded middle
+# Logic with excluded middle
 
-wap's logic proves what it can show. "A or not A" for every A, and choosing an x from an `exists`, come with `use
-classical`; every proof that uses them names them in its report ([[proof]] "What a proof rests on").
+wap's logic is classical: "A or not A" holds for every A, and an x may be chosen from an `exists`. Every proof that
+uses them names them in its report ([[proof]] "What a proof rests on"), and a value defined through them is
+Noncomputable ([[effects]]): proofs use it, code never runs it ([[decidability]]).
 
 See also: [[proof]] · [[law|laws]] · [[type]] · [[universe]] · [[subtype]] · dependent [[type]]

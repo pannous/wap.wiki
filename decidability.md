@@ -1,7 +1,7 @@
 A program runs only what an algorithm computes in finite steps. A proof may say more: it may speak of every number,
-and with `use classical` it may reason that every statement is true or false. This page is where the two meet.
+and reason that every statement is true or false. This page is where the two meet.
 
-# A condition is a bool and a proposition
+# A proposition is a bool that may not compute
 
 A condition is one `bool`. Run, it computes yes or no; where a [[proposition]] is wanted, it is the proposition that it
 is yes, and computing it proves it.
@@ -14,20 +14,23 @@ if positive(x) { … }                   // the same function, run
 
 A condition over finitely many values computes too: every item of a list, every number below a bound, each a loop.
 
-A statement `for n: nat` over every number is a proposition only: no algorithm runs through all numbers. An `if` or
-a `while` on it is refused, naming it; prove it instead ([[law|laws]]).
+A statement `for n: nat` over every number is a bool no algorithm computes: no algorithm runs through all numbers.
+Whether a bool computes is an effect, **Noncomputable** ([[effects]]). An `if` or a `while` on a Noncomputable bool is
+refused, naming it; prove it instead ([[law|laws]]).
 
-# Proofs may reason classically
+# Proofs reason classically
 
-With `use classical`, a proof may take "A or not A" for every A ([[proposition]] "Logic without and with excluded
-middle"). A value defined that way exists in statements and proofs, never in code that runs:
+Every bool is yes or no, so a proof may take "A or not A" for every A ([[proposition]] "Logic with excluded middle").
+A value defined that way is Noncomputable: it exists in statements and proofs, never in code that runs.
 
 ```wap
-use classical
-halts(f: nat -> nat): bool := if exists n: nat where f(n) == 0 { yes } else { no }
+halts(f: nat -> nat): bool ! Noncomputable := if exists n: nat where f(n) == 0 { yes } else { no }
 law h: halts(x => 0) == yes := …        // fine: a proof may speak of it
-print halts(g)                          // refused: halts rests on classical and cannot be computed
+print halts(g)                          // refused: halts is Noncomputable, resting on excluded middle
 ```
+
+`! Noncomputable` beside the result type is a claim the compiler checks, like any effect: without it, the compiler
+finds the effect itself.
 
 # Data from a proof
 
@@ -68,8 +71,7 @@ To know which side holds, decide it (way 3); to have the x, compute it.
 
 # Why this way
 
-- A `bool` always runs. Were every proposition a `bool`, a statement over every number would be a `bool` nothing
-  computes.
+- One `bool` for conditions and propositions: the compiler knows which ones compute, as it knows every effect.
 - Classical proofs prove more, and stay sound, because no program can branch on what they assume.
 - Proofs cost nothing at run time, because no value depends on which one was given.
 

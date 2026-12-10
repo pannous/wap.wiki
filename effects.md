@@ -4,7 +4,7 @@ Timing and folding: [[charged]] · Related: [[pure]], [[evaluation]]
 
 ## Model
 A function's effects are what it may do beyond computing a value: **State**, **Allocation**, **IO**, **FFI**,
-**Async**, **Unsafe**, **Div** (may not end), **Eval** and **Fail**. The compiler finds a function's effects itself, so
+**Async**, **Unsafe**, **Div** (may not end), **Noncomputable** (cannot be computed), **Eval** and **Fail**. The compiler finds a function's effects itself, so
 they never need writing; `! Pure` or `! IO` beside a function's result type is a claim about them, which the compiler checks. FFI comes from the `use lib` or `import` that
 brings in the C functions. `effects of f` names them; a function with none is **Pure**.
 - **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, and `/`, `/!`, `÷`, `%`,
@@ -45,6 +45,10 @@ brings in the C functions. `effects of f` names them; a function with none is **
   gcd(a: nat, b: nat): nat := if b == 0 then a else gcd(b, a % b)
   ```
 - A function that may not end (Div) still runs, by its body as written; it proves nothing.
+- **Noncomputable**: a function resting on excluded middle or on choosing an x from an `exists`, or a bool over every
+  value of an infinite type (`for n: nat`), and everything that calls or is given one. Proofs use it; a run, folding,
+  an `if` or a `while` refuses it, naming what it rests on. `! Noncomputable` (also `! Classical`) claims it, `! Pure`
+  refuses it ([[decidability]]).
 
 ## Effect handlers: `emit` and `on`
 A function can ask for a value instead of knowing it, with `emit`:
