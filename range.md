@@ -1,4 +1,10 @@
 # range
+
+Wasp has two [[range]] [[operator]]s , 
+including the end: 1 to 4 == 1 2 3 4 == 1...4 == 1…4
+excluding the end: 1 upto 4 == 1 2 3 == 1..4 == 1..<4 (note the two dots, not three)
+
+
 ```text
 # a program and its output
 print 1…5
@@ -10,7 +16,6 @@ for i in 1…5
 ```
 
 see [[iteration]] and [[for]] loops:
-
 
 ```
 for 1..10 : print it // excluding 10

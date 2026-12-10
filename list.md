@@ -1,70 +1,77 @@
-`(1 2 3) {1 2 3} [1 2 3]` all denote a list with 3 elements.
-`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements <!-- not yet without commas: `{a:1, b:2, c:3}` works -->.
+# List
+A list is an ordered set with potential duplicates and elements reachable via index or position.
+A list can contain items of [[any]] kind, or a specific [[type]] or of different [[subtype]]s.
+
+`(1 2 3) {1 2 3} [1 2 3]` all denote a list of (positive) (natural) numbers with 3 elements.
+`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements, which is a special list of [[pair]]s.
+<!-- not yet without commas: `{a:1, b:2, c:3}` works -->.
 
 The fundamental data type of lisp is a list,   
-The fundamental data type of wasp is a [[node]]:
+The fundamental data type of wasp is a node:
 
-A node can express different forms of [[data]], it contains a list of other node_pointer, which might be [[key]]
+A [[node]] can express different forms of [[data]], it can contain [[value]]s or a list of other nodes, which might be [[key]]
 -[[value]]-[[pair]]s, naturally forming [[map]]s which can be evaluated as [[block]]s.
 
 lists can have different grouping symbols:  
 separators ',' ';' '\n' '\t' ' ' '|' and  
-enclosures '()' '[]' '{}'.
+enclosures '()' '[]' '{}' potentially all unicode braces.
 
 These different enclosures have slightly different semantics:  
-* () [[group]]s are used for [[tuples]]
-* {} [[object]]s are used for [[blocks]]
+* () [[group]]s are used for [[tuples]] [[argument]]
+* {} [[object]]s are used for [[blocks]] / [[code]] [[closure]]s
 * [] [[pattern]]s are used for [[matching]] and [[indexing]]
 
-However, Without special context, all combinations of enclosures and groupings are identical denotations for lists:
+All can be used for grouping in the sense of operator execution order and isolation 2 * { 2 + 3 } == 10
+
+Without special context, all combinations of enclosures and groupings are identical denotations for lists:
 ```text
 a={1 2 3}
 b=[x,y,z]
 c=("u";"v";"w")
-d=1,2,3   // asks: one list or three statements? (bracket it: [1,2,3])
+d=1,2,3  # look mom, no more brackets!
 e=(1;2;3)
 f={
- x=1
+ x=1  # newline + indentation as separator
  y=2
  z=3
 }// functions as lists of statements/expression separated by '\n' are still a kind of list
 ```
 
-* square braces can have special semantics as [[pattern]]s 
-* curly braces can have special semantics as [[closure]]s / [[code]]
-
-[[Todo]]: Different separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as return value.
-
-As such, cvs and tsv files are valid [[data]] in [[wasp]].
+As such, cvs and tsv files are valid native [[data]] in wasp.
 Lists with different enclosures and groupings can be nested to form 
 higher order [[array]]s, [[map]]s, [matrices](matrix), [[tensor]]s etc:
-`m=(1 2; 3 4)` <!-- not yet -->
+`m=(1 2; 3 4)` <!-- TODO not yet!!  -->
 
-also see ‖…‖ norm, floor and ceiling operators 
+<!-- [[Todo]]: Different separators have different bindings: While 1,2,3 binds as one expression, 1;2;3 yields the last element as return value. ?  General ambiguity of last element versus whole thing. Todo last element only in function block context!!  -->
 
-A dot product is `dot(x, y)`.
+### broadcasting
 
-All functions automatically consume lists via auto [[broadcasting]] <!-- not yet: a list given to a function of a number -->:
+Any function which can work on an item in a list can also be applied to a whole list without special syntax!
+All functions automatically consume lists via so called auto [[broadcasting]] <!-- not yet: a list given to a function of a number -->:
 ```wasp
 square:=it*it
 square([1 2 3]) == [1 4 9]
 ```
-`square [1 2 3] == [1 4 9]` reads two ways for an untyped parameter <!-- decision refuse-never-guess -->: the compiler asks for the parentheses.
 
-Bare `square 1 2 3` still errors (arity); broadcasting needs a list argument — see [[broadcasting]].
+`square [1 2 3] == [1 4 9]` reads two ways for an untyped parameter <!-- decision refuse-never-guess -->: the compiler asks for the parentheses, do you want to square The first list, or do you want to square the result of the comparison ('false')?  Without [[typing]] the square function, the compiler wouldn't know.
 
+<!-- TODO: SOLVABLE? Bare `square 1 2 3` still errors (arity); broadcasting needs a list argument — see [[broadcasting]]. -->
+
+### concatenation
 lists have outer and element wise operators:
 ```text
 x={1 2}
-x x = (1 2; 1 2) // outer concatenation
+x x = (1 2; 1 2) // outer concatenation / juxtaposition 
 x + x = (1 2 1 2)  // list concatenation
 x .+ x = (2 4)  // element wise addition
 ```
+💡 Remember (1 2; 1 2) == [[1, 2], [1, 2]] Lists are defined by their grouping, not by their brackets and separators 
 
 ### Slices
 
-`xs[1 .. 4]` is the list of `xs`'s items from 1 up to 4, sharing them with `xs`: a slice costs no copy, however long the
-list. A write to either one shows in that one alone: setting, adding or popping an item of a slice leaves the list it
+`xs[1 .. 4]` is the sublist of of items from 1 [[upto]] 4
+<!-- internal: , sharing them with `xs`: a slice costs no copy, however long the list.  -->
+A write to either one shows in that one alone: setting, adding or popping an item of a slice leaves the list it
 is cut from as it was, and a write to that list leaves its slices.
 ```wap
 items = [1, 2, 3, 4, 5]
@@ -203,6 +210,14 @@ Wap uses [[dependent]] type [[theory]], Meaning subtypes can be defined with spe
 [[danger]] : 
 `numbers x,y,z` means x,y,z are each of type number (not each a list)!
 
+# vector
+A vector is a list with a fixed length, expressed via [[dependent]] type:
+```type vector<t:Type, n:int> = n*t ```
+
+A dot product is `dot(x, y)`.
+
+[[gpu]] types like vec2f are expressed in wasp transparently: [1,2] can be used as vec2f on the CPU and GPU in shader kernels directly: the compiler will take care of 'fitting' the correct type.
+
 <!-- internals:
 ### Internal representation
 Typed arrays have Node kind `Type::arrays` and any Node [[type]].
@@ -217,7 +232,6 @@ enum Type {
 }
 ```
 -->
-
 
 # List initialization
 

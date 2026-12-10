@@ -1,7 +1,15 @@
-Custom precedence of custom operators is a [[first class citizen]] and key [[feature]] of the [Wap](Home) programming
+# operator order
+
+Custom precedence of a custom [[operator]] is a [[first class citizen]] and key [[feature]] of the [Wap](Home) programming
 language. It makes many [[macros]] unnecessary and instead allows building elegant code from [[first principles]].
 
 <!-- Todo: Per-function precedence does NOT really increase readability or bug safety -->
+
+# custom operators
+```
+infix operator ⊕ := left + right
+operator ⊗ has precedence above *
+```
 
 A function written with its arguments after a blank takes the whole expression after it, up to `=`, `:=` or `->`
 ([[operator]]: functions group externally): `square 3 * 3` is `square(9)`, `x = square 3 * 3` is `x = square(9)`.

@@ -1,19 +1,30 @@
+# operators
+
+An operator is just a function with a special syntax: It can sit right in between two elements, in front of or behind one:
+
 Functions expect their arguments on the right hand side  
-Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
+Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x`  without space!
 Infix operators expect their arguments on both side: `x+y` `x*y` ...  
-Prefix operators expect their arguments on the right-hand side `-x, ++x, !x, ½x`  
-Circumfix operators such as (...) {...} "..." are built in  
-<!-- N-ary operators are currently not supported ( x = 5 % 7  todo: because they can be rewritten x%7==5 ? )
+Suffix operators expect their arguments on the left-hand side e.g. ²=square `x²`  
+Circumfix operators such as (...) {...} "..." ‖-5‖  surrounding data are currently built in only. 
+
+<!-- N-ary operators are currently not supported ( x = 5 % 7) -->
+  <!-- todo: because they can be rewritten x%7==5 ? ) -->
 General N-ary operators are currently not supported ( e.g. mathematical equals-with-respect-to x == y % z  todo:
 because they can be rewritten x%z==y%z ? ) -->
 Special hardwired ternary operators: array#position=value, list[index]=value, data[pattern]=value, condition?then:else
+
 The first cases can be handled via [[reference]]s
 
 UTF symbols and their english aliases are almost completely identical when parsing and evaluating 1 + 2 == 1 plus 2 == 1
 add 2
 
 # custom operators
+```
 infix operator ⊕ := left + right
+operator ⊗ has precedence above *
+```
+The last statement influences the order in which the operator is applied, for [[precedence]] see below
 
 # operator overload
 All operators and functions can be defined "overloaded" for custom types, but not changed for existing types 
@@ -22,76 +33,82 @@ All operators and functions can be defined "overloaded" for custom types, but no
 
 <!-- goals: Operators follow an alias hierarchy, so a & b will try to invoke `et, and, add` and may even fallback to `plus combine concat`, or let the compiler suggest such fallbacks if the functions are not implemented on the object. (see aliases.wasp) -->
 
-List of operators and their variants:
+# Builtin Operators
+
+In principle, almost any Unicode sign can be used as an operator. 
+However, some are predefined by the language.
+
+List of builtin operators and their variants:
 <!-- planned: the words that do not work yet: et, subtract, mul,
 multiply, equal, more, bigger, less, smaller, to-the, `^|` (card operator-word-aliases); increase, decrease, divide … by
 (card mutation-phrases); nr and the ordinals 1st 2nd … (card ordinal-index-words). -->
 
-```text
-* et &
-* and && ⋀ ∧
-* or || ⋁ ∨ 
-* xor ^| ⊻
-* not ! ¬  // !x only bound!  todo ! IO Effects in Lean don't need exclamation points. Why do we? 
-* add +
-* plus +
-* minus subtract sub -
-* times mul * × ⋅ multiply
-* divide / divided by
-* floor-divide /! ÷ div
-* mod modulo %
-* be :=  // definitional
-* has ∋
-* has no ∌
-* in ∈
-* not in ∉
-* is ⋸   // "can-be / could-be / similar-or-subtype  3 is 3.0     3 is int   3 is float  3 is real ... 'a' is char   'a' is text
-* similar ~ ~~ : looser
-* approximately circa ≈ ⋍ 
-* equal equals ≟ == ≡ ﹦ 
-* identic identical  === ≡   // ≢ ⧥  ⚠️ \equiv 
-* equivalent congruent ⩧
+et &
+and && ⋀ ∧
+or || ⋁ ∨ 
+xor ^| ⊻
+not ! ¬  // !x only bound!  todo ! IO Effects in Lean don't need exclamation points. Why do we? 
+add +
+plus +
+minus subtract sub -
+times mul * × ⋅ multiply
+divide / divided by
+floor-divide /! ÷ div
+mod modulo %
+be :=  // definitional
+<!-- * equals =   todo: only definitional? unified view possible? -->
+has ∋
+has no ∌
+in ∈
+not in ∉
+is ⋸   // "can-be / could-be / 3 is 3.0     3 is int   3 is float  3 is real  2 is even   'a' is char   'a' is text     similar subtype property proposition  
+similar ~ ~~ : looser
+approximately circa ≈ ⋍ 
+equal equals ≟ == ≡ ﹦ 
+identic identical  === ≡   // ≢ ⧥  ⚠️ \equiv 
+equivalent congruent ⩧
 <!-- : numbers within 1e-9 relative (`tolerance`) or 1e-12 absolute near zero (`sin(π) ≈ 0`), texts ignoring case and accents -->
 <!-- A bool is ≈ anything of the same truthiness (`yes ≈ 2`, `no ≈ ""`). Lists, `{…}` objects and instances are ≈ when
   they have the same shape and their entries are ≈ one by one, nested too, objects in any order:
   `{x:1 y:2} ≈ {y:2.0000000001 x:1}`. Any other two values compare with `==`. -->
 <!-- , numbers within 1% (`rough_tolerance`), texts also ignoring surrounding whitespace and punctuation: `"Hello!" ~ "hello"`. -->
 <!-- A class's `approximately` or `similar` method, if it defines only one, serves both -->
-* more > bigger higher greater
-* less smaller <
-* exp / to the power ^ ↑ : `9^½ is 3;  2↑3 is 8`; 
+more > bigger higher greater
+less smaller <
+exp / to the power ^ ↑ : `9^½ is 3;  2↑3 is 8`; 
 <!-- ↑ takes a whole exponent (`2↑0.5` is refused, naming ^) todo why? just overload?? -->
-* log to a base ↓ ⌟ : `8↓2` is 3, log base 2 of 8; `b⌞x` puts the base first.
+log to a base ↓ ⌟ : `8↓2` is 3, log base 2 of 8; `b⌞x` puts the base first.
   `log(1000, 10)` is exactly 3 (bases 10 and 2 use log10 and log2); `log([1 100], 10)` is `[0 2]`
   ↑ and ↓ are typed infix operators of numbers (lib/prelude.wap); another type overloads them beside the numbers:
   `infix operator ↑(v: V, n: int) := V(v.x * n)`
-* square_root √ sqrt
-* increase ++ 
-* increase … by  +=
-* decrease --
-* decrease … by  -=
-* divide … by  /=
-* to … / … be :=  
-* to-the ^
-* be :=
-* is := or == or instance isA
-* glue colon :    // pairing operator for maps and types {a:1} x:int=7
-* then colon :   // in if statements  `if x>0: print x`  todo: general block opener! if just takes pair
-* as colon :      // in type pair statements, parameters, return type
-* element colon : ∈   // a:nat == a∈ℕ   in type statements ^^
-* in ∈   //  "a" in "abc"   "a" ∈ "abc"
-* then pipe |
-* of in @ ∋
-* dot . ‘s ’s  // property/field access x.y get(x,y) and x.y=z set(x,y,z) 
-* that / with / which / filter / index []  # todo allow Prop as pattern in ·[·] !
-* position nr 1st 2nd 3rd 4th nth _th ·#·
-* count length size #·
-* xor ⊻ ^|
-* nand ¬& ⊼ : not (a and b)
-* is not : not (a is b), `3 is not 4` is true
-* and= &&=
-* or= ||=
-```
+square_root √ sqrt
+increase ++ 
+increase … by  +=
+decrease --
+decrease … by  -=
+divide … by  /=
+to … / … be :=  
+to-the ^
+be :=
+is := or == or instance isA
+glue colon :    // pairing operator for maps and types {a:1} x:int=7
+then colon :   // in if statements  `if x>0: print x`  todo: general block opener! if just takes pair
+as colon :      // in type pair statements, parameters, return type
+element colon : ∈   // a:nat == a∈ℕ   in type statements ^^
+in ∈   //  "a" in "abc"   "a" ∈ "abc"
+then pipe |
+of in @ ∋
+dot . ‘s ’s  // property/field access x.y get(x,y) and x.y=z set(x,y,z) 
+that / with / which / filter / index []  # todo allow Prop as pattern in ·[·] !
+position nr 1st 2nd 3rd 4th nth _th ·#·
+count length size #·
+xor ⊻ ^|
+nand ¬& ⊼ : not (a and b)
+is not : not (a is b), `3 is not 4` is true
+and= &&=
+or= ||=
+to ... …  // range including end
+<!-- to ... …  // range including end -->
 
 ### Caution: ^ in [[Wap]] is power “to the”, xor is ^| ⊻
 
@@ -267,3 +284,8 @@ https://estradajke.github.io/k9-simples/k9/index.html
 https://news.ycombinator.com/item?id=28493283 -->
 
 # superscript signs bind higher! `x²⁺³ == x⁵`
+
+Wasp has two [[range]] [[operator]]s , 
+including the end: 1 to 4 == 1 2 3 4 == 1...4 == 1…4
+excluding the end: 1 upto 4 == 1 2 3 == 1..4 == 1..<4 (note the two dots, not three)
+
