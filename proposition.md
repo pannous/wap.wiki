@@ -1,12 +1,19 @@
-<!--  TODO predicate ?  -->
-A proposition is a statement that may be true: `2 + 2 == 4`, `x > 0`, `every item of xs is positive`. In wap a
-proposition is a type, and a [[proof]] of it is a value of that type. A true proposition has proofs; a false one has
-none.
+<!--  DONE predicate ?  -->
+A proposition is an expression of type `bool`: it means yes or no. Where it computes, running it finds which; where it
+doesn't (the effect `! Noncomputable`), only a proof can show it is yes. A function to `bool` is a predicate: a
+proposition with parameters.
+
+"Is a bool" says what an expression means, as `2 + 1` is an `int`: its value is 3, found by running it. `x > 0` is a
+bool the same way: it means yes or no for each x, and running it finds which.
 
 ```wap
-type of (2 + 2 == 4)       // bool; where a proposition is wanted it is one
-type of (2 + 2 == 5)       // bool; where a proposition is wanted it is one, though a false one
+type of (2 + 1)            // int: the expression means 3
+type of (x > 0)            // bool: the expression means yes or no
+type of (2 + 2 == 5)       // bool, though a false one
 ```
+
+Where a proof is wanted, a proposition is a type, and a [[proof]] of it is a value of that type. A true proposition has
+proofs; a false one has none. Where data may come from a proof: [[decidability]].
 
 `Prop` is the [[universe]] of propositions.
 
