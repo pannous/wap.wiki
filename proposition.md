@@ -165,7 +165,7 @@ and a value defined through them is Noncomputable ([[effect]]): proofs use it, c
 - **`theorem`**: a proposition that must be proved; refused without a proof.
 - **lemma**: a theorem or law the ones after it use.
 - **[[law]]**: a claim about the program, tested where it can be, proved where it can be; never stops a run.
-- **claim**: a [[law]] before any proof, or `! Pure` beside a result type: something the compiler checks.
+- **claim**: a proposition seen as a question; its answer is a `bool`, known or not ([[decidability]]).
 - **`axiom`**: taken as true without proof; named in every report resting on it.
 - **`assume`**: an assumption left open, to be proved later; the theorem counts as proved meanwhile, Assumed.
 - **`assert`** (also `check`): computes a condition when the program runs, stops it when false; after it, the
