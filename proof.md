@@ -1,5 +1,7 @@
 A proof shows that a [[proposition]] holds. In wap a proof is a value, and its type is the proposition it proves: a
-program that has the right type is a proof, and the compiler checks it like any other program.
+program that has the right type is a proof. A build checks no proof: it compiles and runs the program, and
+`wap verify` checks the proofs apart from it, alongside or later, so a proof still in the making never stops the
+program.
 
 # Theorems, laws and axioms
 
@@ -11,12 +13,12 @@ double(n: nat): nat := match n { zero => 0; successor(k) => double(k) + 2 }
 law double(n) == n + n
 ```
 
-A `theorem` must be proved: its proof follows `:=`, and a theorem without one is refused:
+A `theorem` must be proved: its proof follows `:=`, and `wap verify` refuses a theorem without one:
 
 ```wap
 theorem double_even(n: nat): Even(double(n)) :=
 	match n { zero => Even.zero; successor(k) => Even.step(double_even(k)) }
-theorem zero_right(n: nat): n + 0 == n    // refused: a theorem must be proved
+theorem zero_right(n: nat): n + 0 == n    // refused by wap verify: a theorem must be proved
 ```
 
 `theorem name(parameters): statement := proof` is a function: for each `n` it gives a proof of `Even(double(n))`. A
@@ -115,7 +117,7 @@ line of what the verdicts rest on, `rests on: choice, …`:
 - `Unproven`: it rests on an `unproven`; only an `unproven` makes a law Unproven.
 - `Axiom`: taken as true.
 
-It exits 1 when a law fails. A wrong proof is refused when the program is compiled, showing the statement it proves
+It exits 1 when a law fails. A wrong proof is refused by `wap verify`, showing the statement it proves
 and the one it should:
 
 ```wap
