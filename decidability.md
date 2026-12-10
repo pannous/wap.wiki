@@ -9,9 +9,11 @@ and reason that every statement is true or false. This page is where the two mee
 
 # computability
 A condition over finitely many values computes too: every item of a list, every number below a bound, each a loop.
-So does one over a finite type, one that lists its values: `bool`, an enum, a range, a subtype of these.
-`∀ Z5: it * 1 == it` runs as a loop, and as a law it is proved by running it: the statement computes to yes, and
-`refl` proves what computes ([[proposition]] "Equality"). One statement, both worlds.
+So does one over a finite type: `bool`, an enum, a range, `i64`, a subtype of these. Where it runs, it walks the
+values one by one and never makes a list of them, so a range of a hundred billion or the lines of a large file cost
+no memory. A law over a finite type is proved like any law; it is proved by running it only when its proof says so,
+`law one_neutral: ∀ Z5: it * 1 == it := refl` (`refl` proves what computes, [[proposition]] "Equality"), while
+`law zero_added: ∀ i64: it + 0 == it` is proved by reasoning and never run. One statement, both worlds.
 
 "All numbers can be written as the unique product of primes"
 
