@@ -148,7 +148,8 @@ it proved. `wap verify --lean out.lean file.wap` also writes what the kernel acc
 check by Lean. `wap verify` uses the certificates its proofs need, of the types module, of the modules the program
 uses and the program's own, and writes a certificate for each proof it had to find: a law whose certificate holds, the
 law and everything it rests on unchanged, is taken without searching. `wap verify --all` checks every law of the
-program and of the modules it uses, not only those its proofs need. `wap build --certificates` proves what it compiles
+program and of the modules it uses, not only those its proofs need. `wap verify --again` trusts no certificate: it
+discards the ones there are, proves everything anew and writes fresh ones. `wap build --certificates` proves what it compiles
 and writes the certificates of all of it. wap comes with the certificates of its types module, signed by wap's key. A
 certificate file that is missing, or not signed by that key, is named in one line, and those proofs are searched.
 Every verdict is the same with certificates as without them. `wap check` and `wap trust` are other words for `wap
