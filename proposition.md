@@ -168,14 +168,14 @@ and a value defined through them is Noncomputable ([[effect]]): proofs use it, c
 - **claim**: a proposition seen as a question; its answer is a `bool`, known or not ([[decidability]])  
 - **`axiom`**: taken as true without proof; named in every report resting on it  
 - **`assume`**: keyword, an assumption used in a theorem which can be led to ad absurdum contradiction 
-- **`unproven`** (also `sorry`, `pending`): a proof left open, to fill later; the theorem counts as proved meanwhile, Open  
+- **`unproven`** (also `sorry`, `pending`): a proof left open, to fill later; the theorem counts as proved meanwhile, Unproven  
 - **`assert`** (also `check`): computes a condition when the program runs, stops it when false; after it, the
   condition is known ([[decidability]])  
   - **`test`**: a soft check: counted and reported, the run goes on  
   - **contradiction**: a proof of `False`; from it, anything follows (`match p {}`), in code that never runs  
 - **`not A`**: A leads to a contradiction  
 - **Noncomputable**: a proposition no algorithm decides; only a proof shows it ([[effect]])  
-- **`wap verify`**: one verdict per theorem, law and axiom: Proved, Tested, FAILED, Untested, Open, Axiom  
+- **`wap verify`**: one verdict per theorem, law and axiom: Proved, Tested, FAILED, Untested, Unproven, Axiom  
 
 See also: [[proof]] · [[law]] · [[type]] · [[universe]] · [[subtype]] · dependent [[type]] · [[decidability]] ·
 [[effect]]
