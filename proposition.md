@@ -162,9 +162,9 @@ and a value defined through them is Noncomputable ([[effect]]): proofs use it, c
 - **proposition**: an expression of type `bool`; it means yes or no  
 - **predicate**: a function to `bool`, a proposition with parameters  
 - **[[proof]]**: evidence that a proposition is yes, a value of its type  
-- **[[law]]**: a claim about the program, tested where it can be, proved where it can be; never stops a run
+- **[[law]]**: a claim about the program, tested where it can be, proved where it can be; never stops a run. Same as `conjecture` for now.
 - **`theorem`**: a proposition that must be proved; refused without a proof  
-- **lemma**: a theorem or law the ones after it use  
+- **`lemma`** (also `corollary`): another word for `theorem`, used for a helper proved on the way to a bigger one
 - **claim**: a proposition seen as a question; its answer is a `bool`, known or not ([[decidability]])  
 - **`axiom`**: taken as true without proof; named in every report resting on it  
 - **`assume`**: keyword, an assumption used in a theorem which can be led to ad absurdum contradiction 
