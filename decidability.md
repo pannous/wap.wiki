@@ -1,32 +1,19 @@
+# decidability
+
+A [[proposition]] is an [[expression]] of type `bool`: it may be yes or no. 
+However, we do not always know the answer. Sometimes it can be computed, sometimes it can be proven, but sometimes we
+don't know it yet or [just cannot know](https://en.wikipedia.org/wiki/G%C3%B6del's_incompleteness_theorems). In that sense, a proposition is the claim/question, and bool is the answer.
+
 A program runs only what an algorithm computes in finite steps. A proof may say more: it may speak of every number,
 and reason that every statement is true or false. This page is where the two meet.
 
-# A proposition is an expression of type bool
-
-A [[proposition]] is an expression of type `bool`: it means yes or no. Where it computes, running it finds which; where
-it doesn't (the effect `! Noncomputable`), only a proof can show it is yes. A function to `bool` is a predicate: a
-proposition with parameters.
-
-"Is a bool" says what an expression means, as `2 + 1` is an `int`: its value is 3, found by running it. `x > 0` is a
-bool the same way: it means yes or no for each x, and running it finds which.
-
-```wap
-type of (2 + 1)        // int: the expression means 3
-type of (x > 0)        // bool: the expression means yes or no
-```
-
-`positive` below is a predicate; `positive(5)` is a proposition. Computing it gives yes, and that proves it:
-
-```wap
-positive(n: int): bool := n > 0
-law five: positive(5) := refl          // computing positive(5) gives yes: proved
-if positive(x) { … }                   // the same function, run
-```
-
+# computability
 A condition over finitely many values computes too: every item of a list, every number below a bound, each a loop.
 
+"All numbers can be written as the unique product of primes"
+
 A statement `for n: nat` over every number is a bool no algorithm computes: no algorithm runs through all numbers.
-Whether a bool computes is an effect, **Noncomputable** ([[effects]]). An `if` or a `while` on a Noncomputable bool is
+Whether a bool does not compute is an [[effect]] , **Noncomputable**. An `if` or a `while` on a Noncomputable bool is
 refused, naming it; prove it instead ([[law|laws]]).
 
 # Proofs reason classically
@@ -86,4 +73,4 @@ To know which side holds, decide it (way 3); to have the x, compute it.
 - Classical proofs prove more, and stay sound, because no program can branch on what they assume.
 - Proofs cost nothing at run time, because no value depends on which one was given.
 
-See also: [[proposition]] · [[proof]] · [[effects]] · [[subtype]]
+See also: [[proposition]] · [[proof]] · [[effect]] · [[subtype]]

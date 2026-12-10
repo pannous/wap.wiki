@@ -141,7 +141,7 @@ holds and so does `print(…)` of it.
 # A proof computes and ends
 
 A proof must be a value: a function that may run forever, raise an error or act on the world proves nothing, and is
-refused where a proof is wanted ([[effects]]):
+refused where a proof is wanted ([[effect]]):
 
 ```wap
 loop(): False := loop()        // fine as a program: it runs, and has the effect Div

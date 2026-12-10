@@ -125,7 +125,7 @@ semver.Version.parse("x")
 
 ## Failing functions
 
-<!-- not yet --> `effects of f` shows when f can fail: the effect `Fail` ([[effects]]). `try` removes it:
+<!-- not yet --> `effects of f` shows when f can fail: the effect `Fail` ([[effect]]). `try` removes it:
 ```wap
 f(x) := 10/x
 g(x) := try f(x) else 0

@@ -177,7 +177,7 @@ class Node { next: Node; v: int }    // refused: next can never be filled; fix: 
 # Functions
 
 A function has a type too: `(int) -> text` takes an int and gives a text. The result type may name the argument:
-`(n: nat) -> vector(int, n)` gives a list of exactly `n` ints. The [[effects]] a function may have are part of its
+`(n: nat) -> vector(int, n)` gives a list of exactly `n` ints. The [[effect]] a function may have are part of its
 type: `(text) -> unit ! IO`.
 
 ```wap

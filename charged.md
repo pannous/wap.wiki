@@ -113,7 +113,7 @@ itself is `h = square`.
   (`y=3; z:=y*y; y=4; z` → 16<!-- , P71 -->): reading the current value is what a getter is for, and its definition says so.
 * **Effectful getters:** a zero-parameter charged definition whose body has effects (`id := next_id()`, `now`) is
   allowed but gets a got-it warning at the definition: "id runs next_id() at every read; write id = … for
-  one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effects]]).
+  one value". Pure bodies get none: for a pure expression the timing cannot be observed (wasp's [[effect]]).
 * **Needless charging:** a zero-parameter charged definition whose body is pure and reads only constants
   (`area := 3*4`) is computed once (folding, below) and gets a got-it note at the definition: "area never changes:
   write area = 3*4".

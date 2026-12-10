@@ -30,7 +30,7 @@ area.signature   # (width:int, height:int) -> int
 area.dump        # area(width:int, height:int) := width*height
 ```
 
-`area.body` is the body alone, `f.effects` what it does besides computing (`IO` for printing, [[effects]]); `dir(area)`
+`area.body` is the body alone, `f.effects` what it does besides computing (`IO` for printing, [[effect]]); `dir(area)`
 lists these words. The words take the function itself, never call it.
 
 A body is code, as is what `parse` gives: it prints as its source and tests as its form too.

@@ -8,7 +8,7 @@ the vocabulary, are specified in [[charged]].
 * `x()` runs a block once ([[full-evaluation]] runs it fully); `do x` is `x()` ([[do]]). `x!` runs nothing:
   it unwraps an [[optional]].
 * The compiler computes [[pure]] parts as early as it can (constant folding, hoisting, memoization; compiler-only, no user memoization syntax); this never changes
-  what a program observes ([[charged]] section 3). Effects such as State and Eval block that path ([[effects]]).
+  what a program observes ([[charged]] section 3). Effects such as State and Eval block that path ([[effect]]).
 <!-- hidden: The [[shell]] can keep assignments symbolic and show the evaluation step by step. -->
 
 Related keywords: [[result]] (the last value), [[it]] (the implicit argument).
