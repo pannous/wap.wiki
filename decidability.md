@@ -14,6 +14,10 @@ values one by one and never makes a list of them, so a range of a hundred billio
 no memory. A law over a finite type is proved like any law; it is proved by running it only when its proof says so,
 `law one_neutral: ∀ Z5: it * 1 == it := refl` (`refl` proves what computes, [[proposition]] "Equality"), while
 `law zero_added: ∀ i64: it + 0 == it` is proved by reasoning and never run. One statement, both worlds.
+A law written without a proof is left to `wap verify`, which reasons first and runs the statement only when reasoning
+fails and the type has few values (`--run-limit`, a million by default): `Z5` runs, `i64` never does.
+A type knows how many values it has from how it is made: an enum's cases, a range's bounds, and for a class the
+product of its fields' types, so a class of finite fields is finite with nothing more said.
 
 "All numbers can be written as the unique product of primes"
 
