@@ -162,20 +162,18 @@ and a value defined through them is Noncomputable ([[effect]]): proofs use it, c
 - **proposition**: an expression of type `bool`; it means yes or no  
 - **predicate**: a function to `bool`, a proposition with parameters  
 - **[[proof]]**: evidence that a proposition is yes, a value of its type  
-- **[[law]]**: a claim about the program, tested where it can be, proved where it can be; never stops a run. Same as `conjecture` for now.
-- **`theorem`**: a proposition that must be proved; refused without a proof  
-- **`lemma`** (also `corollary`): another word for `theorem`, used for a helper proved on the way to a bigger one
-- **claim**: a proposition seen as a question; its answer is a `bool`, known or not ([[decidability]])  
+- **[[law]]**: a claim about the program, tested where it can be, proved where it can be; never stops a run.
+- **claim**: a proposition seen as a question; its answer is a `bool`, known or not ([[decidability]])   Same as `law` and `conjecture` for now.
+- **`theorem`**: a proposition that must be proved; refused without a proof (alias: lemma, corollary for smaller ones )
 - **`axiom`**: taken as true without proof; named in every report resting on it  
 - **`assume`**: keyword, an assumption used in a theorem which can be led to ad absurdum contradiction 
-- **`unproven`** (also `sorry`, `pending`): a proof left open, to fill later; the theorem counts as proved meanwhile, Unproven  
-- **`assert`** (also `check`): computes a condition when the program runs, stops it when false; after it, the
-  condition is known ([[decidability]])  
-  - **`test`**: a soft check: counted and reported, the run goes on  
-  - **contradiction**: a proof of `False`; from it, anything follows (`match p {}`), in code that never runs  
 - **`not A`**: A leads to a contradiction  
 - **Noncomputable**: a proposition no algorithm decides; only a proof shows it ([[effect]])  
 - **`wap verify`**: one verdict per theorem, law and axiom: Proved, Tested, FAILED, Untested, Unproven, Axiom  
+- **`unproven`** (also `sorry`, `pending`): a proof left open, to fill later; the theorem 'passes' as Unproven meanwhile
+  - **`test`**: a soft check: counted and reported, the run goes on  
+  - **contradiction**: a proof of `False`; from it, anything follows (`match p {}`), in code that never runs  
+- **`assert`**: computes a condition when the program runs, stops it when false; aliases: require, check
+   [[assert]] is also used as proof by type checker: after it, the condition is known ([[decidability]]) disappears in optimized builds!
 
-See also: [[proof]] · [[law]] · [[type]] · [[universe]] · [[subtype]] · dependent [[type]] · [[decidability]] ·
-[[effect]]
+See also: [[proof]] · [[law]] · [[type]] · [[subtype]] · [[dependent]] type · [[universe]] ·  [[decidability]] · [[effect]]
