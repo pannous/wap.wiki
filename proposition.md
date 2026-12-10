@@ -103,7 +103,8 @@ which(p: A or B): bool := match p { left(a) => yes; right(b) => no }    // refus
 To know which side holds, test it as a condition, or prove it as data with a value of `A or B` in a [[type]], not in
 `Prop`.
 
-For the same reason, the x of an `exists` stays inside proofs; a program that needs the x computes it.
+For the same reason, the x of an `exists` stays inside proofs; a program that needs the x computes it. Where data may
+come from a proof, and how a condition is both a bool and a proposition: [[decidability]].
 
 # Logic without and with excluded middle
 

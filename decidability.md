@@ -1,0 +1,76 @@
+A program runs only what an algorithm computes in finite steps. A proof may say more: it may speak of every number,
+and with `use classical` it may reason that every statement is true or false. This page is where the two meet.
+
+# A condition is a bool and a proposition
+
+A condition is one `bool`. Run, it computes yes or no; where a [[proposition]] is wanted, it is the proposition that it
+is yes, and computing it proves it.
+
+```wap
+positive(n: int): bool := n > 0
+law five: positive(5) := refl          // computing positive(5) gives yes: proved
+if positive(x) { … }                   // the same function, run
+```
+
+A condition over finitely many values computes too: every item of a list, every number below a bound, each a loop.
+
+A statement `for n: nat` over every number is a proposition only: no algorithm runs through all numbers. An `if` or
+a `while` on it is refused, naming it; prove it instead ([[law|laws]]).
+
+# Proofs may reason classically
+
+With `use classical`, a proof may take "A or not A" for every A ([[proposition]] "Logic without and with excluded
+middle"). A value defined that way exists in statements and proofs, never in code that runs:
+
+```wap
+use classical
+halts(f: nat -> nat): bool := if exists n: nat where f(n) == 0 { yes } else { no }
+law h: halts(x => 0) == yes := …        // fine: a proof may speak of it
+print halts(g)                          // refused: halts rests on classical and cannot be computed
+```
+
+# Data from a proof
+
+All proofs of one proposition are equal and none is kept when the program runs. So a value may depend on *whether* a
+proof exists, never on *which* proof it is. Data comes from a proof in four ways:
+
+1. **A proof with nothing to choose.** A proposition whose proofs have one form, built of proofs only: an equality,
+   `and`, `True`, `False`. An equality turns a value of one type into the same value of the other; a proof of `False`
+   gives any value, in code that never runs.
+
+   ```wap
+   cast(e: A == B, x: A): B := match e { refl => x }
+   impossible(p: False): int := match p {}
+   ```
+
+2. **Recursion on a proof that it ends.** A function may recurse along a proof that its recursion stops, and computes
+   by following it.
+3. **A decision.** A function that computes the answer and carries the proof with it: `yes(proof of P)` or
+   `no(proof of not P)`. Programs branch on the answer; the proof rides along. `assert(c)` is one: it computes c, and
+   the code after it knows c holds.
+
+   ```wap
+   n = read_number()
+   assert(n > 0)
+   f(n)                                 // f(n: positive) is given its proof by the assert
+   ```
+
+4. **A classical value in a proof**, as above: never run.
+
+Refused, because the value would depend on which proof it got:
+
+```wap
+which(p: A or B): bool := match p { left(a) => yes; right(b) => no }  // refused by elimination
+w(p: exists n: nat where n > 0): nat := p.first                       // refused by elimination
+```
+
+To know which side holds, decide it (way 3); to have the x, compute it.
+
+# Why this way
+
+- A `bool` always runs. Were every proposition a `bool`, a statement over every number would be a `bool` nothing
+  computes.
+- Classical proofs prove more, and stay sound, because no program can branch on what they assume.
+- Proofs cost nothing at run time, because no value depends on which one was given.
+
+See also: [[proposition]] · [[proof]] · [[effects]] · [[subtype]]
