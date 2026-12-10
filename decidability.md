@@ -9,6 +9,9 @@ and reason that every statement is true or false. This page is where the two mee
 
 # computability
 A condition over finitely many values computes too: every item of a list, every number below a bound, each a loop.
+So does one over a finite type, one that lists its values: `bool`, an enum, a range, a subtype of these.
+`∀ Z5: it * 1 == it` runs as a loop, and as a law it is proved by running it: the statement computes to yes, and
+`refl` proves what computes ([[proposition]] "Equality"). One statement, both worlds.
 
 "All numbers can be written as the unique product of primes"
 
