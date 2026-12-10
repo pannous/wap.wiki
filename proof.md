@@ -95,11 +95,11 @@ theorem doubly_negated(p: Prop): p implies not not p :=
   no_a(a)                    // a contradiction, a proof of False: so not p cannot hold
 ```
 
-**Left open.** `sorry` leaves a gap to fill later. The theorem counts as proved for the ones after it, and every
+**Left open.** `unproven` (also `sorry`, `pending`) leaves a gap to fill later. The theorem counts as proved for the ones after it, and every
 report says that it is open:
 
 ```wap
-theorem hard(n: nat): n * n >= n := sorry
+theorem hard(n: nat): n * n >= n := unproven
 ```
 
 # Checking proofs: `wap verify`
@@ -112,7 +112,7 @@ line of what the verdicts rest on, `rests on: choice, …`:
 - `Tested`: a law every tested value holds; nobody has proved it yet.
 - `FAILED, counterexample n = 1`: a tested value breaks a law.
 - `Untested`: a law no value could be tried on.
-- `Open`: it rests on a `sorry`; only a `sorry` makes a law Open.
+- `Open`: it rests on an `unproven`; only an `unproven` makes a law Open.
 - `Axiom`: taken as true.
 
 It exits 1 when a law fails. A wrong proof is refused when the program is compiled, showing the statement it proves
@@ -133,7 +133,7 @@ refuses, the line it names is the declaration the two kernels disagree on.
 
 ```wap
 axioms of double_even         // []
-axioms of hard                // [hard], a sorry
+axioms of hard                // [hard], unproven
 ```
 
 `axiom name: statement` adds an axiom: a statement taken as true without proof. It is the only way to add one, and

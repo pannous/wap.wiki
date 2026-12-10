@@ -168,7 +168,7 @@ and a value defined through them is Noncomputable ([[effect]]): proofs use it, c
 - **claim**: a proposition seen as a question; its answer is a `bool`, known or not ([[decidability]])  
 - **`axiom`**: taken as true without proof; named in every report resting on it  
 - **`assume`**: keyword, an assumption used in a theorem which can be led to ad absurdum contradiction 
-- **`sorry`**: a proof left open, to fill later; the theorem counts as proved meanwhile, Open  
+- **`unproven`** (also `sorry`, `pending`): a proof left open, to fill later; the theorem counts as proved meanwhile, Open  
 - **`assert`** (also `check`): computes a condition when the program runs, stops it when false; after it, the
   condition is known ([[decidability]])  
   - **`test`**: a soft check: counted and reported, the run goes on  

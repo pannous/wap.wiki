@@ -23,7 +23,7 @@ exfalso	contradiction	Reduce the goal to falsity
 obtain	extract	Obtain witnesses or hypotheses
 refine	construct	Provide a partial proof term
 exact	conclude	Provide the complete proof
-sorry	sorry (also unproven)	Explicit proof placeholder
+sorry	unproven (also sorry, pending)	Explicit proof placeholder
 admit	unproven	Same placeholder mechanism
 
 Automated proof tactics

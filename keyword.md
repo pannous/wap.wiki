@@ -146,7 +146,7 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | theorem | lemma, corollary | a statement that must be proved ([[proof]]) | `theorem four: 2 + 2 == 4 := refl` |
 | axiom | postulate | a statement taken as true without proof, named in every report resting on it | `axiom twin_primes: …` |
 | assume | | inside a proof, take a hypothesis as given and name its proof | `assume a: p` |
-| sorry | unproven | a proof left open: the theorem counts as proved, Open, until a proof replaces it | `theorem hard(n: nat): n * n >= n := sorry` |
+| unproven | sorry, pending | a proof left open: the theorem counts as proved, Open, until a proof replaces it | `theorem hard(n: nat): n * n >= n := unproven` |
 | extension | | methods added to an existing type | |
 
 ### Modifiers
