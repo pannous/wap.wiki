@@ -156,6 +156,8 @@ Where data may come from a proof, and how a condition is both a bool and a propo
 wap's logic is classical: "A or not A" holds for every A, and an x may be chosen from an `exists`. 
 Every proof that uses them names them in its report ([[proof]] "What a proof rests on"), 
 and a value defined through them is Noncomputable ([[effect]]): proofs use it, code never runs it ([[decidability]])  
+`use constructive` makes a program's proofs constructive: a proof resting on excluded middle or on a choice is
+refused, naming the axiom; its other proofs stand. Without it, logic is classical.
 
 # Words around propositions
 
