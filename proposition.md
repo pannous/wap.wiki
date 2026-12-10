@@ -1,16 +1,51 @@
-<!--  DONE predicate ?  -->
-A proposition is an expression of type `bool`: it means yes or no. Where it computes, running it finds which; where it
-doesn't (the effect `! Noncomputable`), only a proof can show it is yes. A function to `bool` is a predicate: a
-proposition with parameters.
+# proposition
 
-"Is a bool" says what an expression means, as `2 + 1` is an `int`: its value is 3, found by running it. `x > 0` is a
-bool the same way: it means yes or no for each x, and running it finds which.
+A proposition is an [[expression]] of type `bool`: it may be yes or no, alias of true or false. 
+
+`3>2` true  
+`√2 is rational` false  
+`π + e is irrational` unknown  
+
+Where a proposition computes, running it finds the final truth value; 
+where a proposition doesn't compute (the [[effect]] `! Noncomputable`), only a proof can show it is true. 
+
+A proposition "is of type bool" says what an expression means, In the same sense as `2 + 1` is an `int`: its value is 3, found by running it. 
+`x > 0` is a bool the same way: it means yes or no for each x, and running it finds which.
+
+```wap
 
 ```wap
 type of (2 + 1)            // int: the expression means 3
-type of (x > 0)            // bool: the expression means yes or no
-type of (2 + 2 == 5)       // bool, though a false one
+type of (x > 1)            // bool: the expression can be yes or no, dependent on x
+type of (0 > 1 + 2)            // bool, though a false one
 ```
+
+## predicates
+A function to `bool` is a predicate: a proposition with parameters, run as a function:
+
+`positive := it > 0` which is our short way of writing 
+`function positive(n: int): bool := return n > 0`
+
+`positive` is a predicate; `positive(5)` is a proposition. Computing it gives yes, and that proves it:
+
+```wap
+positive(n: int): bool := n > 0
+law five: positive(5) := refl          // computing positive(5) gives yes: proved
+if positive(x) { … }                   // the same function, run
+```
+
+Propositions and predicates can be used as conditions in code flow like `if` `while`, or custom [[block]]s see [[truthiness]].
+
+[[refl]] is industry standard for reflection or reflectivity ( rfl in lean)
+All proofs start from, or are anchored by, the trivial equality, and work their way backwards through equivalent transformation 
+```
+yes == yes
+1 == 1
+2 - 1 == 1
+...
+riemann
+```
+
 
 Where a proof is wanted, a proposition is a type, and a [[proof]] of it is a value of that type. A true proposition has
 proofs; a false one has none. Where data may come from a proof: [[decidability]].
@@ -110,13 +145,36 @@ which(p: A or B): bool := match p { left(a) => yes; right(b) => no }    // refus
 To know which side holds, test it as a condition, or prove it as data with a value of `A or B` in a [[type]], not in
 `Prop`.
 
-For the same reason, the x of an `exists` stays inside proofs; a program that needs the x computes it. Where data may
-come from a proof, and how a condition is both a bool and a proposition: [[decidability]].
+For the same reason, the x of an `exists` stays inside proofs; 
+Having proved that something exists does not yet automatically mean we get an example of that something, 
+a program that needs the x computes it. 
+
+Where data may come from a proof, and how a condition is both a bool and a proposition: [[decidability]].
 
 # Logic with excluded middle
 
-wap's logic is classical: "A or not A" holds for every A, and an x may be chosen from an `exists`. Every proof that
-uses them names them in its report ([[proof]] "What a proof rests on"), and a value defined through them is
-Noncomputable ([[effects]]): proofs use it, code never runs it ([[decidability]]).
+wap's logic is classical: "A or not A" holds for every A, and an x may be chosen from an `exists`. 
+Every proof that uses them names them in its report ([[proof]] "What a proof rests on"), 
+and a value defined through them is Noncomputable ([[effect]]): proofs use it, code never runs it ([[decidability]]).
 
-See also: [[proof]] · [[law|laws]] · [[type]] · [[universe]] · [[subtype]] · dependent [[type]]
+# Words around propositions
+
+- **proposition**: an expression of type `bool`; it means yes or no.
+- **predicate**: a function to `bool`, a proposition with parameters.
+- **[[proof]]**: evidence that a proposition is yes, a value of its type.
+- **`theorem`**: a proposition that must be proved; refused without a proof.
+- **lemma**: a theorem or law the ones after it use.
+- **[[law]]**: a claim about the program, tested where it can be, proved where it can be; never stops a run.
+- **claim**: a [[law]] before any proof, or `! Pure` beside a result type: something the compiler checks.
+- **`axiom`**: taken as true without proof; named in every report resting on it.
+- **`assume`**: an assumption left open, to be proved later; the theorem counts as proved meanwhile, Assumed.
+- **`assert`** (also `check`): computes a condition when the program runs, stops it when false; after it, the
+  condition is known ([[decidability]]).
+- **`test`**: a soft check: counted and reported, the run goes on.
+- **contradiction**: a proof of `False`; from it, anything follows (`match p {}`), in code that never runs.
+- **`not A`**: A leads to a contradiction.
+- **Noncomputable**: a proposition no algorithm decides; only a proof shows it ([[effect]]).
+- **`wap verify`**: one verdict per theorem, law and axiom: Proved, Tested, FAILED, Untested, Assumed, Axiom.
+
+See also: [[proof]] · [[law]] · [[type]] · [[universe]] · [[subtype]] · dependent [[type]] · [[decidability]] ·
+[[effect]]
