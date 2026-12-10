@@ -143,6 +143,9 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | prefix, infix, suffix | | the kind of a new operator | `suffix operator ‼ := it*2; 3‼` → `6` |
 | above, below | | the precedence of a new operator | |
 | law | | a property a function promises | `square(x) := x*x; law square(-x) == square(x); square(3)` → `9` |
+| theorem | | a statement that must be proved ([[proof]]) | `theorem four: 2 + 2 == 4 := refl` |
+| axiom | | a statement taken as true without proof, named in every report resting on it | `axiom twin_primes: …` |
+| assume | | a proof left open: the theorem counts as proved, Assumed, until a proof replaces it | `theorem hard(n: nat): n * n >= n := assume` |
 | extension | | methods added to an existing type | |
 
 ### Modifiers
