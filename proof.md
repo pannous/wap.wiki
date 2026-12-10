@@ -84,11 +84,22 @@ theorem swap_steps(a: int, b: int): a + b + 0 == b + a := chain
 		b + a       by add_commutes
 ```
 
-**Left open.** `assume` leaves a gap to fill later. The theorem counts as proved for the ones after it, and every
-report says that it is assumed:
+**From a hypothesis.** `assume h: A` inside a proof takes A as given and names its proof h for the lines after it; the
+proof that follows shows the statement from it. It is a parameter written where the reasoning needs it: the proof
+is `(h: A) => …`. Assuming the opposite and reaching a contradiction proves `not A`:
 
 ```wap
-theorem hard(n: nat): n * n >= n := assume
+theorem doubly_negated(p: Prop): p implies not not p :=
+  assume a: p
+  assume no_a: not p
+  no_a(a)                    // a contradiction, a proof of False: so not p cannot hold
+```
+
+**Left open.** `sorry` leaves a gap to fill later. The theorem counts as proved for the ones after it, and every
+report says that it is open:
+
+```wap
+theorem hard(n: nat): n * n >= n := sorry
 ```
 
 # Checking proofs: `wap verify`
@@ -101,7 +112,7 @@ line of what the verdicts rest on, `rests on: choice, …`:
 - `Tested`: a law every tested value holds; nobody has proved it yet.
 - `FAILED, counterexample n = 1`: a tested value breaks a law.
 - `Untested`: a law no value could be tried on.
-- `Assumed`: it rests on an `assume`; only an `assume` makes a law Assumed.
+- `Open`: it rests on a `sorry`; only a `sorry` makes a law Open.
 - `Axiom`: taken as true.
 
 It exits 1 when a law fails. A wrong proof is refused when the program is compiled, showing the statement it proves
@@ -122,7 +133,7 @@ refuses, the line it names is the declaration the two kernels disagree on.
 
 ```wap
 axioms of double_even         // []
-axioms of hard                // [hard], an assume
+axioms of hard                // [hard], a sorry
 ```
 
 `axiom name: statement` adds an axiom: a statement taken as true without proof. It is the only way to add one, and
