@@ -117,6 +117,9 @@ itself is `h = square`.
 * **Needless charging:** a zero-parameter charged definition whose body is pure and reads only constants
   (`area := 3*4`) is computed once (folding, below) and gets a got-it note at the definition: "area never changes:
   write area = 3*4".
+* **Constants are computed once:** a constant whose body only computes its value, a call included (`SHA256 :=
+  sha2_of_32(…)`), is computed at its first read and kept: every read gives that one value, so after `TALLY :=
+  Tally(0); TALLY.count += 1` the next read sees count 1.
 
 ### Precomputed and precompiled paths
 
