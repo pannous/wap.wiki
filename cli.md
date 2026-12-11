@@ -139,8 +139,10 @@ write(../x.txt, "a")       // writing ../x.txt through ..: … only inside the s
 
 ## Proofs
 
-A build checks no proof; `wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]), apart from the
-build, alongside it or later, and what it finds never stops a build. It prints each law's verdict, then the
+A build searches no proof; `wap verify file.wap` tests and proves the file's [[law]]s ([[proof]]), apart from the
+build, alongside it or later, and what it finds never stops a build. A run or build of a file with laws looks for the
+file's certificate, which `wap verify` writes, and says `file.wap is not certified: wap verify file.wap` where there is
+none or the file has changed since; the run goes on. It prints each law's verdict, then the
 conditions left to be checked when the program runs, then one line of what the verdicts rest on: the axioms the laws
 rest on, the kernel's claims, and the kernel's files, which check every proof. `wap verify --strict` exits 1 on anything
 not proved. `wap verify file.wap out.wasm` also compiles the program to out.wasm without the checks of the conditions

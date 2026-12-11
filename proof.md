@@ -1,7 +1,9 @@
 A proof shows that a [[proposition]] holds. In wap a proof is a value, and its type is the proposition it proves: a
-program that has the right type is a proof. A build checks no proof: it compiles and runs the program, and
+program that has the right type is a proof. A build searches no proof: it compiles and runs the program, and
 `wap verify` checks the proofs apart from it, alongside or later, so a proof still in the making never stops the
-program.
+program. `wap verify` leaves a certificate of the program beside it. A run of a program with laws looks for that
+certificate and, where there is none or the program has changed since, says `app.wap is not certified: wap verify
+app.wap` and runs on.
 
 # Theorems, laws and axioms
 
