@@ -78,5 +78,7 @@ the written one: `bracketed([1, 2], "(") == (1, 2)` and `separated([1, 2], ";") 
 A node that is no group has no bracket: `data x` gives `.bracket` and `.separator` ø, so `n.bracket != ø` tests for a
 group at any depth. No items in round brackets is ø: `bracketed([], "(")` is ø, as `()` parses; `[]` and `{}` keep
 their bracket, an empty list and an empty map.
+A node prints as the code it stands for: `show(data f(1, "a"))` is `f(1, "a")`, and a list of nodes shows each
+that way, so `axioms of` a law lists `[given]`.
 `parse(text)` gives the same nodes; a parsed `{a; b}` is a list of its statements, and a parsed `class P {x: int}`
 is a type declaration node.
