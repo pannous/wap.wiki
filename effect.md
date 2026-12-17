@@ -25,9 +25,10 @@ brings in the C functions. `effects of f` names them; a function with none is **
     program made, like a `global` list, is the caller's too: giving it to such a function is State.  
   - **Div**: a `while` that may run, self-recursion that shrinks neither toward a guarded base case nor in a measure, or  
     mutual recursion.  
-    A build proves no loop's ending: every `while` of the program that may run is Div there, while the types  
-    library's loops are taken as ending (`print` stays IO), and a `! Pure` claim on a function  
-    with a loop is judged by `wap verify`. `wap verify` proves the ending: a loop that counts toward a bound it does  
+    A build proves no loop's or recursion's ending: every `while` of the program that may run and every self-recursion  
+    is Div there, while the types library's loops are taken as ending (`print` stays IO), and a `! Pure` claim on such  
+    a function is judged by `wap verify`. `wap verify` proves the ending: a self-recursion that shrinks toward a  
+    guarded base case is Pure, a loop that counts toward a bound it does  
     not change ends, so `count_to(n) := { k = 0; while k < n { k = k + 1 }; k }` is Pure, and a loop whose variable is  
     not seen to step toward the bound stays Div, named: `while i < n { i += 0 }` ([[proof]]).  
     A call shrinks when its argument is a part of the given value (a field, a field of a field, an item of a list it holds reached through `map` or a lambda:  
