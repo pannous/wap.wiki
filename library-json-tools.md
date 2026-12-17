@@ -1,33 +1,33 @@
-# JSON tools
+# JSON tools  
 
-Tools over JSON values (ø, bools, numbers, texts, and lists and maps with text keys of them): JSON Pointer (RFC 6901), JSON Patch (RFC 6902), JSON Merge Patch (RFC 7396) and a JSON Schema (2020-12) validator; inputs are never changed.
+Tools over JSON values (ø, bools, numbers, texts, and lists and maps with text keys of them): JSON Pointer (RFC 6901), JSON Patch (RFC 6902), JSON Merge Patch (RFC 7396) and a JSON Schema (2020-12) validator; inputs are never changed.  
 
 ```wap
 use json_tools
 ```
 
-## Examples
+## Examples  
 
-Each result was printed by running `use <module>`, the lines before the last, then `print(…)` of the last line; texts print without quotes.
+Each result was printed by running `use <module>`, the lines before the last, then `print(…)` of the last line; texts print without quotes.  
 
 ```wap
 json_pointer_get({users: [{name: "Ada"}, {name: "Alan"}]}, "/users/1/name")
 ```
-→ `Alan`
+→ `Alan`  
 
 ```wap
 json_patch({name: "Ada", tags: ["math"]}, [{op: "add", path: "/tags/-", value: "code"}, {op: "replace", path: "/name", value: "Ada L."}])
 ```
-→ `{name: "Ada L.", tags: ["math", "code"]}`
+→ `{name: "Ada L.", tags: ["math", "code"]}`  
 
 ```wap
 json_merge_patch({theme: "light", font: {size: 12}}, {font: {size: 14}, theme: ø})
 ```
-→ `{font: {size: 14}}`
+→ `{font: {size: 14}}`  
 
 ```wap
 json_validate({name: "Ada", age: "old"}, {type: "object", required: ["name", "email"], properties: {age: {type: "integer"}}})
 ```
-→ `["(root): missing required property email", "/age: expected integer, got string"]`
+→ `["(root): missing required property email", "/age: expected integer, got string"]`  
 
-Source: [lib/json_tools.wap](https://github.com/pannous/wap/blob/main/lib/json_tools.wap). Back to the [[library reference|library-reference]].
+Source: [lib/json_tools.wap](https://github.com/pannous/wap/blob/main/lib/json_tools.wap). Back to the [[library reference|library-reference]].  

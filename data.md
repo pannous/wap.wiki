@@ -1,39 +1,39 @@
-**Data** is unevaluated content never meant to run (vocabulary: [[charged]]): a data file, `data e` in a program,
-and plain words ([[symbol]]s). The [[wap]] format is the same for data and code, so passive data needs to be either declared as data type explicitly or from context:
+**Data** is unevaluated content never meant to run (vocabulary: [[charged]]): a data file, `data e` in a program,  
+and plain words ([[symbol]]s). The [[wap]] format is the same for data and code, so passive data needs to be either declared as data type explicitly or from context:  
 
 ```wap
 data any_tree{can contain anything:{no function or keyword forbidden}}
 ``` 
 
-The `data` keyword corresponds to quoted code / quote in lisp
+The `data` keyword corresponds to quoted code / quote in lisp  
 
-Often we want our data to be semantically tied to the rest of the programs and typed,   
-so one ordinarily encounters code fragments that look like data, or data fragments that are code :
+Often we want our data to be semantically tied to the rest of the programs and typed,  
+so one ordinarily encounters code fragments that look like data, or data fragments that are code :  
 
 ```text
 person{name: "Joe", number: 12345, address: {street: "…"}}
 ```
 
 Everything is a [[node]] internally. Nodes have internal primitive [[type]]s:  
-* `{}` [[object]]s,
-*  `[]` [[pattern]]s and 
+* `{}` [[object]]s,  
+*  `[]` [[pattern]]s and  
 * `()` [[group]]s  
-Denoted by different braces: `{} [] ()`
+Denoted by different braces: `{} [] ()`  
 
 In data, without [[evaluation]] these groupings are similar:  
 `{1 2 3} [1 2 3] (1 2 3)` all denote a [[list]] with 3 elements.  
-`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.
+`{a:1 b:2 c:3} [a:1 b:2 c:3] (a:1 b:2 c:3)` all denote a [[map]] with 3 elements.  
 
-In a program they differ: `()` is a group evaluated on the spot, `[]` a list of evaluated elements, and `{}` holds
-data entries `key: value`, or a [[block]] of statements ([[charged]] sections 4 and 6).
+In a program they differ: `()` is a group evaluated on the spot, `[]` a list of evaluated elements, and `{}` holds  
+data entries `key: value`, or a [[block]] of statements ([[charged]] sections 4 and 6).  
 
-## data inside a program
+## data inside a program  
 
-A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and inside `data` a word on its own is a
-[[symbol]] (`colors = data [red green blue]`). In plain code a word nothing defines is refused: write `"red"` or
-`Color.red`. A parameter typed `data` takes its argument the same way ([[dsl]]).
+A program is code; data is marked: `data [cube 3]` keeps the list unevaluated, and inside `data` a word on its own is a  
+[[symbol]] (`colors = data [red green blue]`). In plain code a word nothing defines is refused: write `"red"` or  
+`Color.red`. A parameter typed `data` takes its argument the same way ([[dsl]]).  
 
-`parse` turns a text into such data, the same Node that `data (…)` gives, and the [[node]] words read it:
+`parse` turns a text into such data, the same Node that `data (…)` gives, and the [[node]] words read it:  
 
 ```wap
 x = parse "n * 1"
@@ -41,14 +41,14 @@ x == data(n * 1)   // yes
 x.op               // *
 ```
 
-A text known at compile time is parsed then, any other text at run time (the host word `parse_code`). A text that
-does not parse is an Error that `try` catches:
+A text known at compile time is parsed then, any other text at run time (the host word `parse_code`). A text that  
+does not parse is an Error that `try` catches:  
 
 ```wap
 try parse("(1 2") else "bad"    // "bad"
 ```
 
-Quoted code remembers where it was written and the comment above it, or the one ending its line:
+Quoted code remembers where it was written and the comment above it, or the one ending its line:  
 
 ```wap
 code = data (n * 1)
@@ -69,29 +69,29 @@ settings = data {
 settings#1.comment // how many
 ```
 
-## Words in data
+## Words in data  
 
-Data stays data: a bare word in it is a symbol, even one that names something. Only `${…}` evaluates:
+Data stays data: a bare word in it is a symbol, even one that names something. Only `${…}` evaluates:  
 
 ```wap
 data friends{peter created:now}     // friends{peter created:now}
 ```
 
-A tag's entries are written `key: value`: `cat{x: 1, "t"}; cat.x` is 1.
+A tag's entries are written `key: value`: `cat{x: 1, "t"}; cat.x` is 1.  
 
-A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.
+A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.  
 
-# DSL
-A function whose parameter is a `phrase` takes the rest of the line unparsed, as its own little language ([[dsl]]):
+# DSL  
+A function whose parameter is a `phrase` takes the rest of the line unparsed, as its own little language ([[dsl]]):  
 ```
 sql(command: phrase) := database.execute(command)
 sql select * from demo where syntax == "arbitrary"
 ```
 
-In order to secure these DSLs with our own syntax, there are patterns and [[scheme]] 
+In order to secure these DSLs with our own syntax, there are patterns and [[scheme]]  
 
-<!-- hidden, design notes on lisp and kdl formats:
-Apart from the above canonical format, Wap can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)
+<!-- hidden, design notes on lisp and kdl formats:  
+Apart from the above canonical format, Wap can also consume [[lisp]]/[wasp](https://github.com/pannous/wasp)  
 /polish-notation style data:  
 ```(person (name Joe))```
 
@@ -101,30 +101,30 @@ parser.
 ### Kat description language
 Another slightly different format called [kdl](https://github.com/kdl-org/kdl) treats each line as a node instead of list:
 ```katy data format
-html lang="en" {
-    head {
-        meta charset="utf-8"
-        meta name="viewport" content="width=device-width, initial-scale=1.0"
-        meta \
-            name="description" \
-            content="kdl is a document language, mostly based on SDLang, with xml-like semantics"
-        title "kdl - Kat's Document Language"
-        link rel="stylesheet" href="/styles/global.css"
-    }
-    body {
-        main {
-            h1 class="text-4xl text-center" "kdl - Kat's Document Language"
-            section class="kdl-section" id="description" {
-                p {
-                    - "kdl is a document language, mostly based on "
-                    a href="https://sdlang.org" "SDLang"
-                    - " with xml-like semantics that looks like you're invoking a bunch of CLI commands"
-                }
-                p "It's meant to be used both as a serialization format and a configuration language, and is light compared to XML."
-            }
-        }
-    }
-}
+html lang="en" {  
+    head {  
+        meta charset="utf-8"  
+        meta name="viewport" content="width=device-width, initial-scale=1.0"  
+        meta \  
+            name="description" \  
+            content="kdl is a document language, mostly based on SDLang, with xml-like semantics"  
+        title "kdl - Kat's Document Language"  
+        link rel="stylesheet" href="/styles/global.css"  
+    }  
+    body {  
+        main {  
+            h1 class="text-4xl text-center" "kdl - Kat's Document Language"  
+            section class="kdl-section" id="description" {  
+                p {  
+                    - "kdl is a document language, mostly based on "  
+                    a href="https://sdlang.org" "SDLang"  
+                    - " with xml-like semantics that looks like you're invoking a bunch of CLI commands"  
+                }  
+                p "It's meant to be used both as a serialization format and a configuration language, and is light compared to XML."  
+            }  
+        }  
+    }  
+}  
 ```
 To illustrate the difference, `mutable x=7` is parsed as `(mutable x)=7` in wasp and `mutable[x=7]` in [kdl](https://github.com/kdl-org/kdl). Another difference is a significant white space behind node ids: `form {}` in wasp is a compile time [[ambiguity]].
 The only thing I don't like in kdl are 

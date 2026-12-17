@@ -1,3 +1,3 @@
-# integer
+# integer  
 
-see [[int]] and [[number]]
+see [[int]] and [[number]]  

@@ -1,3 +1,3 @@
-# danger
+# danger  
 
-[[Ambiguity]]
+[[Ambiguity]]  

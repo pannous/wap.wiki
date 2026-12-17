@@ -1,1 +1,1 @@
-The `go` keyword is the way to start [[async]] [[task]]s = [[thread]]s in [[Wap]]
+The `go` keyword is the way to start [[async]] [[task]]s = [[thread]]s in [[Wap]]  

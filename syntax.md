@@ -1,8 +1,8 @@
-Wasp syntax is identical for data and code, which is executable data.
+Wasp syntax is identical for data and code, which is executable data.  
 
-It is a general tree format which can express anything:
+It is a general tree format which can express anything:  
 
-### html
+### html  
 ```text
 form{                                 
   //comment                          
@@ -18,30 +18,30 @@ form{
 }
 ```
 
-### [[Wap]] ast
+### [[Wap]] ast  
 
 Hello World in Wap is  
-`"Hello World"`
+`"Hello World"`  
 
-The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and
-the last [[result]] in the root block of the main file is printed.
+The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and  
+the last [[result]] in the root block of the main file is printed.  
 
-Fibonacci in Wap is
+Fibonacci in Wap is  
 
 ```
 to fibonacci number: if number < 2 then 1 else fibonacci(number - 1) + fibonacci(number - 2)
 ```
 
-Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
-type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
+Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by  
+type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional  
 
-[Auto typed](type-inference) fibonacci in Wap is
+[Auto typed](type-inference) fibonacci in Wap is  
 
 ```
 fib := if it<2 : 1 else fib(it-1) + fib it - 2
 ```
 
-A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
+A typical [[class]] [[record]] with [[optional]] fields can be expressed like this  
 
 ```
 class contact {
@@ -57,7 +57,7 @@ class address {
 }
 ``````
 
-A line ending in an operator continues on the next line, indented one tab deeper:
+A line ending in an operator continues on the next line, indented one tab deeper:  
 
 ```
 total =

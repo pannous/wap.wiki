@@ -1,6 +1,6 @@
-# struct
+# struct  
 
-`struct` and `record` are other words for [[class]].
+`struct` and `record` are other words for [[class]].  
 
 ```wap
 struct point{

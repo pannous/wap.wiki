@@ -1,7 +1,7 @@
-<!-- https://github.com/pannous/cheats/blob/master/cheats.kotlin -->
+<!-- https://github.com/pannous/cheats/blob/master/cheats.kotlin -->  
 
-Good language except some fundamentals:
-Not all of the following [[math]] assertions hold in kotlin:
+Good language except some fundamentals:  
+Not all of the following [[math]] assertions hold in kotlin:  
 
 ```kotlin
     assert_is("1 ⋁ 1 ∧ 0", 1);
@@ -16,4 +16,4 @@ Not all of the following [[math]] assertions hold in kotlin:
     assert_is("false or false and true", false);
 ```
 
-Failing and basic logic is almost unforgivable!
+Failing and basic logic is almost unforgivable!  

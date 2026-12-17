@@ -1,4 +1,4 @@
-The `do` keyword runs an uncharged [[block]]: `do x` is `x()` ([[charged]]).
+The `do` keyword runs an uncharged [[block]]: `do x` is `x()` ([[charged]]).  
 
 ```
 test: {print "OK"}

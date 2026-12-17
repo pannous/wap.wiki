@@ -1,12 +1,12 @@
-Wap has different types of matching
+Wap has different types of matching  
 
-### type matching
+### type matching  
 
-see [[type inference]]
+see [[type inference]]  
 
-### Match by type name:
+### Match by type name:  
 
-Merge the concept of type and variable (name) in simple functions:
+Merge the concept of type and variable (name) in simple functions:  
 
 ```wap
 class contact{name:text; image:text}
@@ -16,52 +16,52 @@ assign "me.png" to c
 c.image   // me.png
 ```
 
-Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very
-obvious in code (see above).
+Here both photo and contact act as matching types and as variable identifiers. What sounds pretty complicated is very  
+obvious in code (see above).  
 
-Fibonacci in Wap is
+Fibonacci in Wap is  
 
 ```wap
 to fibonacci number: if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
 fibonacci 10   // 55
 ```
 
-Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
-type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional
+Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by  
+type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional  
 
-[Auto typed](type-inference) fibonacci in Wap is
+[Auto typed](type-inference) fibonacci in Wap is  
 
 ```wap
 fib := if it<2 : it else fib(it-1) + fib(it-2)
 fib 10   // 55
 ```
 
-### The rule
+### The rule  
 
-A phrase head splits into parameters at its prepositions (`to of from with in into at by for on`). In each part the
-last word names the parameter and the words before it are its type:
+A phrase head splits into parameters at its prepositions (`to of from with in into at by for on`). In each part the  
+last word names the parameter and the words before it are its type:  
 
 ```wap
 to plus number a to number b: a+b
 plus 1.5 2     // 3.5
 ```
 
-- Without a written type, the name is matched as a type: a known type (`int`, `number`, a plural, a declared class)
-  types it; an unknown noun is just an untyped name (`to measure a parcel: parcel+1`).
-- A name of several words is typed by its last word (`to call a phone number: number+1` takes a number), unless the
-  words name a declared class (`class full name {…}`).
-- A lone type word is also `it`: `to foo of int: it + it; foo 3` is 6.
+- Without a written type, the name is matched as a type: a known type (`int`, `number`, a plural, a declared class)  
+  types it; an unknown noun is just an untyped name (`to measure a parcel: parcel+1`).  
+- A name of several words is typed by its last word (`to call a phone number: number+1` takes a number), unless the  
+  words name a declared class (`class full name {…}`).  
+- A lone type word is also `it`: `to foo of int: it + it; foo 3` is 6.  
 
-- An article (`a an the`) followed by a type word is an article: `to square a number: …` names the parameter
-  `number`, not `a`. Standing alone it is a name: `to join a to b: a+b`.
-- Two definitions that differ only by unknown nouns are an error that asks for the classes: `to kill a person: 1;
-  to kill a dog: 2` says "kill is defined twice; declare class person and class dog to dispatch on them".
+- An article (`a an the`) followed by a type word is an article: `to square a number: …` names the parameter  
+  `number`, not `a`. Standing alone it is a name: `to join a to b: a+b`.  
+- Two definitions that differ only by unknown nouns are an error that asks for the classes: `to kill a person: 1;  
+  to kill a dog: 2` says "kill is defined twice; declare class person and class dog to dispatch on them".  
 
-## switch pattern matching
+## switch pattern matching  
 
-To match a [[list]] of items against criteria, we could adopt the beautiful [[Rust]] syntax:
+To match a [[list]] of items against criteria, we could adopt the beautiful [[Rust]] syntax:  
 
-[[https://doc.rust-lang.org/std/keyword.match.html]]
+[[https://doc.rust-lang.org/std/keyword.match.html]]  
 
 ```rust
 fn value_in_cents(coin: Coin) -> u8 {
@@ -74,7 +74,7 @@ fn value_in_cents(coin: Coin) -> u8 {
 }
 ```
 
-In wap:
+In wap:  
 
 ```wap
 enum Coin { Penny, Nickel, Dime, Quarter }
@@ -89,18 +89,18 @@ cents = get value of Dime in cents
 cents   // 10
 ```
 
-`switch` is a synonym of `match`. Keys made of values, alternatives, ranges and types: [[switch]]; lists, tuples, maps
-and enum cases with values: [[pattern-matching]].
+`switch` is a synonym of `match`. Keys made of values, alternatives, ranges and types: [[switch]]; lists, tuples, maps  
+and enum cases with values: [[pattern-matching]].  
 
 
-Other pattern matching implementations:
-[C#](https://www.thomasclaudiushuber.com/2021/02/25/c-9-0-pattern-matching-in-switch-expressions/)
-[ugly java](https://docs.oracle.com/en/java/javase/17/language/pattern-matching-switch-expressions-and-statements.html)
-[swift](https://www.swiftbysundell.com/articles/pattern-matching-in-swift/)
-[grain](https://grain-lang.org/docs/guide/pattern_matching)
-[rust](https://doc.rust-lang.org/book/ch18-00-patterns.html)
+Other pattern matching implementations:  
+[C#](https://www.thomasclaudiushuber.com/2021/02/25/c-9-0-pattern-matching-in-switch-expressions/)  
+[ugly java](https://docs.oracle.com/en/java/javase/17/language/pattern-matching-switch-expressions-and-statements.html)  
+[swift](https://www.swiftbysundell.com/articles/pattern-matching-in-swift/)  
+[grain](https://grain-lang.org/docs/guide/pattern_matching)  
+[rust](https://doc.rust-lang.org/book/ch18-00-patterns.html)  
 
 
-<!-- # variant matching
-[[enum]]s aka [[variant]]s are aliases which are only needed for interop, otherwise all node_pointer are prone
-to [[matching]] -->
+<!-- # variant matching  
+[[enum]]s aka [[variant]]s are aliases which are only needed for interop, otherwise all node_pointer are prone  
+to [[matching]] -->  

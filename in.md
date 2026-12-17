@@ -1,14 +1,14 @@
-# in
+# in  
 
-`x in xs` asks whether the list (or text) holds the value, yes or no:
+`x in xs` asks whether the list (or text) holds the value, yes or no:  
 
 ```wap
 2 in [5 2]           // yes
 "ell" in "hello"     // yes
 ```
 
-Where it stands comes from `index_of`, a position counted from 1: `[5 2].index_of(2)` is 2 (see [[indexing]]).
-`xs.has(x)` is the same test as `x in xs`.
+Where it stands comes from `index_of`, a position counted from 1: `[5 2].index_of(2)` is 2 (see [[indexing]]).  
+`xs.has(x)` is the same test as `x in xs`.  
 
 ```wap
 name = "James"

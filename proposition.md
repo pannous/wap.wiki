@@ -1,23 +1,23 @@
-# proposition
+# proposition  
 
-A proposition is an [[expression]] of type `bool`: it may be yes or no, alias of true or false. 
+A proposition is an [[expression]] of type `bool`: it may be yes or no, alias of true or false.  
 
 `3>2` true  
 `√2 is rational` false  
 `π + e is irrational` unknown  
 
-Where a proposition computes, running it finds the final truth value; 
-where a proposition doesn't compute (the [[effect]] `! Noncomputable`), only a proof can show it is true. 
+Where a proposition computes, running it finds the final truth value;  
+where a proposition doesn't compute (the [[effect]] `! Noncomputable`), only a proof can show it is true.  
 
-A proposition "is of type bool" says what an expression means, In the same sense as `2 + 1` is an `int`: its value is 3, found by running it. 
+A proposition "is of type bool" says what an expression means, In the same sense as `2 + 1` is an `int`: its value is 3, found by running it.  
 `x > 0` is a bool the same way: it means yes or no for each x, and running it finds which  
 
 ```wap
 
 ```wap
-type of (2 + 1)            // int: the expression means 3
-type of (x > 1)            // bool: the expression can be yes or no, dependent on x
-type of (0 > 1 + 2)            // bool, though a false one
+type of (2 + 1)            // int: the expression means 3  
+type of (x > 1)            // bool: the expression can be yes or no, dependent on x  
+type of (0 > 1 + 2)            // bool, though a false one  
 ```
 
 ## predicates
@@ -29,9 +29,9 @@ A function to `bool` is a predicate: a proposition with parameters, run as a fun
 `positive` is a predicate; `positive(5)` is a proposition. Computing it gives yes, and that proves it:
 
 ```wap
-positive(n: int): bool := n > 0
-law five: positive(5) := refl          // computing positive(5) gives yes: proved
-if positive(x) { … }                   // the same function, run
+positive(n: int): bool := n > 0  
+law five: positive(5) := refl          // computing positive(5) gives yes: proved  
+if positive(x) { … }                   // the same function, run  
 ```
 
 Propositions and predicates can be used as conditions in code flow like `if` `while`, or custom [[block]]s see [[truthiness]]  
@@ -39,11 +39,11 @@ Propositions and predicates can be used as conditions in code flow like `if` `wh
 [[refl]] is industry standard for reflection or reflectivity ( rfl in lean)
 All proofs start from, or are anchored by, the trivial equality, and work their way backwards through equivalent transformation 
 ```
-yes == yes
-1 == 1
-2 - 1 == 1
+yes == yes  
+1 == 1  
+2 - 1 == 1  
 ..  
-riemann
+riemann  
 ```
 
 
@@ -71,11 +71,11 @@ proofs; a false one has none. Where data may come from a proof: [[decidability]]
 <!-- todo ∃ in normal code ∃ friend {it.age>34} ? -->
 
 ```wap
-law both: 1 < 2 and 2 < 3
-law some_sum: exists n: nat where n + n == 4
-law doubled:
-  for n: nat
-  n + n == 2 * n
+law both: 1 < 2 and 2 < 3  
+law some_sum: exists n: nat where n + n == 4  
+law doubled:  
+  for n: nat  
+  n + n == 2 * n  
 ```
 
 `for n: nat` before a statement is the same as a parameter: `law doubled(n: nat): n + n == 2 * n` says it too  
@@ -88,8 +88,8 @@ Without a name the item is `it`, as in `for 1..10: print it`; `∀` is another w
 too whenever a and b compute to the same value:
 
 ```wap
-law four: 2 + 2 == 4 := refl
-law five: 2 + 2 == 5 := refl     // refused: 2 + 2 computes to 4, not 5
+law four: 2 + 2 == 4 := refl  
+law five: 2 + 2 == 5 := refl     // refused: 2 + 2 computes to 4, not 5  
 ```
 
 `==` is a type's own test. For enums, classes, lists, texts and whole numbers it is the test wap derives from their
@@ -105,14 +105,14 @@ A comparison in an `if`, a `while` or a place that wants a bool is a proposition
 no. Inside the branch, the condition is a known fact:
 
 ```wap
-line = read_line()
-if #line == 1 { c: char = line }   // fine: inside the if, #line == 1 is known
+line = read_line()  
+if #line == 1 { c: char = line }   // fine: inside the if, #line == 1 is known  
 ```
 
 An `if` or a `while` on a proposition that cannot be decided is refused, naming it:
 
 ```wap
-if exists n: nat where n * n == 2 { … }     // refused: wap cannot decide whether some n has n * n == 2
+if exists n: nat where n * n == 2 { … }     // refused: wap cannot decide whether some n has n * n == 2  
 ```
 
 # Families of propositions
@@ -120,7 +120,7 @@ if exists n: nat where n * n == 2 { … }     // refused: wap cannot decide whet
 An [[enum]] can define a proposition with an argument, by saying how it can be proved:
 
 ```wap
-enum Even: nat -> Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }
+enum Even: nat -> Prop { zero: Even(0), step(e: Even(n)): Even(n + 2) }  
 ```
 
 `nat -> Prop` after the name says that Even takes a number and gives a proposition; each case says which one it
@@ -131,8 +131,8 @@ proves. `n` in `step` is a letter the compiler finds
 Two such enums may name each other; here Even is defined together with Odd:
 
 ```wap
-enum Even: nat -> Prop { zero: Even(0), next(o: Odd(n)): Even(n + 1) }
-enum Odd: nat -> Prop { next(e: Even(n)): Odd(n + 1) }
+enum Even: nat -> Prop { zero: Even(0), next(o: Odd(n)): Even(n + 1) }  
+enum Odd: nat -> Prop { next(e: Even(n)): Odd(n + 1) }  
 ```
 
 # What a proof keeps to itself
@@ -141,7 +141,7 @@ All proofs of one proposition are equal: a proof says *that* something holds, ne
 be read out of a proof:
 
 ```wap
-which(p: A or B): bool := match p { left(a) => yes; right(b) => no }    // refused: a proof cannot decide data
+which(p: A or B): bool := match p { left(a) => yes; right(b) => no }    // refused: a proof cannot decide data  
 ```
 
 To know which side holds, test it as a condition, or prove it as data with a value of `A or B` in a [[type]], not in

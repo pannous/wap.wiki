@@ -1,1 +1,1 @@
-wasp programs are compiled to wasm which ￼
+wasp programs are compiled to wasm which ￼  

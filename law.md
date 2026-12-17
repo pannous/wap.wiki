@@ -1,17 +1,17 @@
-# Laws: progressive verification
+# Laws: progressive verification  
 
 ```wap
 square(x) := x*x
 law square(-x) == square(x)
 ```
 
-A `law` states a property once. Its assurance rises without touching the source.
+A `law` states a property once. Its assurance rises without touching the source.  
 
-A law needs no proof: it is a hint, tested where it can be, and it never stops the program. A statement that must
-be proved is a `theorem` ([[proof]]).
+A law needs no proof: it is a hint, tested where it can be, and it never stops the program. A statement that must  
+be proved is a `theorem` ([[proof]]).  
 
-A law can also have a name, with one `for` line per variable; it is the same law as the short form, and the name
-labels its reports:
+A law can also have a name, with one `for` line per variable; it is the same law as the short form, and the name  
+labels its reports:  
 
 ```wap
 twice(x) := x + x
@@ -21,33 +21,33 @@ law twice_doubles:
 twice 4    // 8
 ```
 
-A proof can live apart from its law. `law k: 2 + 2 == 4` states it, and `proof k: reflexivity`, anywhere in the
-program or in a module it uses, proves it by the law's name. A law has at most one proof, and a `proof` that names no
-law is refused, naming the law it looks for. A build that leaves the proof module out still runs: each law is then
-checked as a law without a proof, and `wap verify` lists the laws whose proof is not loaded.
+A proof can live apart from its law. `law k: 2 + 2 == 4` states it, and `proof k: reflexivity`, anywhere in the  
+program or in a module it uses, proves it by the law's name. A law has at most one proof, and a `proof` that names no  
+law is refused, naming the law it looks for. A build that leaves the proof module out still runs: each law is then  
+checked as a law without a proof, and `wap verify` lists the laws whose proof is not loaded.  
 
-## Checking a law
+## Checking a law  
 
-`wap verify file.wap` tests each law, then proves it. It prints a verdict per law and exits 1 when a law fails, or with `--strict` when one is not proved:
+`wap verify file.wap` tests each law, then proves it. It prints a verdict per law and exits 1 when a law fails, or with `--strict` when one is not proved:  
 
-- `Proved`: the law holds for every value; wap checked its proof.
-- `FAILED … counterexample x=1`: a tested value breaks the law.
-- `Tested`: every tested value holds, but no proof was found.
+- `Proved`: the law holds for every value; wap checked its proof.  
+- `FAILED … counterexample x=1`: a tested value breaks the law.  
+- `Tested`: every tested value holds, but no proof was found.  
 
-A plain run prints no verdict and runs no law; only `wap verify` gives them.
+A plain run prints no verdict and runs no law; only `wap verify` gives them.  
 
-A parameter whose type is a statement, a hypothesis like `h: b != 0`, limits the tried values to those where it holds:
-`law guarded(b: int, h: b != 0): b / b == 1` is Tested, and `law low(a: int, h: a <= 1): a < 1` is
-`FAILED, counterexample a = 1`.
-A parameter of a subtype is tried only on its parent's values that meet its condition: `law broken(n: nat): n * n > n`
-is `FAILED, counterexample n = 0`, and no negative number is tried.
+A parameter whose type is a statement, a hypothesis like `h: b != 0`, limits the tried values to those where it holds:  
+`law guarded(b: int, h: b != 0): b / b == 1` is Tested, and `law low(a: int, h: a <= 1): a < 1` is  
+`FAILED, counterexample a = 1`.  
+A parameter of a subtype is tried only on its parent's values that meet its condition: `law broken(n: nat): n * n > n`  
+is `FAILED, counterexample n = 0`, and no negative number is tried.  
 
-wap proves a law by computing it, by earlier laws, and by its provers: sums and comparisons of whole numbers, and
-induction over a recursive function's own recursion. Floats and `/` stay at Tested. All the verdicts, and proofs
-written by hand, are on [[proof]].
+wap proves a law by computing it, by earlier laws, and by its provers: sums and comparisons of whole numbers, and  
+induction over a recursive function's own recursion. Floats and `/` stay at Tested. All the verdicts, and proofs  
+written by hand, are on [[proof]].  
 
-A law proved before is a lemma of the laws after it. `fact(n) > 0` stays Tested alone; with a helper law first, both
-are Proved:
+A law proved before is a lemma of the laws after it. `fact(n) > 0` stays Tested alone; with a helper law first, both  
+are Proved:  
 
 ```wap
 fact(n) := if n <= 0 then 1 else n * fact(n - 1)
@@ -55,23 +55,23 @@ law x > 0 and y > 0 implies x * y > 0
 law fact(n) > 0
 ```
 
-`implies` is also written `⇒`.
+`implies` is also written `⇒`.  
 
-<!-- samples/laws/project_laws.wap is the project's own contract, owned by people: agents check it, never edit it. -->
+<!-- samples/laws/project_laws.wap is the project's own contract, owned by people: agents check it, never edit it. -->  
 
-<!-- ## Prior art: Bend/HVM
+<!-- ## Prior art: Bend/HVM  
 
-[Bend](https://github.com/bendlang/bend) 2 (HigherOrderCO, Victor Taelin) states laws the same way: `law name: for x: T {lhs == rhs}`,
-proved by a def of the same name (reflexivity, rewrites, a recursive call as the induction hypothesis), checked by its
-Lean-verified kernel BendTT. Its project convention, a `LAWS` file the human writes and a `PROOF` file the AI writes,
-with `ALL PROOFS CHECK` as the gate, is the model for wap's next steps: the `for x: T` quantifier and proofs as defs
-for recursive functions. Ideas taken, no code copied.
--->
+[Bend](https://github.com/bendlang/bend) 2 (HigherOrderCO, Victor Taelin) states laws the same way: `law name: for x: T {lhs == rhs}`,  
+proved by a def of the same name (reflexivity, rewrites, a recursive call as the induction hypothesis), checked by its  
+Lean-verified kernel BendTT. Its project convention, a `LAWS` file the human writes and a `PROOF` file the AI writes,  
+with `ALL PROOFS CHECK` as the gate, is the model for wap's next steps: the `for x: T` quantifier and proofs as defs  
+for recursive functions. Ideas taken, no code copied.  
+-->  
 
-<!-- ## Next
+<!-- ## Next  
 
-- Attach laws to `FunctionDecl` in `src/semantic/` once that IR exists. Persist the verdict in the Wasp-serialized artifact.
-- Use an SMT backend (z3 is installed) as a faster prover for linear and bitvector laws.
-- Asserted mode checks concrete call sites at compile time. It doesn't yet check values computed at runtime inside the WASM module.
-- Lawful lifting: broadcasting is allowed only where functor laws are Proved.
--->
+- Attach laws to `FunctionDecl` in `src/semantic/` once that IR exists. Persist the verdict in the Wasp-serialized artifact.  
+- Use an SMT backend (z3 is installed) as a faster prover for linear and bitvector laws.  
+- Asserted mode checks concrete call sites at compile time. It doesn't yet check values computed at runtime inside the WASM module.  
+- Lawful lifting: broadcasting is allowed only where functor laws are Proved.  
+-->  

@@ -1,21 +1,21 @@
-## Why swift is an acceptable rust
+## Why swift is an acceptable rust  
 
-Inspired by the [why-ruby-is-an-acceptable-lisp](http://www.randomhacks.net/2005/12/03/why-ruby-is-an-acceptable-lisp/) de[bate](https://news.ycombinator.com/item?id=12470715).
+Inspired by the [why-ruby-is-an-acceptable-lisp](http://www.randomhacks.net/2005/12/03/why-ruby-is-an-acceptable-lisp/) de[bate](https://news.ycombinator.com/item?id=12470715).  
 
-This is the easy part. Even [[rust]] lovers will probably readily agree that there are many situations in which Swift does suffice in solving the problem. But we go one step further:
-
-
-## Why swift is the better rust
-
-<!-- Todo replace all emotional rant with purely objective observations. -->
+This is the easy part. Even [[rust]] lovers will probably readily agree that there are many situations in which Swift does suffice in solving the problem. But we go one step further:  
 
 
-There might be specific situations in which the guarantees of rust are essential and not easily replicable in swift.
-However for the majority of use cases we argue that Rust is overkill in a not flattering way: It's excessive verbosity and syntactic WTF's are certainly detrimental to the developer experience but also in a way adverse to code quality: "Beauty is the ultimate defence against complexity." David Gelernter 
+## Why swift is the better rust  
 
-Corollary: Syntax matters.
+<!-- Todo replace all emotional rant with purely objective observations. -->  
 
-Anyone with a half decent taste must be repelled by code such as the following:
+
+There might be specific situations in which the guarantees of rust are essential and not easily replicable in swift.  
+However for the majority of use cases we argue that Rust is overkill in a not flattering way: It's excessive verbosity and syntactic WTF's are certainly detrimental to the developer experience but also in a way adverse to code quality: "Beauty is the ultimate defence against complexity." David Gelernter  
+
+Corollary: Syntax matters.  
+
+Anyone with a half decent taste must be repelled by code such as the following:  
 ```rust
 impl<T> Debug for List<T> {
     fn fmt(&self, _: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
@@ -23,14 +23,14 @@ impl<T> Debug for List<T> {
     }
 }
 ``` 
-For those who are blind let me outline the obvious:
-`fn` `impl` ok we get it: the shorter the better, [APL is the ultimate](https://en.wikipedia.org/wiki/APL_(programming_language)#Game_of_Life)
+For those who are blind let me outline the obvious:  
+`fn` `impl` ok we get it: the shorter the better, [APL is the ultimate](https://en.wikipedia.org/wiki/APL_(programming_language)#Game_of_Life)  
 
-`Result<(),…` what is this? Results are not first class citizens in your language? Of cause your fn returns a result, it's a function after all. This is not helpful expliciticity, this is just stupid.
-Similar `std::fmt::` either you provide clear Error handling as first class citizen or you don't. If you hide your Error mechanism in ugly std::fmt:: namespaces you deem it to be … (todo: find allegory) _so bad that you scream: don't use it_?
+`Result<(),…` what is this? Results are not first class citizens in your language? Of cause your fn returns a result, it's a function after all. This is not helpful expliciticity, this is just stupid.  
+Similar `std::fmt::` either you provide clear Error handling as first class citizen or you don't. If you hide your Error mechanism in ugly std::fmt:: namespaces you deem it to be … (todo: find allegory) _so bad that you scream: don't use it_?  
 
-This pattern of horrid verbosity seems to be the leitmotif of Rust
-even without remembering to set `export RUST_BACKTRACE=short` the stacktraces (or 'stack backtraces' as Rust funnily coins them) are just …
+This pattern of horrid verbosity seems to be the leitmotif of Rust  
+even without remembering to set `export RUST_BACKTRACE=short` the stacktraces (or 'stack backtraces' as Rust funnily coins them) are just …  
 ```text
 stack backtrace:
 0:        0x10065bafc - std::backtrace_rs::backtrace::libunwind::trace::hfb13038f037c000a
@@ -67,17 +67,17 @@ stack backtrace:
    at /rustc/a15f484b918a4533ad633ea903ccce82910af342/library/core/src/panicking.rs:50:5
 ```
 
-Do you see what is wrong with this?
-Do you see what is wrong with the code? It's easy:
-In the line `println!("Foo = {:?}", Bar)` Bar does not implement the `Display` trait … or something.
+Do you see what is wrong with this?  
+Do you see what is wrong with the code? It's easy:  
+In the line `println!("Foo = {:?}", Bar)` Bar does not implement the `Display` trait … or something.  
     
 
-To wrap it up:
-If there is a future in which I will love, or even like/accept Rust, it has to quicken the recent goodwill efforts such as seen in Haskell: 
-Rust will have to turn all it's semantically sound inventions into syntactically beautiful first class citizens:
-Some(&'=', Box<Expression<U>>).unwrap();
+To wrap it up:  
+If there is a future in which I will love, or even like/accept Rust, it has to quicken the recent goodwill efforts such as seen in Haskell:  
+Rust will have to turn all it's semantically sound inventions into syntactically beautiful first class citizens:  
+Some(&'=', Box<Expression<U>>).unwrap();  
 
-Boxing, optionality and unwrapping should be internal concepts rather than anything a developer should ever encounter.
+Boxing, optionality and unwrapping should be internal concepts rather than anything a developer should ever encounter.  
 
-Just look at swift.
+Just look at swift.  
 

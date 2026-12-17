@@ -1,2 +1,2 @@
-wap's language features outside the core are extensions: rule files loaded like modules, and readers for other file kinds, as `use "m.wasm"` reads a compiled module.
-<!-- the compiler's extension table is described in wap's notes/extension-hooks.md -->
+wap's language features outside the core are extensions: rule files loaded like modules, and readers for other file kinds, as `use "m.wasm"` reads a compiled module.  
+<!-- the compiler's extension table is described in wap's notes/extension-hooks.md -->  

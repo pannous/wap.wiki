@@ -1,9 +1,9 @@
-[[optional]] typing and automatic typing through [[type inference]] gives developers flexibility on how and if they want their code to be [[type]]d
-## Lax and strict
+[[optional]] typing and automatic typing through [[type inference]] gives developers flexibility on how and if they want their code to be [[type]]d  
+## Lax and strict  
 
-Annotations make code strict, everything else is lax. Unannotated code behaves like Python: values are checked when
-it runs. Anything annotated (`x: int`, field types, `implements`, a declared parent type) is a promise the compiler
-enforces. `wap --strict` turns warnings into errors ([[strict]], [[warning]]).
+Annotations make code strict, everything else is lax. Unannotated code behaves like Python: values are checked when  
+it runs. Anything annotated (`x: int`, field types, `implements`, a declared parent type) is a promise the compiler  
+enforces. `wap --strict` turns warnings into errors ([[strict]], [[warning]]).  
 
 ```wap
 class Shape{name:text}

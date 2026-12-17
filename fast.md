@@ -1,1 +1,1 @@
-`wap fast app.wap` builds with whole numbers wrapping at 64 bits and no run-time checks, unless a type says otherwise ([[cli]]).
+`wap fast app.wap` builds with whole numbers wrapping at 64 bits and no run-time checks, unless a type says otherwise ([[cli]]).  

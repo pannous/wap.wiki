@@ -1,3 +1,3 @@
-# import
+# import  
 
-`import` and `require` are other spellings of [[use]].
+`import` and `require` are other spellings of [[use]].  

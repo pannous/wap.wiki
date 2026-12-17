@@ -1,4 +1,4 @@
-A type is a value, so it has a type too. The types of types are the universes.
+A type is a value, so it has a type too. The types of types are the universes.  
 
 ```wap
 type of 3            // int
@@ -8,19 +8,19 @@ type of (1 == 1)     // Prop
 type of Prop         // Type
 ```
 
-- `Prop` is the universe of [[proposition]]s: `1 == 1`, `x > 0`, `A and B`.
-- `Type` is the universe of data types: `int`, `text`, `list<int>`, every [[class]] and [[enum]].
-- `Type(1)` holds the types whose values are types, such as `Type` itself; `Type(2)` holds `Type(1)`, and so on.
+- `Prop` is the universe of [[proposition]]s: `1 == 1`, `x > 0`, `A and B`.  
+- `Type` is the universe of data types: `int`, `text`, `list<int>`, every [[class]] and [[enum]].  
+- `Type(1)` holds the types whose values are types, such as `Type` itself; `Type(2)` holds `Type(1)`, and so on.  
 
-There is no type of all types: `Type` is no `Type`, it is a `Type(1)`. A universe that held itself would let a program
-prove anything.
+There is no type of all types: `Type` is no `Type`, it is a `Type(1)`. A universe that held itself would let a program  
+prove anything.  
 
-# Levels
+# Levels  
 
-`Sort(u)` names any universe by its level `u`: `Prop` is `Sort(0)`, `Type` is `Sort(1)`, and `Type(u)` is
-`Sort(u + 1)`. A level is a whole number, `u + 1`, or `max(u, v)`, the larger of two levels.
+`Sort(u)` names any universe by its level `u`: `Prop` is `Sort(0)`, `Type` is `Sort(1)`, and `Type(u)` is  
+`Sort(u + 1)`. A level is a whole number, `u + 1`, or `max(u, v)`, the larger of two levels.  
 
-A function type lives in the larger universe of its parts:
+A function type lives in the larger universe of its parts:  
 
 ```wap
 type of ((n: int) -> text)          // Type
@@ -31,20 +31,20 @@ class Spot { x: int }
 type of ((p: Spot) -> int)          // Type: a record in, data out
 ```
 
-The third line is what makes propositions special: a proposition may speak of all propositions and still be one.
+The third line is what makes propositions special: a proposition may speak of all propositions and still be one.  
 
-# Levels do not include each other
+# Levels do not include each other  
 
-`int` is a `Type`, and never a `Type(1)`:
+`int` is a `Type`, and never a `Type(1)`:  
 
 ```wap
 box(T: Type(1)) := T
 box(int)                            // refused: int is a Type, and box takes a Type(1)
 ```
 
-# One definition at every level
+# One definition at every level  
 
-What should serve at several levels is written once. `T` stands for a type of any level, found at each use:
+What should serve at several levels is written once. `T` stands for a type of any level, found at each use:  
 
 ```wap
 identity(a: T): T := a
@@ -53,8 +53,8 @@ identity(int)                       // int
 identity(Type)                      // Type
 ```
 
-A program rarely writes a level. A one-letter level name that nothing defines, like `u` or `v`, is found by the
-compiler as `T` is:
+A program rarely writes a level. A one-letter level name that nothing defines, like `u` or `v`, is found by the  
+compiler as `T` is:  
 
 ```wap
 pair_type(A: Type(u), B: Type(v)): Type(max(u, v)) := Pair<A, B>
@@ -62,13 +62,13 @@ pair_type(int, text)                // Pair<int, text>
 pair_type(int, Type)                // Pair<int, Type>, a Type(1)
 ```
 
-A letter like `T` stands for a type of any level, Prop included; written out, identity is
+A letter like `T` stands for a type of any level, Prop included; written out, identity is  
 
 ```wap
 identity(T: Sort(u), a: T): T := a
 ```
 
-A level can also be written, in square brackets glued to the name, with the found arguments after it:
+A level can also be written, in square brackets glued to the name, with the found arguments after it:  
 
 ```wap
 identity[1](int, 3)                 // 3: int is a Sort(1)
@@ -76,11 +76,11 @@ identity[2](Type, int)              // int: Type is a Sort(2)
 type of identity[1]                 // (T: Type) -> T -> T
 ```
 
-On a definition with levels the brackets give the level. Brackets glued to a list's name read its item, so
-`fs[1](3)` calls that item ([[lambda]]).
+On a definition with levels the brackets give the level. Brackets glued to a list's name read its item, so  
+`fs[1](3)` calls that item ([[lambda]]).  
 
-A definition's level names are the ones its own signature uses, in the order they first appear.
+A definition's level names are the ones its own signature uses, in the order they first appear.  
 
-`list`, `map`, `Pair` and every class or enum with type arguments are defined once for every level in the same way.
+`list`, `map`, `Pair` and every class or enum with type arguments are defined once for every level in the same way.  
 
-See also: [[type]] · [[proposition]] · [[proof]]
+See also: [[type]] · [[proposition]] · [[proof]]  

@@ -1,122 +1,122 @@
-# Normalization
+# Normalization  
 
-Wap accepts many syntactic forms for the same operation, but each has a **preferred canonical form**.
-When users write non-canonical forms, we gently educate them about the preferred syntax.
+Wap accepts many syntactic forms for the same operation, but each has a **preferred canonical form**.  
+When users write non-canonical forms, we gently educate them about the preferred syntax.  
 
-## Philosophy
+## Philosophy  
 
-> "There should be one obvious way to do it."
+> "There should be one obvious way to do it."  
 
-We embrace syntactic flexibility for input (making the language approachable and [[welcoming]]  ), but guide users toward consistency.
-The normalization hints are shown every time a non-canonical form is used - repetition builds habit.
+We embrace syntactic flexibility for input (making the language approachable and [[welcoming]]  ), but guide users toward consistency.  
+The normalization hints are shown every time a non-canonical form is used - repetition builds habit.  
 
-## Configurable Style
+## Configurable Style  
 
-If a user really prefers a specific syntax, he can adjust it. Agents should be fine reading all variants and experienced users too. The preferred approach, of course, should be to just use the default [[style guide|style-guide]].
+If a user really prefers a specific syntax, he can adjust it. Agents should be fine reading all variants and experienced users too. The preferred approach, of course, should be to just use the default [[style guide|style-guide]].  
 
-<!-- TODO Document our wap fix mechanism and how to register  -->
+<!-- TODO Document our wap fix mechanism and how to register  -->  
 
-## Names
+## Names  
 
-Other than syntax, the Wap language also provides many aliases to avoid surprising new users.
-As in the case of syntax, one will be educated about the canonical form.
+Other than syntax, the Wap language also provides many aliases to avoid surprising new users.  
+As in the case of syntax, one will be educated about the canonical form.  
 
-### Type Names
+### Type Names  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| Integer | int |
-| truth | bool | <!-- todo make truth PREFERRED alias!? -->
-<!-- | i64 | int |  -->
-<!-- | f64 | float | -->
-<!-- To do: one should also educate the user about exact/precise numbers -->
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| Integer | int |  
+| truth | bool | <!-- todo make truth PREFERRED alias!? -->  
+<!-- | i64 | int |  -->  
+<!-- | f64 | float | -->  
+<!-- To do: one should also educate the user about exact/precise numbers -->  
 
-## Current Canonical Forms
+## Current Canonical Forms  
 
-### Type Casting
+### Type Casting  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| `int('123')` | `'123' as int` |
-| `str(42)` | `text(42)` (wap fix rewrites it, with a warning) |
-| `String(x)` | `x as string` |
-| `float(x)` | `x as float` |
-| `char(65)` | `65 as char` |
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| `int('123')` | `'123' as int` |  
+| `str(42)` | `text(42)` (wap fix rewrites it, with a warning) |  
+| `String(x)` | `x as string` |  
+| `float(x)` | `x as float` |  
+| `char(65)` | `65 as char` |  
 
-### Variable Assignment
+### Variable Assignment  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| `var x = 5` | `x = 5` |
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| `var x = 5` | `x = 5` |  
 
-A variable stays one: `var x = 5` becomes the plain assignment `x = 5`, never `let` or `:=`, because a style hint never
-changes a program's meaning.
+A variable stays one: `var x = 5` becomes the plain assignment `x = 5`, never `let` or `:=`, because a style hint never  
+changes a program's meaning.  
 
-### Function Definition
+### Function Definition  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| `function f(x) { x*2 }` | `f(x) := x*2` |
-| `def f(x): x*2` | `f(x) := x*2` |
-| `fun f(x) := x*2` | `f(x) := x*2` |
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| `function f(x) { x*2 }` | `f(x) := x*2` |  
+| `def f(x): x*2` | `f(x) := x*2` |  
+| `fun f(x) := x*2` | `f(x) := x*2` |  
 
-### Logical Operators
+### Logical Operators  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| `x && y` | `x and y` |
-| `x \|\| y` | `x or y` |
-| `!x` | `not x` or `¬x` |  <!-- todo !x Must still be matched! -->
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| `x && y` | `x and y` |  
+| `x \|\| y` | `x or y` |  
+| `!x` | `not x` or `¬x` |  <!-- todo !x Must still be matched! -->  
 
-### Power Operator
+### Power Operator  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| `x ** 2` | `x ^ 2` |
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| `x ** 2` | `x ^ 2` |  
 
-<!-- ### Conditionals
+<!-- ### Conditionals  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| `x ? y : z` | `if x then y else z` |
- -->
-### [[Indexing]]
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| `x ? y : z` | `if x then y else z` |  
+ -->  
+### [[Indexing]]  
 
-| Non-canonical | Canonical |
-|---------------|-----------|
-| `s[0]` | `s#1` | prefer positions over indices 
-| `s.length()` | `#s` | 
-| `s.count()` | `#s` | 
-| `s.size()` | `#s` | 
+| Non-canonical | Canonical |  
+|---------------|-----------|  
+| `s[0]` | `s#1` | prefer positions over indices  
+| `s.length()` | `#s` |  
+| `s.count()` | `#s` |  
+| `s.size()` | `#s` |  
 
-### Proofs
-When using assumptions or proofs inside of laws and theorems, and they don't need a name, prefer to write them as implications and with unicode:
-law widened(a: nat, b: nat, h: a < b): a < b + 1
-law widened(a∈ℕ, b∈ℕ): a < b  ⇒ a < b + 1
+### Proofs  
+When using assumptions or proofs inside of laws and theorems, and they don't need a name, prefer to write them as implications and with unicode:  
+law widened(a: nat, b: nat, h: a < b): a < b + 1  
+law widened(a∈ℕ, b∈ℕ): a < b  ⇒ a < b + 1  
 
 
-## Hint Modes
+## Hint Modes  
 
-`--no-hints` turns the hints off (see [[cli]]).
+`--no-hints` turns the hints off (see [[cli]]).  
 
-## Hint Output Format
+## Hint Output Format  
 
-Hints are emitted to stderr with colored output:
+Hints are emitted to stderr with colored output:  
 
 ```
 hint: prefer `x and y` over `x && y`
       word operators are more readable
 ```
 
-## Apply Hints
+## Apply Hints  
 ```bash
 wap fix file.wap
  ````
 
-## Rationale
+## Rationale  
 
-- **Consistency**: One way makes code easier to read across projects
-- **Learning**: Repeated hints build muscle memory
-- **Flexibility**: We still accept all forms - hints are suggestions, not errors
-- **Configurable**: Teams can choose their preferred canonical forms
-- **Gradual**: Users learn the canonical forms over time through gentle nudges
+- **Consistency**: One way makes code easier to read across projects  
+- **Learning**: Repeated hints build muscle memory  
+- **Flexibility**: We still accept all forms - hints are suggestions, not errors  
+- **Configurable**: Teams can choose their preferred canonical forms  
+- **Gradual**: Users learn the canonical forms over time through gentle nudges  

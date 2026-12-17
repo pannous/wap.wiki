@@ -1,49 +1,49 @@
-# Dogfood apps
+# Dogfood apps  
 
-Small programs in [test/apps](https://github.com/pannous/wap/tree/main/test/apps) that use recent library modules the way an application would. Each runs as a plain program and prints exactly what its file in [test/apps/expected](https://github.com/pannous/wap/tree/main/test/apps/expected) holds; [test/wap/test_apps.sh](https://github.com/pannous/wap/blob/main/test/wap/test_apps.sh) runs them all.
+Small programs in [test/apps](https://github.com/pannous/wap/tree/main/test/apps) that use recent library modules the way an application would. Each runs as a plain program and prints exactly what its file in [test/apps/expected](https://github.com/pannous/wap/tree/main/test/apps/expected) holds; [test/wap/test_apps.sh](https://github.com/pannous/wap/blob/main/test/wap/test_apps.sh) runs them all.  
 
-Each snippet below is the core step of an app. Its result was printed by running the lines before the last, then `print(…)` of the last line; texts print without quotes.
+Each snippet below is the core step of an app. Its result was printed by running the lines before the last, then `print(…)` of the last line; texts print without quotes.  
 
-## recipe_scaler: exact fractions
+## recipe_scaler: exact fractions  
 
-[test/apps/recipe_scaler.wap](https://github.com/pannous/wap/blob/main/test/apps/recipe_scaler.wap) scales a recipe for 4 to 6 servings and to 1, and prints the amounts as mixed numbers in a table. It uses [[fractions|library-fractions]] and [[tables|library-tables]]. The amounts stay exact: 2 1/4 cups for 6 instead of 4 is 3 3/8, never 3.37499.
+[test/apps/recipe_scaler.wap](https://github.com/pannous/wap/blob/main/test/apps/recipe_scaler.wap) scales a recipe for 4 to 6 servings and to 1, and prints the amounts as mixed numbers in a table. It uses [[fractions|library-fractions]] and [[tables|library-tables]]. The amounts stay exact: 2 1/4 cups for 6 instead of 4 is 3 3/8, never 3.37499.  
 
 ```wap
 use fractions
 mixed_text(parse_fraction("2 1/4") * fraction(6, 4))
 ```
-→ `3 3/8`
+→ `3 3/8`  
 
-## meeting_planner: free slots from busy intervals
+## meeting_planner: free slots from busy intervals  
 
-[test/apps/meeting_planner.wap](https://github.com/pannous/wap/blob/main/test/apps/meeting_planner.wap) merges three calendars' busy times (minutes since midnight), cuts them out of the working day 09:00–17:30 and lists the slots long enough for a 45 minute meeting. It uses [[intervals|library-intervals]].
+[test/apps/meeting_planner.wap](https://github.com/pannous/wap/blob/main/test/apps/meeting_planner.wap) merges three calendars' busy times (minutes since midnight), cuts them out of the working day 09:00–17:30 and lists the slots long enough for a 45 minute meeting. It uses [[intervals|library-intervals]].  
 
 ```wap
 use intervals
 busy = merge_intervals([extent(540, 600), extent(570, 660), extent(720, 840)])
 subtract_intervals(extent(540, 1050), busy).map(e => text(e.lo) + "-" + text(e.hi))
 ```
-→ `["660-720", "840-1050"]`
+→ `["660-720", "840-1050"]`  
 
-## name_matcher: duplicate names typed differently
+## name_matcher: duplicate names typed differently  
 
-[test/apps/name_matcher.wap](https://github.com/pannous/wap/blob/main/test/apps/name_matcher.wap) groups contacts that are the same person despite composed vs decomposed accents, the ﬁ ligature, full-width letters and ß vs SS. Its match key is `casefold(nfkc(name))`. It uses [[unicode|library-unicode]] and [[tables|library-tables]].
+[test/apps/name_matcher.wap](https://github.com/pannous/wap/blob/main/test/apps/name_matcher.wap) groups contacts that are the same person despite composed vs decomposed accents, the ﬁ ligature, full-width letters and ß vs SS. Its match key is `casefold(nfkc(name))`. It uses [[unicode|library-unicode]] and [[tables|library-tables]].  
 
 ```wap
 use unicode
 key(name) := casefold(nfkc(name))
 [key("ﬁona Ｌｅｅ") == key("Fiona Lee"), key("Sofia Strauß") == key("sofia STRAUSS")]
 ```
-→ `[yes, yes]`
+→ `[yes, yes]`  
 
-## comment_board: user text into HTML
+## comment_board: user text into HTML  
 
-[test/apps/comment_board.wap](https://github.com/pannous/wap/blob/main/test/apps/comment_board.wap) renders user comments into an HTML list. Markup typed by users is escaped, and entities they typed decode exactly once. It uses `use html` ([lib/html.wap](https://github.com/pannous/wap/blob/main/lib/html.wap), numeric references and the common named ones): html_escape and html_unescape.
+[test/apps/comment_board.wap](https://github.com/pannous/wap/blob/main/test/apps/comment_board.wap) renders user comments into an HTML list. Markup typed by users is escaped, and entities they typed decode exactly once. It uses `use html` ([lib/html.wap](https://github.com/pannous/wap/blob/main/lib/html.wap), numeric references and the common named ones): html_escape and html_unescape.  
 
 ```wap
 use html
 html_escape(html_unescape("<b>Tom &amp; Jerry</b> &copy;"))
 ```
-→ `&lt;b&gt;Tom &amp; Jerry&lt;/b&gt; ©`
+→ `&lt;b&gt;Tom &amp; Jerry&lt;/b&gt; ©`  
 
-Back to the [[library reference|library-reference]].
+Back to the [[library reference|library-reference]].  

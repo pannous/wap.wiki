@@ -1,34 +1,34 @@
-# Wap : Wasm Programming (Language)
+# Wap : Wasm Programming (Language)  
 
-**𖣲 Wap** is a new unified notation for both data and code.
+**𖣲 Wap** is a new unified notation for both data and code.  
 
-«Data is Code and Code is Data»
+«Data is Code and Code is Data»  
 
-Library guides with runnable examples: [[library reference|library-reference]] (all modules: [[standard library|standard-library]]).
+Library guides with runnable examples: [[library reference|library-reference]] (all modules: [[standard library|standard-library]]).  
 
-# Examples
+# Examples  
 
-Hello World is just
+Hello World is just  
 `"Hello World"`  
 
-The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.
+The deep formal reason why this is a valid program is that the last object in a [[block]] is its [[return]] value and the last [[result]] in the root block of the main file is printed.  
 
-Fibonacci in Wap is
+Fibonacci in Wap is  
 
 ```
 to fibonacci number := if number<2 then 1 else fibonacci(number - 1) + fibonacci(number - 2)
 ```
 
-Note how [[number]] simultaneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by
-type name.
+Note how [[number]] simultaneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by  
+type name.  
 
-[Auto typed](type-inference) fibonacci in Wap is
+[Auto typed](type-inference) fibonacci in Wap is  
 
 ```
 fib := if it<2 : 1 else fib(it-1) + fib it - 2
 ```
 
-A typical [[class]] [[record]] with [[optional]] fields can be expressed like this
+A typical [[class]] [[record]] with [[optional]] fields can be expressed like this  
 
 ```
 class Contact {
@@ -39,4 +39,4 @@ class Contact {
 }
 ```
 
-For further reading scroll up and search or expand the **pages** section on the right
+For further reading scroll up and search or expand the **pages** section on the right  

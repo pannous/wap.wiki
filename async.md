@@ -1,15 +1,15 @@
-async/await colours functions (https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/): wap starts
-a task at the call site, with `go`.
+async/await colours functions (https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/): wap starts  
+a task at the call site, with `go`.  
 
-Correct way of handling [[thread]]s: See [[zig]] and [[go]], hell, even [[Java]]
+Correct way of handling [[thread]]s: See [[zig]] and [[go]], hell, even [[Java]]  
 
-`go figure()` right
+`go figure()` right  
 ```goable figure (){}; await figure()``` wrong
 
 In the Wap language, a concurrent call is created by the [[go]] keyword, whether in a thread or not should be of no concern when writing code! It creates a typed [[task]] object wich can be stopped etc and can be assigned to its value type through auto [[cast]]ing:
 ```wasp
-job=go download "https://example.com"
-html=await job
+job=go download "https://example.com"  
+html=await job  
 ```
 
 (`url` must be a string with a scheme; a bare identifier is not a URI.)
@@ -23,10 +23,10 @@ Real threads <!-- wap, 2026-10-04, user decision; design in [notes/threads.md](h
 fresh instance of the program, so two tasks overlap:
 
 ```wasp
-f(ms) := { sleep(ms); ms }
-a = go f(200)
-b = go f(200)
-await(a) + await(b)
+f(ms) := { sleep(ms); ms }  
+a = go f(200)  
+b = go f(200)  
+await(a) + await(b)  
 ```
 
 A task can also stand for its value (`a + b`), but then the program waits there without saying so: wap warns
@@ -39,9 +39,9 @@ awaits still finishes before the program ends. Numbers, texts, characters, lists
 capture) cross:<!-- an exact number beyond the 63-bit integers (a ratio like `1.5`, a big integer) is a clear error for now -->
 
 ```wasp
-shout = s => s + "!"
-apply(g, v) := g(v)
-await(go(apply(shout, "hey")))
+shout = s => s + "!"  
+apply(g, v) := g(v)  
+await(go(apply(shout, "hey")))  
 ```
 
 A task runs truly in parallel on its own thread, with no extra keyword.<!-- Only the JavaScript page runs tasks
@@ -67,27 +67,27 @@ tasks-parallel, 2026-11-03 --> `task` and `thread` name the same type.
   `task`/`thread` keeps the task: `job = go f(3)`, `job: task = go f(3)`.
 
 ```wasp
-spin(n) := { i = 0; while i < n { i += 1 }; i }
-job = go spin(3000000)
-pause job
-resume job
-await job
+spin(n) := { i = 0; while i < n { i += 1 }; i }  
+job = go spin(3000000)  
+pause job  
+resume job  
+await job  
 ```
 
 ```wasp
-job = go spin(100000000000)
-cancel job
-try await job else -1    # -1
+job = go spin(100000000000)  
+cancel job  
+try await job else -1    # -1  
 ```
 
 `once job finishes:`, `once job pauses:`, `on job.stop:` and `on job.cancel:` run when the task does so. On real
 threads that is when the task gets there, so a variable a handler sets is read after `await job`:
 
 ```wasp
-job = go 3
-once job finishes: x = 7
-await job
-x    # 7
+job = go 3  
+once job finishes: x = 7  
+await job  
+x    # 7  
 ```
 
 <!-- In the browser tasks run on Workers (the playground isolates itself for shared memory). -->
@@ -101,10 +101,10 @@ changes sent through a channel); only numbers are truly `shared`.
 A channel hands values from one task to another:
 
 ```wap
-ch = channel()
-go { for i in 1 to 3 { ch.send(i) }; ch.close() }
-total = 0
-for v in ch { total += v }     // 6: receives until the channel is closed and empty
+ch = channel()  
+go { for i in 1 to 3 { ch.send(i) }; ch.close() }  
+total = 0  
+for v in ch { total += v }     // 6: receives until the channel is closed and empty  
 ```
 
 `ch.send(v)` (also `send v to ch`) waits until a receiver took the value, `ch.receive()` waits for one, as Go's
@@ -118,24 +118,24 @@ Shared arrays are the one thing tasks share<!-- P44 -->: `shared hits = int[1]` 
 makes floats), `go count(hits)` passes the same array, and `hits#1 += 1` adds atomically:
 
 ```wasp
-shared hits = int[1]
-count(xs) := { for i in 0..1000 { xs#1 += 1 }; 0 }
-a = go count(hits)
-b = go count(hits)
-await a
-await b
-hits#1
+shared hits = int[1]  
+count(xs) := { for i in 0..1000 { xs#1 += 1 }; 0 }  
+a = go count(hits)  
+b = go count(hits)  
+await a  
+await b  
+hits#1  
 ```
 
 A block starts as a task too: `go { … }` runs while the program goes on, and the program waits for its tasks before
 it ends. The block gets copies of the variables it reads, as they are when it starts:
 
 ```wasp
-def hi: {sleep(1000 ms); print "hi"}
-go {
-  hi()
-}
-print "faster"
+def hi: {sleep(1000 ms); print "hi"}  
+go {  
+  hi()  
+}  
+print "faster"  
 ```
 
 prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`, `sleep 300ms`); a bare number counts seconds, with a warning that asks for the unit.
@@ -143,9 +143,9 @@ prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sl
 `go for x in xs { … }` is a parallel for: each iteration runs as a task, and the loop ends once all of them did:
 
 ```wasp
-shared total = 0
-go for x in [1, 2, 3, 4, 5] { total += x }
-total
+shared total = 0  
+go for x in [1, 2, 3, 4, 5] { total += x }  
+total  
 ```
 
 gives 15. <!-- test/control/test_parallel_map.pairs.wap -->
@@ -153,9 +153,9 @@ gives 15. <!-- test/control/test_parallel_map.pairs.wap -->
 The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc.
 English handlers name the callee (`once the download finishes`):
 ```text
-once the download finishes:  print "done!"
-once the download pauses:  print "holup!"
-on download.stop : print "cancelled"
+once the download finishes:  print "done!"  
+once the download pauses:  print "holup!"  
+on download.stop : print "cancelled"  
 ```
 
 See [[evaluation]]

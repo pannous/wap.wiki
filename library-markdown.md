@@ -1,19 +1,19 @@
-# Markdown
+# Markdown  
 
-Markdown to HTML in CommonMark's output form: headings, emphasis, code, links and images, quotes, lists, rules, GFM tables and strikethrough.
+Markdown to HTML in CommonMark's output form: headings, emphasis, code, links and images, quotes, lists, rules, GFM tables and strikethrough.  
 
 ```wap
 use markdown
 ```
 
-## Examples
+## Examples  
 
-Each result was printed by running `use <module>`, the lines before the last, then `print(…)` of the last line; texts print without quotes.
+Each result was printed by running `use <module>`, the lines before the last, then `print(…)` of the last line; texts print without quotes.  
 
 ```wap
 markdown_html "# Title\n\nSome *emphasis* and `code`."
 ```
-→
+→  
 ```
 <h1>Title</h1>
 <p>Some <em>emphasis</em> and <code>code</code>.</p>
@@ -22,7 +22,7 @@ markdown_html "# Title\n\nSome *emphasis* and `code`."
 ```wap
 markdown_html "- one\n- two"
 ```
-→
+→  
 ```
 <ul>
 <li>one</li>
@@ -33,7 +33,7 @@ markdown_html "- one\n- two"
 ```wap
 markdown_html "| a | b |\n|---|--:|\n| 1 | 2 |"
 ```
-→
+→  
 ```
 <table>
 <thead>
@@ -51,4 +51,4 @@ markdown_html "| a | b |\n|---|--:|\n| 1 | 2 |"
 </table>
 ```
 
-Source: [lib/markdown.wap](https://github.com/pannous/wap/blob/main/lib/markdown.wap). Back to the [[library reference|library-reference]].
+Source: [lib/markdown.wap](https://github.com/pannous/wap/blob/main/lib/markdown.wap). Back to the [[library reference|library-reference]].  

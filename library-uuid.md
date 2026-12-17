@@ -1,31 +1,31 @@
-# UUIDs
+# UUIDs  
 
-Random version 4 UUIDs, checking and parsing them.
+Random version 4 UUIDs, checking and parsing them.  
 
 ```wap
 use uuid
 ```
 
-## Examples
+## Examples  
 
 ```wap
 is_uuid(uuid())
 ```
-→ `yes`
+→ `yes`  
 
 ```wap
 count(uuid())
 ```
-→ `36`
+→ `36`  
 
 ```wap
 is_uuid "not-a-uuid"
 ```
-→ `no`
+→ `no`  
 
 ```wap
 uuid_parsed "123e4567-e89b-12d3-a456-426614174000"
 ```
-→ `[18, 62, 69, 103, 232, 155, 18, 211, 164, 86, 66, 102, 20, 23, 64, 0]`
+→ `[18, 62, 69, 103, 232, 155, 18, 211, 164, 86, 66, 102, 20, 23, 64, 0]`  
 
-Source: [lib/uuid.wap](https://github.com/pannous/wap/blob/main/lib/uuid.wap). Back to the [[library reference|library-reference]].
+Source: [lib/uuid.wap](https://github.com/pannous/wap/blob/main/lib/uuid.wap). Back to the [[library reference|library-reference]].  

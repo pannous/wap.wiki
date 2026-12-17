@@ -1,32 +1,32 @@
-<!-- internal notes, not part of the language:
-# debug
+<!-- internal notes, not part of the language:  
+# debug  
 
-# bugs
+# bugs  
 
-can't copy in webview
+can't copy in webview  
 
-print() =>
-(func $main (type 0) (result i32)
-local.tee 0
-i32.const 0
-return)
-ERR
+print() =>  
+(func $main (type 0) (result i32)  
+local.tee 0  
+i32.const 0  
+return)  
+ERR  
 
-variable missed by parser! print   OK'ish
-forward error to browser!
+variable missed by parser! print   OK'ish  
+forward error to browser!  
 
-throwing=false; vs exit
+throwing=false; vs exit  
 
-include
+include  
 
-# 2
+# 2  
 
-wasp> result
-DUPLICATE KEY: result
-/Users/me/dev/apps/wasp/source/Map.h:138
-ERROR
+wasp> result  
+DUPLICATE KEY: result  
+/Users/me/dev/apps/wasp/source/Map.h:138  
+ERROR  
 
-# 3
+# 3  
 
-wasp> % ?
--->
+wasp> % ?  
+-->  

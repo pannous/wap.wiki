@@ -1,13 +1,13 @@
-Is it possible to create the perfect programming language both for humans and for agents alike? 
+Is it possible to create the perfect programming language both for humans and for agents alike?  
 
-Since many choices are really [[tradeoffs]] , the program language would need to offer both sides of each tradeoff in a beautiful way without disturbing the user. 
+Since many choices are really [[tradeoffs]] , the program language would need to offer both sides of each tradeoff in a beautiful way without disturbing the user.  
 
-That, on the other hand, would make the program language more complex, but ...
+That, on the other hand, would make the program language more complex, but ...  
 
-"Complexity is not the enemy; surprise is."
+"Complexity is not the enemy; surprise is."  
 
-[[guiding-principles]]: "In Wap we allow multiple ways to express things but under the hood the system strives for a unified single model."
+[[guiding-principles]]: "In Wap we allow multiple ways to express things but under the hood the system strives for a unified single model."  
 
-[[Purpose]]: "Common semantic concepts deserve syntax proportional to their conceptual complexity, not their implementation complexity."
+[[Purpose]]: "Common semantic concepts deserve syntax proportional to their conceptual complexity, not their implementation complexity."  
 
-https://dashbit.co/blog/evolving-ai-era
+https://dashbit.co/blog/evolving-ai-era  

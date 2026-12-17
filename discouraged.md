@@ -1,1 +1,1 @@
-[[bad]] code patterns must be discouraged
+[[bad]] code patterns must be discouraged  

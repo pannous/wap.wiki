@@ -1,12 +1,12 @@
-# field
+# field  
 
-Field, [[property]], aspect and member denote almost the same thing: a part of an object.
+Field, [[property]], aspect and member denote almost the same thing: a part of an object.  
 
-The only difference between a field and a property is that a [[property]] has get and set methods.
+The only difference between a field and a property is that a [[property]] has get and set methods.  
 
-A field, a getter and a function of one argument read alike: `p.name`.
+A field, a getter and a function of one argument read alike: `p.name`.  
 
-A person has the aspects name and address, written in Wap as:
+A person has the aspects name and address, written in Wap as:  
 
 ```
 class Person {
@@ -15,15 +15,15 @@ class Person {
 }
 ```
 
-`age as int` types a field as `age: int` does.
+`age as int` types a field as `age: int` does.  
 
-A field named like a type is of that type: `email` alone is an `Email`, `email?` an `Email?` ([[class]]).
-<!-- hidden: Todo: DoubleType types: what if both Secret and Name are types in `secret name`? Multiple inheritance?
-postpone this problem. DoubleType coloned type `secret::name` (as in which other languages?) -->
+A field named like a type is of that type: `email` alone is an `Email`, `email?` an `Email?` ([[class]]).  
+<!-- hidden: Todo: DoubleType types: what if both Secret and Name are types in `secret name`? Multiple inheritance?  
+postpone this problem. DoubleType coloned type `secret::name` (as in which other languages?) -->  
 
-## Dashes
+## Dashes  
 
-A dash between a field and a name is never a silent subtraction. Without a field `phone-number` it is an error:
+A dash between a field and a name is never a silent subtraction. Without a field `phone-number` it is an error:  
 
 ```wap
 p = {phone: 5}
