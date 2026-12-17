@@ -809,8 +809,10 @@ Constant expressions are evaluated exactly at compile time; inside functions and
 normal form; ε and ω join later as generators ordered by lowest ε power.  
 <!-- Decision --> By Schanuel's theorem, π and the ℯ^x of different x are algebraically independent, so equal normal  
 forms ⇔ equal values. A root of a sum is decided by a gcd with its polynomial.  
-<!-- Decision --> `==` compares normal forms, `<`/`>` use interval arithmetic up to 4096 bits; what cannot be decided is a loud  
-Error('undecidable …'), never a guess (`sin(1) == sin(1)` is such an error).  
+<!-- Decision --> `==` compares normal forms, `<`/`>` use rational bounds refined until they decide. Function values  
+(sin, cos, log) satisfy equations their normal forms do not show: `use reals` counts them equal where they agree to  
+64 digits, pragmatically (`sin(1) == sin(1)` and `sin(1)² + cos(1)² == 1` are yes); `use exact_reals` has no  
+function values, so every == there is decided.  
 <!-- Decision --> A value that is only an approximation prints with `≈`; `as float`/`as fast` converts an exact value to f64 explicitly.  
 <!-- Decision --> A sum of more than 32 unlike terms is the float's, as a root of a radicand past 10¹² is: `s = 0.0; for i in 1..10 { s = s + sqrt(i) }` stays `6 + 3√2 + √3 + √5 + √6 + √7`; the same loop to 100000 gives 21081692.74615191 in a blink instead of a sum growing a term a step (test_exact_sums).  
 

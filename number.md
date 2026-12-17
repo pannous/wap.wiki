@@ -36,8 +36,10 @@ Historically, we tried different things:
 rational(nominator:int,denominator:int) fractional quotient divisions  
 decimal(digits:int,shift:int)  // 0.301 == (301, shift:1)  
 lib/exact.wap: exact fractions with no bounds or rounding.  
-lib/reals.wap: exact reals, a field closed under roots of any degree and ℯ to any real power: √(1 + √2), ∛2, ℯ^√2,  
-ℯ^(ℯ^√2). == is decided and < is refined by rational bounds (wiki/standard-library.md "reals").  
+lib/reals.wap: every real a program names: a field closed under roots of any degree and ℯ to any real power,  
+√(1 + √2), ∛2, ℯ^√2, ℯ^(ℯ^√2), plus sin, cos, log and any power of any real, sin(π^ℯ/7), 2^√2. < is refined by  
+rational bounds; == is decided, and for function values pragmatic (wiki/standard-library.md "reals").  
+lib/exact_reals.wap: the same field without function values, where every == is decided.  
 lib/hyperreal.wap: the hyperreals ε and ω, built on top of reals.wap later  
 
 <!-- q1-kernel's quotient work: it is turning rational into a proved quotient of fraction in the types module. It also holds the card for making a running program's int exact. -->  

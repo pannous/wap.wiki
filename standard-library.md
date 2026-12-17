@@ -793,14 +793,19 @@ real(x) make a Real from an int or an Exact. √3 * √3 is 3, π/2 stays π/2, 
 `√x` of a perfect square is whole, and any other root is kept: √real(8) is 2√2, √exact_pi is √π. A root of a sum is  
 kept too: √(1 + √2) squared is 1 + √2. root(x, k) is the k-th root, root(2, 3) prints ∛2 and its cube is 2, and  
 x ^ (p/k) is root(x, k) ^ p. An even root of a negative real is refused. exp(x) and exact_e ^ x are ℯ^x for every real  
-x: ℯ^√2 * ℯ^-√2 is 1, exp(exp(√2)) prints ℯ^(ℯ^√2), and ℯ^(1/2) prints √ℯ. A base other than ℯ raised to an  
-irrational power (2 ^ √2) is refused.  
-== is exact: √(3 + 2√2) == 1 + √2 is yes, and √(1 + √2) == 1 + √2 is no. < and > compare by rational bounds that  
+x: ℯ^√2 * ℯ^-√2 is 1, exp(exp(√2)) prints ℯ^(ℯ^√2), and ℯ^(1/2) prints √ℯ. Any other positive real to any power  
+is ℯ^(y·log(x)), written x^y: 2 ^ √2 prints 2^√2, digits(exact_pi ^ exact_e, 20) is 22.459157718361045473.  
+== is exact for reals without function values: √(3 + 2√2) == 1 + √2 is yes, and √(1 + √2) == 1 + √2 is no.  
+Function values satisfy equations their terms do not show, so reals holding one are equal where their digits agree  
+to 64 places: sin(1)² + cos(1)² == 1 is yes. That reading is pragmatic, not proven: `use exact_reals` keeps only  
+the reals where every == is decided. < and > compare by rational bounds that  
 narrow until they decide: exp(π·√163) < 640320³ + 744 is yes. digits(x, count) gives the first count significant  
 digits, exact: digits(exact_pi, 30) is 3.14159265358979323846264338328, and digits(√(1 + √2), 20) is  
 1.5537739740300373073. float(x) is the nearest float. text(x) writes x as read: 2π, 3√2, √π, 3/π, √2/π, 2 + 2π,  
-3π/4, √(1 + √2), ℯ^√2. exp(π) ∈ ℚ is no; ∈ ℚ for a real holding a root of a sum is refused. sin(x) and cos(x) of a  
-whole number of π/2 are exact: cos(exact_pi) is -1. For any other real they are refused.  
+3π/4, √(1 + √2), ℯ^√2. exp(π) ∈ ℚ is no; ∈ ℚ for a real holding a root of a sum is refused. sin, cos and tan of a  
+whole number of π/2 are exact: cos(exact_pi) is -1. Of any other real they are function values that print as  
+written, with exact digits: sin(π^ℯ/7) is -0.066808650038444061408 to 20 digits. log(ℯ^x) is x, log(2) prints log(2),  
+and exp(log(2)) is 2 again.  
 
 ### regex  
 
