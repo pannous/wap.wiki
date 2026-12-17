@@ -786,16 +786,21 @@ draws k elements; seed(n) gives the same numbers after the same seed: seed(42); 
 ### reals
 
 The standard module reals (wiki/Footguns.md "Exact real numbers"): `use reals`. A Real is a number kept exact beyond
-the fractions: a sum of terms c·√r·πᵖ, each a rational c of lib/exact.wap, a whole radicand r without square factors
-and a power p of π in halves. exact_pi and exact_tau are π and τ, real(n) and real(x) make one of an int or an Exact,
-√ takes the root of one. + - * and whole powers ^ stay exact, / by a single term too; √3 * √3 is 3, π/2 stays π/2,
-√2 + √3 stays √2 + √3, (√2 + √3)² is 5 + 2√6. text(x) writes it as read: 2π, 3√2, √π, 3/π, √2/π, 2 + 2π.
-float(x) is the nearest float, digits(x, count) its first count significant digits, exact; == compares the terms,
-< and > their floats, refusing where those cannot tell two different values apart.
-`√x` of a perfect square is whole, any other root is kept: √real(8) is 2√2, √exact_pi is √π; a root of a sum is
-refused. `(√real(2) + √real(3)) ^ 2` is 5 + 2√6, `3 / exact_pi` is 3/π; dividing by a sum is refused. text(x) also
-writes 3π/4. digits(exact_pi, 30) is 3.14159265358979323846264338328. sin(x) and cos(x) of a whole number of π/2 are
-exact: cos(exact_pi) is -1; of any other real they are refused.
+the fractions. The Reals form a field closed under roots and powers of ℯ: + - * / and whole powers ^ stay exact, and
+so do the roots of any real and ℯ to any real power. exact_pi, exact_tau and exact_e are π, τ and ℯ; real(n) and
+real(x) make a Real from an int or an Exact. √3 * √3 is 3, π/2 stays π/2, √2 + √3 stays √2 + √3, (√2 + √3)² is
+5 + 2√6, 1 / (1 + π) stays 1/(1 + π).
+`√x` of a perfect square is whole, and any other root is kept: √real(8) is 2√2, √exact_pi is √π. A root of a sum is
+kept too: √(1 + √2) squared is 1 + √2. root(x, k) is the k-th root, root(2, 3) prints ∛2 and its cube is 2, and
+x ^ (p/k) is root(x, k) ^ p. An even root of a negative real is refused. exp(x) and exact_e ^ x are ℯ^x for every real
+x: ℯ^√2 * ℯ^-√2 is 1, exp(exp(√2)) prints ℯ^(ℯ^√2), and ℯ^(1/2) prints √ℯ. A base other than ℯ raised to an
+irrational power (2 ^ √2) is refused.
+== is exact: √(3 + 2√2) == 1 + √2 is yes, and √(1 + √2) == 1 + √2 is no. < and > compare by rational bounds that
+narrow until they decide: exp(π·√163) < 640320³ + 744 is yes. digits(x, count) gives the first count significant
+digits, exact: digits(exact_pi, 30) is 3.14159265358979323846264338328, and digits(√(1 + √2), 20) is
+1.5537739740300373073. float(x) is the nearest float. text(x) writes x as read: 2π, 3√2, √π, 3/π, √2/π, 2 + 2π,
+3π/4, √(1 + √2), ℯ^√2. exp(π) ∈ ℚ is no; ∈ ℚ for a real holding a root of a sum is refused. sin(x) and cos(x) of a
+whole number of π/2 are exact: cos(exact_pi) is -1. For any other real they are refused.
 
 ### regex
 

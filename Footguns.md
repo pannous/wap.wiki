@@ -807,7 +807,8 @@ Constant expressions are evaluated exactly at compile time; inside functions and
 <!-- Tests: tests/probe_footguns.rs test_square_roots_multiply_exactly … test_euler_identity. -->
 <!-- Decision --> An exact real is a sparse polynomial with rational coefficients over named generators (π, ℯ, ⅈ, √r, ∛r) in a
 normal form; ε and ω join later as generators ordered by lowest ε power.  
-<!-- Decision --> π and ℯ are treated as algebraically independent (Schanuel's conjecture, unproven), so equal normal forms ⇔ equal values.  
+<!-- Decision --> By Schanuel's theorem, π and the ℯ^x of different x are algebraically independent, so equal normal
+forms ⇔ equal values. A root of a sum is decided by a gcd with its polynomial.
 <!-- Decision --> `==` compares normal forms, `<`/`>` use interval arithmetic up to 4096 bits; what cannot be decided is a loud
 Error('undecidable …'), never a guess (`sin(1) == sin(1)` is such an error).  
 <!-- Decision --> A value that is only an approximation prints with `≈`; `as float`/`as fast` converts an exact value to f64 explicitly.

@@ -36,7 +36,8 @@ Historically, we tried different things:
 rational(nominator:int,denominator:int) fractional quotient divisions
 decimal(digits:int,shift:int)  // 0.301 == (301, shift:1)
 lib/exact.wap: exact fractions with no bounds or rounding.
-lib/reals.wap: (not really) exact sums of terms like c·√r·πᵖ. It has π but no e, and it can't divide by a sum, so it isn't a field.
+lib/reals.wap: exact reals, a field closed under roots of any degree and ℯ to any real power: √(1 + √2), ∛2, ℯ^√2,
+ℯ^(ℯ^√2). == is decided and < is refined by rational bounds (wiki/standard-library.md "reals").
 lib/hyperreal.wap: the hyperreals ε and ω, built on top of reals.wap later
 
 <!-- q1-kernel's quotient work: it is turning rational into a proved quotient of fraction in the types module. It also holds the card for making a running program's int exact. -->
