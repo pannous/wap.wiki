@@ -171,7 +171,8 @@ This is a convention, not enforced.
   at most three: those of the call's count first, then those taking the most of its arguments. Beside  
   `fit(t: text, n: int)` and `fit(n: int, m: int)`, `fit("a", "b")` says `no fit takes (text, text)` and names  
   `fit(t: text, n: int)` first.  
-- A program overloads a library word only for a type it defines: `round(x) := 0` or `round(x: float) := 0` is refused  
-  where it is declared, naming the library's round; `round(s: Ship) := …` adds a method. `round_to(2.345, 2)` is 2.35.  
+- A program overloads a library word only for a type it defines, as a parameter or as the result: `round(x) := 0` or  
+  `round(x: float) := 0` is refused where it is declared, naming the library's round; `round(s: Ship) := …` adds a  
+  method, and so does `√(n: int): Real` where the program defines Real. `round_to(2.345, 2)` is 2.35.  
 - A program may not replace a word the language already has: `refl(): int := 3` and `True := 0` are refused, naming  
   the word; choose another name. A new overload for the program's own type is fine: `show(p: Point) := …`.  
