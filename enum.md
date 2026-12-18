@@ -52,7 +52,10 @@ Level.Warning as text      // "warn"
 "warn" as Level            // Warning
 Level.Warning == "warn"    // yes
 Level.Error as text        // "Error": a case without a spelling is spelled by its name
+label: text = Level.Warning   // "warn": where a text is wanted, a case is its text
 ```
+
+Where a text is wanted, a case stands as its text without `as text`: a spelled case is its spelling, any other its name.  
 
 A case can carry a number instead, as in Swift: `as int` gives it and `as Coin` takes it back; a case without one  
 counts on from the case before it (the first from 0). `as index` and `as position` still count the cases.  

@@ -59,6 +59,9 @@ r: any = 1 to 3        // an any holding a range holds that list: r is list<int>
 bytes: list<byte> = [1, 2, 3]   // the same items, held as bytes
 ```
 
+**A case as its text.** A case of an enum given where a text is wanted is its text, its spelling or else its name:  
+`label: text = Level.Warning` is "warn".  
+
 **Atoms as code.** A plain atom given where a [[node]] is wanted is its case: the same value, held as code.  
 
 ```wap
