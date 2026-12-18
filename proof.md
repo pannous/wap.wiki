@@ -133,6 +133,16 @@ refuses, the line it names is the declaration the two kernels disagree on.
 
 # What a proof rests on  
 
+## Trusted certificates and compiled theorems  
+
+wap uses a benevolent trust model. A certificate or a compiled theorem is a trusted producer's attestation that its  
+proof was checked. Reusing it does not require carrying the proof or checking it again. Certificate checks establish  
+that the attestation still applies to the statement and its dependencies; they do not repeat the proof check.  
+
+This trust is intentional. Checking a new proof and accepting a trusted attestation are different operations.  
+Neither changes what a theorem rests on: assumptions remain explicit in `axioms of` and proof reports. A `Proved`  
+verdict may therefore reuse trusted evidence rather than construct or check the proof afresh.  
+
 `axioms of` lists every axiom a law or a function rests on:  
 
 ```wap
