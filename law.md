@@ -26,6 +26,9 @@ program or in a module it uses, proves it by the law's name. A law has at most o
 law is refused, naming the law it looks for. A build that leaves the proof module out still runs: each law is then  
 checked as a law without a proof, and `wap verify` lists the laws whose proof is not loaded.  
 
+The laws for lib/x.wap go in laws/x.wap and their proofs in proofs/x.wap. A normal build ignores them; `wap verify`  
+checks them.  
+
 ## Checking a law  
 
 `wap verify file.wap` tests each law, then proves it. It prints a verdict per law and exits 1 when a law fails, or with `--strict` when one is not proved:  

@@ -101,9 +101,7 @@ A single entry in braces `{a:1}` is a pair <!-- not yet: `{a:1} == (a:1)` is tru
 needed: `m = {a:1}; m.count` is 1.  
 
 A key named like no map word is the map's field: `f(m) := m.name; f({name: 9})` is 9, and in  
-`for p in [{first: 2}] { print p.first }` it prints 2. An entry wins over a word that takes maps:  
-`m = {count: 5, b: 2}; m.count` is 5, while `count(m)` is 2. Only the methods of the map's own class come before its  
-entries.  
+`for p in [{first: 2}] { print p.first }` it prints 2.  
 
 The setter reads as a sentence: `set "a" of: m to: 1` is `m["a"] = 1`.  
 

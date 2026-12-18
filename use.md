@@ -19,8 +19,8 @@ window. Why, and how to add a module to each folder: [[standard library|standard
 ## folders written with dots  
 
 `use wap.kernel.terms` names a module by its folders: the words before the last are folders, the last is the module,  
-`wap/kernel/terms.wap`. The first word is found in the nearest folder that holds it: the using file's own folder,  
-then each folder above it. So one line names the same module from every file of a project, however deep the file  
+`wap/kernel/terms.wap`. `use a.b` looks for a/b.wap in the current folder, then in each parent folder, then in the  
+compiler's folder. So one line names the same module from every file of a project, however deep the file  
 sits, where `use "../../kernel/terms.wap"` changes with each file's place.  
 
 ## standard modules  
