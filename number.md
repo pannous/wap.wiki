@@ -14,8 +14,7 @@ as well as primitive types [[bool]], [[byte]] (unsigned int8), int32 and i64 (al
 <!-- internal: [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]] -->  
 
 The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting,  
-up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can  
-unknowingly accept an int8 and return a bignum pointer if their calculation grows out of hand. Unless they really want  
+up and downgrading between all different kinds of numbers: integers, reals, rational and complex numbers. Developers can unknowingly accept an int8 and return a bignum pointer if their calculation grows out of hand. Unless they really want  
 all they need is number as parameter or variable type. Or no type at all if they rely on [[type inference]]  
 
 Number is usually the only type users should care about:  
@@ -29,26 +28,23 @@ Only in specific situations, when accessing other APIs or system calls, should s
 If developers interact with different types, the integration (casting) should be made seamless by the compiler.  
 
 # Decimals and fractions  
-Reals are uncomputable. Therefore, we need to have workarounds:  
-ℚ(π,e) is now a proved, executable Field in Lean /Users/me/dev/script/lean4/hyper/Hyper/  
+Reals are uncomputable. Therefore, we need to have a workaround:  
+The algebraic closure of ℚ(π,e) is now a proved, executable Field in Lean /Users/me/dev/script/lean4/hyper/Hyper/  as well as in wap under lib/reals.wap They type `real` is a somewhat imprecise shorthand for this type, which should better be called `exact`. For pure ℚ we have types `Rat alias rational, fraction and decimal`. These are cheap subtypes with the property of being printed either as rational 0.3̅, fraction 1/3 or decimals like 0.123 marked, so is not printed as 123/1000.  
 
-Historically, we tried different things:  
 rational(nominator:int,denominator:int) fractional quotient divisions  
 decimal(digits:int,shift:int)  // 0.301 == (301, shift:1)  
 lib/exact.wap: exact fractions with no bounds or rounding.  
 lib/reals.wap: every real a program names: a field closed under roots of any degree and ℯ to any real power,  
-√(1 + √2), ∛2, ℯ^√2, ℯ^(ℯ^√2), plus sin, cos, log and any power of any real, sin(π^ℯ/7), 2^√2. < is refined by  
-rational bounds; == is decided, and for function values pragmatic (wiki/standard-library.md "reals").  
-lib/exact_reals.wap: the same field without function values, where every == is decided.  
 lib/hyperreal.wap: the hyperreals ε and ω, built on top of reals.wap later  
 
-<!-- q1-kernel's quotient work: it is turning rational into a proved quotient of fraction in the types module. It also holds the card for making a running program's int exact. -->  
+Depending on whether we `use exact` mode or fast mode, a decimal literal may be parsed  
+exact `.1 + .2 = .3` or as a [[float]] (f64, fast but rounded):  
+`0.1 + 0.2 = 0.30000000000000004` ⚠️ compare floats with `≈`,  `==` on them warns.  
 
-A decimal literal is a [[float]] (f64, fast but rounded): `0.1 + 0.2` is 0.30000000000000004; compare floats with `≈`,  
-`==` on them warns. Divisions of integers stay exact: `1/3 + 1/3` is `2/3`, `1/10 + 2/10 == 3/10` is true. `exact x = 0.1`  
-or the suffix `l` (`0.1l`) keeps a decimal exact. Other floats come from `sin` and the other transcendental functions,  
-`sqrt` of a non-square, fractional powers, host values (mouse, time, audio), `as float` and e-notation (`1.5e-7`). An  
-exact number meeting a float gives a float.  
+Divisions of integers stay exact: `1/3 + 1/3` is `2/3`, `1/10 + 2/10 == 3/10` is true.  
+Unless explicitly lossfully assigned to a float. `float f=1/3`  
+
+`exact x = 0.1` or the suffix `l` (`0.1l`) keeps a decimal exact. Other floats come from `sin` and the other transcendental functions, `sqrt` of a non-square, fractional powers, host values (mouse, time, audio), `as float` and e-notation (`1.5e-7`). An exact number meeting a float gives a float.  
 
 `use exact` (also `use reals`) switches the whole program to exact numbers, everywhere, inside functions and loops  
 too. A decimal literal is then exact, π, ℯ and roots of non-squares are exact [[real]]s that print as written, and  
@@ -138,13 +134,13 @@ this would be hard to achieve and currently the easiest workaround is to drop th
 
 # Whole numbers, rounding and division  
 
-A whole numeral is an `int` of any size: `type(3)` is int, and so is `type(18446744073709551616)`. An `int` is a whole number, unbounded and exact, and never overflows:  
+A whole numeral is an `int` of any size: `type(3)` is int, and so is `type(2^65)`. An `int` is a whole number, unbounded and exact, and never overflows:  
 `xs = [2^62]; xs#1 * 4` is 18446744073709551616. `nat` is `int where it >= 0`, and a numeral is a nat only where a nat  
 is wanted. A numeral is read at the type its place wants where every definition that fits wants the same type there;  
 otherwise it is an int: `half(x: float) := x / 2` makes `half(3)` 1.5, `abs(0 - 3)` subtracts ints, and `1.5 + 2`  
 adds floats. A difference is an int: `0 - 3` is -3, and `#xs - 1` is -1 for an empty list. `i32` and `i64` are the  
-machine words, written where wrapping is wanted: they wrap as the machine does, `(9223372036854775807 as i64) + 1` is  
--9223372036854775808. `÷` and `%` are Euclidean on every whole-number type: the remainder is never negative, `-7 as i64 % 3 == 2`. A machine word stays one wherever it goes, through a local, a field, a result or a loop, and a numeral beside it is that word's: `through_local(n: i64) := { x = n; x * 4 }` gives 0 for 2^62. A machine word with a plain int gives an exact int: `mixed(a: i64, b: int) := a * b` gives 18446744073709551616 for `mixed(2^62, 4)`. `x: float` rounds as the machine does. A sum of ints past 64 bits is still an int, so a condition on it is still checked when the program runs (`f(x: int where it > 0)` called with `9223372036854775807 + 1`); a sum of words is a word, so `f(a: i64, b: i64): i64 := a + b` leaves nothing to check. A literal that does not fit its declared type is refused  
+machine words, written where wrapping is wanted: they wrap as the machine does, `(2^63 as i64) + 1` is  
+-2^63. `÷` and `%` are Euclidean on every whole-number type: the remainder is never negative, `-7 as i64 % 3 == 2`. A machine word stays one wherever it goes, through a local, a field, a result or a loop, and a numeral beside it is that word's: `through_local(n: i64) := { x = n; x * 4 }` gives 0 for 2^62. A machine word with a plain int gives an exact int: `mixed(a: i64, b: int) := a * b` gives 18446744073709551616 for `mixed(2^62, 4)`. `x: float` rounds as the machine does. A sum of ints past 64 bits is still an int, so a condition on it is still checked when the program runs (`f(x: int where it > 0)` called with `9223372036854775807 + 1`); a sum of words is a word, so `f(a: i64, b: i64): i64 := a + b` leaves nothing to check. A literal that does not fit its declared type is refused  
 while compiling: `x: i64 = 2^70`. A power of exact numbers stays exact; the  
 float power runs only for floats. `number` keeps an exact value, only `float` converts. An element-wise operator  
 applies to a plain number too (`3 .* 3` is 9).  
