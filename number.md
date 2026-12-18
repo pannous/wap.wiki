@@ -134,16 +134,22 @@ this would be hard to achieve and currently the easiest workaround is to drop th
 
 # Whole numbers, rounding and division  
 
-A whole numeral is an `int` of any size: `type(3)` is int, and so is `type(2^65)`. An `int` is a whole number, unbounded and exact, and never overflows:  
-`xs = [2^62]; xs#1 * 4` is 18446744073709551616. `nat` is `int where it >= 0`, and a numeral is a nat only where a nat  
-is wanted. A numeral is read at the type its place wants where every definition that fits wants the same type there;  
+A whole numeral is an `int` of any size: `type(3)` is int, and so is `type(2^65)`.  
+An `int` is a whole number, unbounded and exact, and never overflows:  
+`xs = [2^62]; xs#1 * 4` is 2^64.  
+`nat` is `int where it >= 0`, and a numeral is a nat only where a nat is wanted.  
+A numeral is read at the type its place wants where every definition that fits wants the same type there;  
 otherwise it is an int: `half(x: float) := x / 2` makes `half(3)` 1.5, `abs(0 - 3)` subtracts ints, and `1.5 + 2`  
 adds floats. A difference is an int: `0 - 3` is -3, and `#xs - 1` is -1 for an empty list. `i32` and `i64` are the  
 machine words, written where wrapping is wanted: they wrap as the machine does, `(2^63 as i64) + 1` is  
--2^63. `÷` and `%` are Euclidean on every whole-number type: the remainder is never negative, `-7 as i64 % 3 == 2`. A machine word stays one wherever it goes, through a local, a field, a result or a loop, and a numeral beside it is that word's: `through_local(n: i64) := { x = n; x * 4 }` gives 0 for 2^62. A machine word with a plain int gives an exact int: `mixed(a: i64, b: int) := a * b` gives 18446744073709551616 for `mixed(2^62, 4)`. `x: float` rounds as the machine does. A sum of ints past 64 bits is still an int, so a condition on it is still checked when the program runs (`f(x: int where it > 0)` called with `9223372036854775807 + 1`); a sum of words is a word, so `f(a: i64, b: i64): i64 := a + b` leaves nothing to check. A literal that does not fit its declared type is refused  
-while compiling: `x: i64 = 2^70`. A power of exact numbers stays exact; the  
-float power runs only for floats. `number` keeps an exact value, only `float` converts. An element-wise operator  
-applies to a plain number too (`3 .* 3` is 9).  
+-2^63-1. `÷` and `%` are Euclidean on every whole-number type: the remainder is never negative, `-7 as i64 % 3 == 2`.  
+<!--  
+Technical details not meant for the user-facing spec.  
+A machine word stays one wherever it goes, through a local, a field, a result or a loop, and a numeral beside it is that word's: `through_local(n: i64) := { x = n; x * 4 }` gives 0 for 2^62. A machine word with a plain int gives an exact int: `mixed(a: i64, b: int) := a * b` gives 18446744073709551616 for `mixed(2^62, 4)`. `x: float` rounds as the machine does. A sum of ints past 64 bits is still an int, so a condition on it is still checked when the program runs (`f(x: int where it > 0)` called with `2^63 + 1`); a sum of words is a word, so `f(a: i64, b: i64): i64 := a + b` leaves nothing to check. A literal that does not fit its declared type is refused  
+while compiling: `x: i64 = 2^70`. -->  
+A power of exact numbers stays exact; <!-- the float power runs only for floats.  -->  
+`number` keeps an exact value, only `float` converts.  
+An element-wise operator applies to a plain number too (`3 .* 3` is 9).  
 
 `round` rounds halves away from zero (`round(2.5)` is 3), `⌊x⌋` floors, `⌈x⌉` ceils and `x as int` truncates toward  
 zero (`-2.7 as int` is -2). `x /= y` is exactly `x = x / y`, and an `x: int` keeps a whole number (`x: int = 7;  
