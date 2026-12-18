@@ -26,8 +26,8 @@ program or in a module it uses, proves it by the law's name. A law has at most o
 law is refused, naming the law it looks for. A build that leaves the proof module out still runs: each law is then  
 checked as a law without a proof, and `wap verify` lists the laws whose proof is not loaded.  
 
-A library keeps its laws and proofs in files next to it, by custom x.laws.wap and x.proof.wap beside x.wap. A normal  
-build ignores them; `wap verify` checks them.  
+A library keeps its laws and proofs next to it: in files such as x.laws.wap and x.proof.wap beside x.wap, or in  
+laws and proofs folders beside it. A normal build ignores them; `wap verify` checks them.  
 
 ## Checking a law  
 
