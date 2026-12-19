@@ -4,9 +4,9 @@
 
 # Dependent types  
 
-[[Dependent]] types are similar to subtypes, with a criterion.  
+Dependent types in wap are similar to subtypes, with a criterion.  
 
-type positive = number where it > 0  
+`type positive = number where it > 0  `
 
 It's like a compile-time guarantee, an assertion, or, in mathematical language, a [[proof]].  
 
