@@ -27,7 +27,7 @@ positive : type = number where it > 0
 <!-- type positive = number > 0 -->  
 
 ## Propositions  
-A [[proposition]] __is__ a type, and a proof of it is a value of that type. A true proposition is a type that has values, and a false one is a type with none.  
+A [[proposition]] __is__ a type, and a proof of it is a value of that type. A true proposition is a type that has values, and a false one is a type with none. Thanks to the unified elaborator there's now a unified type system for both programming and proofs.
 
 This is why it > 0 acts both as a proposition "filter" and a type constructor  
 type positive = number where it > 0  
