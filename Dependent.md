@@ -4,7 +4,7 @@
 
 # Dependent types  
 
-Dependent types in wap are similar to subtypes, with a criterion.  
+Dependent [[type]]s in wap are similar to subtypes, with a criterion.  
 
 `type positive = number where it > 0  `
 
