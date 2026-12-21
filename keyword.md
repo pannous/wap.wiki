@@ -85,6 +85,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 | listeners | | the handlers of an event | `on alarm {1}; on alarm {2}; count alarm.listeners` → `2` |  
 | stored | | a variable kept across runs | `stored visits default 0; visits += 1` → 1, then 2 on the next run |  
 | stored … : [Class] | | a database table of a class's instances, named after the variable, or the table given with `in` | `stored people: [Person]`, `stored people: [Person] in "people_v2"` |  
+| | | in a stored class, a field typed with another stored class holds that row (kept by its id); a field listing a stored class gives the rows that point back to this one | `class Person { team: Team? }`, `class Team { players: [Person] }` |  
 
 ## Contextual words  
 
