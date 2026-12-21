@@ -124,7 +124,7 @@ test "squares" {               // a named block: a failing check or any error fa
 ```
 
 A program that ends in `test` lines ends with the summary as its value, the words of `wap test`: `test 1 == 2` gives  
-"1 of 1 failed", all passing "✓ 1 tests passed". A program ending in another value keeps it. Test blocks run only  
+"1 of 1 failed", all passing "✓ 1 test passed". A program ending in another value keeps it. Test blocks run only  
 under `wap test`. A program that defines `test` itself keeps its word: `test(x) := x + 1; test 2` is 3.  
 
 ### Declarations  
