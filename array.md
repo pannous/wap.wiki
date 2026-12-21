@@ -3,15 +3,15 @@ Arrays are [[list]]s of fixed type and possibly predefined length.
 Vectors are (numerical) lists of fixed type and fixed length.  
 
 ```
-xs = int[10]   // ten zeros
+xs = 10 * int   // ten zeros
 ```
 
 Note that in Wap, a [[char]] is a text of one unicode character; its number is its [[codepoint]]  
 
 <!-- internal: Wap arrays are allocated in wasm linear memory, thus on 'heap' so to speak. -->  
 
-`int[n]` and `float[n]` are n zeros. Such a list reads and writes like any  
-other: `xs = int[3]; xs#1 = 4; xs` is `[4, 0, 0]`, and `for x in xs`, `#xs` and passing it to a function work.  
+`n * int` and `n * float` are n zeros, as `n * T` is n defaults of any type T. Such a list reads and writes like any  
+other: `xs = 3 * int; xs#1 = 4; xs` is `[4, 0, 0]`, and `for x in xs`, `#xs` and passing it to a function work.  
 
 <!-- Todo: python style array or hash initialization: a=[] b={} (works, see [[list]]) -->  
 
