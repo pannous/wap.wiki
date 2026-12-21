@@ -46,7 +46,8 @@ A parameter of a subtype is tried only on its parent's values that meet its cond
 is `FAILED, counterexample n = 0`, and no negative number is tried.  
 
 wap proves a law by computing it, by earlier laws, and by its provers: sums and comparisons of whole numbers, and  
-induction over a recursive function's own recursion. Floats and `/` stay at Tested. All the verdicts, and proofs  
+induction over a recursive function's own recursion. Floats and `/` stay at Tested. A proof knows a name's value only  
+when the program sets it once: after `n = 1; n = 2` no law about n is Proved, only Tested. All the verdicts, and proofs  
 written by hand, are on [[proof]].  
 
 A law proved before is a lemma of the laws after it. `fact(n) > 0` stays Tested alone; with a helper law first, both  
