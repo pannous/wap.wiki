@@ -52,6 +52,8 @@ Here `colors.red` can be understood
 * as a reference path for the parent scopes  
 * in an agnostic way  
 
+A name in data that names one of its nodes is that node: `r{ left{ v: 1 }, right{ peer: left } }.right.peer.v` is 1.  
+
 ## Writing through, forcing and defaults  
 
 A block given as an argument writes the caller's names: `n = 0; twice { n += 1 }; n` is 2. A lambda or a block kept in  

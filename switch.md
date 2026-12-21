@@ -57,7 +57,7 @@ match age { 0 to 12 => "child"; 13 to 19 => "teen"; other => "adult" }   // teen
 `if` after a key adds a condition:  
 
 ```wap
-f(n) := match n { 0 => "zero"; n if n < 0 => "negative"; _ => "positive" }
+f(n) := match n { 0 => "zero"; x if x < 0 => "negative"; _ => "positive" }
 f -5    // negative
 ```
 

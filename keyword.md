@@ -261,7 +261,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | body, definition, doc | | a function's code and its comment | |  
 | exports, functions, classes | | what a module holds | |  
 | meta | `@name` | meta information on a value | |  
-<!-- | ref | `$name` | a reference to an enclosing node | `x = a{ b:2 c{ parent=ref a } }; x.c.parent.b` → `2` | -->  
+| ref | | a node of the same data, by its name | `x = a{ b:2 c{ parent: a } }; x.c.parent.b` → `2` |  
 
 ### Server and database  
 

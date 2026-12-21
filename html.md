@@ -80,7 +80,7 @@ A handler on a line of its own belongs to the element it stands in.
 
 ## Elements by id  
 
-An id in the program's markup is a name: `who` is the element, `$who` its value <!-- samples/web/page_elements.wap -->:  
+An id in the program's markup is a name, as any node's name is in [[data]]: `who` is the element, `$who` its value <!-- samples/web/page_elements.wap -->:  
 
 ```wap
 greeting = "Type a name"

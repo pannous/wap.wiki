@@ -71,7 +71,9 @@ settings#1.comment // how many
 
 ## Words in data  
 
-Data stays data: a bare word in it is a symbol, even one that names something. Only `${…}` evaluates:  
+Data stays data: a bare word in it is a symbol, even one that names something, unless it names a node of the same  
+data: `x = a{ b: 2, c{ parent: a } }; x.c.parent.b` is 2, that very node, so data can hold a graph or a cycle. A name  
+matching two of its nodes is refused, naming both. Only `${…}` evaluates:  
 
 ```wap
 data friends{peter created:now}     // friends{peter created:now}
