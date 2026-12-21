@@ -278,11 +278,11 @@ type positive = number where it > 0
 
 ## Value Types  
 ```wap
-zeros(n: nat): vector(int, n) := int[n]
+zeros(n: nat): n * int := (n * int)()
 law doubled(n: nat): n + n == 2 * n
 law some_sum: exists n: nat where n + n == 4 := Exists.witness(2, refl)
-class Sized { n: nat; items: vector(int, n) }
-Sized(3, int[3])
+class Sized { n: nat; items: n * int }
+Sized(3, zeros(3))
 ```
 
 For Letters ≈ template types, see [[dependent]] types  
