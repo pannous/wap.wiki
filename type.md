@@ -14,6 +14,7 @@ A type follows a name after a colon, or comes before it:
 ```wap
 i: int = 7
 int j = 7
+int k := 7
 fib(n: int): int := if n < 2 then n else fib(n - 1) + fib(n - 2)
 ```
 
