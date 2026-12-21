@@ -77,7 +77,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 |---|---|---|---|  
 | emit | send; fire, trigger, signal, ask | send an event to its handlers | `n=0; on alarm {n+=1}; emit alarm; emit alarm; n` → `2` |  
 | broadcast | | send an event to other programs | `broadcast {text: 'hi'} on 'room'` |  
-| every | | repeat on a schedule | `on every 1000 ms { print 'tick' }` |  
+| every | | repeat on a schedule | `on every(1000 ms) { print 'tick' }` |  
 | whenever | | run each time a condition becomes true | `x=0; hits=0; whenever x>1 {hits+=1}; x=1; x=2; x=3; x=0; hits` → `1` |  
 | init | constructor, initialize | a class's constructor | `class P { x=0; init(v) := { x = v * 2 } }; P(3).x` → `6` |  
 | new | | make an instance (other languages' spelling) | `new Point(1, 2)` |  
@@ -230,7 +230,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | set, change | changes | the variable events | |  
 | before, after | | run around a function call | `log=0; save(x) := x; before save { log = 1 }; save(5); log` → `1` |  
 | remove … from listeners | | drop a handler | |  
-| at | | a time of day | `on every friday at 17:00 { … }` |  
+| at | | a time of day | `on every(friday at 17:00) { … }` |  
 | weekday, weekend, am, pm | | schedule words | |  
 | click, key, input | | page events | |  
 | interrupt, exit | | system events | |  
