@@ -11,9 +11,10 @@ json is an ugly [[data]] format:
 ∞ and NaN have no JSON form: writing them is an error.  
 
 ## Reading JSON into a class  
-`parse(source) as Class` checks JSON against a declared class and builds an instance of it:  
+After `use json`, `parse(source) as Class` checks JSON against a declared class and builds an instance of it:  
 
 ```wap
+use json
 class User { id: number; name: text }
 (parse("{id: 7, name: \"Ada\"}") as User).id     // 7
 ```
