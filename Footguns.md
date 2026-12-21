@@ -326,6 +326,7 @@ the argument is an error with both readings as fix-it ([wiki/precedence.md](wiki
 `square 3 + square 3 → ambiguous braceless call …; fix: square(3) + square(3) or square(3 + square(3))`. The recursive case of  
 [wiki/Bad.md](wiki/Bad.md) `fib := it<2 ? it : fib it-1 + fib it-2` <!-- was `Undefined variable: it` --> → `fix: fib(it - 1) + fib(it - 2) or  
 fib(it - 1 + fib(it - 2))`; a function defined with `:=` takes an identifier argument in any position: `fac := it<2 ? 1 : it * fac it-1; fac 5 → 120`.  
+`print a == b` prints the comparison: reading it as (print a) == b would compare what print gives, nothing, so that is no reading.  
 (`test_braceless_argument_extent_is_consistent`, `test_braceless_call_in_argument_is_ambiguous`, `test_braceless_recursive_call_takes_identifier_argument`)  
 <!-- Decision: the argument extends over arithmetic and a nested braceless call in it is a diagnostic; this is the reading of the  
 wasp test suite (`3 + id 3+3` → 9, `1+2 + square 3+4` → 52) and the only one that keeps `f 3-1` the same in every position  
