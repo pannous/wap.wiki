@@ -10,7 +10,7 @@ A parameter typed `number` takes any of them.
 
 It encapsulates [[integer]] = [[bignum]] ≈ [[natural]] (int where it>=0)  [[float]]  [[real]] [[rational]] and [[complex]] numbers  
 
-as well as primitive types [[bool]], [[byte]] (unsigned int8), int32 and i64 (always signed), [[hex]] [[binary]] (views of int)  
+as well as primitive types [[bool]], [[byte]] (unsigned int8), i32 and i64 (always signed), [[hex]] [[binary]] (views of int)  
 <!-- internal: [[leb128]] and [[smart pointers]] : [[int28]] and [[int60]] -->  
 
 The internal number types are mostly isolated from the user facing `number` [[type]], which handles automatic casting,  
@@ -137,6 +137,8 @@ this would be hard to achieve and currently the easiest workaround is to drop th
 A whole numeral is an `int` of any size: `type(3)` is int, and so is `type(2^65)`.  
 An `int` is a whole number, unbounded and exact, and never overflows:  
 `xs = [2^62]; xs#1 * 4` is 2^64.  
+An int is checked for growth only where it might grow: a count, an index, a position and a loop counter over them  
+always fit the machine word and run as one. `wap fast` builds every int as a wrapping word; wap builds itself that way.  
 `nat` is `int where it >= 0`, and a numeral is a nat only where a nat is wanted.  
 A numeral is read at the type its place wants where every definition that fits wants the same type there;  
 otherwise it is an int: `half(x: float) := x / 2` makes `half(3)` 1.5, `abs(0 - 3)` subtracts ints, and `1.5 + 2`  

@@ -7,11 +7,7 @@ word for it: `half(n: whole): whole := n ÷ 2`.
 
 <!-- internals:  
 Short for integer, slightly different to natural [[number]]s and ints of other languages:  
-While [[**number**]] should be the only number type used by Wap developers, note that int in our context mostly  
-means [[int32]] but can also mean [[i64]] “long” or [[int60]] (you won't miss those extra 4 bits).  
-
-The reason is that [[the]] internal [[value]] field of node_pointer is 64 bits, so this is the basis for all  
-calculations.  
+an int is one 64-bit word; a value past ±2^62 is held as a handle to a [[bignum]].  
 
 The term integer or int is overloaded and thus should be avoided.  
 
