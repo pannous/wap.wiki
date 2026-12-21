@@ -3,7 +3,8 @@
 `switch` and `match` pick the first case whose key fits the value. The two words are synonyms.  
 
 ```wap
-color = "red"
+enum Color { green, red }
+color = Color.red
 switch color { green: "woods!"; red: "fire!" }   // fire!
 ```
 
