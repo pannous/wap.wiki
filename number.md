@@ -119,7 +119,7 @@ since the first case is unambivalent it works out of the box and is especially u
 3km+10m == 3010 meters
 ```
 
-A number times a type is an [[array]] of that many items: `3⋅int` is a list of three ints, `40⋅byte` forty bytes.  
+A number times a type is an [[array]] of that many items: `3⋅int` is the type of lists of three ints, `40⋅byte` forty bytes.  
 The multiplication dot keeps it one word, where `3 int` would be the list `[3, int]`:  
 ```wap
 f(xs: 3⋅int) := #xs

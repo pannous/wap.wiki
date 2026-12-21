@@ -161,7 +161,7 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | static | | belongs to the class, not its instances | |  
 | nonlocal | | assign the enclosing function's variable | |  
 | shared | | one value every task sees | `shared n = 0; go { n += 1 }; sleep(50 ms); n` → `1` |  
-| linear | | an array in linear memory | `linear xs = float[8]` |  
+| linear | | an array in linear memory | `linear xs: 8 * float` |  
 | async | | accepted, tasks need no marking | |  
 
 Other languages' modifiers are accepted and skipped with a warning ("private has no meaning in wap"):  

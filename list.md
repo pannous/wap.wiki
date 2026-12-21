@@ -152,13 +152,12 @@ or `list of int`.
 The list words are there without `use`, as a method or a function alike: `[3 1 1 2].unique()` and  
 `unique([3 1 1 2])` are both `[3 1 2]`.  
 
-Arrays are lists of fixed type and possibly predefined length.  
-Vectors are (numerical) lists of fixed length and fixed type.  
+Arrays are lists of fixed type and fixed length: see [[array]].  
 
 ```
-x:int[10]
-y:char[20]
-z:person[]
+x: 10 * int
+y: 20 * char
+z: persons
 ```
 
 Note that in Wap, a [[char]] is a text of one unicode character; its number is its [[codepoint]]  

@@ -1,6 +1,5 @@
 # Arrays and Vectors  
-Arrays are [[list]]s of fixed type and possibly predefined length.  
-Vectors are (numerical) lists of fixed type and fixed length.  
+Arrays are [[list]]s of fixed type, `list<T>`, and of fixed length too, `n * T`.  
 
 ```
 xs: 10 * int   // ten zeros
@@ -16,8 +15,7 @@ list: `xs: 3 * int; xs#1 = 4; xs` is `[4, 0, 0]`, and `for x in xs`, `#xs` and p
 
 <!-- Todo: python style array or hash initialization: a=[] b={} (works, see [[list]]) -->  
 
-A number times a type is an array of that many items: `xs: 3⋅int` holds three ints, and `40⋅byte` is forty bytes, as C  
-takes a struct of 40 bytes (see [[number]], [[c]]).  
+`3⋅int` is the same type as `3 * int`, and `40⋅byte` is forty bytes, as C takes a struct of 40 bytes (see [[number]], [[c]]).  
 
 `vector<person>` gets the fix-it `persons`: a list of a type is written as its plural.  
 

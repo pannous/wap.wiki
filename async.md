@@ -114,11 +114,11 @@ unbuffered channels do. Sending on a closed channel is an error, and so is waiti
 <!-- How it is built and where it goes next (isolates on real threads, the native port's steps, and green threads in
 WebAssembly: stack switching, JSPI, Asyncify): [notes/threads.md](https://github.com/pannous/warp/blob/main/notes/threads.md) -->
 
-Shared arrays are the one thing tasks share<!-- P44 -->: `shared hits = int[1]` makes Ints every task reaches (`float[n]`
+Shared arrays are the one thing tasks share<!-- P44 -->: `shared hits: 1 * int` makes ints every task reaches (`n * float`
 makes floats), `go count(hits)` passes the same array, and `hits#1 += 1` adds atomically:
 
 ```wasp
-shared hits = int[1]  
+shared hits: 1 * int  
 count(xs) := { for i in 0..1000 { xs#1 += 1 }; 0 }  
 a = go count(hits)  
 b = go count(hits)  
@@ -139,7 +139,7 @@ print "faster"
 ```
 
 prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`, `sleep 300ms`); a bare number counts seconds, with a warning that asks for the unit.
-`job = go { … }` names the task, `jobs.add(go({ … }))` collects tasks, and `shared n = 0` is a value every task shares<!-- P106 -->, as `shared xs = int[n]` shares an array.
+`job = go { … }` names the task, `jobs.add(go({ … }))` collects tasks, and `shared n = 0` is a value every task shares<!-- P106 -->, as `shared xs: n * int` shares an array.
 `go for x in xs { … }` is a parallel for: each iteration runs as a task, and the loop ends once all of them did:
 
 ```wasp

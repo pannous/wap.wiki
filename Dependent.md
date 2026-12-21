@@ -6,7 +6,7 @@
 
 Dependent [[type]]s in wap are similar to subtypes, with a criterion.  
 
-`type positive = number where it > 0  `
+`type positive = number where it > 0  `  
 
 It's like a compile-time guarantee, an assertion, or, in mathematical language, a [[proof]].  
 
@@ -27,28 +27,6 @@ positive : type = number where it > 0
 <!-- type positive = number > 0 -->  
 
 ## Propositions  
-A [[proposition]] __is__ a type, and a proof of it is a value of that type. A true proposition is a type that has values, and a false one is a type with none. Thanks to the unified elaborator there's now a unified type system for both programming and proofs.
-
-This is why it > 0 acts both as a proposition "filter" and a type constructor  
-type positive = number where it > 0  
-
-## Value Types  
-```wap
-zeros(n: nat): vector(int, n) := int[n]
-law doubled(n: nat): n + n == 2 * n
-law some_sum: exists n: nat where n + n == 4 := Exists.witness(2, refl)
-class Sized { n: nat; items: vector(int, n) }
-Sized(3, int[3])
-```
-
-For Letters ≈ template types, see [[dependent]] types  
-
-### Units  
-[[Unit]]s A quantity's unit is an argument of its type in the same way, so 3m + 2s is refused when compiling (wiki/type.md).  
-
-
-
-## Propositions  
 A [[proposition]] __is__ a type, and a proof of it is a value of that type. A true proposition is a type that has values, and a false one is a type with none.  
 
 Under the Curry–Howard correspondence, universal quantification and dependent function types are the same  
@@ -64,11 +42,11 @@ proof of "for every x"; a data type makes it a function whose result type depend
 | `Σ x : A, B x` | a class whose field's type names an earlier field |  
 
 ```wap
-zeros(n: nat): vector(int, n) := int[n]
+zeros(n: nat): n * int := (n * int)()
 law doubled(n: nat): n + n == 2 * n
 law some_sum: exists n: nat where n + n == 4 := Exists.witness(2, refl)
-class Sized { n: nat; items: vector(int, n) }
-Sized(3, int[3])
+class Sized { n: nat; items: n * int }
+Sized(3, zeros(3))
 ```
 
 ### Subtypes carry no proof part  
