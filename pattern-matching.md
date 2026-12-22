@@ -24,7 +24,7 @@ match [1, [2, [3]]] { [outer, [middle, [inner]]] => outer + middle + inner; _ =>
 A rest `...rest` (or `*rest`) takes the items the other names leave:  
 
 ```wap
-total(xs) := match xs { [] => 0; [first, ...rest] => first + total(rest) }
+total(xs): int := match xs { [] => 0; [first, ...rest] => first + total(rest) }
 total [1, 2, 3]   // 6
 ```
 
