@@ -46,9 +46,10 @@ to plus number a to number b: a+b
 plus 1.5 2     // 3.5
 ```
 
-- Without a written type, the name is matched as a type: a known type (`int`, `number`, a plural, a declared class)  
-  types it; an unknown noun is just an untyped name (`to measure a parcel: parcel+1`).  
-- A name of several words is typed by its last word (`to call a phone number: number+1` takes a number), unless the  
+- A big name is a type, and the small name is the variable: `heavy(Parcel) := parcel.weight > 10` takes a Parcel.  
+- A small name is just a name and takes any value (`to measure a parcel: parcel+1`). Only where a function calls itself  
+  and names no result type, a small name that is also a type gives it: `fibonacci number := …` returns a number.  
+- In a name of several words the last one is the variable (`to call a phone number: number+1`), unless the  
   words name a declared class (`class full name {…}`).  
 - A lone type word is also `it`: `to foo of int: it + it; foo 3` is 6.  
 

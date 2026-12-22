@@ -9,7 +9,7 @@ class Contact {
 }
 ```
 
-A field named like a type needs no type, as a parameter named like one ([[matching]]): `email?` alone is an  
+A field named like a type needs no type: `email?` alone is an  
 `Email?`.  
 
 ```wap

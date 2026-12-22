@@ -18,7 +18,8 @@ int k := 7
 fib(n: int): int := if n < 2 then n else fib(n - 1) + fib(n - 2)
 ```
 
-A parameter named like a type is of that type ([[matching]] by type name):  
+A parameter with a big name is of that type, `heavy(Parcel) := parcel.weight > 10`. A small name like `number` gives a  
+function that calls itself its result type ([[matching]] by type name):  
 
 ```wap
 fibonacci number := if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
