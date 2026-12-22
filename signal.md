@@ -32,7 +32,7 @@ Signals can also be received from outside the application and runtime context, v
 
 These Signal capturing keywords (`after`...) can also be used on variables to create (aspect oriented) implicit listeners:  
 ```
-x = signal(10)
+x = 10
 once x==5 {print "countdown halfway done"}
 while x-->0 : print x
 ```
@@ -40,8 +40,8 @@ while x-->0 : print x
 Other than conditionals, listeners can react on access: set, get and change  
 <!-- a while without a body 👍 (card while-without) -->  
 ```text
-x = signal(10)
-on set x {print "x changed to " it}
+x = 10
+on set x {print "x changed to " + it}
 while x-->0
 ```
 
@@ -66,7 +66,7 @@ already holds does not run it again). The checks follow each later write, loops 
 
 What to write for the other behaviours (each checked with `wap eval`):  
 
-| you want | write | with `x = signal(0); x = 6; x = 7; x = 7; x = 3; x = 8` |  
+| you want | write | with `x = 0; x = 6; x = 7; x = 7; x = 3; x = 8` |  
 |---|---|---|  
 | each time the condition becomes true | `whenever x > 5 {…}` | runs 2 times (6, 8) |  
 | at every change while it holds | `on change x { if x > 5 {…} }` | 3 times (6, 7, 8) |  
@@ -74,7 +74,7 @@ What to write for the other behaviours (each checked with `wap eval`):
 | repeatedly, as long as it holds | `on every 1 second { if x > 5 {…} }` (a timer), or a loop `while x > 5 {…}` | |  
 
 ```wasp
-x = signal(0)
+x = 0
 n = 0
 whenever x > 5 { n += 1 }
 x = 6
@@ -87,37 +87,37 @@ n
 
 
 ```wasp
-x = signal(1)
+x = 1
 once x == 5 { print "halfway" }
 for i in 1..10 { x = i }
 x
 ```
 
-### Derived signals and change listeners  
+### Listeners on `:=` values  
 
-A `:=` value ([[charged]]) is a derived signal: a listener on it watches the variables its definition reads.  
+A listener on a `:=` value ([[charged]]) watches the variables its definition reads.  
 `on change x {…}` runs after a write that changed the value of `x` (a variable or a `:=` value); `it` is the new value.  
 
 ```wasp
-price = signal(3)
-count = signal(2)
+price = 3
+count = 2
 total := price * count
-whenever total > 10 { print "big order: " total }
-on change total { print "total is now " it }
+whenever total > 10 { print "big order: " + total }
+on change total { print "total is now " + it }
 count = 5
 ```
 
-### Signals in object fields  
+### Listeners on fields  
 
-A listener on a field of a parameter listens to that field of the object it is given, and a variable kept in a field  
-stays a signal there (samples/signals/signal_fields.wap):  
+A listener on a field of a parameter listens to that field of the object it is given (samples/signals/signal_fields.wap).  
+A variable put into a field is copied, so a later write of the variable leaves the field as it is:  
 
 ```wap
 watch(p) := on change p.age { print "age now " + it }
-birthday = signal(30)
+birthday = 30
 person = {name: "Alice", age: birthday}
 watch person
-birthday = 31        // age now 31
+birthday = 31        // person.age stays 30
 person.age = 32      // age now 32
 ```
 
