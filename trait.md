@@ -143,6 +143,21 @@ Every finite group can be represented as a matrix group.
 ### Automatic conversion between subtypes.
 For the default mechanism to work, every implementation needs to provide a mechanism for automatic conversion to at least one type, so that all types are reachable.
 
+## Widening  
+
+A number type says once how a plain number becomes one of its own, and then takes plain numbers on either side of its  
+operators:  
+
+```text
+widen(like: Complex, n: float): Complex := Complex(n, 0.0)  
+z + 3        // z + Complex(3.0, 0.0)  
+3 - z        // Complex(3.0, 0.0) - z  
+z == 1       // compared with Complex(1.0, 0.0)  
+```
+
+An operator written for exactly these two types goes first. Where each of the two types could widen to the other, the  
+call is refused, naming both.  
+
 ## Printable
 
 A type gives its own text by defining `text` for itself<!-- P31 -->: `as text`, `text`, `print` and an interpolation
