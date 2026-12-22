@@ -197,8 +197,8 @@ x: number list  // English order, as [number]
 # Counted lists  
 Multiply a number with the type to get fixed-sized initialized arrays:  
 ```
-my_data    = 10·byte
-my_vector = 10·float32
+my_data:   10·byte
+my_vector: 10·float32
 ```
 
 # Dependent types  

@@ -29,7 +29,7 @@ A function knows its parameters, signature, body and effects:
 area(width: int, height: int) := width * height
 area.params      # ["width" "height"]
 area.signature   # (width:int, height:int) -> int
-area.dump        # area(width:int, height:int) := width*height
+area.dump        # area(width: int, height: int) := width * height
 ```
 
 `area.body` is the body alone, `f.effects` what it does besides computing (`IO` for printing, [[effect]]); `dir(area)`  
@@ -39,7 +39,7 @@ A body is code, as is what `parse` gives: it prints as its source and tests as i
 
 ```wap
 type area.body           # code
-area.body                # width*height
+area.body                # width * height
 area.body is operation   # yes
 type parse("1+1")        # code
 ```

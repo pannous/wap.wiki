@@ -7,7 +7,7 @@ Mantra:
 
 Limit: implement what a newcomer expects only where it does not clash with a known footgun (wiki/Footguns.md). Where it  
 clashes, the footgun decision wins and the compiler educates instead. The one exception is text + number  
-concatenation. Examples: `a[-1]` stays an error with a hint to `last(x)` / `#-1` (silent wrap), `[x]*n` is an  
+concatenation. Examples: `[x]*n` is an  
 ambiguity error (Python repeats, NumPy multiplies; `n times [x]` repeats), mutating a main-level variable from a  
 function needs `global`.  
 

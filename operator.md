@@ -59,8 +59,8 @@ be :=  // definitional
 <!-- * equals =   todo: only definitional? unified view possible? -->  
 has ∋  
 has no ∌  
-in ∈  
-not in ∉  
+in ∈ : is in  
+not in ∉ : is not in  
 is ⋸   // "can-be / could-be / 3 is 3.0     3 is int   3 is float  3 is real  2 is even   'a' is char   'a' is text     similar subtype property proposition  
 similar ~ ~~ : looser  
 approximately circa ≈ ⋍  

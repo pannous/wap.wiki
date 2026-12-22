@@ -468,10 +468,10 @@ arithmetic; the WASM sandbox traps any access outside linear memory, and indexin
 ### Index out of range / negative index  
 **C**: `a[3]` on 3 elements → *undefined behaviour*; **JS**: *undefined*; **Python**: `a[-1]` wraps silently  
 <!-- Wap before: `x=[1 2 3]; x[3]` → the unevaluated program text `x=[1 2 3]; x#4`; `x#0 → 1`, `x[-1] → 1`, `"ab"#5 → ''`. -->  
-Wap: `x=[1 2 3]; x[3]`, `x#0`, `x[-1]`, `"ab"#3` and `x#4=0` → an error starting with 'index out of range', followed by the failed condition. Every list and text  
-index is checked at runtime; the trap becomes an error value instead of the program text. <!-- Not yet: the error carries no  
+Wap: `x=[1 2 3]; x[3]`, `x#0`, `"ab"#3` and `x#4=0` → an error starting with 'index out of range', followed by the failed condition. Every list and text  
+index is checked at runtime; the trap becomes an error value instead of the program text. `x[-1]` and `x#-1` are the last item, as in Python. <!-- Not yet: the error carries no  
 source span, and `#-1` (last element, only if spelled so) is not implemented, so it is an error too. -->  
-(`test_index_out_of_bounds_is_an_error`, `test_negative_index_is_an_error`)  
+(`test_index_out_of_bounds_is_an_error`)  
 
 ### Parsing numbers from text  
 **C `atoi`, PHP**: `atoi("12a")` → *12*, `(int)"abc"` → *0*  

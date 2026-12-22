@@ -39,6 +39,9 @@ for each byte in "你好" { n += 1 }
 n    // 6, three UTF-8 bytes per character
 ```
 
+`for each byte in t` walks `t.bytes`, and so for any such word: `for each line in t` walks `t.lines`. A word `t` has no list of  
+is just the loop's name.  
+
 ```text
 text="你好👋"
 for bytes in text: print it
