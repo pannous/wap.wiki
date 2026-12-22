@@ -39,6 +39,8 @@ laws and proofs folders beside it. A normal build ignores them; `wap verify` che
 
 A plain run prints no verdict and runs no law; only `wap verify` gives them.  
 
+A law compares the values; it does not promise that both sides finish without an error.  
+
 A parameter whose type is a statement, a hypothesis like `h: b != 0`, limits the tried values to those where it holds:  
 `law guarded(b: int, h: b != 0): b / b == 1` is Tested, and `law low(a: int, h: a <= 1): a < 1` is  
 `FAILED, counterexample a = 1`.  
