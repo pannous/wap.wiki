@@ -44,6 +44,7 @@ wins:
 1. a variable or parameter in scope (bare words only): `random = 4; random`  
 2. the receiver's own member: a field of its class, an entry of its map, its class's method (own class before a  
    parent): `{first: 1}.first`, `Deck(3).sort()`  
+   If only some shapes have a field `size`, a function `size(shape)` wins, because it works for all of them.  
 3. the program's own untyped definition, at the arities it takes  
 4. a used module's word: `use json; parse t`  
 5. the library word of the value's built-in type: `xs.first`, `x.round`  
