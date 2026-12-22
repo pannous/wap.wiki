@@ -116,7 +116,7 @@ A proof (`refl`, `wap verify --strict`) refuses a function that is not pure, nam
 - Closed set `Effect { State, Allocation, IO, FFI, Async, Unsafe, Div, Eval, Fail }`, `Pure` = empty set.  
 - **Fail**: the function can stop with an Error: `raise`/`throw`/`fail`/`panic`, `error "…"`, `/`, `%`, `rem`, `/=`, `%=`, `//` and `div`  
   by a divisor that is not a nonzero literal, and library or crate calls that answer with an Error (std adapters,  
-  `foreign_call`). `try` removes it; a proof refuses it; folding ignores it. (not tracked yet: indexing, fields and casts (card fail-effect-indexing))  
+  `foreign_call`). `try` removes it; a proof refuses it; folding ignores it. (not tracked yet: fields and casts)  
 - Trusted signatures: `TRUSTED_EXTERNALS` (fetch/read/warning → Host/IO, print/puts/puti/putl/putf → Wasi/IO, fd_write → Wasi/IO+Unsafe, execute → Sql/IO, exec → Process/IO).  
   FFI functions declared by `import f from lib` / `use lib` get `FFI` (via `analyzer::extract_ffi_imports`), except libm which is Pure (capability Libm).  
   The host word `run_block` (run-time `!` / `interpret`) gets `Eval` (capability Host).  
