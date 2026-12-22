@@ -166,7 +166,6 @@ parameter of its type reads them by name. In the body a hole is written `$name`,
 ```wap
 pattern Pair = [$a: int, $b: int]
 Pair(3, 4)                                   // [3, 4]
-[3, "x"] is Pair                             // no
 match [5, 6] { Pair(x, y) => x + y }         // 11
 area(r: Pair) := r.a * r.b                   // reads the parts by name
 ```
