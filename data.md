@@ -80,6 +80,7 @@ data friends{peter created:now}     // friends{peter created:now}
 ```
 
 A tag's entries are written `key: value`: `cat{x: 1, "t"}; cat.x` is 1.  
+A tag's name is small: `Cat{x: 1}` builds an object of the class Cat, and is refused where no such class exists.  
 
 A block that also holds a statement stays code: `kill{ hp = 0; print hp }` runs.  
 
