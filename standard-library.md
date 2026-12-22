@@ -1004,6 +1004,7 @@ The standard module strsim: how alike two texts are, by their characters, as Rus
 levenshtein("kitten", "sitting") is 3, the fewest single-character insertions, deletions and substitutions that turn  
 one into the other; jaro_winkler("martha", "marhta") is about 0.961, from 0 (nothing alike) to 1 (equal), a shared beginning  
 counting extra.  
+`levenshtein("form", "from", swaps: yes)` is 1: two letters swapped count as one edit.  
 
 ### tables  
 

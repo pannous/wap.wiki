@@ -107,6 +107,11 @@ r = try 10/2 finally n = 7
 r + n   # 12
 ```
 
+## Unknown names  
+
+A name nothing defines is an error. If a known name is only a letter or two away, the error ends with it:  
+`pritn("x")` … did you mean print?  
+
 ## Errors are not signals  
 
 `emit`, `on` and the other [[signal]] words are a separate mechanism: `emit alarm` runs the `on alarm` handlers and  
