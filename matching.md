@@ -47,6 +47,8 @@ plus 1.5 2     // 3.5
 ```
 
 - A big name is a type, and the small name is the variable: `heavy(Parcel) := parcel.weight > 10` takes a Parcel.  
+  The small name is known only where it doesn't clash: in `distance(Point, Point)` it could be either, so give them  
+  names: `distance(a: Point, b: Point)`.  
 - A small name is just a name and takes any value (`to measure a parcel: parcel+1`). Only where a function calls itself  
   and names no result type, a small name that is also a type gives it: `fibonacci number := …` returns a number.  
 - In a name of several words the last one is the variable (`to call a phone number: number+1`), unless the  
@@ -55,8 +57,8 @@ plus 1.5 2     // 3.5
 
 - An article (`a an the`) followed by a type word is an article: `to square a number: …` names the parameter  
   `number`, not `a`. Standing alone it is a name: `to join a to b: a+b`.  
-- A type's name after the article is the parameter's type, so each class can have its own: after `to kill a Person: 1;  
-  to kill a Dog: 2`, `kill Dog()` is 2. Small names are just names: `to kill a person: 1; to kill a dog: 2` says  
+- A type's name after the article is the parameter's type, so each class can have its own: after `to kill a Person: person.name;  
+  to kill a Dog: 2`, `kill Dog()` is 2, and `person` is the Person given. Small names are just names: `to kill a person: 1; to kill a dog: 2` says  
   "kill is defined twice; write the types, like `to kill a Person`".  
 
 ## switch pattern matching  
