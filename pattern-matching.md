@@ -294,7 +294,7 @@ answers:
 ```wap
 fib(0) := 0
 fib(1) := 1
-fib(n) := fib(n - 1) + fib(n - 2)
+fib(n): int := fib(n - 1) + fib(n - 2)
 fib 10                    // 55
 mul(0, y) := 0
 mul(x, y) := x * y
