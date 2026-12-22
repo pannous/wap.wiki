@@ -41,6 +41,8 @@ The spaced words name the class wherever it is used, also as a parameter type (`
 
 - A field given a value declares its default and takes its type from it: `class Animal { name: "?" }` is  
   `name: text = "?"`. A plain `pi = 3` in a class body is a per-instance default; shared members need `static`.  
+  A name can also be given to a class from outside: after `A.tally := 7`, `A.tally` is 7, and no other class or value  
+  has a `tally`.  
 - Inside a method, bare field names read and write the receiver: `inc() := { c = c + 1 }`, and `k.inc()` updates k.  
 - A body definition without parentheses is a getter: `double := v * 2` is read as `box.double`.  
 - `init` is the constructor; `class B extends A` (or `class B < A`) inherits A's fields; a class names each field once,  
