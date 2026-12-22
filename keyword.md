@@ -159,7 +159,6 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | mutable | mut | may change (after a declaration word) | `var x = 1; x = 2; x` → `2` (`let mut x` works as `var x`, with a note: write var) |  
 | final | | never reassigned | `final k = 3; k` → `3` |  
 | static | | belongs to the class, not its instances | |  
-| nonlocal | | assign the enclosing function's variable | |  
 | shared | | one value every task sees | `shared n = 0; go { n += 1 }; sleep(50 ms); n` → `1` |  
 | linear | | an array in linear memory | `linear xs: 8 * float` |  
 | async | | accepted, tasks need no marking | |  

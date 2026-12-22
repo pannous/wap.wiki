@@ -97,7 +97,6 @@ itself is `h = square`.
   * `global` may stand on either side: in the reading function (`def z(): global y; …`) or on the variable at the  
     main level (`global limit = 10; def ok(x){x < limit}`), which makes it shared for every function;  
   * in-place mutation counts as a change (`xs.add(1)` for a list z reads);  
-  * a variable of an enclosing function is declared `nonlocal y` (Python);  
   * `global y` marks z as reading shared state: z is not [[pure]], so it is neither folded nor memoized.  
   Python needs `global` only for writes; wasp also for reading a changing variable, so the dependency on later  
   state is always visible in the function.  

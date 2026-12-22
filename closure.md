@@ -1,6 +1,6 @@
 A **closure** is a function value (a lambda) together with the variables it reads (vocabulary: [[charged]]). It reads  
 them at call time, Python's late binding; a variable that changes after the closure was made must be declared  
-`global`/`nonlocal` in it, and a loop variable is captured per iteration ([[charged]] section 3). Unlike a [[block]],  
+`global` in it, and a loop variable is captured per iteration ([[charged]] section 3). Unlike a [[block]],  
 a closure has parameters:  
 ```
 (x, y) => x + y

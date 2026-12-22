@@ -382,7 +382,7 @@ Explicit `as! i64` values still wrap. Details in [[law]].
 ### Closures capturing loop variables  
 **Python, JS `var`, Go < 1.22**: `[lambda: i for i in range(3)]` → all return *2*  
 Wap: free variables are read at call time (Python's late binding, [[charged]] §3). A free variable that **changes**  
-after the definition must be declared `global` in the reading function (or `nonlocal` in a nested def); otherwise the  
+after the definition must be declared `global` in the reading function; otherwise the  
 change is a compile error where a later call would see it:  
 `x=1;f(y):=x+y;x=5;f(1)` → error "f reads x … declare `global x` in f"; with `global x=1;f(y):=x+y;x=5;f(1) → 6`.  
 A free variable that never changes needs no declaration: `x=1;f(y):=x+y;f(1) → 2`. Lists and texts work the same  
