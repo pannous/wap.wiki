@@ -41,6 +41,14 @@ Coin(2)     // Dime
 An int is never a case on its own. Calling `f(c: Coin)` with `f(1)` is a type error, and its fix offers  
 `f(1 as Coin)`.  
 
+The name of an enum in a loop stands for its cases:  
+
+```wap
+for coin in Coin { print coin }   // every case, in the order they are written
+```
+
+`#Coin` is how many there are, and `Coin.map(…)` makes a list from them.  
+
 ## Cases with spellings  
 
 A case can carry a text, its raw value as in Swift or TypeScript. It converts to that text and back, and  
