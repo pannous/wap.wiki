@@ -35,6 +35,15 @@ area.dump        # area(width: int, height: int) := width * height
 `area.body` is the body alone, `f.effects` what it does besides computing (`IO` for printing, [[effect]]); `dir(area)`  
 lists these words. The words take the function itself, never call it.  
 
+`f.kernel` is the code of f and of the functions it calls, in its simplest form, for programs that translate it to  
+another language. `f.reads` is a map of the program's values that code uses, as they are now:  
+
+```wap
+tilt = 0.5
+lean(x) := x * tilt
+lean.reads    # {tilt: 0.5}
+```
+
 A body is code, as is what `parse` gives: it prints as its source and tests as its form too.  
 
 ```wap

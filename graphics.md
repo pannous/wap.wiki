@@ -63,6 +63,7 @@ reads, to a fragment shader, once, when the program runs. The same f runs on the
 `shader_of(f)` is the WGSL it compiles to (samples/gpu/warp_compiled_wgsl_shader.wap):  
 
 ```wap
+use wgsl
 f(x, y) := [x / 96, y / 54, 0.5]
 print shader_of(f)    // fn f(x: f32, y: f32) -> vec3f { … }
 ```
@@ -153,13 +154,13 @@ does, at the painting's size:
 
 ```wap
 ink = field 1 320 180
-spread(x, y) := (ink(x - 1, y) + ink(x + 1, y) + ink(x, y - 1) + ink(x, y + 1)) / 4
+soften(x, y) := (ink(x - 1, y) + ink(x + 1, y) + ink(x, y - 1) + ink(x, y + 1)) / 4
 show(x, y) := [ink(x / 3, y / 3), 0, 0]
-paint [ink: spread, show]
+paint [ink: soften, show]
 ```
 
 Every list of functions shares the fields the program declares, so a frame can draw them in one list and show them in  
-another; a list whose last function draws a field too shows nothing: `paint([ink: spread])`, then `paint([show])`.  
+another; a list whose last function draws a field too shows nothing: `paint([ink: soften])`, then `paint([show])`.  
 A field is read at `ink(x, y)` or at a vector cell, `ink(p)`.  
 
 Computing on the GPU uses the same words as on the CPU: `xs.map(f)`, `xs.reduce(f)`, `xs.scan(f)`, each one a GPU  
