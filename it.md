@@ -19,5 +19,5 @@ after the loop `it` is the last result again.
 ```
 
 `$0`, `$1` … are the positional parameters of a block, as in Swift: `f = { $0 + $1 }; f(2, 3)` is 5. A `$` with a  
-name is no parameter (`$add` stays a name, as in WebAssembly text). `_` is a plain name (`_ = 5`), never a  
-placeholder for a parameter as in Scala.  
+name is no parameter (`$add` stays a name, as in WebAssembly text). `_` is a plain name (`_ = 5`), except as a  
+call's argument, where it leaves that argument open: `add(1, _)` ([[function]]).  
