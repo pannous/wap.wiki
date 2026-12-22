@@ -234,7 +234,8 @@ Kotlin and Java type names (Int, Long, Double, Float, String, Boolean, Char) are
 char, with a hint naming the wap word; a program's own `class Int` shadows them. A declared alias wins over the  
 one-letter reading: after `type T = int`, `f(x: T)` takes ints.  
 
-`int[]` and `[int]` are other spellings of `list of int`, for any item type. A field marked `optional` is one  
+`int[]` and `[int]` are other spellings of `list of int`, for any item type. `int[3]` is another spelling of `3 * int`, and  
+`int[2][3]` is two rows of three, as in C. A field marked `optional` is one  
 marked `?`, and `required` marks a plain field: `phone optional` is `phone?`.  
 
 See also: [[subtype]] · [[proposition]] · [[proof]] · [[quotient]] · [[universe]] · [[class]] · protocol [[trait]] · [[enum]] · [[alias]]  
