@@ -16,7 +16,7 @@ The deep formal reason why this is a valid program is that the last object in a 
 Fibonacci in Wap is  
 
 ```
-to fibonacci number := if number<2 then 1 else fibonacci(number - 1) + fibonacci(number - 2)
+to fibonacci number as int := if number<2 then 1 else fibonacci(number - 1) + fibonacci(number - 2)
 ```
 
 Note how [[number]] simultaneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by  

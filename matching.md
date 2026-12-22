@@ -22,7 +22,7 @@ obvious in code (see above).
 Fibonacci in Wap is  
 
 ```wap
-to fibonacci number: if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
+to fibonacci number as int: if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
 fibonacci 10   // 55
 ```
 
