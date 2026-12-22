@@ -19,6 +19,8 @@ fields: x y
 methods: length
 ```
 
+`help(p)` of an instance is the help of its class.  
+
 ## Functions  
 
 A function knows its parameters, signature, body and effects:  
