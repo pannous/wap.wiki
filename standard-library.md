@@ -885,10 +885,9 @@ frame event is emitted (lib/events.wap): `listen(FRAME_EVENT, …)` runs once a 
 
 ### signals  
 
-The standard module signals (wiki/signal.md): a value whose writes its listeners hear. `x = signal(0)` makes one, and  
-a later `x = 6` is its set (a value a name's type does not hold goes to that type's set). `on set x {…}` runs after  
-each write, `on change x {…}` after a write that changed the value, `whenever c {…}` each time the condition c comes  
-to hold after a write, `once c {…}` the first time only.  
+The standard module signals (wiki/signal.md): listeners on plain variables, fields and `:=` values. `on set x {…}`  
+runs after each write of x, `on change x {…}` after a write that changed its value, `whenever c {…}` each time the  
+condition c comes to hold after a write, `once c {…}` the first time only. `it` is the new value.  
 
 ### slugs  
 
