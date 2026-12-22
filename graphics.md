@@ -38,7 +38,7 @@ A bare `width` or `height` is `canvas.width` (with a hint naming the three); a v
 
 `paint(pixels, width, height)` shows a list of 0xAARRGGBB numbers. `paint(shader)` renders a WGSL shader to them,  
 with the program's `width` and `height` (else the view's size); `$time`, `$mouse`, `$mouse_down`, `$mouse_wheel` (the  
-wheel steps turned, up adding; `$wheel` works too) and `$frame` are there, any other `$name` reads wap's value of that name, and `$mouse.x` is the pointer's x (`$mouse_x` works too, with a hint), and `$previous(at)` is the color the shader left at that pixel the frame before (samples/graphics/shader_trails.wap):  
+wheel steps turned, up adding; `$wheel` works too) and `$frame` are there, any other `$name` reads wap's value of that name, and `$mouse.x` is the pointer's x (`$mouse_x` works too, with a hint), and `$previous(at)` is the color the shader left at that pixel the frame before (samples/graphics/shader_trails.wap); `hash(cell)` gives a number from 0 to below 1, always the same one for the same cell:  
 
 ```wgsl
 let kept = max($previous(at.xy).rgb - vec3f(0.01), vec3f(0.0));
