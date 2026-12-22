@@ -58,8 +58,8 @@ plus 1.5 2     // 3.5
 - An article (`a an the`) followed by a type word is an article: `to square a number: …` names the parameter  
   `number`, not `a`. Standing alone it is a name: `to join a to b: a+b`.  
 - A type's name after the article is the parameter's type, so each class can have its own: after `to kill a Person: person.name;  
-  to kill a Dog: 2`, `kill Dog()` is 2, and `person` is the Person given. Small names are just names: `to kill a person: 1; to kill a dog: 2` says  
-  "kill is defined twice; write the types, like `to kill a Person`".  
+  to kill a Dog: 2`, `kill Dog()` is 2, and `person` is the Person given. Small names are just names: after `to kill a person: 1; to kill a dog: 2`  
+  the call `kill 3` is refused, since both fit; big names, as in `to kill a Person`, tell them apart.  
 
 ## switch pattern matching  
 
