@@ -9,12 +9,12 @@ class Contact {
 }
 ```
 
-A field named like a type needs no type: `email?` alone is an  
-`Email?`.  
+A field can be written as its type alone and is named after it, as a parameter is: `Email` is  
+`email: Email`, `Email?` an optional one.  
 
 ```wap
 class Email { at: text }
-class Order { id: int, email }     // email: Email
+class Order { id: int, Email }     // email: Email
 ```
 
 An instance built by position reads by position too, its fields in the order the class declares them:  
