@@ -22,11 +22,11 @@ obvious in code (see above).
 Fibonacci in Wap is  
 
 ```wap
-to fibonacci number as int: if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
+fibonacci number := if number < 2 then number else fibonacci(number - 1) + fibonacci(number - 2)
 fibonacci 10   // 55
 ```
 
-Note how [[number]] simulataneously acts as [[type]] and [[variable]] name. This [[invention]] is called [[matching]] by  
+Note how [[number]] simulataneously acts as [[variable]] name, [[type]] name and hint for the return type. This [[invention]] is called [[matching]] by  
 type name. Note how the unique [[argument]] `number` can be accessed via `it` keyword and brackets are optional  
 
 [Auto typed](type-inference) fibonacci in Wap is  
