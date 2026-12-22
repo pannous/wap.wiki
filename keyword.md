@@ -137,8 +137,7 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | trait | interface, protocol, typeclass, prototype, capability, aspect, feature | what a class promises | `trait Shape { area() }; class Square implements Shape { side: int; area() := side * side }; Square(3).area()` → `9` |  
 | extends | | inherit from a class | `class Shape { name: text }; class Circle extends Shape { r: int }; Circle('c', 2).name` → `'c'` |  
 | implements | | claim a trait | see trait |  
-| mixin | | fields and methods to mix in | `mixin Walker{ steps:int=0; walk() := 'walks' }; class Cat with Walker { name: text }; Cat('tom').walk()` → `"walks"` |  
-| with | | mix in; scoped resource | see mixin |  
+| with | | scoped resource | |  
 | get, set | | accessors of a field | |  
 | operator | | define an operator | `class V{x:int; operator +(o) := V(x + o.x)}; (V(1) + V(2)).x` → `3` |  
 | prefix, infix, suffix | | the kind of a new operator | `suffix operator ‼ := it*2; 3‼` → `6` |  
