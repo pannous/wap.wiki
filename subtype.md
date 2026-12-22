@@ -6,6 +6,8 @@ type positive = int where it > 0
 type adult = person where it.age >= 18
 ```
 
+A yes/no function before a type keeps only the values it says yes to: `even int` is `int where even(it)`, and `adult Person` is every person for whom `adult` is yes.  
+
 The sized whole numbers are subtypes of `int` the same way: `i32` is an `int where` the value fits in 32 bits. The kinds of  
 functions are subtypes of a function type: `nat ↣ nat` holds the functions from nat to nat that are injective  
 ([[function-kinds]]).  
