@@ -4,14 +4,14 @@ The fundamental data type in [[Wasp]] is a tree of [[node]]s, represented as nes
 Just like how in lisp everything is a list, in [[Wap]] everything is a map.  
 Or internally: a [[node]] with parent, children and values.  
 
-`Peter{address="Home 1"}`  
+`peter{address="Home 1"}`  
 
 is internally represented as  
 
 ```text
 # sketch: a nested node (cut short)
 Node{
- name="Peter"
+ name="peter"
  children={
    Node{
      name="address "
