@@ -47,7 +47,7 @@ twice(action: block) := [action(), action()]
 twice { "hi" }   # ["hi", "hi"]
 ```
 
-One argument that mixes a phrase and a block is refused.  
+A phrase ends at a block, which is the next argument: `send alarm {level: 3}` and `send alarm{level: 3}` both call `send(event: phrase, data: any)`.  
 
 
 ## Data  
