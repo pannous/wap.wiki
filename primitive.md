@@ -1,4 +1,5 @@
 Primitives are unboxed data types such as int32 and float32.  
+A written number takes the type it is given: `x: float32 = 1.5`, `x: i32 = 3`.  
 
 In most cases developers need not and should care about system primitives and let wap handle the correct  
 handling and marshalling of types.  

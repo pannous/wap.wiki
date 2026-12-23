@@ -53,6 +53,7 @@ gives `104°F`, and `0°C == 32°F` is true. Temperatures add only in one unit: 
 
 Quantities compute at run time too; adding or comparing two of different quantities, `3m + 2s`, is an error naming  
 both units. A unit stands on its number or after a space: `5m` and `5 m` are the same.  
+A fraction counts as one number: `1/2 hour` is 30min, while `100km / 2 hours` is 50km/h.  
 
 ```wap
 speed(d, t) := d/t
