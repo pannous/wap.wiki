@@ -1147,8 +1147,8 @@ lib/unicode_data.wap's, shared with unicode's case folding.
 The standard module units (wiki/unit.md): `use units`. A unit is a value, the quantity of one of it, so `5km` is  
 5 * km, and `90km/h` or `9.81m/s²` are a quotient and a power of units. A quantity keeps its amount in SI base units  
 and shows in the unit it was written in: `3km + 500m == 3500m`, `print 120min` prints 120min. Quantities of different  
-dimensions neither add nor compare (a DimensionError). `q in h` is the plain number of hours, `q.to(km)` the quantity  
-shown in km. `quantity("5 km")` and `quantity(5, "km")` read a unit given as data, by its symbol or its long name  
+dimensions neither add nor compare (a DimensionError). `q in h` and `q.to(h)` are the quantity  
+shown in hours, `90minutes in hours` is 1.5h. `quantity("5 km")` and `quantity(5, "km")` read a unit given as data, by its symbol or its long name  
 (meter, meters). Temperatures count from a zero of their own (°C, °F, K): they convert and compare, and add only in  
 one unit. `°` is π/180, so `sin(30°)` takes degrees.  
 A quantity carries its unit as data: the amount in SI base units (exact where the text is), its dimension and the unit  

@@ -34,7 +34,7 @@ A quantity is a number with a unit glued to it, by the short or the long name (`
 90minutes in hours
 ```
 
-A quantity prints in the unit it was written in: `print 2h; print 120min` prints 2h and 120min; `in` changes it.  
+A quantity prints in the unit it was written in: `print 2h; print 120min` prints 2h and 120min; `in` changes it: `90minutes in hours` is 1.5h.  
 
 A variable or parameter named like a unit is the variable: `meters = 5; meters + 1` is 6, `s => s + 1` takes s.  
 A unit glued to a number stays the unit, with a note naming the variable: with `m = 4`, `3m` is three metres.  
