@@ -87,7 +87,7 @@ try { raise 5 } catch (e: int) { e + 1 }                                # 6
 try { try { raise 5 } catch (e: text) { "text" } } catch e { "outer" }   # "outer"
 ```
 
-`X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. <!-- not yet --> `otherwise`, `failing`,  
+`X default Y` is the one-line fallback: Y when X raises or is ø, else X, a falsy X kept. `otherwise`, `failing`,  
 `except` and `rescue` spell it too, and so does `try X except Y`. On an optional or failable X, `X or Y` replaces only  
 a missing or failed X: a raise in X stays a raise. `??` is another spelling of it, as in C#, JavaScript and Swift. On  
 any other X, `X or Y` replaces a falsy X.  
