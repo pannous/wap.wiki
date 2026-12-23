@@ -4,13 +4,20 @@
 component (`use "m.wasm"`). `import` and `require` are other spellings of `use`, with a note naming `use`.  
 `include ./helpers.wap` is a word of its own: it inserts the file's code in place, as if written there, while `use`  
 loads a module. A file is one definition: one both included and used is refused, naming both.  
-A module's operators, rules and aliases reach the files that use it, and the files that use those in turn; a file  
-that does not use the module never sees them.  
+A module's operators, rules and aliases reach the files that use it, and the files that use those in turn. Your own  
+modules reach no other file; a standard module needs no `use`, its words bring it in.  
 
 ## Library folders  
 
-`use <name>` finds a standard module in `lib/<name>.wap`; a standard module's words also work without the `use`  
-(naming `sha256` brings hash). `lib/extra/` holds non-standard modules, used only by path or an explicit `use`, never  
+`use <name>` finds a standard module in `lib/<name>.wap`. A standard module's words also work without the `use`:  
+```
+shared n = 0       // as if `use tasks` were written
+print 5km in m     // all units
+print sha256("a")  // hash
+```
+Any word works this way: a function, an operator, or a word that starts a rule. A name of your own always wins. A word  
+that two standard modules offer is refused, naming both, unless the types tell which one is meant.  
+`lib/extra/` holds non-standard modules, used only by path or an explicit `use`, never  
 by their words. After its `use`, a module's qualified words may be called bare: `use json; parse "[1, 2]"` is  
 `json.parse`; a program's own definition of the word wins. `lib/host/` holds the modules the native driver links itself (native_host: window, sound, platform):  
 no program uses them, and their words (`width`, `held`) never bring them in, so a program's free `width` opens no  
