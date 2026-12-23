@@ -106,6 +106,10 @@ library: "c/ffi/uniscript_c"
 `{repository: owner/repo, version: 1.2.3}`. On the command line it is the same program: `wap use uniscript`;  
 `wap fetch [name…]` fetches packages without running anything.  
 
+## WebAssembly modules  
+
+`use twice.wasm` brings in a WebAssembly module, whatever language it was written in: `twice(21)` is 42.  
+
 ## Rust crates  
 
 `use cargo regex` uses a crate from crates.io: its functions are called as `regex.escape("a.b")` ([[cargo]]).  

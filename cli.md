@@ -117,8 +117,10 @@ naming the first, as `wap verify --strict` does. `--fast` is an older spelling o
 
 ## Exit status  
 
-A whole-number result is the program's exit status: a file ending in `42` exits with 42, so a script can tell the  
-shell how it went. Any other result, a float too, exits 0; a failed run exits 1.  
+A program prints its result, `wap "2+2"` prints 4, and exits with 0. A failed run exits with 1, and `exit 42` sets a  
+status of its own.  
+
+A program that is a function of one value takes what is piped into it: `wap "2+2" | wap "square"` prints 16.  
 
 ## Other programs  
 

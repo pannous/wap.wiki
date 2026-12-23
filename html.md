@@ -95,6 +95,8 @@ html{
 
 `$who` is the text typed into an input, textarea or select, the number of a number input, yes/no of a checkbox and  
 the text of any other element; `$who = "Ann"` writes it. A kebab id is a name too: `user-name.focus()`, `$user-name`.  
+An attribute takes plain words: `input{ type: email id: email }` is an email field named email, and  
+`label{ for: email }` belongs to it. A word the attribute does not know is refused.  
 `document` and `window` are the page's own. `element("user-name")` finds an element by a computed id or one the  
 program doesn't create. An id that is also a variable, function or word the program uses is a compile-time error  
 naming both; for a variable that follows a field, write `input{ bind: name }` instead. `$` means this only in wap  
@@ -119,6 +121,12 @@ html{
 		p{ "sum " + sum(counters.each.count) }
 	}
 }
+```
+
+`key:` ties a row to its item, so that its state stays with the item when the list changes order:  
+
+```wap
+for item in items { div{ key: item, Counter(item) } }
 ```
 
 ## Animation  

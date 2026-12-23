@@ -22,6 +22,7 @@ fun main {
 Because errors have their own value mechanism, using signals for control flow is encouraged.  
 
 By default a signals type is its name which need not be quoted. `emit stop the machine` => `on stop the machine`.  
+A listener for a name nothing emits gets a note: `on clik { … }` says "nothing emits clik; did you mean click?".  
 An emit nobody handles does nothing; a `raise` is an error, which `try` catches, never an `on` handler.  
 As everything in Wap, Signals can be structured data as well, and metadata can be added effortlessly:  
 
