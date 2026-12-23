@@ -142,7 +142,8 @@ always fit the machine word and run as one. `wap fast` builds every int as a wra
 `nat` is `int where it >= 0`, and a numeral is a nat only where a nat is wanted.  
 A numeral is read at the type its place wants where every definition that fits wants the same type there;  
 otherwise it is an int: `half(x: float) := x / 2` makes `half(3)` 1.5, `abs(0 - 3)` subtracts ints, and `1.5 + 2`  
-adds floats. A difference is an int: `0 - 3` is -3, and `#xs - 1` is -1 for an empty list. `i32` and `i64` are the  
+adds floats. The same holds for numbers of several kinds in one list: with `xs = [1, 2.5]`, `xs#1 + 0.5` is 1.5, while  
+two ints stay exact. A difference is an int: `0 - 3` is -3, and `#xs - 1` is -1 for an empty list. `i32` and `i64` are the  
 machine words, written where wrapping is wanted: they wrap as the machine does, `(2^63 - 1 as i64) + 1` is  
 -2^63. A word and an int convert exactly where they meet. Where a word is wanted, the whole sum is worked out in  
 words: with `a = 2^62` and `b = 2^62`, `x: i64 = a + b` is -2^63, while `a + b` on its own is 2^63. `÷` and `%` are Euclidean on every whole-number type: the remainder is never negative, `-7 as i64 % 3 == 2`.  

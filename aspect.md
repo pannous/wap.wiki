@@ -14,4 +14,6 @@ on key Key.escape { quit }                      # the system: keys, frames, time
 Inside a listener `it` is the event: the new value, the added item, the call's arguments.  
 A class that defines `get(of: C, name: text)` or `set(to, of: C, name: text)` is its own aspect: every read or write of  
 its fields goes through them ([[property]]).  
+A class that defines `#(of: C, name: text)` answers for names it does not have: `x.name` is `x["name"]` where no word  
+called name takes x.  
 Each family of events is its own small extension; `on` is one word for all of them.  
