@@ -15,7 +15,6 @@ A library word can take its argument five ways, from a line of raw text to a who
 A parameter typed `phrase` takes its argument unparsed, as text, so a library word can read its own little language:  
 
 ```wap
-once the download finishes { print "done" }
 start = date 2024-06-01T12:00Z
 sql select * from demo where id = 3
 ```
@@ -24,7 +23,6 @@ Defining one is a plain function whose parameter is a `phrase`:
 
 ```wap
 date(text: phrase): Instant := …
-once(event: phrase, handler: block) := …
 sql(command: phrase) := database.execute(command)
 ```
 

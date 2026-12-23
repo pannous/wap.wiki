@@ -84,8 +84,8 @@ else `pi` stays the constant. errors.data constant_assignment, test/welcoming/te
 - `try … catch/else/except … finally {Z}` (Java, Python): `(finally·N = try…; Z; finally·N)`, Z runs either way and  
   the value stays the try's or the catch's. parser.warp with_finally.  
 - `global a, b` (Python) declares both; several `global` lines in a block are no duplicate key.  
-- English operator words are aliases (samples/hello/natural.wap, wiki/operator.md): `plus`, `minus`, `divided by`,  
-  `equals`, `is greater than`, `greater than`, `is less than`, `less than`, `is at least`, `is at most`, `through`  
+- English operator words are aliases (samples/hello/natural.wap, wiki/operator.md): `plus`, `minus`,  
+  `equals`, `through`  
   (= `to`), `is in` (= `in`), `for each x in xs`; a word operator needs a blank after it, so `plus(a, b)` stays a call.  
   Number words count too (`one plus two` is 3). `10 down to 1` is `reverse(1 to 10)`; letters make ranges  
   (`'a' to 'e'`, `c to 'z'` counts codepoints). A parenthesized filter is closed: `(xs where it > 0).slice(0, 1)`  

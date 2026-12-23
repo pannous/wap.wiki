@@ -52,7 +52,7 @@ add +
 plus +  
 minus subtract sub -  
 times mul * × ⋅ multiply  
-divide / divided by  
+divide /  
 floor-divide /! ÷ div  
 mod modulo %  
 be :=  // definitional  

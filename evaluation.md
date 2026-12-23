@@ -5,7 +5,7 @@ the vocabulary, are specified in [[charged]].
 * Call arguments are evaluated before the call, except for parameters declared `block`.  
 * `( … )` groups are evaluated on the spot; `{ … }` is data or a [[block]] by default; `[ … ]` lists evaluate their  
   elements.  
-* `x()` runs a block once ([[full-evaluation]] runs it fully); `do x` is `x()` ([[do]]). `x!` runs nothing:  
+* `x()` runs a block once ([[full-evaluation]] runs it fully). `x!` runs nothing:  
   it unwraps an [[optional]].  
 * The compiler computes [[pure]] parts as early as it can (constant folding, hoisting, memoization; compiler-only, no user memoization syntax); this never changes  
   what a program observes ([[charged]] section 3). Effects such as State and Eval block that path ([[effect]]).  

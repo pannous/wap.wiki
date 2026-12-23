@@ -35,7 +35,7 @@ as factorial).
 
 `interpret x` runs a block fully, including nested blocks ([[full-evaluation]]).  
 Control flow takes blocks: `if c {…}`, `while c {…}`, `for x in xs {…}`, `def f {…}` run their block when they decide  
-to, see [[do]].  
+to.  
 
 A block used where a value is needed is a type error with the fix (`x()`, or `x = {…}` instead of `x := {…}`).  
 A block has no declared parameters; one that uses [[it]] is a one-parameter [[closure]] (`map [1 2 3] {it*it}`).  

@@ -96,7 +96,7 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 | unless | | `if not` | |  
 | until | | `while not` | `x = 0; until x >= 3 { x += 1 }; x` → `3` |  
 | elif | elsif, elseif | else if | `x = 5; if x < 3 {'a'} elif x < 6 {'b'} else {'c'}` → `'b'` |  
-| do | | run a block on the spot; `do … end` blocks | `x = 0; while x < 2 do x += 1 end; x` → `2` |  
+| do | | `do … end` blocks | `x = 0; while x < 2 do x += 1 end; x` → `2` |  
 | end | | closes `do` / `then` (Ruby, Lua) | |  
 | loop | | loop forever | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |  
 | times | | repeat n times | `3 times { print 'hi' }` |  
@@ -162,8 +162,8 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | linear | | an array in linear memory | `linear xs: 8 * float` |  
 | async | | accepted, tasks need no marking | |  
 
-Other languages' modifiers are accepted and skipped with a warning ("private has no meaning in wap"):  
-private, protected, internal, fileprivate, open, sealed, abstract, override, virtual, inline, extern, external,  
+Other languages' modifiers mean nothing here and are refused ("private has no meaning in wap, leave it out"):  
+private, protected, internal, fileprivate, open, sealed, override, virtual, inline, extern, external,  
 local, native, atomic, synchronized, transient, volatile, thread_local, constexpr.  
 
 ### Implicit names  
@@ -188,14 +188,9 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | nand | ⊼ | not both | `true nand true` → `no` |  
 | is | equals | equal, of a type, or fitting a pattern ([[pattern-matching]]) | `1 + 1 is 2` → `yes` |  
 | is not | | not equal | `3 is not 4` → `yes` |  
-| same | same as, is the same as | identical | `x = 1; x same as 1` → `yes` |  
-| greater than | is greater than | `>` | `5 is greater than 3` → `yes` |  
-| less than | is less than | `<` | |  
-| at least, at most | | `>=`, `<=` | `5 is at least 5` → `yes` |  
 | plus | | `+` | `3 plus 4` → `7` |  
 | minus | | `-` | `9 minus 4` → `5` |  
 | times | | `*` (hint: prefer `*`) | |  
-| divided by | | `/` | `8 divided by 2` → `4` |  
 | mod | modulo | remainder, sign of the divisor | `5 mod 3` → `2` |  
 | rem | | remainder, sign of the dividend | `7 rem 3` → `1` |  
 | div | | whole division (note: prefer `/!`) | `7 div 2` → `3` |  
@@ -241,7 +236,6 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | go | | start a task | `f(x):=x*2; job = go({ f(3) }); await(job)` → `6` |  
 | await | | wait for a task; `await all`, `await any` | see go |  
 | within | | a time limit for await | `await job within 100 ms or 0` |  
-| finishes | finished, completes, ends, done | the task event | `job = go 3; once job finishes: x = 7; x` → `7` |  
 | stop, pause, cancel, resume | | control a task | |  
 | sleep | | wait | `sleep(50 ms)` |  
 

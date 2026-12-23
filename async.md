@@ -80,15 +80,8 @@ cancel job
 try await job else -1    # -1  
 ```
 
-`once job finishes:`, `once job pauses:`, `on job.stop:` and `on job.cancel:` run when the task does so. On real
-threads that is when the task gets there, so a variable a handler sets is read after `await job`:
-
-```wasp
-job = go 3  
-once job finishes: x = 7  
-await job  
-x    # 7  
-```
+`on job.stop:` and `on job.cancel:` run when the task is stopped or cancelled.  
+What should follow a task comes after `await job`.  
 
 <!-- In the browser tasks run on Workers (the playground isolates itself for shared memory). -->
 
@@ -140,22 +133,6 @@ print "faster"
 
 prints faster, then hi a second later. `sleep` takes a duration (`sleep 1s`, `sleep(2 seconds)`, `sleep 300ms`); a bare number counts seconds, with a warning that asks for the unit.
 `job = go { … }` names the task, `jobs.add(go({ … }))` collects tasks, and `shared n = 0` is a value every task shares<!-- P106 -->, as `shared xs: n * int` shares an array.
-`go for x in xs { … }` is a parallel for: each iteration runs as a task, and the loop ends once all of them did:
-
-```wasp
-shared total = 0  
-go for x in [1, 2, 3, 4, 5] { total += x }  
-total  
-```
-
-gives 15. <!-- test/control/test_parallel_map.pairs.wap -->
-
-The `go` keyword implicitly creates [[signal]] handlers which can be listened to via [[once]] etc.
-English handlers name the callee (`once the download finishes`):
-```text
-once the download finishes:  print "done!"  
-once the download pauses:  print "holup!"  
-on download.stop : print "cancelled"  
-```
+`await_all(xs.map(x => go { … }))` runs one task per item and waits for all of them.  
 
 See [[evaluation]]

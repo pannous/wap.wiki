@@ -58,8 +58,8 @@ no
 • a is 'equal':  
 🌀3 is 3  
 yes  
-• a has the property: a function from a's type to bool is called on it, `x is even` is `even(x)`; an operator  
-takes a on its left, `x is > 0` is `x > 0`. A subtype's test is its condition, so `n is positive` asks `n > 0`  
+• a has the property: a function from a's type to bool is called on it, `x is even` is `even(x)`.  
+A subtype's test is its condition, so `n is positive` asks `n > 0`  
 either way. A word that names both a value and such a function is refused, naming the two readings.  
 `is a` and `is an` ask the type only: `x is a number`, `n is a positive`.  
 🌀4 is even  
