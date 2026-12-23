@@ -104,6 +104,8 @@ square(1) is shape    // yes
 
 Each type defines its own `area`; a call picks the one of its argument's type.  
 
+A trait is a type too: `p: shape = square(3)`, a `list<shape>` and a field `main: shape` hold any value that conforms.  
+
 ## Dispatch  
 
 Where the type of a value is known at compile time the call goes straight to the type's operation. Where it is not  
