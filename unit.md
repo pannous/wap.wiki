@@ -14,7 +14,7 @@ we have a problem with [[significant whitespace]] though:
 
 as defined by commaless [[list]] semantics  
 
-so spaced, `3 x` stays the list, and so does `5 m`, which is [5, m]; a unit multiplies only glued, `5m`.  
+so spaced, `3 x` stays the list; only a unit multiplies when spaced: `5 m` is `5m`, unless a variable is named m.  
 
 since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:  
 
@@ -52,7 +52,7 @@ gives `104°F`, and `0°C == 32°F` is true. Temperatures add only in one unit: 
 ## In variables, loops and functions  
 
 Quantities compute at run time too; adding or comparing two of different quantities, `3m + 2s`, is an error naming  
-both units. A unit is written on its number (`5m`); spaced, `5 m` is the list [5, m].  
+both units. A unit stands on its number or after a space: `5m` and `5 m` are the same.  
 
 ```wap
 speed(d, t) := d/t

@@ -112,7 +112,7 @@ we have a problem with [[significant whitespace]] though:
 ```
 as defined by commaless [[list]] semantics  
 
-so spaced, `3 x` stays the list; only a unit multiplies when spaced (`5 m` is 5m, with a hint to write `5m`).  
+so spaced, `3 x` stays the list; only a unit multiplies when spaced (`5 m` is 5m, unless a variable is named m).  
 
 since the first case is unambivalent it works out of the box and is especially useful for [[unit]]s:  
 ```

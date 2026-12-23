@@ -13,7 +13,7 @@ Each result was printed by running `use <module>`, the lines before the last, th
 ```wap
 dijkstra_path(graph_of([["home", "a", 4], ["home", "b", 1], ["b", "a", 2], ["a", "work", 1], ["b", "work", 5]], yes), "home", "work")
 ```
-→ `["home", 'b', 'a', "work"]`  
+→ `["home", "b", "a", "work"]`  
 
 The cheapest path, ø when there is none; `path_cost(g, path)` gives its cost, 4. A one-character text is a character and prints in double quotes like any text ([[char]]).  
 
@@ -30,7 +30,7 @@ connected_components(graph_of([[1, 2], [2, 3], [4, 5]], no))
 ```wap
 bfs(graph_of([["a", "b"], ["a", "c"], ["b", "d"]], no), "a")
 ```
-→ `['a', 'b', 'c', 'd']`  
+→ `["a", "b", "c", "d"]`  
 
 `disjoint_set(n)` holds the elements 1 to n, each its own set at first; `unite(a, b)` joins two sets and says whether  
 they were apart, `connected`, `size_of` and `components` read them.  

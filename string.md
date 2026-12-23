@@ -118,7 +118,7 @@ spells a number (an error under `use strict`); a function is no text and joining
 number repeats it, `"ab" * 2` is "abab"; text times text is a type error, and `3 times "ab"` is the explicit repeat.  
 
 `upper` and `lower` know all of Unicode (`upper "straße"` is STRASSE), `reverse` reverses a text as it does a list,  
-and `names.upper` is `upper names`. `letters of "a1 b!"` is ['a' 'b']: the Unicode letters; `characters` is another  
+and `names.upper` is `upper names`. `letters of "a1 b!"` is ["a", "b"]: the Unicode letters; `characters` is another  
 name for `chars`. A single emoji is one character, however many code points it takes.  
 
 A text inside a container prints double-quoted (`print ["ab"]` shows ["ab"]), a text printed alone prints bare  

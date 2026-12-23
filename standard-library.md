@@ -519,7 +519,8 @@ comments, 'single' quotes, trailing commas, bare keys and numbers such as +1 and
 the reading is yaml's flow reader on a scan of C comments. An object reads as a map<text, any>, an array as a  
 list<any>. to_json(x), also `x.json`, writes ø, bools, numbers, texts, lists and maps compactly: `{a: 1}.json` is  
 {"a":1}, a key written as text; ∞ and NaN have no JSON form.  
-parse_json(t) is also written `json.parse t`.  
+parse_json(t) is also written `json.parse t`. `json` goes both ways, by what it is given: `json(text)` reads the text,  
+and `json(value)` of any other value writes it as JSON.  
 
 ### keys  
 
