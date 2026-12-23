@@ -7,6 +7,9 @@ law square(-x) == square(x)
 
 A `law` states a property once. Its assurance rises without touching the source.  
 
+A name nothing defines stands for every value of the type its use asks for: with `fact(n: int)`, the n of  
+`law fact(n) > 0` is an int. Where nothing says, it is a whole number. The verdict shows the type, `for every x: int`.  
+
 A law needs no proof: it is a hint, tested where it can be, and it never stops the program. A statement that must  
 be proved is a `theorem` ([[proof]]).  
 
