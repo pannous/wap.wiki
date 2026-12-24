@@ -79,13 +79,13 @@ wap's own steps are named like laws: `computing` proves an equation whose two si
 numbers from the facts at hand. Facts that no number meets prove any statement. A statement about a function defined  
 by `match` is proved at each of its arms. `wap verify` tries `auto` on a law written with no proof.  
 
-**By a chain of steps.** `chain` writes equal steps, each with its reason:  
+**Step by step.** Each line states one step and its reason. The last line states the result:  
 
 ```wap
-theorem swap_steps(a: int, b: int): a + b + 0 == b + a := chain
-	a + b + 0 ==
-		a + b       by add_zero ==
-		b + a       by add_commutes
+theorem swap_steps(a: int, b: int): a + b + 0 == b + a :=
+	a + b + 0 == a + b by add_zero
+	a + b == b + a by add_commutes
+	a + b + 0 == b + a by equal_transitive
 ```
 
 **From a hypothesis.** `assume h: A` inside a proof takes A as given and names its proof h for the lines after it; the  
