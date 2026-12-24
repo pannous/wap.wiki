@@ -116,7 +116,7 @@ character, the block or effect, and the position:
   
 An unknown name (`<:nosuchthing>`) is always an error.  
   
-Warnings can be made errors: `use strict` in wap source, `wap --strict` on the command line,  
+Warnings can be made errors: `wap --strict` on the command line,  
 `diagnostic::with_warning_mode(WarningMode::Error, …)` from Rust. The same setting turns compiler lints into errors,  
 see [[warning]] for the levels.  
   

@@ -1,12 +1,6 @@
 # strict mode  
 
-Strict mode turns warnings into errors, as JavaScript's strict mode refuses lax code. Write `use strict` at the top of  
-the program, or run it with `wap --strict`:  
-
-```wap
-use strict
-"a" + warning("careful")   // Error("careful")
-```
+Strict mode turns warnings into errors: run the program with `wap --strict`.  
 
 Warnings from level normal up fail; `--strict=<level>` picks another level (`--strict=severe`, `--strict=weak`).  
 Hints never fail. Levels and what they cover: [[warning]].  
