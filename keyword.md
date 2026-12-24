@@ -145,7 +145,7 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | theorem | lemma, corollary | a statement that must be proved ([[proof]]) | `theorem four: 2 + 2 == 4 := refl` |  
 | axiom | postulate | a statement taken as true without proof, named in every report resting on it | `axiom twin_primes: …` |  
 | assume | | inside a proof, take a hypothesis as given and name its proof | `assume a: p` |  
-| unproven | sorry, pending | a proof left open: the theorem counts as proved, Unproven, until a proof replaces it | `theorem hard(n: nat): n * n >= n := unproven` |  
+| unproven | sorry, pending | states something wap has no proof for; other proofs may use it, and `wap verify` shows each of them as resting on it | `theorem hard(n: nat): n * n >= n := unproven` |  
 | extension | | methods added to an existing type | |  
 
 ### Modifiers  
@@ -181,7 +181,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | word | aliases | meaning | example |  
 |---|---|---|---|  
 | and | ∧ | both | `true and false` → `no` |  
-| or | ∨, ?? | either; on an optional, its value unless missing ([[optional]]); `and=` and `or=` assign | `x = no; x or= yes; x` → `yes`, `x: int? = ø; x or 5` → `5` |  
+| or | ∨, ?? | either; on an optional, its value unless missing ([[optional]]) | `x: int? = ø; x or 5` → `5` |  
 | xor | ⊻ | exactly one | `1 xor 0` → `1` |  
 | not | ¬ | negation | `not true` → `no` |  
 | nand | ⊼ | not both | `true nand true` → `no` |  

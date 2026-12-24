@@ -106,8 +106,6 @@ count length size #·
 xor ⊻ ^|  
 nand ¬& ⊼ : not (a and b)  
 is not : not (a is b), `3 is not 4` is true  
-and= &&=  
-or= ||=  
 to ... …       // range including end  
 upto .. ..<     // range excluding end  
 to function   // definition at line start  

@@ -99,8 +99,8 @@ theorem doubly_negated(p: Prop): p implies not not p :=
   no_a(a)                    // a contradiction, a proof of False: so not p cannot hold
 ```
 
-**Left open.** `unproven` (also `sorry`, `pending`) leaves a gap to fill later. The theorem counts as proved for the ones after it, and every  
-report says that it is open:  
+**Left open.** `unproven` (also `sorry`, `pending`) states something wap has no proof for. Other proofs may use it, and `wap verify` shows  
+every one of them as resting on it:  
 
 ```wap
 theorem hard(n: nat): n * n >= n := unproven
