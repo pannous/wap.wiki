@@ -60,7 +60,7 @@ In contemporary dynamic programming languages there is often uncertainty what ex
 `for(x in y)` or `for(x of y)` can mean:  
 <!-- not yet: for over a map (card map-pair-iteration) -->  
 ```text
-for key in map: print it
+for key in map: print key
 for key, value in map: print key 
 for pair in map: print pair.key 
 ```
@@ -69,7 +69,7 @@ Thus in Wap loop iteration takes type hints:
 ```text
 for each byte in "Hello" : print byte
 for each char in "你好" : print char
-for codepoint1 in "你好" : print it
+for codepoint1 in "你好" : print codepoint1
 
 //how? simple: each takes a type as polymorphic argument:
 string{ 

@@ -70,7 +70,7 @@ Units known only at run time, such as input text, go through `quantity`:
 
 ```wap
 q = quantity("5 km") + quantity("500 m")
-q.in("m")             # 5500
+q.in("m")             # 5500m
 ```
 
 `x as quantity` (or `x as unit`) is `quantity(x)`: `input as quantity`.  

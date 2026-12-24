@@ -101,7 +101,6 @@ scripts/update_words.py fails when a keyword of wap's sources is missing here --
 | loop | | loop forever | `x = 0; loop { x += 1; if x == 4 { break } }; x` → `4` |  
 | times | | repeat n times | `3 times { print 'hi' }` |  
 | switch | match, when | pick a branch by value (`when x { 1 -> … }`, Kotlin's) | `x = 2; switch x { 1: 'one' 2: 'two' default: 'many' }` → `"two"` |  
-| case | | a variant of an enum (Swift) | `enum Shape { case circle(radius: int); case square(side: int) }; s = Shape.square(4); s.side` → `4` |  
 | default | `_`, other, else | the switch branch for every other value | `x = 7; match x { 1: 'one' _: 'many' }` → `"many"` |  
 | try | | catch an error; a bare `try` keeps it as the value | `try { 1 /! 0 } catch { 'caught' }` → `"caught"`, `r = try 10 /! 0; r failed` → `yes` |  
 | default | otherwise, failing, except, rescue | `x default y`: y when x raises or is ø (`??` replaces only ø) | `m = {}; m["a"] default 0` → `0` |  
@@ -133,7 +132,7 @@ under `wap test`. A program that defines `test` itself keeps its word: `test(x) 
 | word | aliases | meaning | example |  
 |---|---|---|---|  
 | record | data | a class from its fields | `record Pair(a: int, b: int); Pair(1, 2).b` → `2` |  
-| enum | | named alternatives | `enum Color { red green blue }; Color.green` → `1` |  
+| enum | | named alternatives | `enum Color { red green blue }; Color.green` → `green` |  
 | trait | interface, protocol, typeclass, prototype, capability, aspect, feature | what a class promises | `trait Shape { area() }; class Square implements Shape { side: int; area() := side * side }; Square(3).area()` → `9` |  
 | extends | | inherit from a class | `class Shape { name: text }; class Circle extends Shape { r: int }; Circle('c', 2).name` → `'c'` |  
 | implements | | claim a trait | see trait |  
@@ -195,7 +194,7 @@ local, native, atomic, synchronized, transient, volatile, thread_local, constexp
 | rem | | remainder, sign of the dividend | `7 rem 3` → `1` |  
 | div | | whole division (note: prefer `/!`) | `7 div 2` → `3` |  
 | contains | has, includes | membership | `[1, 2] contains 2` → `yes` |  
-| to | through | inclusive range | `1 to 3` → `[1 2 3]` |  
+| to | through | inclusive range | `list(1 to 3)` → `[1 2 3]` |  
 | upto | | exclusive range (warns) | |  
 | down to | | falling range | `3 down to 1` → `[3 2 1]` |  
 | circa | approximately, ≈ | equal up to rounding | `0.1 + 0.2 circa 0.3` → `yes` |  

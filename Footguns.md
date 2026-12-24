@@ -227,7 +227,7 @@ Wap: `010 → 10`. A leading zero never switches the base; bases are explicit (`
 
 ### Loose equality  
 **JavaScript, PHP**: `1 == "1"` → *true* (and `"0" == false` → *true*)  
-Wap: `1=="1" → false`. No implicit string↔number coercion in comparisons. (`test_no_loose_equality`)  
+Wap: `1 == "1"` is refused: a number is never a text, so the comparison is a mistake. Write `1 == "1" as int`.  
 
 ### Integers silently becoming doubles  
 **JavaScript, JSON parsers**: `9007199254740993` → *9007199254740992*  

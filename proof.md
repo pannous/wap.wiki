@@ -115,7 +115,7 @@ line of what the verdicts rest on, `rests on: choice, …`:
   stays Proved and names the axioms it rests on: `uses_choice: Proved, rests on choice`.  
 - `Tested`: a law every tested value holds; nobody has proved it yet.  
 - `FAILED, counterexample n = 1`: a tested value breaks a law.  
-- `Untested`: a law no value could be tried on.  
+- `Untested`: a law no value could be tried on, or whose trial ran out of stack.  
 - `Unproven`: it rests on an `unproven`; only an `unproven` makes a law Unproven.  
 - `Axiom`: taken as true.  
 
@@ -129,7 +129,8 @@ theorem wrong(n: nat): Even(double(n)) := Even.zero    // refused: Even.zero pro
 **A second opinion.** `wap verify --lean out.lean file.wap` also writes everything wap's kernel accepted for the file,  
 the library's words and the file's laws with their proofs, as a [Lean](https://lean-lang.org) file, every term written  
 out in full and wap's whole numbers as Lean's `Nat`. `lean out.lean` checks it all again with nothing of wap; where it  
-refuses, the line it names is the declaration the two kernels disagree on.  
+refuses, the line it names is the declaration the two kernels disagree on. With `--questions` the file also states each  
+law wap could not prove, as a theorem whose proof is `sorry`, for Lean to prove.  
 
 # What a proof rests on  
 

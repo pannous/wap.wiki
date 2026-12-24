@@ -32,8 +32,8 @@ Other Iteration see [[for]] keyword:
 
 ```
 for 1..10 : print it 
-for chars in text: print it
-for x in [foe1, friend1, foe2, friend2] where it is friend: print it 
+for each char in text: print char
+for x in [foe1, friend1, foe2, friend2] where it is friend: print x 
 ```
 
 Interesting: [[string]] Iteration Interesting: (structurally) [[matching]] for [[condition]]  

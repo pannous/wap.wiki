@@ -551,6 +551,7 @@ repeated here.
 - tally(xs): {element: how often}  
 - rotate(xs, n): the elements moved n places to the left  
 - dedupe(xs): without runs of equal neighbours  
+- compact(xs): without the missing items: `[1, ø, 3].compact` is [1, 3]  
 - scan(xs, start, f): the running results of f: scan([1, 2, 3], 0, (a, b) => a + b) is [1 3 6]  
 - argmax(xs): the index (from 0, like xs[i]) of the greatest element, the first of equal ones  
 - pairwise(xs): the neighbours: pairwise([1, 2, 3]) is [[1 2] [2 3]]  
@@ -610,6 +611,7 @@ It is used with `use math`, together with the C library libm.
 - gcd(a, b), lcm(a, b), clamp(x, low, high), sign(x), factorial(n), is_prime(n), is_even(n), is_odd(n), is_square(n),  
   divisors(n), prime_factors(n), to_radians(degrees), to_degrees(radians), bit_or(a, b), from_base(t, base)  
 - round(x, decimals: n): x rounded to n decimal places, `round(x, n)` too: round(3.14159, 2) is 3.14  
+- round_even(x): the nearest whole number, a half to the even one: round_even(2.5) is 2, round_even(3.5) is 4  
 - lerp(a, b, t): the value a fraction t of the way from a to b  
 - digits(n): the decimal digits of a whole number: digits(1234) is [1 2 3 4]  
 - choose(n, k): the number of ways to choose k of n (the binomial coefficient)  
@@ -753,6 +755,7 @@ question, slug, outcomes, volume24hr, endDate …
 
 ### process  
 
+`eprint "a note"` prints a line to stderr, so it stays out of what the program prints.  
 The standard module process: a program started by its argument vector, without a shell, natively. run(["ls", "-l"])  
 waits for it and gives its exit status, what it printed and what it said on stderr; folder: names the folder it  
 starts in, seconds: a cap after which it and the processes it started are stopped and run raises, merged: yes puts  
@@ -1075,10 +1078,9 @@ parse(t, Pattern(…)) reads one: a run of one letter is a field (yyyy year, yy 
 MMM its first three letters, MM month 01-12, M 1-12, dd day 01-31, d 1-31, EEEE weekday name, EEE its first three  
 letters, HH hour 00-23, H 0-23, mm minute, ss second, SSS millisecond); any other character, and text in 'single  
 quotes', is itself. relative_time(t, now) says "3 minutes ago", "in 2 days" or "just now".  
-The calendar runs over clock() (milliseconds since 1970, UTC): day_number(ms), date_of(ms) (Howard Hinnant's  
-civil_from_days: the proleptic Gregorian date of a day number), weekday(ms) (ISO weekday: Monday 1 … Sunday 7), today(),  
-add_days(ms, n), days_between(from, to), two_digits(n), days_from_date(year, month, day) (Howard Hinnant's  
-days_from_civil: the day number of a proleptic Gregorian date), is_leap_year(year), days_in_month(year, month).  
+The calendar is in UTC. today() is the date now, date_of(i) the date of an instant, Date(2026, 10, 7) a date written  
+out. weekday(d) is 1 for Monday to 7 for Sunday, day_of_year(d) counts from 1, and `a - b` is the number of days between  
+two dates. weekday takes an instant too. is_leap_year(year) and days_in_month(year, month) answer for any year.  
 A text as Instant is midnight UTC for a date, an RFC 3339 date-time is read too. format(time: Instant, pattern: Pattern)  
 and parse(t: text, pattern: Pattern) write and read a time in a pattern, Pattern("dd.MM.yyyy"); format(d: Duration,  
 long = no, iso = no) styles a duration: format(d, long: yes) "1 hour 30 minutes", format(d, iso: yes) "PT1H30M".  

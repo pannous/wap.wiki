@@ -58,6 +58,9 @@ The result can be handled positively:
 ` if no result { print "parse did not return a number" }`  
 ` if result failed { print "we have an error ${result}" }`  or  
 ` if result failed { print "we have an error ${result.error}" }`  
+
+After a check, wap knows the value is there: in the body of `if n != ø { … }` and of `while n != ø { … }` you use `n`  
+directly. That lasts until `n` gets a new value: `while n != ø { print n.value; n = n.next }`  
 ` on error { print "we have an error ${error}" }`  
 
 Just like in swift [[optional]]s can be unwrapped with tailing `!` which throws if the variables value is missing or erroneous. A [[block]] is not run by `!` but by a call, `x()` ([[charged]]).  

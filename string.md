@@ -44,17 +44,17 @@ is just the loop's name.
 
 ```text
 text="你好👋"
-for bytes in text: print it
-for chars in text: print it
-for graphemes in text: print it
-for codepoints in text: print it
+for each byte in text: print byte
+for each char in text: print char
+for each grapheme in text: print grapheme
+for each codepoint in text: print codepoint
 ```
 Note that for extremely long texts, getting the different representations can become computationally expensive, but it is done only once internally.  
 
 Other built in iterator types:  
 ```
-for word in text: print it
-for line in text: print it
+for each word in text: print word
+for each line in text: print line
 ```
 
 custom iterators could be implemented such as:  

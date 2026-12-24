@@ -11,7 +11,7 @@ use xml
 Each result was printed by running `use <module>`, the lines before the last, then `print(…)` of the last line; texts print without quotes.  
 
 ```wap
-xml_text(xml_find(parse_xml("<feed><entry><title>Hello</title></entry><entry><title>World</title></entry></feed>"), "entry/title"))
+xml_text(xml_find(parse_xml("<feed><entry><title>Hello</title></entry><entry><title>World</title></entry></feed>"), "entry/title")!)
 ```
 → `Hello`  
 

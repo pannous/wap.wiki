@@ -138,9 +138,9 @@ A plural field reads the field of every item of a list: `names of people` and `p
 
 ## Broadcasting  
 
-Every function and every operator takes a list where it takes an item, and gives the list of its results  
-([[broadcasting]]): `square [1 2 3]` is `[1 4 9]`, `[1, 2, 3] ÷ 2` is `[0.5 1 1.5]`. An operator with a meaning of  
-its own for lists keeps it: `+` appends an item and concatenates a list, `[1 2 3] + 4` is `[1 2 3 4]` ([[list]]), and  
+A function that takes one item also takes a list, and gives the list of its results ([[broadcasting]]):  
+`square [1 2 3]` is `[1 4 9]`. An operator does not. Write a dot before it to use it on each item:  
+`[1, 2, 3] ./ 2` is `[0.5 1 1.5]`. Without the dot an operator has its own meaning for lists: `+` appends an item and concatenates a list, `[1 2 3] + 4` is `[1 2 3 4]` ([[list]]), and  
 `==` compares whole lists. `*` on a list reads two ways, multiply each item or repeat the list, so `[1, 2] * 2` is  
 refused, naming both.  
 
